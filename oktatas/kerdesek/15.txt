@@ -1,0 +1,92 @@
+# 15. Hibamód- és hatáselemzés (FMEA)
+
+@ sec-fmea-cel
+P: Párosítsd az FMEA-típust a jellemzőjével!
+~ tervezési (termék-) FMEA :: a konstrukció hibáit vizsgálja, a tervezéssel párhuzamosan, a konstrukciós szervezet felelőssége
+~ folyamat-FMEA :: a gyártási, szerelési, ellenőrzési folyamat hibáit vizsgálja, a gyártás-előkészítés felelőssége
+~ FMECA :: mennyiségi kritikusságelemzéssel kiegészített FMEA
+= A szabványos leírást az IEC 60812, a védelmi szabvány és az AIAG–VDA kézikönyv adja.
+
+T: Mikor szükséges FMEA az autóipari kézikönyv szerint?
++ új termék, technológia vagy folyamat esetén
++ meglévő termék vagy folyamat módosításakor
++ ha egy meglévő termék vagy folyamat új környezetben vagy alkalmazásban működik
+- csak reklamáció után
+= Az FMEA helye a V bal ágán van, a koncepció és az architektúra kialakítása után.
+
+@ sec-fmea-lepesek
+E: Mi az FMEA hét lépésének helyes sorrendje az AIAG–VDA kézikönyv szerint?
++ tervezés → struktúraelemzés → funkcióelemzés → hibaelemzés → kockázatelemzés → optimalizálás → dokumentálás
+- hibaelemzés → struktúraelemzés → tervezés → optimalizálás → funkcióelemzés → kockázatelemzés → dokumentálás
+- kockázatelemzés → hibaelemzés → funkcióelemzés → struktúraelemzés → tervezés → dokumentálás → optimalizálás
+- dokumentálás → tervezés → optimalizálás → hibaelemzés → struktúraelemzés → funkcióelemzés → kockázatelemzés
+= AIAG és VDA (2019).
+
+E: Hogyan kapcsolódnak össze a hibaláncok a rendszer szintjei között?
++ egy szint hibamódja a fölötte lévő szint hibaoka, a hatása pedig a fölötte lévő szint hibamódja
+- a szintek függetlenek egymástól
+- csak a legfelső szinten vannak hibamódok
+- a hibaok mindig a legfelső szinten van
+= Kerékpárfék: a kopott betét (komponens) → elégtelen fékerő (alrendszer) → a kerékpár nem áll meg időben (rendszer).
+
+E: Miért kell a hibamódot fizikai fogalmakkal, és nem a vevő által tapasztalt tünettel leírni?
++ mert a tünet több hibamód következménye is lehet, így nem vezet el az okhoz és az intézkedéshez
+- mert a vevő nem érti a műszaki szavakat
+- mert a tünet mindig hamis
+- mert a szabvány tiltja a tüneteket
+= Például: „a csavar meglazul” egyértelműen azonosítja, mit kell megelőzni vagy észlelni.
+
+@ sec-fmea-sod
+P: Párosítsd a kockázati tényezőt a javításának módjával!
+~ súlyosság (S) :: csak konstrukciós változtatással
+~ előfordulás (O) :: megelőző intézkedéssel
+~ észlelhetőség (D) :: észlelő intézkedéssel (ellenőrzés, teszt, érzékelő)
+= Mindhárom tényezőt 1–10-es skálán értékeljük; a 10-es súlyosság a biztonságot vagy az egészséget érinti.
+
+I+: Az FMEA értékelési skálái relatívak, egy FMEA-n belül érvényesek, ezért a csapatnak előre meg kell egyeznie a kiértékelési szempontokban.
+= A következetes alkalmazás nélkül a rangsor értelmetlen.
+
+@ sec-fmea-rpn
+S: Egy hibamód súlyossága 9, előfordulása 2, észlelhetősége 3. Mekkora az RPN?
+> 54 ± 0
+= RPN = S · O · D = 9 · 2 · 3 = 54; egy S = 3, O = 6, D = 3 hibamódnak is 54, holott az első biztonsági hatású.
+
+S: Hány különböző RPN-érték állhat elő három 1 és 10 közötti egész szám szorzataként?
+> 120 ± 0
+= Az 1 és 1000 közötti egészek közül csak 120; a skála lyukas és egyenetlen.
+
+T: Melyek az RPN ismert korlátai?
++ sorrendi skálákat kezel arányskálaként
++ a skála lyukas: csak 120 érték fordulhat elő
++ azonos RPN mögött nagyon különböző kockázat állhat
++ az érzékenysége egyenetlen
+- túl sok tizedesjegyet tartalmaz
+= Az AIAG–VDA cselekvési prioritása (AP) ezért a súlyosságot helyezi előtérbe.
+
+I-: Az autóipari kézikönyvek szerint az intézkedés szükségességét egyetlen RPN-küszöb (például 100) dönti el.
+= Kifejezetten nem javasolják az egyetlen küszöböt; a cselekvési prioritás a súlyosság, az előfordulás és az észlelhetőség kombinációját értékeli.
+
+@ sec-fmea-fmeca
+S: Egy alkatrész meghibásodási rátája 50 hiba millió óránként, egy hibamód aránya α = 0,2, a súlyos hatás feltételes valószínűsége β = 0,4. Mekkora a hibamód kritikussági száma 2000 üzemórára?
+> 0,008 ± 0,0002
+= Cₘ = β · α · λₚ · t = 0,4 · 0,2 · 50 · 10⁻⁶ · 2000 = 0,008.
+
+S: A KoboCella csavarozó egységénél λₚ = 20 hiba millió óránként, α = 0,3, β = 0,5, évi 3450 üzemóra. Mekkora a kritikussági szám? (négy tizedesre)
+> 0,0104 ± 0,0002
+= Cₘ = 0,5 · 0,3 · 20 · 10⁻⁶ · 3450 ≈ 0,0104.
+
+@ sec-fmea-gyakorlat
+E: Miért nevezzük az FMEA-t élő dokumentumnak?
++ mert a tervezés korai szakaszában kezdődik, minden változáskor és új információ birtokában frissíteni kell, és értéke a végrehajtott intézkedésekben van
+- mert elektronikusan tároljuk
+- mert minden évben újra kell írni
+- mert a vevő folyamatosan módosíthatja
+= A tervezési FMEA-nak a gyártási dokumentáció kiadása előtt teljesen készen kell lennie.
+
+T: Melyek az FMEA bevált gyakorlatai?
++ a funkcióból induljunk, ne az alkatrészből
++ használjuk a korábbi tapasztalatokat (garancia, reklamáció, hasonló termékek)
++ az emberi hibamódok is hibamódok
++ a súlyosságot csak a konstrukció csökkenti
+- az FMEA kiváltja a hibafa-elemzést
+= Az egyidejű hibákat és a közös okú meghibásodásokat a hibafa (16. fejezet) vizsgálja.

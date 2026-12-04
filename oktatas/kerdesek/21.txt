@@ -1,0 +1,91 @@
+# 21. Ütemezés, készlet és sorbanállás
+
+@ sec-utem-szintek
+P: Párosítsd a döntést az ISA-95 (IEC 62264) szintjével!
+~ heti termelési terv :: 4. szint, üzleti tervezés és logisztika
+~ a műszakon belüli rendeléssorrend :: 3. szint, gyártásirányítás (MES)
+~ egy hajtás fordulatszám-szabályozása :: 1–2. szint, érzékelés és szabályozás
+= A MES a 3. szinten végzi a részletes ütemezést és a teljesítménykövetést.
+
+@ sec-utem-utemezes
+P: Párosítsd a gépkörnyezetet a leírásával!
+~ egy gép :: minden feladat ugyanazon az egy erőforráson
+~ párhuzamos gépek :: több azonos gép közül bármelyik elvégezheti a feladatot
+~ folyamatsor (flow shop) :: minden feladat ugyanabban a sorrendben halad át a gépeken
+~ műhelyrendszer (job shop) :: minden feladatnak saját útvonala van
+= Pinedo (2022) osztályozása szerint.
+
+P: Párosítsd a sorolási elvet azzal, amit minimalizál!
+~ SPT (legrövidebb műveleti idő elöl) :: az átlagos átfutási időt egy gépen
+~ EDD (legkorábbi határidő elöl) :: a legnagyobb késedelmet egy gépen
+~ Johnson-eljárás :: a teljes átfutást két gépes folyamatsorban
+= Az FCFS érkezési sorrendben szolgál ki, és egyik célra sem optimális.
+
+S: Négy feladat műveleti ideje 5, 2, 7 és 3 óra. Mekkora az átlagos átfutási idő SPT-sorrendben?
+> 8,5 ± 0,01 óra
+= SPT: 2, 3, 5, 7; befejezések 2, 5, 10, 17; átlag 34/4 = 8,5 óra.
+
+S: A feladatok határideje rendre 9, 4, 20 és 6 óra (műveleti idők 5, 2, 7, 3). Mekkora a legnagyobb késedelem EDD-sorrendben?
+> 1 ± 0 óra
+= EDD: 4, 6, 9, 20 határidejű feladatok; befejezések 2, 5, 10, 17; az első feladat 10 > 9, késedelme 1 óra.
+
+S: Négy feladat ideje az első és a második gépen: A (3, 6), B (5, 2), C (1, 2), D (6, 6). Mekkora a teljes átfutás Johnson-sorrendben?
+> 18 ± 0 óra
+= Sorrend: C, A, D, B. Első gép: 0–1, 1–4, 4–10, 10–15; második gép: 1–3, 4–10, 10–16, 16–18.
+
+E: Mi a késedelem és a pontatlanság különbsége?
++ a pontatlanság L = befejezés − határidő (lehet negatív), a késedelem T = max{L, 0}
+- a kettő ugyanaz
+- a késedelem lehet negatív
+- a pontatlanság mindig pozitív
+= Lakatos jegyzete szerint.
+
+@ sec-utem-des
+E: Hogyan halad a diszkrét eseményű szimuláció órája?
++ mindig a következő esemény időpontjára ugrik, végrehajtja az esemény hatását, és az új eseményeket felveszi az eseménylistára
+- egyenletes, egy másodperces lépésekben
+- véletlenszerűen ugrál
+- visszafelé halad
+= A rendszer állapota csak eseményekkor változik (Law, 2015).
+
+E: Miért kell több független szimulációs futás egy sztochasztikus rendszer vizsgálatához?
++ mert egy futás a véletlen sorsolások egyetlen kimenete; a jellemzők becsléséhez és a bizonytalanság számszerűsítéséhez több futás eredményének eloszlása kell
+- mert az első futás mindig hibás
+- mert a szimulációs program így gyorsabb
+- mert a szabvány előírja a tíz futást
+= A futásokból konfidenciaintervallum számolható.
+
+@ sec-utem-sorbanallas
+S: Egy kiszolgálóhoz óránként 8 ügyfél érkezik, a kiszolgálás átlagosan 6 perc (M/M/1). Hány percet tölt egy ügyfél átlagosan a sorban?
+> 24 ± 0 perc
+= μ = 10/óra, ρ = 0,8; W_q = ρ/(μ − λ) = 0,8/2 óra = 24 perc.
+
+S: Ugyanebben a rendszerben hány ügyfél van átlagosan a rendszerben?
+> 4 ± 0
+= L = ρ/(1 − ρ) = 0,8/0,2 = 4.
+
+S: Kingman-közelítés: c_a = 1, c_s = 0,3, ρ = 0,8, a kiszolgálási idő 6 perc. Hány perc a sorban töltött idő? (egy tizedesre)
+> 13,1 ± 0,1 perc
+= W_q ≈ (1 + 0,09)/2 · 0,8/0,2 · 6 ≈ 13,1 perc; a kisebb változékonyság csökkenti a várakozást.
+
+E: Mit jelöl a Kendall-féle M/M/1 jelölés?
++ Markov- (Poisson-) érkezést, exponenciális kiszolgálási időt és egy kiszolgálót
+- egy gépet és egy mérnököt
+- minimális várakozást és maximális kihasználtságot
+- két kiszolgálót és egy sort
+= Az M/M/1 a véletlen érkezést és a nagyon ingadozó kiszolgálást feltételezi.
+
+@ sec-utem-keszlet
+S: Egy cég éves anyagfelhasználása 120 millió Ft, átlagos készlete 20 millió Ft. Mekkora a készlet fordulatszáma?
+> 6 ± 0
+= 120/20 = 6; a készlet napokban 365/6 ≈ 61 nap.
+
+E: Miért nem elég az ABC-elemzés önmagában a készletszabályozás megtervezéséhez?
++ mert csak a felhasználási értéket nézi; az igény változékonyságát, a beszerzési időt, a kritikusságot és az avulást nem
+- mert túl sok csoportot ad
+- mert csak olcsó tételekre alkalmazható
+- mert nem számol a forgalommal
+= Gyakran kiegészítik XYZ- (változékonysági) vagy kritikussági besorolással.
+
+I+: A készletforgás és a készletnapok a Little-törvény alkalmazásai.
+= A készlet napokban a „folyamatidő”, a fordulatszám az „áram” és a „készlet” hányadosa.

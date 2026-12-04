@@ -1,0 +1,131 @@
+# 3. Modellek és modellalapú rendszermérnökség
+
+@ sec-mod-miert
+E: Mi a modell a könyv meghatározása szerint?
++ egy rendszer céltudatosan egyszerűsített leképezése, amely egy meghatározott kérdés megválaszolását szolgálja
+- a rendszer pontos, minden részletre kiterjedő mása
+- egy számítógépes program
+- a rendszer kicsinyített fizikai változata
+= Box (1979): minden modell hamis, de vannak hasznos modellek; a modell attól hasznos, hogy elhagyja a lényegtelent.
+
+E: Miért nincs „a” modellje egy rendszernek?
++ mert a modell mindig egy kérdéshez készül, és a kérdés szempontjából lényegtelent hagyja el; más kérdéshez más modell kell
+- mert a modellezés túl drága
+- mert a rendszerek folyton változnak
+- mert a szabványok tiltják
+= VárosiBringa: az állomások helyéhez keresletmodell, az áthelyezések számához szimuláció kell.
+
+T: Mely modellezési célokat emeli ki a könyv Epstein listájából a rendszermérnök szempontjából?
++ struktúrában gondolkodás és megalapozottabb döntés
++ termékenység (új kérdések felvetése)
++ óvatosságra intés (a tudás határainak feltárása)
+- a megrendelő meggyőzése bármi áron
+= Ehhez jön ötödikként a kommunikáció.
+
+@ sec-mod-tipusok
+P: Párosítsd a kérdést a hozzá illő modellcsaláddal!
+~ hány dokkolóhely kell 95%-os leadási eséllyel? :: sztochasztikus analitikus modell vagy diszkrét eseményes szimuláció
+~ milyen alakú legyen a kormány, hogy kényelmes legyen? :: fizikai modell (prototípus) felhasználói próbával
+~ hogyan hat a díjszabás a használatra három év alatt? :: rendszerdinamikai modell
+= A modellválasztást a feltett kérdés és a rendelkezésre álló tudás határozza meg.
+
+E: Mi a különbség a fehér doboz és a fekete doboz modell között?
++ a fehér doboz modell a belső mechanizmusra (fizikai törvényekre), a fekete doboz modell a mért bemenet–kimenet kapcsolatra épül
+- a fehér doboz olcsóbb
+- a fekete doboz mindig pontosabb
+- a fehér doboz csak szoftverre alkalmazható
+= Karplus spektruma; a kettő között szürke doboz modellek is vannak.
+
+@ sec-mod-kontextus
+E: Mit mutat a kontextusdiagram?
++ a rendszert fekete dobozként, a környezetében lévő külső entitásokat és a velük folytatott, címkézett kölcsönhatásokat
+- a rendszer belső felépítését
+- a projekt ütemtervét
+- a rendszer költségeit
+= Kossiakoff és mtsai a rendszermérnök egyik legfontosabb kommunikációs eszközének tartják.
+
+T: Milyen kategóriákba sorolhatók a rendszerhatáron áthaladó kölcsönhatások Kossiakoff szerint?
++ adat és jel
++ anyag és energia
++ tevékenység
+- érzelem
+= Minden nyilat meg kell címkézni azzal, ami a határon áthalad.
+
+E: Mi a hiba a következő kontextusdiagram-címkében: „adatcsere a bankkal”?
++ kétirányú és semmitmondó; helyette két címkézett nyíl kell: „fizetési kérelem” a bank felé és „fizetési visszaigazolás” a banktól
+- túl rövid
+- a bank nem lehet külső entitás
+- az adatcsere nem kölcsönhatás
+= A nyíl iránya az áramlás irányát mutatja.
+
+P: Sorold be az interfészelemet a típusába!
+~ hőszigetelő burkolat :: szigetelő
+~ USB-kábel :: összekötő
+~ mikrofon :: átalakító
+= A tűzgátló fal szigetelő, a tengelykapcsoló összekötő, a frekvenciaváltó átalakító. A hibák jelentős része az interfészeken keletkezik.
+
+@ sec-mod-vv
+P: Párosítsd az ellenőrzési feladatot Sargent keretrendszerében a tartalmával!
+~ fogalmi modell validitása :: a feltételezések és elméletek helytállók, a szerkezet ésszerű
+~ számítógépes modell verifikációja :: a fogalmi modell programozása helyes
+~ működési validitás :: a kimenet a felhasználási célhoz elég pontos az alkalmazási tartományban
+~ adatvaliditás :: a használt adatok megfelelőek és helyesek
+= Sargent (2013).
+
+E: Egy szimulációs modell kiválóan visszaadja a ForgácsTech tavalyi átfutási idejét. Érvényes-e ezzel a MES bevezetése utáni előrejelzésre?
++ nem feltétlenül: a validitás egy alkalmazási tartományra vonatkozik, a MES megváltoztatja az információáramlást és az ütemezést, ezért a modellt újra kell vizsgálni
+- igen, a múltbeli illeszkedés bizonyítja
+- igen, ha elég sok adatot használtunk
+- nem, mert szimulációs modell sosem validálható
+= A validitás mindig egy felhasználási célhoz és tartományhoz kötött.
+
+@ sec-mod-mbse
+E: Mi a modellalapú rendszermérnökség (MBSE) lényege?
++ a rendszerinformáció egyetlen, formalizált modellben él, a dokumentumok és diagramok ennek nézetei
+- a dokumentumokat számítógépen írjuk
+- minden csapat saját modellt készít
+- a modellek helyettesítik a teszteket
+= INCOSE: a modellezés formalizált alkalmazása a követelmények, a tervezés, az elemzés, a verifikáció és a validáció támogatására.
+
+T: Melyek az MBSE várható előnyei?
++ egyetlen hiteles forrás
++ hatáselemzés a kapcsolt elemeken keresztül
++ korai ellenőrzés és jobb kommunikáció
+- a tervezési döntések kiváltása
+= Minden érdekelt fél a számára releváns nézetet látja, de ugyanabból a modellből.
+
+E: Mi a különbség a nézőpont és a nézet között?
++ a nézőpont egy nézet elkészítésének előírása (kinek, milyen kérdésére, milyen technikával); a nézet egy adott nézőpont szerint elkészült leírás
+- a kettő ugyanaz
+- a nézőpont a diagram, a nézet a dokumentum
+- a nézet az előírás, a nézőpont a leírás
+= Hasonlóan: az architektúra a rendszer alapvető tulajdonságai, az architektúraleírás az ezt kifejező munkatermék.
+
+@ sec-mod-sysml
+P: Párosítsd a SysML-diagramot a céljával!
+~ követelménydiagram :: követelmények és kapcsolataik (levezetés, teljesítés, verifikáció)
+~ blokkdefiníciós diagram :: a rendszer elemei és hierarchiája
+~ belső blokkdiagram :: az elemek közötti kapcsolatok és portok
+~ paraméteres diagram :: a jellemzők közötti matematikai összefüggések
+= Viselkedési diagramok: tevékenység-, szekvencia-, állapotgép- és használatieset-diagram.
+
+E: Mi a SysML v2 fő újdonsága a SysML 1.x-hez képest?
++ formális szemantika, szöveges és grafikus írásmód, szabványos API
+- csak grafikus jelölés
+- az UML-től való teljes függetlenség nélkül semmi
+- kevesebb diagramtípus és ugyanaz a szemantika
+= Az OMG 2025 júliusában fogadta el véglegesen.
+
+@ sec-mod-iker
+P: Párosítsd a fogalmat az adatkapcsolat automatizáltságával!
+~ digitális modell :: nincs automatikus adatkapcsolat, az adatcsere kézi
+~ digitális árnyék :: a fizikai állapot automatikusan frissül a digitális objektumban, visszafelé nem
+~ digitális iker :: az adatáramlás mindkét irányban automatikus
+= Kritzinger és mtsai nyomán; a pontos szóhasználat a követelmények és a költségek szempontjából is fontos.
+
+E: Egy erőmű irányítórendszere percenként frissíti a kazán szimulációs modelljét a mért adatokból, és a modell alapján automatikusan módosítja a tüzelőanyag-adagolás alapjelét. Mi ez?
++ digitális iker, mert az adatáramlás mindkét irányban automatikus
+- digitális modell
+- digitális árnyék
+- digitális fonal
+= Ha a beavatkozást ember végezné a modell alapján, digitális árnyékról beszélnénk.

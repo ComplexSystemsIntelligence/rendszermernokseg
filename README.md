@@ -25,6 +25,7 @@ Nyílt hozzáférésű, magyar nyelvű rendszermérnöki tankönyv és gyakorlat
 | Gyakorlati útmutató – EPUB | [rendszermernokseg-gyakorlat.epub](https://complexsystemsintelligence.github.io/rendszermernokseg/gyakorlat/rendszermernokseg-gyakorlat.epub) |
 | Excel-sablonok (54) | [gyakorlat/sablonok/](gyakorlat/sablonok/README.md) – Excelben, LibreOffice Calcban és Google Táblázatokban |
 | Python-notebookok (46) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók Google Colabban |
+| Órai anyagok: diasorok (26) és önellenőrző tesztek | <https://complexsystemsintelligence.github.io/rendszermernokseg/oktatas/> – leírás: [oktatas/](oktatas/README.md) |
 
 <p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/"><img src="kezikonyv/assets/borito.png" width="230" alt="A kézikönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/rendszermernokseg/gyakorlat/"><img src="gyakorlat/assets/borito.png" width="230" alt="A gyakorlati útmutató borítója"></a></p>
 

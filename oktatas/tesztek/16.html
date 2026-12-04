@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Önellenőrző teszt – 16. Megbízhatóság és rendelkezésre állás</title><style>
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#E07B39;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
+header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
+header::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:190px;background:var(--kiemel);transform:skewX(-20deg);opacity:.9}
+header .pe-logo{flex:0 0 auto;position:relative;z-index:1;padding-right:16px;border-right:1px solid rgba(255,255,255,.35)}
+header .pe-logo img{height:44px;display:block}
+header .szoveg{position:relative;z-index:1;max-width:calc(100% - 170px)}
+header h1{font-family:'Raleway','Segoe UI',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+header p{margin:.15rem 0 0;font-size:.9rem;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+section{background:#fff;border:1px solid #dbe2ea;border-left:5px solid var(--kek);border-radius:6px;padding:16px 20px;margin:14px 0}
+h2{font-family:'Raleway','Segoe UI',sans-serif;font-weight:700;font-size:1.15rem;color:var(--sotet);margin:.2rem 0 .8rem;line-height:1.35}
+.allitas{font-style:italic;font-size:1.05rem}
+.halado{height:6px;background:#dde5ee;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.csik{height:100%;background:var(--kek)}
+.qfej{display:flex;justify-content:space-between;font-size:.85rem;color:var(--szurke)}
+.qfej .tipus{font-style:italic}
+.opcio{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid #d3dbe4;border-radius:5px;cursor:pointer;background:#fff}
+.opcio:hover{background:var(--halvany)}
+.opcio input{margin-top:.3rem}
+.opcio .betu{font-weight:700;color:var(--kek);min-width:1.3rem}
+.opcio.helyes{border-color:var(--zold);background:var(--zoldh)}
+.opcio.rossz{border-color:var(--piros);background:var(--pirosh)}
+.parsor{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:6px 8px;margin:5px 0;border-radius:5px;border:1px solid #e1e7ee}
+.parsor.helyes{background:var(--zoldh);border-color:var(--zold)}.parsor.rossz{background:var(--pirosh);border-color:var(--piros)}
+.parsor .bal{font-weight:600}
+select,input[type=text]{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9c6d3;border-radius:4px;width:100%;background:#fff}
+.szamsor{display:flex;gap:10px;align-items:center;max-width:360px}
+.egyseg{white-space:nowrap;color:var(--szurke)}
+.megj{font-size:.85rem;color:var(--szurke)}
+.gombok{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:.95rem;background:var(--kek);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button.masodlagos{background:#fff;color:var(--kek);border:1px solid var(--kek)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cc0e4;outline-offset:2px}
+.visszajelzes{margin-top:14px;padding:12px 14px;border-radius:5px}
+.visszajelzes p{margin:.4rem 0 0}
+.visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
+.visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
+.visszajelzes.figyelem{background:#FFF4E5;border-left:4px solid var(--kiemel)}
+.link a,a{color:var(--kek)}
+.eredmeny{border-left-color:var(--zold)}
+.osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}
+.osszesito li{margin:6px 0}
+.osszesito .jel{display:inline-block;min-width:4.6rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.osszesito li.jo .jel{color:var(--zold)}.osszesito li.nemjo .jel{color:var(--piros)}
+.kis{font-size:.85rem}
+footer{max-width:860px;margin:0 auto;padding:0 18px 30px;font-size:.82rem;color:var(--szurke)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--halvany);color:var(--sotet);text-align:left;padding:7px 8px;border-bottom:2px solid var(--kek)}
+td{padding:7px 8px;border-bottom:1px solid #e3e8ee;vertical-align:top}
+td.sz{white-space:nowrap;font-weight:700;color:var(--kek)}
+@media (max-width:600px){header .szoveg{max-width:calc(100% - 60px)}header::after{width:80px}.parsor{grid-template-columns:1fr}body{font-size:16px}}
+</style></head>
+<body><header><div class="szoveg"><h1>Önellenőrző teszt – 16. Megbízhatóság és rendelkezésre állás</h1><p>Rendszermérnökség</p></div></header>
+<main><section id="bevezeto"><h2>16. fejezet: Megbízhatóság és rendelkezésre állás</h2></section><div id="tartalom"></div></main><footer><a href="../index.html">Az összes óra anyagai</a> · <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html">A fejezet a tankönyvben</a> · Rendszermérnökség – Abonyi János, Pannon Egyetem</footer><script>window.BANK={"fejezet": "16", "kerdesek": [{"tipus": "egy", "kerdes": "Mi a megbízhatóság?", "valaszok": ["annak valószínűsége, hogy a rendszer adott időtartamon át, adott feltételek mellett a követelményeknek megfelelően működik", "a rendszer élettartama években", "a meghibásodások száma", "a rendszer javításának költsége"], "helyes": 0, "szakasz": "sec-megb-alap", "magyarazat": "R(t) = P(T > t), ahol T a meghibásodásig eltelő idő.", "id": "16-01"}, {"tipus": "szam", "kerdes": "Egy alkatrész meghibásodási rátája állandó, λ = 2 · 10⁻⁴ 1/óra. Mennyi az MTTF?", "szakasz": "sec-megb-alap", "valasz": 5000.0, "tures": 0.0, "egyseg": "óra", "magyarazat": "MTTF = 1/λ = 5000 óra.", "id": "16-02"}, {"tipus": "szam", "kerdes": "Ugyanennél az alkatrésznél mekkora a valószínűsége, hogy 1000 órát hiba nélkül működik? (három tizedesre)", "szakasz": "sec-megb-alap", "valasz": 0.819, "tures": 0.002, "magyarazat": "R(1000) = e^(−λt) = e^(−0,2) ≈ 0,819.", "id": "16-03"}, {"tipus": "par", "kerdes": "Párosítsd a kádgörbe szakaszát a jellemzőjével!", "parok": [["beüzemelési szakasz", "magas és csökkenő ráta, rejtett gyártási hibák"], ["hasznos élettartam", "közel állandó ráta, véletlen hibák"], ["elhasználódási szakasz", "növekvő ráta, kopás, kifáradás"]], "szakasz": "sec-megb-alap", "magyarazat": "A Weibull-eloszlás alakparamétere (β < 1, β = 1, β > 1) megmutatja, melyik szakaszban vagyunk.", "id": "16-04"}, {"tipus": "egy", "kerdes": "Mit jelent a Weibull-eloszlás β = 3 alakparamétere, és milyen karbantartási következménye van?", "valaszok": ["a meghibásodási ráta az idővel növekszik (elhasználódás); a megelőző csere egy alkalmas üzemidő után csökkenti a hibák számát", "a ráta állandó; a megelőző csere nem segít", "a ráta csökkenő; a beüzemelést kell javítani", "a rendszer soha nem hibásodik meg"], "helyes": 0, "szakasz": "sec-megb-alap", "magyarazat": "Állandó rátánál (β = 1) a megelőző csere nem csökkentené a hibák számát.", "id": "16-05"}, {"tipus": "szam", "kerdes": "Egy gép két meghibásodása között átlagosan 100 óra működik, a javítási ráta 0,05 1/óra. Mekkora a rendelkezésre állása? (három tizedesre)", "szakasz": "sec-megb-rendelkezes", "valasz": 0.833, "tures": 0.002, "magyarazat": "MTTR = 1/0,05 = 20 óra; A = 100/(100 + 20) ≈ 0,833.", "id": "16-06"}, {"tipus": "par", "kerdes": "Párosítsd a mutatót a jelentésével!", "parok": [["MTTF", "egy javítás végétől a következő meghibásodásig eltelő átlagos idő"], ["MTTR", "a meghibásodástól a javítás végéig eltelő átlagos idő"], ["MTBF", "két meghibásodás között eltelő átlagos idő (MTTF + MTTR)"]], "szakasz": "sec-megb-rendelkezes", "magyarazat": "A gyártói adatlapok a betűszavakat nem egységesen használják, ezért az értéket a definíciójával együtt kell átvenni.", "id": "16-07"}, {"tipus": "szam", "kerdes": "Egy gép meghibásodásainak időpontjai (óra): 500, 1300, 2600, 4300, 6000. A javítási időt elhanyagolva mekkora az MTBF?", "szakasz": "sec-megb-rendelkezes", "valasz": 1200.0, "tures": 0.0, "egyseg": "óra", "magyarazat": "Az utolsó meghibásodás időpontja osztva a hibák számával: 6000/5 = 1200 óra.", "id": "16-08"}, {"tipus": "szam", "kerdes": "Két 0,9 megbízhatóságú elem sorosan kapcsolva. Mekkora a rendszer megbízhatósága?", "szakasz": "sec-megb-rbd", "valasz": 0.81, "tures": 0.001, "magyarazat": "R = 0,9 · 0,9 = 0,81, kisebb a leggyengébb elemnél.", "id": "16-09"}, {"tipus": "szam", "kerdes": "Ugyanez a két elem párhuzamosan (redundánsan). Mekkora a rendszer megbízhatósága?", "szakasz": "sec-megb-rbd", "valasz": 0.99, "tures": 0.001, "magyarazat": "R = 1 − 0,1 · 0,1 = 0,99.", "id": "16-10"}, {"tipus": "szam", "kerdes": "Egy 2-ből-3 rendszer elemeinek megbízhatósága egyenként 0,9. Mekkora a rendszer megbízhatósága? (három tizedesre)", "szakasz": "sec-megb-rbd", "valasz": 0.972, "tures": 0.002, "magyarazat": "R = 3 · 0,9² · 0,1 + 0,9³ = 0,243 + 0,729 = 0,972.", "id": "16-11"}, {"tipus": "egy", "kerdes": "Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?", "valaszok": ["mert független meghibásodást feltételez, a valóságban viszont közös okok (közös táp, szoftver, környezet, karbantartási hiba) egyszerre több ágat is kiejthetnek", "mert a képlet hibás", "mert a párhuzamos elemek mindig drágábbak", "mert a képlet csak soros rendszerekre igaz"], "helyes": 0, "szakasz": "sec-megb-rbd", "magyarazat": "A redundancia hasznát a közös okú hibák csökkentik.", "id": "16-12"}, {"tipus": "egy", "kerdes": "Mi a minimális vágathalmaz?", "valaszok": ["olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt, és egyik eleme sem hagyható el", "a hibafa legnagyobb ága", "az összes alapesemény halmaza", "a csúcsesemény valószínűsége"], "helyes": 0, "szakasz": "sec-megb-hibafa", "magyarazat": "Az egyelemű minimális vágathalmaz egypontos hiba: egyetlen esemény önmagában előidézi a csúcseseményt.", "id": "16-13"}, {"tipus": "par", "kerdes": "Párosítsd a hibafa kapuját a kimenetével!", "parok": [["ÉS-kapu", "a kimeneti esemény akkor következik be, ha minden bemeneti esemény bekövetkezik"], ["VAGY-kapu", "a kimeneti esemény akkor következik be, ha legalább egy bemeneti esemény bekövetkezik"], ["csúcsesemény", "a kiválasztott nem kívánt esemény, ahonnan a fa indul"]], "szakasz": "sec-megb-hibafa", "magyarazat": "Vesely és mtsai (1981); az FTA felülről lefelé halad.", "id": "16-14"}, {"tipus": "egy", "kerdes": "Miért nem szabad egy ismétlődő eseményt tartalmazó hibafát a kapuk szintjén, a független események képleteivel kiértékelni?", "valaszok": ["mert az ismétlődő eseményt tartalmazó ágak nem függetlenek; a kapuképletek a közös eseményt többször, függetlenként veszik figyelembe, és ÉS-kapuknál nagyságrendekkel alábecsülhetik a valószínűséget", "mert a hibafa túl nagy lenne", "mert az ismétlődő eseményeket törölni kell", "mert az ÉS-kapu nem használható"], "helyes": 0, "szakasz": "sec-megb-hibafa", "magyarazat": "A helyes számítás a minimális vágathalmazokból indul.", "id": "16-15"}, {"tipus": "egy", "kerdes": "Miben különbözik az eseményfa-elemzés a hibafa-elemzéstől?", "valaszok": ["az eseményfa egy kiinduló eseményből előre követi, hogyan alakul a folyamat a védelmi rétegek sikerétől vagy kudarcától függően; a hibafa a csúcseseményből visszafelé keresi az okokat", "a kettő ugyanaz", "az eseményfa csak szoftverre vonatkozik", "a hibafa előre halad időben"], "helyes": 0, "szakasz": "sec-megb-esemenyfa", "magyarazat": "A VárosiBringa akkumulátor-eseményfája a BMS-t, a hőmérséklet-riasztást és a fémházat vizsgálja.", "id": "16-16"}, {"tipus": "szam", "kerdes": "Egy kiinduló esemény évente 2-szer fordul elő; két egymást követő védelmi réteg egyenként 0,01 valószínűséggel mond csődöt (függetlenül). Hányszor várható évente, hogy mindkét réteg kudarcot vall?", "szakasz": "sec-megb-esemenyfa", "valasz": 0.0002, "tures": 1e-05, "magyarazat": "2 · 0,01 · 0,01 = 0,0002 évente; közös ok esetén ez jelentősen nagyobb lehet.", "id": "16-17"}, {"tipus": "par", "kerdes": "Párosítsd a kérdést a hozzá illő modellel!", "parok": [["mekkora a rendszer megbízhatósága?", "blokkdiagram"], ["milyen kombinációk vezetnek egy nem kívánt eseményhez?", "hibafa"], ["mi következhet egy kiinduló eseményből?", "eseményfa"], ["milyen hibamódok vannak, és mi a hatásuk?", "FMEA"]], "szakasz": "sec-megb-atalakitas", "magyarazat": "A modellek egymásba alakíthatók: a soros blokkokból VAGY-kapu, a párhuzamosakból ÉS-kapu lesz.", "id": "16-18"}]};window.KONYV={"rovid": "rendszermernokseg", "hivatkozasok": {"sec-megb-alap": {"szam": "16.1.", "cim": "A megbízhatóság alapfüggvényei", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-alap"}, "sec-megb-rendelkezes": {"szam": "16.2.", "cim": "Javítható rendszerek: MTTF, MTBF, MTTR, rendelkezésre állás", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-rendelkezes"}, "sec-megb-rbd": {"szam": "16.3.", "cim": "Soros, párhuzamos és vegyes rendszerek", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-rbd"}, "sec-megb-hibafa": {"szam": "16.4.", "cim": "Hibafa-elemzés", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-hibafa"}, "sec-megb-esemenyfa": {"szam": "16.5.", "cim": "Eseményfa-elemzés", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-esemenyfa"}, "sec-megb-atalakitas": {"szam": "16.6.", "cim": "A modellek kapcsolata", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-megbizhatosag.html#sec-megb-atalakitas"}}};</script><script>// Önellenőrző teszt: kérdésbankból sorsolt kérdések, azonnali magyarázattal.
+// Az adatok (BANK, KONYV) a generátor által beágyazott JSON-ból jönnek. Külső függőség nincs.
+(function () {
+  'use strict';
+  const B = window.BANK, K = window.KONYV;
+  const DB = 12;
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const kever = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = Math.random;
+  const tarol = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privát mód */ } }
+  };
+  const kulcs = 'teszt:' + K.rovid + ':' + B.fejezet;
+
+  // ---- sorsolás: szakaszonként rétegzett, típusban vegyes
+  function sorsol(osszes) {
+    const kerd = B.kerdesek.slice();
+    if (osszes) return kever(kerd, rnd);
+    const szak = {};
+    kever(kerd, rnd).forEach(q => { (szak[q.szakasz || '-'] = szak[q.szakasz || '-'] || []).push(q); });
+    const sorok = kever(Object.values(szak), rnd);
+    const ki = [];
+    while (ki.length < Math.min(DB, kerd.length)) {
+      let volt = false;
+      for (const s of sorok) { if (s.length && ki.length < DB) { ki.push(s.shift()); volt = true; } }
+      if (!volt) break;
+    }
+    return ki;
+  }
+
+  let sor = [], idx = 0, pont = 0, valaszok = [];
+
+  function szam(s) { return parseFloat(String(s).replace(/\s/g, '').replace(',', '.')); }
+  function fmt(x) { return String(x).replace('.', ','); }
+
+  function szakaszLink(q) {
+    if (!q.szakasz || !K.hivatkozasok[q.szakasz]) return null;
+    const h = K.hivatkozasok[q.szakasz];
+    return el('a', { href: h.url, target: '_blank', rel: 'noopener' }, 'Tankönyv: ' + h.szam + ' ' + h.cim);
+  }
+
+  function kerdesNezet() {
+    const q = sor[idx];
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const halado = el('div', { class: 'halado' }, el('div', { class: 'csik', style: 'width:' + (100 * idx / sor.length) + '%' }));
+    const fej = el('div', { class: 'qfej' }, el('span', {}, (idx + 1) + '. kérdés / ' + sor.length), el('span', { class: 'tipus' }, {
+      egy: 'egy helyes válasz', tobb: 'több helyes válasz is lehet', igaz: 'igaz vagy hamis', szam: 'számolás', par: 'párosítás'
+    }[q.tipus] || ''));
+    const doboz = el('section', { class: 'kerdes', 'aria-live': 'polite' });
+    doboz.append(el('h2', {}, q.kerdes || q.allitas));
+    if (q.tipus === 'igaz' && q.kerdes && q.allitas) doboz.append(el('p', { class: 'allitas' }, '„' + q.allitas + '”'));
+    const urlap = el('form', { class: 'valaszok', onsubmit: e => { e.preventDefault(); ellenoriz(); } });
+    let olvas;
+    if (q.tipus === 'egy' || q.tipus === 'tobb') {
+      const sorrend = kever(q.valaszok.map((v, i) => i), rnd);
+      const t = q.tipus === 'egy' ? 'radio' : 'checkbox';
+      sorrend.forEach((i, j) => {
+        urlap.append(el('label', { class: 'opcio' }, el('input', { type: t, name: 'v', value: i }), el('span', { class: 'betu' }, 'ABCDEFGH'[j] + ')'), el('span', {}, q.valaszok[i])));
+      });
+      olvas = () => [...urlap.querySelectorAll('input:checked')].map(x => +x.value);
+    } else if (q.tipus === 'igaz') {
+      ['Igaz', 'Hamis'].forEach((v, i) => urlap.append(el('label', { class: 'opcio' }, el('input', { type: 'radio', name: 'v', value: i === 0 ? '1' : '0' }), el('span', {}, v))));
+      olvas = () => { const x = urlap.querySelector('input:checked'); return x ? x.value === '1' : null; };
+    } else if (q.tipus === 'szam') {
+      const inp = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Válasz' });
+      urlap.append(el('div', { class: 'szamsor' }, inp, el('span', { class: 'egyseg' }, q.egyseg || '')));
+      urlap.append(el('p', { class: 'megj' }, 'Tizedesvesszőt és tizedespontot is elfogadunk' + (q.tures ? '; a tűrés ±' + fmt(q.tures) + (q.relativ ? ' %' : '') + '.' : '.')));
+      olvas = () => inp.value.trim() === '' ? null : szam(inp.value);
+      setTimeout(() => inp.focus(), 50);
+    } else if (q.tipus === 'par') {
+      const jobb = kever(q.parok.map((p, i) => i), rnd);
+      q.parok.forEach((p, i) => {
+        const s = el('select', { 'data-i': i }, el('option', { value: '' }, '– válassz –'), ...jobb.map(j => el('option', { value: j }, q.parok[j][1])));
+        urlap.append(el('div', { class: 'parsor' }, el('span', { class: 'bal' }, p[0]), s));
+      });
+      olvas = () => [...urlap.querySelectorAll('select')].map(s => s.value === '' ? null : +s.value);
+    }
+    const gombok = el('div', { class: 'gombok' }, el('button', { type: 'submit' }, 'Ellenőrzés'));
+    urlap.append(gombok);
+    doboz.append(urlap);
+    const visszajelzes = el('div', { class: 'visszajelzes', hidden: '' });
+    urlap.insertBefore(visszajelzes, gombok);
+    tart.append(halado, fej, doboz);
+
+    function ellenoriz() {
+      const v = olvas();
+      if (v == null || (Array.isArray(v) && (v.length === 0 || v.some(x => x == null) && q.tipus === 'par'))) {
+        visszajelzes.hidden = false; visszajelzes.className = 'visszajelzes figyelem';
+        visszajelzes.textContent = 'Előbb válaszolj!'; return;
+      }
+      let jo = false, reszpont = 0, helyesSzoveg = '';
+      if (q.tipus === 'egy') { jo = v.length === 1 && v[0] === q.helyes; helyesSzoveg = q.valaszok[q.helyes]; }
+      else if (q.tipus === 'tobb') {
+        const h = new Set(q.helyes); jo = v.length === h.size && v.every(x => h.has(x));
+        helyesSzoveg = q.helyes.map(i => q.valaszok[i]).join('; ');
+      } else if (q.tipus === 'igaz') { jo = v === q.helyes; helyesSzoveg = q.helyes ? 'igaz' : 'hamis'; }
+      else if (q.tipus === 'szam') {
+        const t = q.relativ ? Math.abs(q.valasz) * (q.tures || 1) / 100 : (q.tures != null ? q.tures : Math.abs(q.valasz) * 0.01);
+        jo = Math.abs(v - q.valasz) <= t + 1e-9; helyesSzoveg = fmt(q.valasz) + (q.egyseg ? ' ' + q.egyseg : '');
+      } else if (q.tipus === 'par') {
+        const db = v.filter((x, i) => x === i).length; reszpont = db / q.parok.length; jo = db === q.parok.length;
+        helyesSzoveg = q.parok.map(p => p[0] + ' – ' + p[1]).join('; ');
+      }
+      const kapott = jo ? 1 : (q.tipus === 'par' ? reszpont : 0);
+      pont += kapott;
+      valaszok.push({ q, jo, kapott });
+      urlap.querySelectorAll('input,select').forEach(x => x.disabled = true);
+      // a választási lehetőségek megjelölése
+      if (q.tipus === 'egy' || q.tipus === 'tobb') {
+        const h = new Set(q.tipus === 'egy' ? [q.helyes] : q.helyes);
+        urlap.querySelectorAll('label.opcio').forEach(l => {
+          const i = +l.querySelector('input').value;
+          if (h.has(i)) l.classList.add('helyes');
+          else if (l.querySelector('input').checked) l.classList.add('rossz');
+        });
+      }
+      if (q.tipus === 'par') {
+        urlap.querySelectorAll('select').forEach((s, i) => s.parentElement.classList.add(+s.value === i ? 'helyes' : 'rossz'));
+      }
+      visszajelzes.hidden = false;
+      visszajelzes.className = 'visszajelzes ' + (jo ? 'jo' : 'nemjo');
+      visszajelzes.innerHTML = '';
+      visszajelzes.append(el('strong', {}, jo ? 'Helyes.' : (q.tipus === 'par' && kapott > 0 ? 'Részben helyes (' + Math.round(kapott * 100) + '%).' : 'Nem helyes.')));
+      if (!jo) visszajelzes.append(el('p', {}, 'A helyes válasz: ' + helyesSzoveg));
+      if (q.magyarazat) visszajelzes.append(el('p', {}, q.magyarazat));
+      const l = szakaszLink(q); if (l) visszajelzes.append(el('p', { class: 'link' }, l));
+      gombok.innerHTML = '';
+      gombok.append(el('button', { type: 'button', onclick: () => { idx++; idx < sor.length ? kerdesNezet() : eredmeny(); } }, idx + 1 < sor.length ? 'Következő kérdés' : 'Eredmény'));
+      gombok.querySelector('button').focus();
+    }
+  }
+
+  function eredmeny() {
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const sz = Math.round(100 * pont / sor.length);
+    const legjobb = tarol.get(kulcs) || 0;
+    if (sz > legjobb) tarol.set(kulcs, sz);
+    const ert = sz >= 85 ? 'Kiváló: a fejezet fő gondolatai biztosan a tiéd.' : sz >= 65 ? 'Jó eredmény; az alábbi hibás válaszok szakaszait érdemes újraolvasni.' :
+      sz >= 40 ? 'Részben sikerült. Olvasd újra a megjelölt szakaszokat, majd próbálkozz új kérdéssorral.' : 'Érdemes a fejezetet újra átolvasni, és utána új kérdéssort kérni.';
+    tart.append(el('section', { class: 'eredmeny' },
+      el('h2', {}, 'Eredmény: ' + (Math.round(pont * 10) / 10).toString().replace('.', ',') + ' / ' + sor.length + ' pont (' + sz + '%)'),
+      el('p', {}, ert),
+      el('p', { class: 'megj' }, 'Eddigi legjobb eredményed ezen a gépen: ' + Math.max(sz, legjobb) + '%. (Az adat csak a böngésződben tárolódik.)')));
+    const lista = el('ol', { class: 'osszesito' });
+    valaszok.forEach(v => {
+      const l = szakaszLink(v.q);
+      lista.append(el('li', { class: v.jo ? 'jo' : 'nemjo' }, el('span', { class: 'jel' }, v.jo ? 'helyes' : (v.kapott > 0 ? 'részben' : 'hibás')), ' ', v.q.kerdes || v.q.allitas, l ? el('span', { class: 'kis' }, ' · ', l) : null));
+    });
+    tart.append(lista);
+    tart.append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Új kérdéssor'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal (' + B.kerdesek.length + ')')));
+  }
+
+  function indit(osszes) {
+    sor = sorsol(osszes); idx = 0; pont = 0; valaszok = [];
+    $('#bevezeto').hidden = true;
+    kerdesNezet();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const l = tarol.get(kulcs);
+    $('#bevezeto').append(el('p', {}, 'A ' + B.kerdesek.length + ' kérdéses bankból minden indításkor ' + Math.min(DB, B.kerdesek.length) +
+      ' kérdést sorsolunk, a fejezet szakaszait arányosan lefedve. Minden válasz után magyarázatot és a tankönyv megfelelő szakaszára mutató hivatkozást kapsz.' +
+      (l != null ? ' Eddigi legjobb eredményed: ' + l + '%.' : '')));
+    $('#bevezeto').append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Teszt indítása'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal')));
+  });
+})();
+</script>
+</body></html>

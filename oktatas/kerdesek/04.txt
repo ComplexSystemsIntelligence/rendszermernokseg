@@ -1,0 +1,114 @@
+# 4. A probléma meghatározása és a működési koncepció
+
+@ sec-pr-ter
+E: Mi a különbség a problématér és a megoldástér között?
++ a problématér azt írja le, mit, kinek, miért és milyen feltételekkel kell elérni; a megoldástér azt, hogyan
+- a problématér a hibák listája, a megoldástér a javítások listája
+- a problématér a mérnököké, a megoldástér a megrendelőé
+- a kettő ugyanaz
+= A kettő összemosása a rendszermérnökség egyik leggyakoribb hibája.
+
+E: Mi a probléma a következő megfogalmazással: „A problémánk, hogy nincs automata raktárunk”?
++ egy hiányzó megoldást nevez meg, nem a valódi problémát (például a komissiózás hosszát és hibaarányát)
+- túl rövid
+- nem tartalmaz határidőt
+- nem nevezi meg a beszállítót
+= A „kell egy X” típusú kérés hiányzó megoldás, nem probléma; a ForgácsTech „kell egy MES” kérése is ilyen volt.
+
+E: Mit tesz szemléletessé a Design Council „dupla gyémánt” modellje?
++ a probléma- és a megoldástér szétválasztását; mindkettőben előbb széttartó, aztán összetartó gondolkodás következik
+- a projekt költségvetését
+- a csapat szerepeit
+- a gyártási folyamatot
+= A V-modellben a bal ág első két lépése az első gyémánt.
+
+@ sec-pr-feltaras
+E: Hogyan készül a célfa a problémafából?
++ minden negatív állapotot a kívánt pozitív állapottá fogalmazunk át; a fő probléma fő céllá válik
+- a problémákat költség szerint rangsoroljuk
+- a hatásokat töröljük
+- az okokat a fa tetejére tesszük
+= Például: „a rendelések legalább 95%-a határidőre teljesül”.
+
+T: Melyek a problémafa készítésének lépései?
++ a problémák összegyűjtése kártyákon az érdekelt felekkel
++ a fő probléma kiválasztása
++ az okok rendezése alá, a hatásoké fölé
++ a logika ellenőrzése minden nyíl mentén
+- a megoldás kiválasztása az első lépésben
+= Az Európai Bizottság projektciklus-menedzsment útmutatója szerint; a több ágon visszatérő okok jó beavatkozási pontok.
+
+E: Mit ad a Kepner–Tregoe-féle „van–nincs” elemzés?
++ a probléma pontos körülhatárolását: hol, mikor, mennyiben jelentkezik és hol nem, holott jelentkezhetne; a különbség az ok felé mutat
+- a probléma költségét
+- a felelősök listáját
+- a megoldások rangsorát
+= A ForgácsTechnél a késés az egyedi rendeléseknél és a hosszú beállítású gépeken jelentkezik, ami a beállítási időkre irányítja a figyelmet.
+
+@ sec-pr-megfogalmazas
+T: Mit tartalmaz egy jó problémamegfogalmazás?
++ a jelenlegi és a kívánt helyzetet
++ a jelentőséget és a hatókört
++ a korlátokat és a feltételezéseket
++ a siker kritériumait
+- a választott megoldást
+= A siker kritériumai a korlátokkal együtt a legfelső szintű követelmények forrásai.
+
+P: Párosítsd a fogalmat a KoboCella példájával!
+~ korlát :: a cellának el kell férnie a jelenlegi 6 × 4 méteres helyen
+~ feltételezés :: a gyár MES-rendszere fogadja a cella adatait a meglévő interfészen
+~ siker kritériuma :: a ciklusidő és az első átmenetes kihozatal elér egy mérhető célt
+= A meg nem erősített feltételezés kockázat, és a kockázatlistára kerül.
+
+E: Mi a korlát az ISO/IEC/IEEE 29148 szerint?
++ kívülről előírt megkötés, amelyről a tervezők nem dönthetnek, és amelyről költség- vagy teljesítményszempontok miatt sem lehet lemondani
+- egy kívánatos, de elhagyható tulajdonság
+- a tervezők saját döntése
+- egy feltételezés, amelyet még ellenőrizni kell
+= Például költségkeret, határidő, jogszabály, szabvány, illeszkedés meglévő rendszerhez.
+
+E: Miért gonosz probléma a VárosiBringa, és mi következik ebből?
++ mert az érdekelt felek eltérően értik, a beavatkozás maga is megváltoztatja a problémát, és nincs végleges megfogalmazása; ezért kis, visszafordítható lépésekkel kell haladni
+- mert drága; ezért olcsóbb megoldás kell
+- mert műszakilag megoldhatatlan
+- mert nincs érdekelt fél
+= Rittel és Webber (1973): a gonosz problémáknak nincs leállási szabályuk, megoldásaik jobbak vagy rosszabbak, nem igazak vagy hamisak.
+
+I-: A gonosz problémák helyes kezelése az, hogy lemondunk a pontos problémamegfogalmazásról.
+= Nem: a megfogalmazást rendszeresen újra kell vizsgálni, kis, visszafordítható lépésekben haladni, és az érdekelt feleket végig bevonni.
+
+@ sec-pr-conops
+E: Mi a működési koncepció (ConOps) legfontosabb tulajdonsága?
++ a felhasználó nyelvén írja le, ki, mikor, milyen helyzetben, mit csinál a rendszerrel, és mit tapasztal közben
+- a rendszer alkatrészeit sorolja fel
+- a költségvetést rögzíti
+- a programkódot írja le
+= Ezért a nem mérnök érdekelt felek is el tudják olvasni és ellenőrizni.
+
+E: Melyik mondat tartozik a ConOps-ba?
++ „Ha a robot leáll, az operátor kézi üzemben folytatja a szerelést.”
+- „A robot vezérlőszekrénye IP54 védettségű.”
+- „A szervomotor névleges nyomatéka 2 Nm.”
+- „A vezérlő 24 V-os tápról működik.”
+= A ConOps a használatot írja le; az IP54 a megoldás tulajdonsága.
+
+E: Miért került a KoboCella koncepciójába a leromlott üzemmód?
++ mert ha a robot elromlik, két nap kiesés több mint 1200 motort jelentene; a cella kézi munkaállomásként, csökkentett ütemben tovább tud működni
+- mert a szabvány előírja
+- mert olcsóbb a robotnál
+- mert az operátorok kérték a robot leállítását
+= A döntés több követelményt is szült (munkaasztal-magasság, kézi csavarozás nyomatékellenőrzéssel, évenkénti gyakorlás).
+
+E: Milyen diagrammal ábrázoljuk az üzemmódokat és a köztük lévő átmeneteket?
++ állapotgép-diagrammal
+- kontextusdiagrammal
+- problémafával
+- Gantt-diagrammal
+= Az üzemmódok közé tartoznak a teszt-, oktatási, karbantartási és rendellenes módok is.
+
+T: Milyen forgatókönyveket tartalmaz a ConOps?
++ normál forgatókönyveket
++ rendellenes forgatókönyveket
++ leromlott üzemű forgatókönyveket
+- marketingforgatókönyveket
+= A használati esetek ezeket rendszerezik; mindkettő a követelmények és a validációs tesztek forrása.

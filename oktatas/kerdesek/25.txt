@@ -1,0 +1,100 @@
+# 25. Átadás, üzemeltetés és folyamatos fejlesztés
+
+@ sec-uz-atadas
+T: Mikor zárul le a felhasználónak történő átadás?
++ ha a termék a helyszínen telepítve van, és az átvételi, tanúsítási tevékenységek befejeződtek
++ ha a felhasználók, kezelők és karbantartók képzése megtörtént
++ ha az átadást átvételi dokumentum zárja
+- ha a szállító kiszámlázta a terméket
+= ISO/IEC/IEEE 15288, 6.4.10.
+
+E: Miért kell a helyszíni felmérést az életciklus korai szakaszában elvégezni?
++ mert a létesítmények átalakítását, a logisztikát és az engedélyeket jóval az üzembe helyezés előtt meg kell tervezni; egy későn felismert hiány késést és többletköltséget okoz
+- mert a helyszín később nem látogatható
+- mert a felmérés ingyenes
+- mert a szabvány előírja az első hétre
+= Például az energiaellátás, az alapozás vagy a hálózat hiánya.
+
+@ sec-uz-karbantartas
+P: Párosítsd a karbantartás fajtáját (EN 13306) a leírásával!
+~ előre meghatározott megelőző :: rögzített időközönként vagy darabszám után
+~ állapotalapú megelőző :: az állapot mérése és értékelése alapján
+~ előrejelző :: az állapot trendjéből előre jelzett meghibásodás előtt
+~ hibát követő (korrektív) :: a hiba bekövetkezése után
+= A választást a meghibásodás jellege és következménye határozza meg.
+
+E: Mikor nem csökkenti a hibák számát az időalapú csere?
++ ha a meghibásodási ráta nem nő az idővel (véletlen hibák): ekkor csak jó alkatrészeket cserélünk le
+- ha a ráta növekvő
+- ha az alkatrész olcsó
+- ha a karbantartó ügyes
+= Növekvő rátánál (elhasználódás) a megelőző csere indokolt lehet.
+
+@ sec-uz-eszkozok
+S: A reklamációk okai egy hónapban: csomagolási sérülés 46, méreteltérés 31, hibás címke 12, felületi hiba 8, egyéb 3. Hány százalékot ad a két leggyakoribb ok?
+> 77 ± 0 százalék
+= (46 + 31)/100 = 77%; a Pareto-diagram a kevés lényeges okot emeli ki.
+
+T: Melyek Ishikawa hét alapeszközéből?
++ ellenőrzőlap és hisztogram
++ Pareto-diagram és ok-okozati (halszálka-) diagram
++ rétegzés és szórásdiagram
++ kontrollkártya
+- Gantt-diagram
+= Ishikawa (1982) szerint az üzemi minőségi problémák túlnyomó része ezekkel megoldható.
+
+@ sec-uz-spc
+E: Mi a különbség a véletlen (közös) és a különleges (azonosítható) ok között Shewhart szerint?
++ a véletlen ok a folyamat természetes, sok kis tényezőből adódó ingadozása; a különleges ok a folyamat megváltozását jelzi, és beavatkozást kíván
+- a véletlen ok mindig nagyobb
+- a különleges ok a mérési hiba
+- a kettő ugyanaz
+= A kontrollkártya a különleges okokat jelzi.
+
+S: Részcsoport-méret n = 5, az átlagos terjedelem R̄ = 0,05 mm, A₂ = 0,577, a főátlag 10,00 mm. Hol van az átlagkártya felső beavatkozási határa? (négy tizedesre)
+> 10,0289 ± 0,0002 mm
+= FEH = x̿ + A₂ · R̄ = 10,00 + 0,577 · 0,05 ≈ 10,0289 mm.
+
+S: Egy folyamat középértéke 10,02 mm, szórása 0,01 mm, a tűrés 10,00 ± 0,05 mm. Mekkora a Cpk?
+> 1 ± 0,01
+= Cpk = min(10,05 − 10,02; 10,02 − 9,95)/(3 · 0,01) = 0,03/0,03 = 1,00; a Cp = 0,10/0,06 ≈ 1,67.
+
+I-: A képességindexek (Cp, Cpk) bármilyen folyamatra értelmezhetők, akkor is, ha a kontrollkártya különleges okokat jelez.
+= Csak stabil (statisztikailag szabályozott) folyamatra értelmezhetők.
+
+@ sec-uz-ciklusok
+P: Párosítsd a fejlesztési ciklust a jellemzőjével!
+~ PDCA :: tervezés, végrehajtás, ellenőrzés, beavatkozás; Shewhart és Deming
+~ 8D :: reklamációk és súlyos hibák csapatban végzett kezelése, nyolc lépésben
+~ DMAIC :: a hat szigma projektciklusa: meghatározás, mérés, elemzés, fejlesztés, szabályozás
+= Mindhárom megfeleltethető a PDCA szakaszainak.
+
+E: Miért fontos a 8D-ben az azonnali (D3) és a tartós (D5–D6) intézkedés elválasztása?
++ az azonnali intézkedés az ügyfelet védi, amíg a gyökérok nem ismert; ha nem választják el, az ideiglenes intézkedés tartóssá válik, és a gyökérok megmarad
+- mert a D3 drágább
+- mert a tartós intézkedést a vevő végzi
+- mert a D3 felesleges
+= Például a szigorított ellenőrzés nem szünteti meg a hiba okát.
+
+@ sec-uz-trend
+E: Mi a különbség a kontrollkártya és a trendelemzés szerepe között?
++ a kontrollkártya a hirtelen változást, a trendelemzés a lassú, fokozatos romlást jelzi
+- a kettő ugyanaz
+- a trendelemzés csak pénzügyi adatokra alkalmazható
+- a kontrollkártya a jövőt jelzi előre
+= Az üzemi adatok a következő fejlesztés bemenetei: pontosítják a megbízhatósági modelleket és feltárják a valós folyamatot.
+
+@ sec-uz-eletciklus-vege
+T: Milyen tervezési követelmények következnek a körforgásos szemléletből?
++ javíthatóság és szétszerelhetőség
++ modularitás, szabványos csatlakozók és alkatrészek
++ az anyagok azonosíthatósága és visszavételi, újrahasznosítási lehetőség
+- a termék élettartamának mesterséges rövidítése
+= Kirchherr és mtsai 114 meghatározást elemeztek.
+
+E: Hogyan kezeli a VárosiBringa az akkumulátorok életciklusát?
++ a cserélhető, szabványos csatlakozójú akkumulátorok kapacitását folyamatosan követik; a névleges 80% alatt kikerülnek a kerékpárból, és szerződés szerint további hasznosításra kerülnek
+- az akkumulátorokat a kerékpárral együtt selejtezik
+- az akkumulátorokat soha nem cserélik
+- a felhasználók viszik haza a régi akkumulátorokat
+= Az életciklus végét már a koncepció szakaszában a követelmények közé vették.

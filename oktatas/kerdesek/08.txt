@@ -1,0 +1,126 @@
+# 8. Funkció, forma, koncepció: a rendszer architektúrája
+
+@ sec-arch-alapfogalmak
+P: Párosítsd a fogalmat Crawley és szerzőtársai felfogása szerint!
+~ funkció :: az, amit a rendszer csinál (folyamat és operandus)
+~ forma :: az, ami a rendszer van (elemek és szerkezet)
+~ koncepció :: a funkció és a forma közötti leképezés
+= Az architektúra a koncepció megtestesülése: a funkciók hozzárendelése a forma elemeihez és az elemek kapcsolatai.
+
+E: Melyik a megoldássemleges funkciómegfogalmazás a „kerékpárzár bezárása mobilalkalmazással” helyett?
++ „Kerékpár rögzítése jogosulatlan elvitel ellen”
+- „Mobilalkalmazás fejlesztése a zárhoz”
+- „Bluetooth-os zár beépítése”
+- „Zár bezárása kulccsal”
+= Ha a funkció felírásakor megnevezzük a megoldást, a koncepciót már eldöntöttük.
+
+E: A „csavarkötés létrehozása” funkcióban mi a folyamat és mi az operandus?
++ a létrehozás a folyamat (ige), a csavarkötés az operandus (főnév)
+- a csavar a folyamat, a kötés az operandus
+- mindkettő operandus
+- a csavarozó a folyamat
+= Crawley szerint a funkció két részből áll: folyamatból és operandusból.
+
+@ sec-arch-v
+I+: Az architektúra arról szól, hogyan illeszkednek az elemek egymáshoz és az egészhez, nem az egyes elemek belső működéséről.
+= Az architektúra-meghatározás kreatív, rekurzív és iteratív munka, és mindig több változatot kell kidolgozni.
+
+@ sec-arch-funkcioelemzes
+E: Mit mond a Miller-féle „hét plusz-mínusz kettő” szabály finomítása (Cowan) a rendszer egy szintjén szereplő elemek számáról?
++ a rövid távú emlékezet valódi kapacitása csoportosítás nélkül inkább három–öt egység, így a szintenkénti elemszámot kezelhető szinten kell tartani
+- egy szinten legalább 20 elemnek kell szerepelnie
+- az elemszám nem számít
+- pontosan hét elem lehet szintenként
+= A gyakran idézett 5–9-es hüvelykujjszabály Miller (1956) tanulmányára vezethető vissza.
+
+@ sec-arch-ffbd
+E: Mi a különbség a funkciófa és az FFBD között?
++ a funkciófa a hierarchiát mutatja („miből áll?”), az FFBD a sorrendet, a párhuzamosságot és az elágazásokat („mi után mi következik?”)
+- a kettő ugyanaz
+- az FFBD csak szoftverre használható
+- a funkciófa mutatja az időbeli sorrendet
+= Az IDEF0 a bemeneteket, vezérléseket, kimeneteket és mechanizmusokat mutatja.
+
+S: Az FFBD-n egy ÉS-pont után két párhuzamos ág fut: 25 s és 30 s. Mennyivel járulnak hozzá együtt a ciklusidőhöz?
+> 30 ± 0 s
+= Párhuzamos ágaknál a hosszabb határozza meg az időt; ha a második ág 12 s lenne, a hozzájárulás 25 s.
+
+P: Párosítsd az IDEF0-nyíl irányát a szerepével!
+~ balról érkező nyíl :: bemenet, amelyet a funkció átalakít
+~ felülről érkező nyíl :: vezérlés, amely szabályozza a végrehajtást
+~ alulról érkező nyíl :: mechanizmus, amely végrehajtja a funkciót
+~ jobbra kimenő nyíl :: kimenet
+= A „karbantartási utasítás” vezérlés, a „karbantartó” mechanizmus.
+
+E: Mit jelent az ÉS-összegzőpont az FFBD-n?
++ párhuzamos funkciókat, amelyeknek mind teljesülniük kell a továbbhaladáshoz
+- alternatív ágakat, amelyek közül egy fut
+- egy hibaágat
+- egy időzítőt
+= A VAGY-pont alternatív ágakat jelöl, feltétellel.
+
+@ sec-arch-allokacio
+E: Mikor moduláris egy architektúra Ulrich szerint?
++ ha a funkciók és a fizikai komponensek közötti leképezés egy-egy megfeleltetés, és az interfészek lazán csatoltak
+- ha minden funkciót egyetlen komponens végez
+- ha a komponensek szorosan csatoltak
+- ha a termék olcsó
+= Integrált az architektúra, ha a leképezés összetett vagy az interfészek szorosan csatoltak.
+
+E: Miért a kobot a KoboCella legkevésbé moduláris alrendszere?
++ mert négy főfunkcióban is szerepel, így bármely programmódosítás után több funkció regressziós tesztelése szükséges
+- mert a legdrágább
+- mert nincs interfésze
+- mert beszállító fejleszti
+= Az allokációs táblázat azonnal megmutatja a több elemhez rendelt funkciókat és az ebből születő interfészeket.
+
+I+: Az allokációból levezetett követelmények születnek.
+= Ha egy funkciót egy elemhez rendelünk, az elemre vonatkozó új követelmények keletkeznek (például az operátorra vonatkozó ergonómiai követelmények).
+
+@ sec-arch-n2
+E: Mit jelent egy N²-diagram 3. sorának 5. oszlopában álló „üzemállapot” felirat?
++ a 3. elem kimenete az üzemállapot, amely az 5. elem bemenete
+- az 5. elem küld üzemállapotot a 3. elemnek
+- a 3. és az 5. elem azonos
+- nincs interfész a két elem között
+= A szokásos olvasat: a sorokban a kimenetek, az oszlopokban a bemenetek állnak; az átlóban az elemek.
+
+E: Mit mutatott az N²-diagram a ForgácsTech második architektúraváltozatánál?
++ hogy a gépi adatgyűjtés és a MES között hat különböző, gépenként eltérő protokollú interfész jönne létre, amelyek gazdája egyik szerződésben sem lenne egyértelmű
+- hogy a második változat olcsóbb és egyszerűbb
+- hogy nincs interfész
+- hogy a MES felesleges
+= Minden interfésznek gazdája kell legyen, és konfigurációkezelés alatt kell tartani.
+
+@ sec-arch-dsm
+S: Egy 10 elemű termék-DSM-ben 24 kapcsolat van, a klaszterezés után 18 a modulokon belül. Hány modulinterfész maradt?
+> 6 ± 0
+= 24 − 18 = 6; a jó architektúra szoros összetartású és lazán csatolt.
+
+E: Mit állít a Conway-törvény?
++ a rendszereket tervező szervezetek olyan terveket hoznak létre, amelyek a saját kommunikációs szerkezetüket másolják
+- a rendszer költsége a modulok számával nő
+- minden interfész hibát okoz
+- a modularitás mindig csökkenti a teljesítményt
+= Conway (1968); Sosa, Eppinger és Rowles hajtóműfejlesztésen vizsgálták az interfészek és a kommunikáció egyezését.
+
+P: Párosítsd a DSM típusát az elemzési módszerével!
+~ termékarchitektúra (komponensalapú) :: klaszterezés, modulok kialakítása
+~ szervezeti (csapatalapú) :: klaszterezés, csapatszerkezet
+~ folyamat (tevékenységalapú) :: sorba rendezés, a visszacsatolások csökkentése
+= Steward (1981) vezette be a DSM-et; Eppinger és Browning rendszerezte.
+
+E: Mit jelent Baldwin és Clark szerint a „látható tervezési szabályok” és a „rejtett paraméterek” szétválasztása?
++ az architektúra, az interfészek és a megfelelőségi tesztek mindenkire kötelezők és korán rögzítendők; a modulok belső paramétereit a fejlesztők szabadon alakíthatják
+- a szabályokat titokban kell tartani
+- a rejtett paraméterek a költségek
+- minden paramétert korán rögzíteni kell
+= Ez teszi lehetővé a modulok párhuzamos, egymástól független fejlesztését.
+
+@ sec-arch-ertekeles
+T: Mely jellemzők alapján ítélhető meg egy architektúra minősége a koncepció szakaszában?
++ teljesség és áttekinthetőség
++ modularitás és egyszerű interfészek
++ tesztelhetőség és illeszkedés a szervezethez
+- a diagramok színe
+= Ezek a jellemzők gyakran ellentmondanak egymásnak és a teljesítménykövetelményeknek.

@@ -1,0 +1,101 @@
+# 19. Folyamatelemzés és hatékonyság
+
+@ sec-fa-little
+S: Egy ügyfélszolgálaton átlagosan 45 nyitott ügy van, és naponta 15 ügyet zárnak le. Mennyi egy ügy átlagos átfutási ideje?
+> 3 ± 0 nap
+= Little-törvény: T = I/R = 45/15 = 3 nap.
+
+E: Milyen feltételek mellett érvényes a Little-törvény (I = R · T)?
++ stabil rendszerben, a hosszú távú átlagokra, ugyanarra a rendszerhatárra és időszakra mérve; az eloszlásoktól és a kiszolgálás sorrendjétől függetlenül
+- csak normális eloszlású érkezéseknél
+- csak egyetlen kiszolgálónál
+- csak érkezési sorrendű kiszolgálásnál
+= Little (1961).
+
+P: Párosítsd a folyamatjellemzőt a jelentésével!
+~ áram (R) :: az egységnyi idő alatt áthaladó egységek száma
+~ folyamatidő (T) :: az az átlagos idő, amelyet egy egység a folyamatban tölt
+~ készlet (I) :: az adott időpontban a folyamatban lévő egységek száma
+= Cachon és Terwiesch (2013).
+
+@ sec-fa-kapacitas
+S: Egy háromlépéses folyamat lépésein 1, 2 és 1 dolgozó dolgozik, a munkaigények 4, 10 és 3 perc/egység. Mekkora a folyamatkapacitás egység/órában?
+> 12 ± 0
+= Kapacitások: 60/4 = 15, 2 · 60/10 = 12, 60/3 = 20; a szűk keresztmetszet a második lépés, 12 egység/óra.
+
+S: Az előző folyamatban a kereslet 10 egység/óra. Hány százalék a szűk keresztmetszet kihasználtsága? (egészre)
+> 83 ± 1 százalék
+= u = R/K = 10/12 ≈ 83%; a folyamat keresletkorlátos.
+
+E: Mikor kapacitáskorlátos egy folyamat?
++ ha a kereslet meghaladja a folyamatkapacitást; ekkor a szűk keresztmetszet kihasználtsága 100%
+- ha minden erőforrásnak van szabad kapacitása
+- ha a kereslet kisebb a kapacitásnál
+- ha nincs szűk keresztmetszet
+= Az áram R = min{D, min Kᵢ}.
+
+@ sec-fa-munkaero
+S: Munkatartalom 17 perc, ciklusidő 6 perc, a létszám 4 fő. Mekkora az átlagos munkaerő-kihasználtság? (egy tizedesre)
+> 70,8 ± 0,1 százalék
+= ū = 17/(6 · 4) ≈ 70,8%; a kihasználatlan időt is ki kell fizetni.
+
+@ sec-fa-utemido
+S: Egy szerelősor két műszakban, műszakonként 7 óra nettó idővel dolgozik, a napi igény 420 termék. Mekkora az ütemidő?
+> 120 ± 0 s
+= TT = 2 · 7 · 3600 / 420 = 120 s.
+
+S: A munkatartalom 230 s, az ütemidő 120 s. Legalább hány állomás kell?
+> 2 ± 0
+= N_min = ⌈230/120⌉ = 2; a sorrendi kötöttségek miatt az elméleti minimum nem mindig érhető el.
+
+E: Mit mutat a Yamazumi-diagram, amit az állomásidők táblázata nem?
++ az állomásidők összetételét (kézi munka, gépi idő, gyaloglás, várakozás) és az ütemidőhöz viszonyított tartalékot
+- a termékek színét
+- a dolgozók fizetését
+- a gépek árát
+= Ebből látszik, hol csoportosítható át a kézi munka a gépi idő változtatása nélkül.
+
+@ sec-fa-oee
+S: Egy gép tervezett üzemideje 480 perc, ebből 60 perc állás; az ideális ciklusidő 1 perc, a gép 380 darabot gyártott, ebből 361 jó. Mekkora az OEE? (három tizedesre)
+> 0,752 ± 0,002
+= A = 420/480 = 0,875; P = 380/420 ≈ 0,905; Q = 361/380 = 0,95; OEE ≈ 0,752 (ellenőrzés: 361/480).
+
+P: Párosítsd a hat nagy veszteség csoportját az OEE tényezőjével!
+~ meghibásodások, beállítás és átállás :: rendelkezésre állás (A)
+~ üresjárat, kisebb leállások, csökkentett sebesség :: teljesítmény (P)
+~ selejt, utómunka, indítási veszteségek :: minőség (Q)
+= Nakajima TPM-koncepciója szerint.
+
+E: Miért nem célszerű két különböző üzem OEE-értékét közvetlenül összehasonlítani?
++ mert eltérhet a veszteségek osztályozása, az adatgyűjtés pontossága, az ideális ciklusidő meghatározása és a termékszerkezet
+- mert az OEE mindig 100%
+- mert az OEE pénzben mérendő
+- mert a szabvány tiltja
+= A mutató a saját fejlődés követésére alkalmas; az OLE ugyanezt a munkára alkalmazza.
+
+@ sec-fa-ertekaram
+T: Melyek Ohno hét veszteségfajtájából?
++ túltermelés és várakozás
++ szállítás és felesleges feldolgozás
++ készlet és felesleges mozgás
++ hibás termék
+- értékteremtő megmunkálás
+= A Toyota termelési rendszerében minden tevékenység vagy értéket teremt a vevőnek, vagy veszteség.
+
+S: Egy rendelés átfutási ideje 10 nap (4800 munkapercben mérve), a műveleti idők összege 96 perc. Mekkora a folyamathatékonyság (PCE) százalékban?
+> 2 ± 0,05 százalék
+= PCE = 96/4800 = 0,02; az értékáram-térképen a folyamathatékonyság gyakran néhány százalék.
+
+@ sec-fa-smed
+P: Párosítsd a SMED-szakaszt a tartalmával!
+~ 1. szakasz :: a belső és a külső műveletek szétválasztása
+~ 2. szakasz :: a belső műveletek átalakítása külsővé (például előbeállítással)
+~ 3. szakasz :: minden művelet egyszerűsítése (gyorsrögzítők, párhuzamos munka)
+= Shingo (1985).
+
+E: Mi a különbség a belső és a külső beállítási művelet között?
++ a belső csak álló gépen végezhető (például szerszám behelyezése), a külső a gép futása közben is elvégezhető (például a következő szerszám előkészítése)
+- a belsőt a gépkezelő, a külsőt a karbantartó végzi
+- a belső olcsóbb
+- a külső a gépen belül történik
+= Már a szétválasztás nagy megtakarítást ad, mert a külső műveletek a gép futása alatt végezhetők.

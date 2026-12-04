@@ -1,0 +1,106 @@
+# 16. Megbízhatóság és rendelkezésre állás
+
+@ sec-megb-alap
+E: Mi a megbízhatóság?
++ annak valószínűsége, hogy a rendszer adott időtartamon át, adott feltételek mellett a követelményeknek megfelelően működik
+- a rendszer élettartama években
+- a meghibásodások száma
+- a rendszer javításának költsége
+= R(t) = P(T > t), ahol T a meghibásodásig eltelő idő.
+
+S: Egy alkatrész meghibásodási rátája állandó, λ = 2 · 10⁻⁴ 1/óra. Mennyi az MTTF?
+> 5000 ± 0 óra
+= MTTF = 1/λ = 5000 óra.
+
+S: Ugyanennél az alkatrésznél mekkora a valószínűsége, hogy 1000 órát hiba nélkül működik? (három tizedesre)
+> 0,819 ± 0,002
+= R(1000) = e^(−λt) = e^(−0,2) ≈ 0,819.
+
+P: Párosítsd a kádgörbe szakaszát a jellemzőjével!
+~ beüzemelési szakasz :: magas és csökkenő ráta, rejtett gyártási hibák
+~ hasznos élettartam :: közel állandó ráta, véletlen hibák
+~ elhasználódási szakasz :: növekvő ráta, kopás, kifáradás
+= A Weibull-eloszlás alakparamétere (β < 1, β = 1, β > 1) megmutatja, melyik szakaszban vagyunk.
+
+E: Mit jelent a Weibull-eloszlás β = 3 alakparamétere, és milyen karbantartási következménye van?
++ a meghibásodási ráta az idővel növekszik (elhasználódás); a megelőző csere egy alkalmas üzemidő után csökkenti a hibák számát
+- a ráta állandó; a megelőző csere nem segít
+- a ráta csökkenő; a beüzemelést kell javítani
+- a rendszer soha nem hibásodik meg
+= Állandó rátánál (β = 1) a megelőző csere nem csökkentené a hibák számát.
+
+@ sec-megb-rendelkezes
+S: Egy gép két meghibásodása között átlagosan 100 óra működik, a javítási ráta 0,05 1/óra. Mekkora a rendelkezésre állása? (három tizedesre)
+> 0,833 ± 0,002
+= MTTR = 1/0,05 = 20 óra; A = 100/(100 + 20) ≈ 0,833.
+
+P: Párosítsd a mutatót a jelentésével!
+~ MTTF :: egy javítás végétől a következő meghibásodásig eltelő átlagos idő
+~ MTTR :: a meghibásodástól a javítás végéig eltelő átlagos idő
+~ MTBF :: két meghibásodás között eltelő átlagos idő (MTTF + MTTR)
+= A gyártói adatlapok a betűszavakat nem egységesen használják, ezért az értéket a definíciójával együtt kell átvenni.
+
+S: Egy gép meghibásodásainak időpontjai (óra): 500, 1300, 2600, 4300, 6000. A javítási időt elhanyagolva mekkora az MTBF?
+> 1200 ± 0 óra
+= Az utolsó meghibásodás időpontja osztva a hibák számával: 6000/5 = 1200 óra.
+
+@ sec-megb-rbd
+S: Két 0,9 megbízhatóságú elem sorosan kapcsolva. Mekkora a rendszer megbízhatósága?
+> 0,81 ± 0,001
+= R = 0,9 · 0,9 = 0,81, kisebb a leggyengébb elemnél.
+
+S: Ugyanez a két elem párhuzamosan (redundánsan). Mekkora a rendszer megbízhatósága?
+> 0,99 ± 0,001
+= R = 1 − 0,1 · 0,1 = 0,99.
+
+S: Egy 2-ből-3 rendszer elemeinek megbízhatósága egyenként 0,9. Mekkora a rendszer megbízhatósága? (három tizedesre)
+> 0,972 ± 0,002
+= R = 3 · 0,9² · 0,1 + 0,9³ = 0,243 + 0,729 = 0,972.
+
+E: Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?
++ mert független meghibásodást feltételez, a valóságban viszont közös okok (közös táp, szoftver, környezet, karbantartási hiba) egyszerre több ágat is kiejthetnek
+- mert a képlet hibás
+- mert a párhuzamos elemek mindig drágábbak
+- mert a képlet csak soros rendszerekre igaz
+= A redundancia hasznát a közös okú hibák csökkentik.
+
+@ sec-megb-hibafa
+E: Mi a minimális vágathalmaz?
++ olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt, és egyik eleme sem hagyható el
+- a hibafa legnagyobb ága
+- az összes alapesemény halmaza
+- a csúcsesemény valószínűsége
+= Az egyelemű minimális vágathalmaz egypontos hiba: egyetlen esemény önmagában előidézi a csúcseseményt.
+
+P: Párosítsd a hibafa kapuját a kimenetével!
+~ ÉS-kapu :: a kimeneti esemény akkor következik be, ha minden bemeneti esemény bekövetkezik
+~ VAGY-kapu :: a kimeneti esemény akkor következik be, ha legalább egy bemeneti esemény bekövetkezik
+~ csúcsesemény :: a kiválasztott nem kívánt esemény, ahonnan a fa indul
+= Vesely és mtsai (1981); az FTA felülről lefelé halad.
+
+E: Miért nem szabad egy ismétlődő eseményt tartalmazó hibafát a kapuk szintjén, a független események képleteivel kiértékelni?
++ mert az ismétlődő eseményt tartalmazó ágak nem függetlenek; a kapuképletek a közös eseményt többször, függetlenként veszik figyelembe, és ÉS-kapuknál nagyságrendekkel alábecsülhetik a valószínűséget
+- mert a hibafa túl nagy lenne
+- mert az ismétlődő eseményeket törölni kell
+- mert az ÉS-kapu nem használható
+= A helyes számítás a minimális vágathalmazokból indul.
+
+@ sec-megb-esemenyfa
+E: Miben különbözik az eseményfa-elemzés a hibafa-elemzéstől?
++ az eseményfa egy kiinduló eseményből előre követi, hogyan alakul a folyamat a védelmi rétegek sikerétől vagy kudarcától függően; a hibafa a csúcseseményből visszafelé keresi az okokat
+- a kettő ugyanaz
+- az eseményfa csak szoftverre vonatkozik
+- a hibafa előre halad időben
+= A VárosiBringa akkumulátor-eseményfája a BMS-t, a hőmérséklet-riasztást és a fémházat vizsgálja.
+
+S: Egy kiinduló esemény évente 2-szer fordul elő; két egymást követő védelmi réteg egyenként 0,01 valószínűséggel mond csődöt (függetlenül). Hányszor várható évente, hogy mindkét réteg kudarcot vall?
+> 0,0002 ± 0,00001
+= 2 · 0,01 · 0,01 = 0,0002 évente; közös ok esetén ez jelentősen nagyobb lehet.
+
+@ sec-megb-atalakitas
+P: Párosítsd a kérdést a hozzá illő modellel!
+~ mekkora a rendszer megbízhatósága? :: blokkdiagram
+~ milyen kombinációk vezetnek egy nem kívánt eseményhez? :: hibafa
+~ mi következhet egy kiinduló eseményből? :: eseményfa
+~ milyen hibamódok vannak, és mi a hatásuk? :: FMEA
+= A modellek egymásba alakíthatók: a soros blokkokból VAGY-kapu, a párhuzamosakból ÉS-kapu lesz.

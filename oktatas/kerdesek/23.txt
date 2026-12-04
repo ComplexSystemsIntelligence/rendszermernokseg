@@ -1,0 +1,85 @@
+# 23. Verifikáció
+
+@ sec-ver-fogalom
+P: Párosítsd a fogalmat azzal, mit igazol!
+~ verifikáció :: a rendszer és elemei teljesítik a megadott követelményeket
+~ minősítés :: a terv a várható környezeti szélsőértékek mellett is működik
+~ átvétel :: az adott példány gyártása megfelel a tervnek
+~ tanúsítás :: a verifikáció bizonyítékait hatóság vagy megrendelő elfogadja
+= Az átvételt minden legyártott példányon el kell végezni, a minősítést egyszer, amíg a terv nem változik.
+
+E: Miben különbözik a verifikációs és a validációs teszt?
++ a verifikációs teszt a jóváhagyott követelményekre vezethető vissza, ellenőrzött környezetben; a validációs a működési koncepcióra, valószerű körülmények között, jellemző felhasználókkal
+- a kettő ugyanaz
+- a validációt mérőeszközökkel, a verifikációt kérdőívvel végzik
+- a verifikáció a gyártás után, a validáció a tervezés előtt történik
+= A verifikáció a követelményekhez, a validáció az érdekelt felek elvárásaihoz méri a terméket.
+
+@ sec-ver-modok
+P: Párosítsd a követelményt a megfelelő verifikációs móddal!
+~ a dokkoló kijelzőjén a feliratok magyar és angol nyelvűek :: vizsgálat
+~ a kerékpár akkumulátora 50 km hatótávot biztosít :: teszt
+~ a kezelő a vészleállítót a munkahelyéről eléri :: bemutatás
+~ a rendszer éves rendelkezésre állása legalább 99% :: elemzés
+= Az éves rendelkezésre állás a verifikáció során nem várható ki; az üzemi adatok később megerősítik.
+
+E: Mi a teszt mint verifikációs mód jellemzője?
++ a legrészletesebb adatot adja a teljesítményről, de a legdrágább
+- a legolcsóbb mód
+- nem igényel kész terméket
+- csak szemrevételezés
+= Az elemzés kész termék nélkül is végezhető, a vizsgálat szemrevételezés.
+
+@ sec-ver-rvm
+E: Miért kell a sikerkritériumot a teszt előtt rögzíteni?
++ mert az eredmény ismeretében megfogalmazott kritérium az eredményhez igazodhat, és a verifikáció így nem bizonyít semmit; a kritérium a mintaelemszámot és a körülményeket is meghatározza
+- mert a vevő így olcsóbban fizet
+- mert a teszt után már nincs idő
+- mert a szabvány tiltja a kritérium módosítását
+= A követelmény-verifikációs mátrix legfontosabb oszlopa a sikerkritérium.
+
+T: Mit tartalmaz a követelmény-verifikációs mátrix minden kötelező követelményhez?
++ a sikerkritériumot
++ a verifikáció módját és szintjét
++ a helyszínt és a felelőst
++ az eredményt
+- a követelmény szerzőjének életrajzát
+= A mátrix egyben a verifikáció állapotjelentése.
+
+@ sec-ver-vegrehajtas
+E: Egy teszt során a mért érték kívül esik a tűrésen. Mi a helyes eljárás?
++ a verifikációt le kell állítani, eltérésjelentést kell készíteni, és megvizsgálni, hogy a termék vagy az eljárás, a környezet, a mérőeszköz hibás
+- a mérést meg kell ismételni addig, amíg megfelelő értéket ad
+- a tűrést ki kell bővíteni
+- az eredményt ki kell hagyni a jelentésből
+= Termékhiba esetén nem megfelelőségi jelentés, javítás vagy eltérési engedély, majd ismételt verifikáció következik.
+
+T: Mikor zárul a verifikáció?
++ ha minden követelményre van bizonyíték vagy eltérési engedély
++ ha minden eltérésjelentés lezárult
+- ha lejárt a határidő
+- ha a vevő elfáradt
+= Az ISO/IEC/IEEE 15288 a verifikációt előkészítésre, végrehajtásra és az eredmények kezelésére bontja.
+
+@ sec-ver-statisztika
+S: A válaszidő átlaga legfeljebb 2,0 s lehet. Öt független mérés átlaga 1,8 s, szórása 0,2 s, t₀,₉₅;₄ = 2,13. Mekkora az átlag egyoldali felső 95%-os konfidenciahatára? (két tizedesre)
+> 1,99 ± 0,01 s
+= 1,8 + 2,13 · 0,2/√5 ≈ 1,8 + 0,19 = 1,99 s < 2,0 s: a követelmény szűken teljesül.
+
+S: Hány hibátlan próba kell ahhoz, hogy 95%-os konfidenciaszinten 0,99-es megbízhatóságot igazoljunk (sikeres futás próba)?
+> 299 ± 0
+= n ≥ ln 0,05 / ln 0,99 ≈ 298,1, vagyis 299 hibátlan próba.
+
+I-: Ha a mintaátlag a korlát alatt van, a követelmény biztosan teljesül.
+= A mintaátlag csak becslés; a konfidenciahatárt kell a korláttal összevetni, és az egymást követő mérések függetlenségét is ellenőrizni kell.
+
+@ sec-ver-szintek
+E: Hogyan verifikálta a VárosiBringa a dokkoló reteszcsapjára vonatkozó követelményt?
++ három szinten: elemzéssel (terhelés–szilárdság interferencia), teszttel (tíz próbacsap tönkremenetelig terhelése) és vizsgálattal (minden csapszállítmány anyagbizonylata)
+- csak egy szemrevételezéssel
+- csak a beszállító nyilatkozatával
+- sehogy, mert a csap egyszerű alkatrész
+= A verifikáció nem a rendszer elkészültével kezdődik: a korai szakaszban az elemzés és a szimuláció a fő eszköz.
+
+I-: A verifikáció a kész termék „lepecsételése” a projekt végén.
+= Ez gyakori hiba: ilyenkor a sikerkritériumokat utólag igazítják az eredményekhez. A verifikációt a követelményekkel együtt kell tervezni.

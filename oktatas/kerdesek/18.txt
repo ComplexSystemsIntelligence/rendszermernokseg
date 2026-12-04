@@ -1,0 +1,96 @@
+# 18. Robusztus tervezés és tűrések
+
+@ sec-rob-erzekenyseg
+S: Egy rendszer kimenete y = x₁ · x₂². Mekkora a relatív érzékenység (rugalmasság) x₂ szerint?
+> 2 ± 0
+= Eₓ = (∂y/∂x) · (x/y): x₁ szerint 1, x₂ szerint 2; x₂ 1%-os változása kétszer akkora relatív változást okoz.
+
+S: A KoboCella soros ciklusideje 58,6 s, ebből a nyolc csavar meghúzása 25,6 s. Mekkora a ciklusidő rugalmassága a meghúzási idő szerint? (két tizedesre)
+> 0,44 ± 0,01
+= 25,6/58,6 ≈ 0,44; a kezelő idejétől (18 s) a rugalmasság 0,31.
+
+I+: Az egyparaméteres érzékenységvizsgálat nem mutatja meg a paraméterek kölcsönhatását.
+= Ezt a kísérlettervezés és a Monte Carlo-szimuláció tárja fel.
+
+@ sec-rob-turesek
+S: Egy háromtagú lineáris lánc tűrései ±0,1, ±0,2 és ±0,2 mm. Mekkora az eredő tűrés legrosszabb esetre?
+> 0,5 ± 0,001 mm
+= T_Z = 0,1 + 0,2 + 0,2 = ±0,5 mm; mindig biztonságos, de drága.
+
+S: Ugyanerre a láncra mekkora az eredő tűrés négyzetes összegzéssel (RSS)?
+> 0,3 ± 0,001 mm
+= √(0,01 + 0,04 + 0,04) = √0,09 = ±0,3 mm.
+
+T: Milyen feltevésekre épül az RSS-számítás?
++ a tagok függetlenek
++ normális eloszlásúak
++ a tűrésmező közepére szórnak (központosított folyamat)
+- a tagok mindig a tűrésmező szélén vannak
+= Ha a feltevések sérülnek (eltolt középérték, nem normális eloszlás, nemlineáris lánc), Monte Carlo-szimuláció kell.
+
+@ sec-rob-taguchi
+E: Mi a különbség a „kapufa-szemlélet” és Taguchi veszteségfüggvénye között?
++ a kapufa-szemlélet szerint a tűrésmezőn belüli termék jó, a kívüli rossz; Taguchi szerint a célértéktől való minden eltérés négyzetesen növekvő veszteséget okoz
+- a kettő ugyanaz
+- Taguchi szerint csak a tűrésen kívüli termék okoz veszteséget
+- a kapufa-szemlélet négyzetes, Taguchié lineáris
+= L(y) = k(y − m)², k = A₀/Δ₀².
+
+S: Egy jellemző célértéke 10, a funkcionális határ ±1, a határon a veszteség 500 Ft. Mekkora a darabonkénti várható veszteség, ha μ = 10,2 és σ = 0,3?
+> 65 ± 0,5 Ft
+= k = 500/1² = 500; E[L] = 500 · (0,3² + 0,2²) = 500 · 0,13 = 65 Ft/db.
+
+E: Milyen két irányt mutat a várható veszteség képlete, E[L] = k[σ² + (μ − m)²]?
++ a középértéket a célértékre kell állítani, és a szórást kell csökkenteni
+- a tűrést kell szélesíteni
+- a célértéket kell a középértékhez igazítani
+- a k értékét kell csökkenteni
+= Mindkettő pénzben kifejezhető, így összevethető az intézkedések költségével.
+
+@ sec-rob-doe
+E: Mi a különbség a főhatás és a kölcsönhatás között?
++ a főhatás egy tényező átlagos hatása; a kölcsönhatás azt mutatja, hogy egy tényező hatása függ egy másik tényező szintjétől
+- a főhatás mindig nagyobb
+- a kölcsönhatás a mérési hiba
+- a kettő ugyanaz
+= Az egyszerre egy tényezőt változtató kísérlet nem látja a kölcsönhatást, mert a többi tényezőt egy rögzített szinten tartja.
+
+S: Hány kísérleti beállításból áll egy háromtényezős, kétszintű teljes faktoros kísérlet?
+> 8 ± 0
+= 2³ = 8 kombináció; minden tényező −1 és +1 szinten szerepel.
+
+S: Egy tényező felső szintjén a válaszok átlaga 54, az alsó szintjén 46. Mekkora a főhatása?
+> 8 ± 0
+= Főhatás = felső szinti átlag − alsó szinti átlag = 54 − 46 = 8.
+
+P: Párosítsd a fogalmat a mosógépes példával!
+~ tervezési tényező :: a dobfordulatszám vagy a programidő
+~ zajtényező :: a víz keménysége, a ruha mennyisége, a hálózati feszültség
+~ robusztus beállítás :: az a tervezési beállítás, amelynél a zaj hatása a legkisebb
+= Taguchi paramétertervezése a tervezési és a zajtényezők kölcsönhatását használja ki.
+
+T: Melyek a kísérlettervezés alapelvei?
++ véletlen sorrend
++ ismétlés
++ blokkosítás
+- a kedvező eredmények kiválogatása
+= Montgomery (2017).
+
+@ sec-rob-valoszinusegi
+S: Egy alkatrész szilárdsága μ_S = 100, σ_S = 5, a terhelés μ_L = 70, σ_L = 10. Mekkora a z érték a terhelés–szilárdság interferenciában? (két tizedesre)
+> 2,68 ± 0,01
+= z = (100 − 70)/√(25 + 100) = 30/11,18 ≈ 2,68; a tönkremenetel valószínűsége Φ(−2,68) ≈ 0,0037, a biztonsági tényező 1,43.
+
+E: A VárosiBringa reteszcsapjának biztonsági tényezője 2. Mit mutat az interferenciaszámítás?
++ hogy a szórások miatt egy nagy terheléses esemény mégis nem elhanyagolható valószínűséggel okoz tönkremenetelt (z ≈ 3,53)
+- hogy a csap soha nem megy tönkre
+- hogy a biztonsági tényező túl nagy
+- hogy a terhelés nem ingadozik
+= Szilárdság 12 ± 0,8 kN, terhelés 6 ± 1,5 kN; z = 6/√(0,64 + 2,25) ≈ 3,53.
+
+E: Miért nem jellemzi önmagában a kockázatot a biztonsági tényező?
++ mert ugyanaz a tényező kis szórásnál elhanyagolható, nagy szórásnál jelentős tönkremeneteli valószínűséget jelenthet
+- mert a biztonsági tényező mindig 1
+- mert a terhelés nem mérhető
+- mert a szabvány nem ismeri
+= A kockázatot a középértékek különbsége és a szórások együtt határozzák meg.

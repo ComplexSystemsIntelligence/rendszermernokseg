@@ -1,0 +1,137 @@
+# 10. Koncepció-kiválasztás és döntéstámogatás
+
+@ sec-dont-elemek
+T: Mely helyzetek indokolnak formális döntéselemzést?
++ összetett alternatívák, amelyek következményei részletes elemzés nélkül nehezen érthetők
++ jelentős bizonytalanság a legfontosabb bemenetekben
++ több, egymásnak ellentmondó szempont és sokféle érdekelt fél
+- minden apró, rutinszerű döntés
+= Sok döntés egyszerűen meghozható a felelős szakterületek világos tájékoztatása alapján.
+
+P: Párosítsd Tversky és Kahneman heurisztikáját a leírásával!
+~ reprezentativitás :: annak megítélése, mennyire hasonlít valami egy jellegzetes mintára
+~ hozzáférhetőség :: annak alapján ítélünk, milyen könnyen jutnak eszünkbe példák
+~ lehorgonyzás :: egy kiinduló érték torzítja a becslést
+= Tversky és Kahneman (1974); az ítéletalkotás rendszeresen és előre jelezhetően torzul.
+
+E: Mit mutatott Johnson és Goldstein szervadományozási vizsgálata?
++ hogy a döntési helyzet kialakítása, az alapértelmezés maga is befolyásolja az eredményt: ahol a hozzájárulás az alapértelmezés, az arány 85% fölött volt
+- hogy az emberek mindig racionálisan döntenek
+- hogy az alapértelmezés nem számít
+- hogy a kifejezett hozzájárulás magasabb arányt ad
+= A kifejezett hozzájárulást igénylő országokban az arány jellemzően 30% alatt maradt.
+
+@ sec-dont-kriteriumok
+T: Milyen tulajdonságokkal rendelkezik egy jó mérőszám (attribútum) Keeney és Gregory szerint?
++ egyértelmű és teljes körű
++ közvetlen
++ működtethető
++ érthető
+- a lehető legbonyolultabb
+= A súlyozott összegzésnél ehhez jön a kritériumok függetlensége.
+
+E: Mi a teendő azzal az alternatívával, amely egy kötelező kritériumot nem teljesít?
++ kizáró szűréssel, indoklással el kell vetni, és a kizárást dokumentálni kell
+- alacsony pontszámot kap, de a rangsorban marad
+- a kötelező kritériumot kell elhagyni
+- a súlyokat kell módosítani, hogy nyerjen
+= A kötelező kritérium nem teljesítése kizáró ok; a javító kritériumok a rangsorolást szolgálják.
+
+@ sec-dont-pugh
+E: Hogyan működik a Pugh-módszer?
++ minden alternatívát egy kiválasztott vonatkoztatási alaphoz (datum) hasonlít kritériumonként: jobb (+), azonos (S), rosszabb (−)
+- minden alternatívát pontos számokkal értékel és súlyoz
+- az alternatívákat páronként hasonlítja össze Saaty skáláján
+- a Pareto-frontot határozza meg
+= Pugh (1991); a módszer csapatmunkára ösztönöz és hibrid koncepciókat segít létrehozni.
+
+E: Miért nem szabad a Pugh-összehasonlítás előjeles összegét végeredménynek tekinteni?
++ mert a pluszok és a mínuszok nem azonos súlyúak és nem azonos nagyságú különbségeket jeleznek, így összegük nem mérhető mennyiség
+- mert mindig nulla
+- mert a datum mindig nyer
+- mert a szabvány tiltja
+= A Pugh-módszer a gyenge koncepciók kiszűrésére és az erősségek kombinálására való, nem dönt helyettünk.
+
+@ sec-dont-sulyozott
+S: Egy kritérium „rossz” szintje 120 MFt, „jó” szintje 0 MFt. Mekkora a 78 MFt-os alternatíva lineáris hasznossági pontszáma 0–10 skálán?
+> 3,5 ± 0,05
+= (120 − 78)/(120 − 0) · 10 = 3,5.
+
+S: Mekkora az első helyre rangsorolt kritérium ROC-súlya négy kritérium esetén? (három tizedesre)
+> 0,521 ± 0,002
+= w₁ = (1 + 1/2 + 1/3 + 1/4)/4 ≈ 0,521; a többi 0,271, 0,146 és 0,063.
+
+E: Ki és mikor határozza meg a súlyokat a súlyozott értékelésben?
++ a végső döntési jogkörrel rendelkező személy vagy csoport, előre, mielőtt az alternatívák pontszámai ismertté válnak
+- az elemzők a pontozás után
+- a beszállítók
+- a súlyokat a pontszámokból számoljuk
+= Így az elemzők elfogulatlanul értékelhetnek.
+
+E: Mit kell tenni, ha a súlyozott értékelés eredménye szoros?
++ érzékenységvizsgálattal megnézni a rangsor robusztusságát, és minden közeli alternatívát bemutatni a döntéshozónak
+- a győztest kihirdetni
+- a súlyokat módosítani, amíg nagyobb lesz a különbség
+- új kritériumot keresni, amely eldönti
+= Az érzékenységvizsgálat lehet egytényezős vagy Monte Carlo-alapú.
+
+I-: A ROC-súlyozás előnye, hogy a sorrend elején álló kritériumokat sem súlyozza felül.
+= Éppen ellenkezőleg: csak sorrendet kér, de az élen állókat erősen felülsúlyozza (hat kritériumnál az első 0,408).
+
+@ sec-dont-ahp
+S: Egy 3 × 3-as páros összehasonlítási mátrix legnagyobb sajátértéke 3,08 (RI₃ = 0,58). Mekkora a konzisztenciaarány? (három tizedesre)
+> 0,069 ± 0,002
+= CI = (3,08 − 3)/2 = 0,04; CR = 0,04/0,58 ≈ 0,069 < 0,10, tehát elfogadható.
+
+E: Mikor hasznos az AHP?
++ ha szóbeli, páros ítéletekre támaszkodunk, és a kritériumok szubjektívek
+- ha minden kritérium pontosan mérhető pénzben
+- ha nagyon sok alternatíva van
+- ha nincs döntéshozó
+= Saaty (1980, 1990); hátránya a sok összehasonlítás és a rangsorfordulás lehetősége.
+
+@ sec-dont-pareto
+E: Négy változat (költség, teljesítmény): P (10, 70), Q (12, 80), R (14, 75), S (15, 90). A költség minimalizálandó, a teljesítmény maximalizálandó. Melyik változat dominált?
++ R, mert Q olcsóbb és jobb teljesítményű is
+- P, mert a teljesítménye a legkisebb
+- S, mert a legdrágább
+- egyik sem
+= A nem dominált változatok (P, Q, S) a Pareto-frontot közelítik; a köztük lévő választás értékítélet.
+
+I+: A dominanciavizsgálat súlyok nélkül szűkíti a választékot.
+= A súlyozott értékelés és az AHP ezzel szemben egyetlen számmá aggregál, ami súlyokat, vagyis értékítéletet igényel.
+
+@ sec-dont-koltseg-haszon
+E: X költsége 40, haszna 60; Y költsége 70, haszna 85 (jelenértéken). Melyiket választod növekményes elemzéssel, ha a keret nincs rögzítve?
++ X-et, mert a növekmény ΔB/ΔC = 25/30 ≈ 0,83 < 1, a többletköltség nem éri meg
+- Y-t, mert nagyobb a haszna
+- Y-t, mert mindkettő B/C-aránya 1 fölött van
+- egyiket sem
+= X B/C-aránya 1,5, Y-é 1,21; ha a keret nem rögzített, a növekményt kell vizsgálni.
+
+S: Évente 100 egységnyi haszon 3 éven át, 10%-os kamatlábbal. Mekkora a jelenérték? (egészre)
+> 249 ± 1
+= PV = 100 · (1/1,1 + 1/1,21 + 1/1,331) ≈ 90,9 + 82,6 + 75,1 ≈ 248,7.
+
+@ sec-dont-csoport
+E: Három csapattag rangsora: A > B > D, B > D > A, D > A > B. Mi a többségi szavazás eredménye?
++ körbeérő csoportpreferencia: A > B > D > A (Condorcet-paradoxon)
+- A a győztes
+- D a győztes
+- döntetlen mindhárom között, de tranzitív
+= A tagok egyenként következetesek, a csoport preferenciája mégsem az.
+
+E: Mi következik a Condorcet-paradoxonból és Arrow tételéből a rendszermérnöki gyakorlatra?
++ a rangsorok egyszerű összeszavazása helyett rendszerezett eljárás kell, amely szétválasztja a ténybeli ítéleteket és az értékítéleteket, és a döntést dokumentálni kell
+- a csoportos döntés reménytelen
+- mindig egy ember döntsön
+- a szavazást titkossá kell tenni
+= A bemutatott módszerek éppen ezt teszik.
+
+@ sec-dont-dokumentalas
+P: Párosítsd a módszert a jellemző alkalmazási helyzetével!
+~ kizáró szűrés :: mindig, elsőként; csak kizár, nem rangsorol
+~ Pugh-módszer :: korai koncepció szakasz, sok koncepció
+~ súlyozott értékelés :: jól definiált alternatívák, mérhető kritériumok
+~ Pareto-front :: két-három mennyiségi cél, sok tervváltozat
+= A módszerek a fejlesztés menetében egymásra épülnek.

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Önellenőrző teszt – 1. Rendszerek és rendszerszemlélet</title><style>
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#E07B39;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
+header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
+header::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:190px;background:var(--kiemel);transform:skewX(-20deg);opacity:.9}
+header .pe-logo{flex:0 0 auto;position:relative;z-index:1;padding-right:16px;border-right:1px solid rgba(255,255,255,.35)}
+header .pe-logo img{height:44px;display:block}
+header .szoveg{position:relative;z-index:1;max-width:calc(100% - 170px)}
+header h1{font-family:'Raleway','Segoe UI',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+header p{margin:.15rem 0 0;font-size:.9rem;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+section{background:#fff;border:1px solid #dbe2ea;border-left:5px solid var(--kek);border-radius:6px;padding:16px 20px;margin:14px 0}
+h2{font-family:'Raleway','Segoe UI',sans-serif;font-weight:700;font-size:1.15rem;color:var(--sotet);margin:.2rem 0 .8rem;line-height:1.35}
+.allitas{font-style:italic;font-size:1.05rem}
+.halado{height:6px;background:#dde5ee;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.csik{height:100%;background:var(--kek)}
+.qfej{display:flex;justify-content:space-between;font-size:.85rem;color:var(--szurke)}
+.qfej .tipus{font-style:italic}
+.opcio{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid #d3dbe4;border-radius:5px;cursor:pointer;background:#fff}
+.opcio:hover{background:var(--halvany)}
+.opcio input{margin-top:.3rem}
+.opcio .betu{font-weight:700;color:var(--kek);min-width:1.3rem}
+.opcio.helyes{border-color:var(--zold);background:var(--zoldh)}
+.opcio.rossz{border-color:var(--piros);background:var(--pirosh)}
+.parsor{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:6px 8px;margin:5px 0;border-radius:5px;border:1px solid #e1e7ee}
+.parsor.helyes{background:var(--zoldh);border-color:var(--zold)}.parsor.rossz{background:var(--pirosh);border-color:var(--piros)}
+.parsor .bal{font-weight:600}
+select,input[type=text]{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9c6d3;border-radius:4px;width:100%;background:#fff}
+.szamsor{display:flex;gap:10px;align-items:center;max-width:360px}
+.egyseg{white-space:nowrap;color:var(--szurke)}
+.megj{font-size:.85rem;color:var(--szurke)}
+.gombok{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:.95rem;background:var(--kek);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button.masodlagos{background:#fff;color:var(--kek);border:1px solid var(--kek)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cc0e4;outline-offset:2px}
+.visszajelzes{margin-top:14px;padding:12px 14px;border-radius:5px}
+.visszajelzes p{margin:.4rem 0 0}
+.visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
+.visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
+.visszajelzes.figyelem{background:#FFF4E5;border-left:4px solid var(--kiemel)}
+.link a,a{color:var(--kek)}
+.eredmeny{border-left-color:var(--zold)}
+.osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}
+.osszesito li{margin:6px 0}
+.osszesito .jel{display:inline-block;min-width:4.6rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.osszesito li.jo .jel{color:var(--zold)}.osszesito li.nemjo .jel{color:var(--piros)}
+.kis{font-size:.85rem}
+footer{max-width:860px;margin:0 auto;padding:0 18px 30px;font-size:.82rem;color:var(--szurke)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--halvany);color:var(--sotet);text-align:left;padding:7px 8px;border-bottom:2px solid var(--kek)}
+td{padding:7px 8px;border-bottom:1px solid #e3e8ee;vertical-align:top}
+td.sz{white-space:nowrap;font-weight:700;color:var(--kek)}
+@media (max-width:600px){header .szoveg{max-width:calc(100% - 60px)}header::after{width:80px}.parsor{grid-template-columns:1fr}body{font-size:16px}}
+</style></head>
+<body><header><div class="szoveg"><h1>Önellenőrző teszt – 1. Rendszerek és rendszerszemlélet</h1><p>Rendszermérnökség</p></div></header>
+<main><section id="bevezeto"><h2>1. fejezet: Rendszerek és rendszerszemlélet</h2></section><div id="tartalom"></div></main><footer><a href="../index.html">Az összes óra anyagai</a> · <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html">A fejezet a tankönyvben</a> · Rendszermérnökség – Abonyi János, Pannon Egyetem</footer><script>window.BANK={"fejezet": "01", "kerdesek": [{"tipus": "tobb", "kerdes": "Mely építőelemekkel írja le a rendszert Blanchard és Fabrycky?", "valaszok": ["komponensek (elemek)", "attribútumok", "kapcsolatok", "költségek"], "helyes": [0, 1, 2], "szakasz": "sec-rsz-fogalom", "magyarazat": "Ehhez jön a határ, amely a rendszert a környezetétől elválasztja.", "id": "01-01"}, {"tipus": "egy", "kerdes": "Miért fontos, hogy a szabványos rendszerdefiníció az embereket és az eljárásokat is a rendszer elemei közé sorolja?", "valaszok": ["mert a rendszer teljesítménye a technikai elemek és az emberek kölcsönhatásán múlik; ha az operátort környezetnek tekintjük, a tervezés kihagyhatja például a behelyezés idejét és az ergonómiát", "mert az emberek a legdrágább elemek", "mert az eljárásokat jogszabály írja elő", "mert enélkül nem lehet rajzot készíteni"], "helyes": 0, "szakasz": "sec-rsz-fogalom", "magyarazat": "A KoboCellában az operátor, a munkautasítás és a karbantartási eljárás ugyanúgy része a rendszernek, mint a szervomotor.", "id": "01-02"}, {"tipus": "egy", "kerdes": "Mi az emergens tulajdonság?", "valaszok": ["olyan tulajdonság, amely csak az egészen, az elemek kölcsönhatásából jelenik meg, és nem vezethető le egyetlen elemből", "az a tulajdonság, amely vészhelyzetben jelenik meg", "a legfontosabb elem tulajdonsága", "az elemek tulajdonságainak összege"], "helyes": 0, "szakasz": "sec-rsz-fogalom", "magyarazat": "Példák: a KoboCella ciklusideje, a VárosiBringa elérhetősége, a biztonság.", "id": "01-03"}, {"tipus": "igaz", "allitas": "A biztonság emergens tulajdonság: megbízható alkatrészekből is épülhet veszélyes rendszer.", "helyes": true, "szakasz": "sec-rsz-fogalom", "magyarazat": "A veszély az elemek kölcsönhatásából is eredhet; a kívánt tulajdonságokat nem lehet egy-egy elemre „rátervezni”.", "id": "01-04"}, {"tipus": "egy", "kerdes": "Mit jelent, hogy a rendszert a határa választja el a környezetétől?", "valaszok": ["a környezet az, amire a rendszer hat és ami rá hat, de amit a fejlesztés során nem tervezünk meg; a határt mi jelöljük ki", "a határ mindig fizikai fal vagy kerítés", "a környezet nem befolyásolja a rendszert", "a határ a szerződésben rögzített költségkeret"], "helyes": 0, "szakasz": "sec-rsz-fogalom", "magyarazat": "A ForgácsTech csapata a rendelés felvételétől a kiszállításig tartó információs és anyagáramlást vette a rendszerhez.", "id": "01-05"}, {"tipus": "egy", "kerdes": "Mi a befoglaló rendszer?", "valaszok": ["az a nagyobb rendszer, amelynek a mi rendszerünk egy eleme", "a rendszer legkisebb, tovább nem bontott része", "a fejlesztő cég szervezete", "a rendszer tesztkörnyezete"], "helyes": 0, "szakasz": "sec-rsz-hierarchia", "magyarazat": "A KoboCella befoglaló rendszere a gyár termelési rendszere.", "id": "01-06"}, {"tipus": "egy", "kerdes": "Miért kell ismerni a befoglaló rendszert?", "valaszok": ["mert az határozza meg a bemeneteket és a kimeneteket; a KoboCellánál kiderült, hogy az anyagmozgatás óránként egyszer, 120 darabos ládákban szállít", "mert a befoglaló rendszer költségét is nekünk kell fizetni", "mert a befoglaló rendszert is újra kell tervezni", "mert a szabvány előírja a nevét"], "helyes": 0, "szakasz": "sec-rsz-hierarchia", "magyarazat": "A befoglaló rendszert sokszor csak a tervfelülvizsgálaton „fedezik fel”, ami drága.", "id": "01-07"}, {"tipus": "par", "kerdes": "Párosítsd a hierarchiaszintet a KoboCella példájával!", "parok": [["befoglaló rendszer", "a gyár termelési rendszere"], ["rendszer", "a KoboCella"], ["alrendszer", "a csavarozó egység"], ["alkatrész", "a tovább már nem bontott elemi rész"]], "szakasz": "sec-rsz-hierarchia", "magyarazat": "A hierarchiát termékszerkezetként (PBS) rögzítjük; a WBS is erre épül.", "id": "01-08"}, {"tipus": "egy", "kerdes": "Mi jellemzi a rendszerek rendszerét (SoS)?", "valaszok": ["elemei maguk is önálló tulajdonosú, önállóan működő rendszerek", "csak egy tulajdonosa van", "minden eleme azonos típusú", "nincs környezete"], "helyes": 0, "szakasz": "sec-rsz-hierarchia", "magyarazat": "A VárosiBringa a buszhálózattal, a kártyarendszerrel és a navigációs alkalmazásokkal együtt teremt igazi értéket.", "id": "01-09"}, {"tipus": "egy", "kerdes": "Hol szakad meg a ForgácsTech irányítási köre?", "valaszok": ["az információs alrendszerben: a termelésvezető hétfőn osztja ki a munkát, de csak péntek délután tudja meg, mi készült el, így a kör egyhetes késleltetéssel zárul", "a műszaki alrendszerben, mert a gépek elavultak", "a gazdasági alrendszerben, mert a cég veszteséges", "a vevőknél"], "helyes": 0, "szakasz": "sec-rsz-muszaki-gazdasagi", "magyarazat": "A műszaki–gazdasági rendszer műszaki, gazdasági és információs alrendszerekből, illetve irányítási és irányított alrendszerből áll.", "id": "01-10"}, {"tipus": "egy", "kerdes": "Mi jellemzi a komplex helyzetet a Cynefin-keret szerint?", "valaszok": ["az ok-okozati kapcsolat csak utólag ismerhető fel; biztonságos kísérletekkel és gyors visszacsatolással kell haladni", "az ok és az okozat mindenki számára nyilvánvaló", "az ok-okozati kapcsolat szakértői elemzéssel előre megismerhető", "nincs felismerhető ok-okozati kapcsolat, először cselekedni kell"], "helyes": 0, "szakasz": "sec-rsz-komplexitas", "magyarazat": "Snowden és Boone (2007); bonyolult helyzetben a szakértői elemzés működik, komplexben nem.", "id": "01-11"}, {"tipus": "egy", "kerdes": "Mi a gyakori hiba, ha egy komplex problémát bonyolultként kezelünk?", "valaszok": ["hónapokig készül a „tökéletes” terv, amely az első valós használat után összeomlik, mert a felhasználók másként viselkednek", "túl sok prototípus készül", "a rendszer túl egyszerű lesz", "elmarad a dokumentáció"], "helyes": 0, "szakasz": "sec-rsz-komplexitas", "magyarazat": "Az ellenkező hiba: egy jól elemezhető feladatot drága próbálgatással oldanak meg.", "id": "01-12"}, {"tipus": "par", "kerdes": "Párosítsd az alapfeladatot azzal, mi az ismeretlen!", "parok": [["rendszerelemzés (direkt feladat)", "a kimenet"], ["rendszertervezés (első inverz feladat)", "maga a rendszer"], ["rendszerirányítás (második inverz feladat)", "a bemenet"]], "szakasz": "sec-rsz-komplexitas", "magyarazat": "A rendszermérnökség középpontjában a tervezés áll; az inverz feladatoknak általában sok megoldásuk van.", "id": "01-13"}, {"tipus": "egy", "kerdes": "Milyen feladat a következő: „Hány állomás és mekkora flotta kell, hogy a kölcsönzések 95%-a sikeres legyen?”", "valaszok": ["tervezés, mert magát a rendszert keressük", "elemzés, mert a kimenetet keressük", "irányítás, mert a bemenetet keressük", "egyik sem"], "helyes": 0, "szakasz": "sec-rsz-komplexitas", "magyarazat": "Ezzel szemben „hány kerékpár lesz reggel 8-kor egy állomáson” elemzés, az áthelyező autó gyakoriságának megválasztása irányítás.", "id": "01-14"}, {"tipus": "egy", "kerdes": "Határidő-csúszás → túlóra → fáradtság → selejt → határidő-csúszás. Milyen hurok ez?", "valaszok": ["megerősítő, mert minden kapcsolat pozitív; a túlóra hosszabb távon rontja a helyzetet", "kiegyenlítő, mert a túlóra megoldja a csúszást", "nem hurok, mert nincs visszacsatolás", "semleges"], "helyes": 0, "szakasz": "sec-rsz-visszacsatolas", "magyarazat": "A tüneti kezelés csapdájának tipikus esete.", "id": "01-15"}, {"tipus": "egy", "kerdes": "Mi a kiegyenlítő (negatív) visszacsatolás?", "valaszok": ["a változás önmagát korlátozza, és a rendszert egy cél vagy egyensúly felé tereli", "a változás önmagát erősíti", "a rendszer kimenete mindig csökken", "a rendszer visszatér a kezdőállapotba, bármi történik"], "helyes": 0, "szakasz": "sec-rsz-visszacsatolas", "magyarazat": "A VárosiBringa B1 hurka: a dombos domborzat miatt a használat maga rontja az elérhetőséget.", "id": "01-16"}, {"tipus": "egy", "kerdes": "Mi a különbség a rendszerszemlélet és a rendszermérnökség között?", "valaszok": ["a rendszerszemlélet általános gondolkodásmód; a rendszermérnökség ennek mérnöki alkalmazása egy konkrét rendszer életciklusán át, saját folyamatokkal és felelősségekkel", "a kettő ugyanaz", "a rendszerszemlélet csak a szoftverre vonatkozik", "a rendszermérnökség filozófiai irányzat"], "helyes": 0, "szakasz": "sec-rsz-harom-fogalom", "magyarazat": "A mérnöki rendszerek kifejezés a nagy sociotechnikai rendszerekre utal.", "id": "01-17"}, {"tipus": "egy", "kerdes": "Mit fejez ki Boehm klasszikus kérdéspárja?", "valaszok": ["nem elég jól megépíteni a terméket (teljesíti a követelményeket), azt is el kell érni, hogy a jó terméket építsük meg (szolgálja a valódi igényt)", "a termék legyen olcsó és gyors", "a terméket kétszer kell tesztelni", "a terméket két csapatnak kell fejlesztenie"], "helyes": 0, "szakasz": "sec-rsz-harom-fogalom", "magyarazat": "Ez a verifikáció és a validáció különbsége.", "id": "01-18"}, {"tipus": "igaz", "allitas": "Sheard rendszermérnöki szerepei nem munkakörök: egy kis projektben akár egyetlen mérnök is elláthatja őket.", "helyes": true, "szakasz": "sec-rsz-rendszermernok", "magyarazat": "Nagy projektben külön emberek, kicsiben egy mérnök vagy a projektvezető látja el a szerepeket.", "id": "01-19"}, {"tipus": "tobb", "kerdes": "Mely értékeket teszi az Ipar 5.0 a tervezés kiindulópontjává?", "valaszok": ["emberközpontúság", "fenntarthatóság", "reziliencia (ellenállóképesség)", "a létszám minimalizálása"], "helyes": [0, 1, 2], "szakasz": "sec-rsz-ipar50", "magyarazat": "Az Ipar 5.0 nem új technológiák listája, hanem értékválasztás.", "id": "01-20"}, {"tipus": "egy", "kerdes": "Miért nem elegendő, ha egy kollaboratív robotcella célkitűzése a létszám felére csökkentése?", "valaszok": ["mert kizárólag a költségre összpontosít, és figyelmen kívül hagyja a munkavállalókat mint érdekelt feleket; az emberközpontúság szerint a technológiának az ember képességeit kell támogatnia", "mert a létszámcsökkentés tilos", "mert a robot drágább az embernél", "mert a cella így lassabb lesz"], "helyes": 0, "szakasz": "sec-rsz-ipar50", "magyarazat": "Tipikus Ipar 4.0-s célkitűzés, amelyet az Ipar 5.0 szemlélet kiegészít.", "id": "01-21"}]};window.KONYV={"rovid": "rendszermernokseg", "hivatkozasok": {"sec-rsz-fogalom": {"szam": "1.1.", "cim": "Mi a rendszer?", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-fogalom"}, "sec-rsz-hierarchia": {"szam": "1.2.", "cim": "A rendszer felépítése: hierarchia és befoglaló rendszer", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-hierarchia"}, "sec-rsz-muszaki-gazdasagi": {"szam": "1.3.", "cim": "Műszaki–gazdasági rendszerek", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-muszaki-gazdasagi"}, "sec-rsz-komplexitas": {"szam": "1.4.", "cim": "Egyszerű, bonyolult és komplex rendszerek", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-komplexitas"}, "sec-rsz-visszacsatolas": {"szam": "1.5.", "cim": "Gondolkodás visszacsatolásokban", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-visszacsatolas"}, "sec-rsz-harom-fogalom": {"szam": "1.6.", "cim": "Rendszerszemlélet, rendszermérnökség, mérnöki rendszerek", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-harom-fogalom"}, "sec-rsz-rendszermernok": {"szam": "1.7.", "cim": "A rendszermérnök", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-rendszermernok"}, "sec-rsz-ipar50": {"szam": "1.8.", "cim": "Az Ipar 4.0-tól az Ipar 5.0-ig", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/01-rendszerek.html#sec-rsz-ipar50"}}};</script><script>// Önellenőrző teszt: kérdésbankból sorsolt kérdések, azonnali magyarázattal.
+// Az adatok (BANK, KONYV) a generátor által beágyazott JSON-ból jönnek. Külső függőség nincs.
+(function () {
+  'use strict';
+  const B = window.BANK, K = window.KONYV;
+  const DB = 12;
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const kever = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = Math.random;
+  const tarol = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privát mód */ } }
+  };
+  const kulcs = 'teszt:' + K.rovid + ':' + B.fejezet;
+
+  // ---- sorsolás: szakaszonként rétegzett, típusban vegyes
+  function sorsol(osszes) {
+    const kerd = B.kerdesek.slice();
+    if (osszes) return kever(kerd, rnd);
+    const szak = {};
+    kever(kerd, rnd).forEach(q => { (szak[q.szakasz || '-'] = szak[q.szakasz || '-'] || []).push(q); });
+    const sorok = kever(Object.values(szak), rnd);
+    const ki = [];
+    while (ki.length < Math.min(DB, kerd.length)) {
+      let volt = false;
+      for (const s of sorok) { if (s.length && ki.length < DB) { ki.push(s.shift()); volt = true; } }
+      if (!volt) break;
+    }
+    return ki;
+  }
+
+  let sor = [], idx = 0, pont = 0, valaszok = [];
+
+  function szam(s) { return parseFloat(String(s).replace(/\s/g, '').replace(',', '.')); }
+  function fmt(x) { return String(x).replace('.', ','); }
+
+  function szakaszLink(q) {
+    if (!q.szakasz || !K.hivatkozasok[q.szakasz]) return null;
+    const h = K.hivatkozasok[q.szakasz];
+    return el('a', { href: h.url, target: '_blank', rel: 'noopener' }, 'Tankönyv: ' + h.szam + ' ' + h.cim);
+  }
+
+  function kerdesNezet() {
+    const q = sor[idx];
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const halado = el('div', { class: 'halado' }, el('div', { class: 'csik', style: 'width:' + (100 * idx / sor.length) + '%' }));
+    const fej = el('div', { class: 'qfej' }, el('span', {}, (idx + 1) + '. kérdés / ' + sor.length), el('span', { class: 'tipus' }, {
+      egy: 'egy helyes válasz', tobb: 'több helyes válasz is lehet', igaz: 'igaz vagy hamis', szam: 'számolás', par: 'párosítás'
+    }[q.tipus] || ''));
+    const doboz = el('section', { class: 'kerdes', 'aria-live': 'polite' });
+    doboz.append(el('h2', {}, q.kerdes || q.allitas));
+    if (q.tipus === 'igaz' && q.kerdes && q.allitas) doboz.append(el('p', { class: 'allitas' }, '„' + q.allitas + '”'));
+    const urlap = el('form', { class: 'valaszok', onsubmit: e => { e.preventDefault(); ellenoriz(); } });
+    let olvas;
+    if (q.tipus === 'egy' || q.tipus === 'tobb') {
+      const sorrend = kever(q.valaszok.map((v, i) => i), rnd);
+      const t = q.tipus === 'egy' ? 'radio' : 'checkbox';
+      sorrend.forEach((i, j) => {
+        urlap.append(el('label', { class: 'opcio' }, el('input', { type: t, name: 'v', value: i }), el('span', { class: 'betu' }, 'ABCDEFGH'[j] + ')'), el('span', {}, q.valaszok[i])));
+      });
+      olvas = () => [...urlap.querySelectorAll('input:checked')].map(x => +x.value);
+    } else if (q.tipus === 'igaz') {
+      ['Igaz', 'Hamis'].forEach((v, i) => urlap.append(el('label', { class: 'opcio' }, el('input', { type: 'radio', name: 'v', value: i === 0 ? '1' : '0' }), el('span', {}, v))));
+      olvas = () => { const x = urlap.querySelector('input:checked'); return x ? x.value === '1' : null; };
+    } else if (q.tipus === 'szam') {
+      const inp = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Válasz' });
+      urlap.append(el('div', { class: 'szamsor' }, inp, el('span', { class: 'egyseg' }, q.egyseg || '')));
+      urlap.append(el('p', { class: 'megj' }, 'Tizedesvesszőt és tizedespontot is elfogadunk' + (q.tures ? '; a tűrés ±' + fmt(q.tures) + (q.relativ ? ' %' : '') + '.' : '.')));
+      olvas = () => inp.value.trim() === '' ? null : szam(inp.value);
+      setTimeout(() => inp.focus(), 50);
+    } else if (q.tipus === 'par') {
+      const jobb = kever(q.parok.map((p, i) => i), rnd);
+      q.parok.forEach((p, i) => {
+        const s = el('select', { 'data-i': i }, el('option', { value: '' }, '– válassz –'), ...jobb.map(j => el('option', { value: j }, q.parok[j][1])));
+        urlap.append(el('div', { class: 'parsor' }, el('span', { class: 'bal' }, p[0]), s));
+      });
+      olvas = () => [...urlap.querySelectorAll('select')].map(s => s.value === '' ? null : +s.value);
+    }
+    const gombok = el('div', { class: 'gombok' }, el('button', { type: 'submit' }, 'Ellenőrzés'));
+    urlap.append(gombok);
+    doboz.append(urlap);
+    const visszajelzes = el('div', { class: 'visszajelzes', hidden: '' });
+    urlap.insertBefore(visszajelzes, gombok);
+    tart.append(halado, fej, doboz);
+
+    function ellenoriz() {
+      const v = olvas();
+      if (v == null || (Array.isArray(v) && (v.length === 0 || v.some(x => x == null) && q.tipus === 'par'))) {
+        visszajelzes.hidden = false; visszajelzes.className = 'visszajelzes figyelem';
+        visszajelzes.textContent = 'Előbb válaszolj!'; return;
+      }
+      let jo = false, reszpont = 0, helyesSzoveg = '';
+      if (q.tipus === 'egy') { jo = v.length === 1 && v[0] === q.helyes; helyesSzoveg = q.valaszok[q.helyes]; }
+      else if (q.tipus === 'tobb') {
+        const h = new Set(q.helyes); jo = v.length === h.size && v.every(x => h.has(x));
+        helyesSzoveg = q.helyes.map(i => q.valaszok[i]).join('; ');
+      } else if (q.tipus === 'igaz') { jo = v === q.helyes; helyesSzoveg = q.helyes ? 'igaz' : 'hamis'; }
+      else if (q.tipus === 'szam') {
+        const t = q.relativ ? Math.abs(q.valasz) * (q.tures || 1) / 100 : (q.tures != null ? q.tures : Math.abs(q.valasz) * 0.01);
+        jo = Math.abs(v - q.valasz) <= t + 1e-9; helyesSzoveg = fmt(q.valasz) + (q.egyseg ? ' ' + q.egyseg : '');
+      } else if (q.tipus === 'par') {
+        const db = v.filter((x, i) => x === i).length; reszpont = db / q.parok.length; jo = db === q.parok.length;
+        helyesSzoveg = q.parok.map(p => p[0] + ' – ' + p[1]).join('; ');
+      }
+      const kapott = jo ? 1 : (q.tipus === 'par' ? reszpont : 0);
+      pont += kapott;
+      valaszok.push({ q, jo, kapott });
+      urlap.querySelectorAll('input,select').forEach(x => x.disabled = true);
+      // a választási lehetőségek megjelölése
+      if (q.tipus === 'egy' || q.tipus === 'tobb') {
+        const h = new Set(q.tipus === 'egy' ? [q.helyes] : q.helyes);
+        urlap.querySelectorAll('label.opcio').forEach(l => {
+          const i = +l.querySelector('input').value;
+          if (h.has(i)) l.classList.add('helyes');
+          else if (l.querySelector('input').checked) l.classList.add('rossz');
+        });
+      }
+      if (q.tipus === 'par') {
+        urlap.querySelectorAll('select').forEach((s, i) => s.parentElement.classList.add(+s.value === i ? 'helyes' : 'rossz'));
+      }
+      visszajelzes.hidden = false;
+      visszajelzes.className = 'visszajelzes ' + (jo ? 'jo' : 'nemjo');
+      visszajelzes.innerHTML = '';
+      visszajelzes.append(el('strong', {}, jo ? 'Helyes.' : (q.tipus === 'par' && kapott > 0 ? 'Részben helyes (' + Math.round(kapott * 100) + '%).' : 'Nem helyes.')));
+      if (!jo) visszajelzes.append(el('p', {}, 'A helyes válasz: ' + helyesSzoveg));
+      if (q.magyarazat) visszajelzes.append(el('p', {}, q.magyarazat));
+      const l = szakaszLink(q); if (l) visszajelzes.append(el('p', { class: 'link' }, l));
+      gombok.innerHTML = '';
+      gombok.append(el('button', { type: 'button', onclick: () => { idx++; idx < sor.length ? kerdesNezet() : eredmeny(); } }, idx + 1 < sor.length ? 'Következő kérdés' : 'Eredmény'));
+      gombok.querySelector('button').focus();
+    }
+  }
+
+  function eredmeny() {
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const sz = Math.round(100 * pont / sor.length);
+    const legjobb = tarol.get(kulcs) || 0;
+    if (sz > legjobb) tarol.set(kulcs, sz);
+    const ert = sz >= 85 ? 'Kiváló: a fejezet fő gondolatai biztosan a tiéd.' : sz >= 65 ? 'Jó eredmény; az alábbi hibás válaszok szakaszait érdemes újraolvasni.' :
+      sz >= 40 ? 'Részben sikerült. Olvasd újra a megjelölt szakaszokat, majd próbálkozz új kérdéssorral.' : 'Érdemes a fejezetet újra átolvasni, és utána új kérdéssort kérni.';
+    tart.append(el('section', { class: 'eredmeny' },
+      el('h2', {}, 'Eredmény: ' + (Math.round(pont * 10) / 10).toString().replace('.', ',') + ' / ' + sor.length + ' pont (' + sz + '%)'),
+      el('p', {}, ert),
+      el('p', { class: 'megj' }, 'Eddigi legjobb eredményed ezen a gépen: ' + Math.max(sz, legjobb) + '%. (Az adat csak a böngésződben tárolódik.)')));
+    const lista = el('ol', { class: 'osszesito' });
+    valaszok.forEach(v => {
+      const l = szakaszLink(v.q);
+      lista.append(el('li', { class: v.jo ? 'jo' : 'nemjo' }, el('span', { class: 'jel' }, v.jo ? 'helyes' : (v.kapott > 0 ? 'részben' : 'hibás')), ' ', v.q.kerdes || v.q.allitas, l ? el('span', { class: 'kis' }, ' · ', l) : null));
+    });
+    tart.append(lista);
+    tart.append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Új kérdéssor'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal (' + B.kerdesek.length + ')')));
+  }
+
+  function indit(osszes) {
+    sor = sorsol(osszes); idx = 0; pont = 0; valaszok = [];
+    $('#bevezeto').hidden = true;
+    kerdesNezet();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const l = tarol.get(kulcs);
+    $('#bevezeto').append(el('p', {}, 'A ' + B.kerdesek.length + ' kérdéses bankból minden indításkor ' + Math.min(DB, B.kerdesek.length) +
+      ' kérdést sorsolunk, a fejezet szakaszait arányosan lefedve. Minden válasz után magyarázatot és a tankönyv megfelelő szakaszára mutató hivatkozást kapsz.' +
+      (l != null ? ' Eddigi legjobb eredményed: ' + l + '%.' : '')));
+    $('#bevezeto').append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Teszt indítása'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal')));
+  });
+})();
+</script>
+</body></html>

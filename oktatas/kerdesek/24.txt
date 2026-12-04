@@ -1,0 +1,93 @@
+# 24. Validáció
+
+@ sec-val-cel
+E: Mi a validáció mércéje?
++ az érdekelt felek céljai, a működési koncepció és a hatékonyság mérőszámai (MOE-k)
+- a követelmények szövege
+- a gyártási rajzok
+- a beszállítói adatlapok
+= A validáció módszerei ugyanazok, mint a verifikációé, de a mérce más.
+
+T: Mi a validáció két oldala az emberi rendszerintegráció szemléletében?
++ annak igazolása, hogy a termék a tervezett környezetben betölti a rendeltetését
++ annak igazolása, hogy az ember megfelelően integrálódott a rendszerbe (felület, készségek, utasítások, képzés)
+- annak igazolása, hogy a termék olcsó
+- annak igazolása, hogy minden követelmény szövege helyes
+= A validációt lehetőség szerint a várható kezelők és felhasználók végzik.
+
+E: Miben különbözik a validációs teszt a minősítő teszttől?
++ a validációs teszt a várható környezetre és működésre összpontosít, a minősítő a legrosszabb esetet jelentő terhelésekre és környezeti feltételekre
+- a kettő ugyanaz
+- a minősítő tesztet a felhasználók végzik
+- a validációs tesztet csak egyszer, a gyárban végzik
+= A minősítés a terv környezeti tűrőképességét igazolja.
+
+E: Miért kezdődik a validáció már a tervezés korai szakaszában?
++ mert minél korábban derül ki, hogy a terv nem felel meg az elvárásoknak, annál olcsóbb a javítás; eszközei a forgatókönyvek végiggondolása, makett, prototípus, szimuláció
+- mert a szabvány előírja az első napra
+- mert a kész terméket nem lehet validálni
+- mert a felhasználók csak az elején érnek rá
+= A validációt korán és iteratívan kell végezni.
+
+@ sec-val-terv
+T: Mit ad meg a validációs mátrix minden tevékenységhez?
++ a célt (mit kell az érdekelt félnek értékelnie)
++ a módszert és a helyszínt
++ az életciklus-fázist és a felelős szervezetet
++ az eredményt igazoló dokumentumot
+- a résztvevők személyi adatait
+= A VárosiBringa három célkitűzése (C1, C2, C3) a validáció mércéje.
+
+E: Melyik a VárosiBringa C3 célkitűzése?
++ a 65 év felettiek körében a sikeres első kölcsönzések aránya segítség nélkül legalább 85%
+- csúcsidőben az állomások legalább 90%-án legalább két kerékpár
+- a rövid autós utak aránya legalább 10%-kal csökkenjen
+- a dokkoló 2 s alatt oldja ki a zárat
+= A C1 az elérhetőségre, a C2 a hatásra vonatkozik; a 2 s-os zárkioldás követelmény, nem célkitűzés.
+
+@ sec-val-hasznalhatosag
+P: Párosítsd a használhatósági összetevőt a mérőszámával!
+~ hatásosság :: a feladatok sikeres befejezésének aránya, a hibák száma és súlyossága
+~ hatékonyság :: a feladatra fordított idő és erőforrás
+~ elégedettség :: a felhasználók értékelése, például SUS-kérdőívvel
+= ISO 9241-11.
+
+P: Párosítsd a teszt típusát a céljával!
+~ formatív teszt :: a tervezés közben a problémák feltárása
+~ szummatív teszt :: a kész termék teljesítményének igazolása egy célértékhez képest
+~ üzem közbeni validáció :: az üzemelés során mérhető MOE-k igazolása
+= A problémák feltárásához kevés, a sikerarány igazolásához sok résztvevő kell.
+
+S: Egy probléma egy résztvevőnél 0,2 valószínűséggel jelentkezik. Hány százalékát tárja fel öt résztvevő az ilyen problémáknak? (egészre)
+> 67 ± 1 százalék
+= 1 − 0,8⁵ ≈ 0,67; tíz résztvevő 1 − 0,8¹⁰ ≈ 89%-ot tár fel.
+
+S: Egy próbán 20 résztvevőből 18 sikeres. Mekkora a módosított Wald-intervallum korrigált középpontja (p̃)? (három tizedesre)
+> 0,836 ± 0,002
+= p̃ = (18 + 1,92)/(20 + 3,84) ≈ 0,836; a félszélesség ≈ 0,149, az intervallum 69–98%.
+
+E: A 20-ból 18 sikeres próba igazolja-e a legalább 80%-os sikerarányt?
++ nem, mert a módosított Wald-intervallum alsó határa (69%) 80% alatt van, bár a mintaarány (90%) fölötte
+- igen, mert a mintaarány 90%
+- igen, mert 18 > 16
+- nem dönthető el semmilyen módszerrel
+= Kis mintánál a bizonytalanság nagy; több résztvevő vagy hosszabb próbaüzem kell.
+
+@ sec-val-uzem
+I+: Sok MOE csak a rendszer üzemelése során mérhető, ezért a validáció az átadás után is folytatódik.
+= A validációs tervnek meg kell határoznia, milyen adatokból, mennyi ideig és ki értékel.
+
+@ sec-val-kudarc
+T: Mely okok miatt lehet sikertelen egy validáció, pedig a terv megfelelő?
++ hiányzó vagy hibás segédeszközök, nem kalibrált eszközök
++ betanítatlan kezelők, be nem tartott eljárások
++ nem megfelelő környezet
+- túl jó termék
+= A harmadik okcsoport a verifikáció hiányossága; modelleknél a hibás kezdeti vagy peremfeltételek.
+
+E: Mit tanít a ForgácsTech esete, amikor a verifikált MES mellett a határidő-tartás csak 89% lett a 95%-os cél helyett?
++ a magától értetődőnek tartott, ki nem mondott tudás (például a kezelők jogosultsága) könnyen kimarad a követelményekből, és csak a valós használatban derül ki
+- a MES rossz szoftver
+- a verifikáció felesleges
+- a 95%-os cél irreális
+= A feltárásnál a munka megfigyelése és a forgatókönyvek közös végigjátszása segít; a kiinduló arány 62% volt.

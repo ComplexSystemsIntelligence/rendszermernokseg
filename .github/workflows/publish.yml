@@ -68,6 +68,19 @@ jobs:
           ABRAK_KIHAGY: "1"
         run: ./build.sh
 
+      - name: Órai anyagok (tesztek a main ágból, diasorok az oktatas-anyagok ágból)
+        run: |
+          mkdir -p _site/oktatas/diasorok
+          cp oktatas/index.html _site/oktatas/
+          cp -r oktatas/tesztek _site/oktatas/
+          if git fetch -q --depth=1 origin oktatas-anyagok; then
+            git archive FETCH_HEAD | tar -x -C _site/oktatas/diasorok
+          else
+            echo "Az oktatas-anyagok ág még nem létezik; a diasorok kimaradnak."
+          fi
+          ls _site/oktatas/tesztek | wc -l
+          ls _site/oktatas/diasorok | wc -l
+
       - name: Közzététel a gh-pages ágon
         env:
           GH_TOKEN: ${{ github.token }}

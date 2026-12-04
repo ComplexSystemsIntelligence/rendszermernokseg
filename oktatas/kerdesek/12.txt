@@ -1,0 +1,114 @@
+# 12. Funkciómegosztás és automatizálás
+
+@ sec-auto-feladat
+E: Miért mondják a funkciómegosztásra, hogy „inkább művészet, mint tudomány”?
++ mert a döntés sok, nehezen összemérhető szemponton múlik (képességek, költség, elfogadás, a munka minősége, ritka helyzetek), és nincs rá mechanikus szabály
+- mert a mérnökök nem tudják kiszámolni
+- mert csak művészek végezhetik
+- mert nincs hozzá szabvány
+= A tervezői ítéletnek itt különösen nagy a szerepe.
+
+T: Melyek a funkciómegosztás lépései?
++ a funkciók azonosítása
++ annak meghatározása, ki a legmegfelelőbb: ember, automatika vagy a kettő együtt
++ annak eldöntése, hogy a megosztás statikus vagy dinamikus
+- a funkciók véletlenszerű kiosztása
+= A funkciómegosztás a funkciófára épül, és az allokációs táblázatban jelenik meg.
+
+E: Honnan származik a Fitts-lista?
++ Fitts 1951-es, a légiforgalmi irányítás emberi tényezőiről szóló jelentéséből
+- egy autógyári szabványból
+- az ISO 9241-ből
+- a NASA holdprogramjából
+= A lista összeveti, miben jobb az ember és miben a gép.
+
+E: Mi a Fitts-lista fő kritikája?
++ az embert és a gépet helyettesítőként kezeli, nem egymást kiegészítő partnerekként
+- túl hosszú
+- csak szoftverre alkalmazható
+- nem veszi figyelembe a gépek képességeit
+= Mégis máig hasznos kiindulópont.
+
+P: Párosítsd a komissiózási funkciót a Fitts-lista szerinti végrehajtóval!
+~ a változatos tételek felismerése és megfogása :: ember (mintafelismerés, ügyesség)
+~ a kiszedett mennyiség ellenőrzése :: gép (pontosság, következetesség)
+~ a ritka, váratlan helyzet kezelése :: ember (rugalmas ítélőképesség)
+= A gépi látás fejlődésével a határ eltolódhat.
+
+@ sec-auto-szintek
+E: Melyik Sheridan–Verplank-szinten működik egy navigációs alkalmazás, amely útvonalat javasol, és csak a felhasználó jóváhagyásával indul?
++ az 5-ös szinten: végrehajtja a javaslatot, ha az ember jóváhagyja
+- az 1-es szinten
+- a 10-es szinten
+- a 3-as szinten
+= A vészfékasszisztens a 7-es szint körül működik, mert a reakcióidő nem teszi lehetővé az emberi jóváhagyást.
+
+T: Melyik négy információfeldolgozási szakasz mentén írja le az automatizálást Parasuraman, Sheridan és Wickens?
++ információgyűjtés
++ információelemzés
++ döntés
++ végrehajtás
+- kommunikáció
+= A négy szakaszban az automatizálás szintje eltérő lehet (automatizálási profil).
+
+@ sec-auto-buktatok
+E: Mi Bainbridge automatizálási iróniájának lényege?
++ az embernek a ritka, váratlan, nehéz helyzetek kezelése marad, miközben az ehhez szükséges gyakorlata és helyzetismerete éppen az automatizálás miatt leépül
+- az automatizálás mindig drágább
+- a gépek gyorsabbak az embernél
+- az automatizálás csökkenti a hibákat
+= Csökkenthető rendszeres gyakorlással (szimuláció, kézi üzem), aktív feladatokkal és átlátható kijelzőkkel.
+
+P: Párosítsd Parasuraman és Riley kategóriáját a leírásával!
+~ helyes használat :: az ember akkor támaszkodik az automatikára, amikor kell
+~ túlzott támaszkodás (misuse) :: akkor is az automatikára hagyatkozik, amikor nem kellene
+~ mellőzés (disuse) :: nem használja az automatikát, például a sok téves riasztás miatt
+~ visszaélés (abuse) :: a következmények figyelmen kívül hagyásával automatizálnak
+= Parasuraman és Riley (1997).
+
+E: Mi a cél a bizalom kezelésében Lee és See szerint?
++ a kalibrált bizalom: a bizalom feleljen meg az automatika tényleges megbízhatóságának
+- a bizalom maximalizálása
+- a bizalom minimalizálása
+- a bizalom figyelmen kívül hagyása
+= A túlzott bizalom túlzott támaszkodáshoz, a hiányos bizalom mellőzéshez vezet.
+
+E: Mi okozhatja egy riasztórendszer mellőzését?
++ a sok téves riasztás: a kezelő megtanulja figyelmen kívül hagyni a jelzéseket
+- a riasztások túl ritkák
+- a riasztás túl hangos
+- a riasztás színe
+= Ezért a téves riasztások arányát is tervezni és mérni kell.
+
+@ sec-auto-kobot
+P: Párosítsd az együttműködési módot a leírásával!
+~ biztonsági felügyelt megállás :: a robot megáll, ha az ember belép a közös munkaterületre
+~ kézi vezetés :: az ember közvetlenül, kézzel vezeti a robotot
+~ sebesség- és távolságfelügyelet :: a robot sebessége az ember távolságától függ, és megáll, mielőtt érintkeznének
+~ teljesítmény- és erőkorlátozás :: a tervezés és a vezérlés korlátozza az érintkezéskor fellépő erőket
+= Az ipari robotok biztonsági követelményeit az ISO 10218 szabványsorozat rögzíti.
+
+E: Miért nem elég a KoboCellánál a teljesítmény- és erőkorlátozás?
++ mert a csavarozófej éles bitbetétje a kezelő keze közelében mozog, és korlátozott erő mellett is sérülést okozhat; ezért sebesség- és távolságfelügyelet kell
+- mert a kobot túl lassú
+- mert a szabvány tiltja
+- mert a kezelő nem engedi
+= A módok kiválasztása a kockázatértékelés eredménye, és egy cellán belül több mód is alkalmazható.
+
+@ sec-auto-dinamikus
+E: Mi a dinamikus (adaptív) funkciómegosztás legfontosabb gyakorlati formája?
++ a leromlott üzemmód: ha egy automatikus funkció kiesik, a rendszer csökkentett képességgel, nagyobb emberi részvétellel tovább működik
+- a teljes automatizálás
+- a műszakok rotációja
+- a gépek cseréje
+= A leromlott üzemmódot a működési koncepcióban kell megtervezni.
+
+E: Mi a módzavar, és mi az ellenszere?
++ a kezelő nem tudja pontosan, melyik üzemmódban van a rendszer, és rosszul cselekszik; ellenszere az üzemmódváltások egyértelmű jelzése és az átmenetek végiggondolása a forgatókönyvekben
+- a gép két módot egyszerre használ; ellenszere egy mód törlése
+- a kezelő nem tudja a jelszót; ellenszere a jelszó felírása
+- a rendszer túl lassan vált; ellenszere a gyorsítás
+= A dinamikus megosztás kiszámíthatósága kisebb, mint a statikusé.
+
+I+: A statikus megosztás egyszerű, kiszámítható és könnyen betanítható, de nem alkalmazkodik a változó helyzetekhez.
+= A dinamikus megosztás nagy terhelésnél több feladatot ad az automatikának, kis terhelésnél az embernek.

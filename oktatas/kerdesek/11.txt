@@ -1,0 +1,112 @@
+# 11. Emberközpontú tervezés és emberi rendszerintegráció (HSI)
+
+@ sec-ek-ember
+E: Miért kell a rendszermérnökségnek a hardvert, a szoftvert és az embert egyenrangúan kezelnie?
++ mert a rendszer a szükséges képességet a három elem együttműködésével hozza létre; ráadásul a tervezés rögzíti az életciklus-költségek nagy részét, amelynek jelentős része emberi
+- mert a szabvány kötelező arányokat ír elő
+- mert az ember a legolcsóbb elem
+- mert a szoftver mindig hibás
+= Az ISO/IEC/IEEE 15288 rendszerdefiníciója az embereket is a rendszer elemei közé sorolja.
+
+@ sec-ek-hsi
+E: Mi az emberi rendszerintegráció (HSI) az INCOSE meghatározása szerint?
++ interdiszciplináris műszaki és vezetési folyamat, amely az emberi szempontokat a rendszer minden elemével integrálja a rendszermérnöki gyakorlatban
+- a munkavállalók felvételi eljárása
+- a kezelőfelület grafikai tervezése
+- a munkavédelmi oktatás
+= A HSI az emberrel kapcsolatos szakterületek (létszám, szakképzettség, képzés, emberi tényezők mérnöksége stb.) összehangolása.
+
+T: Mit tartalmaz a HSI-terv?
++ szerepeket és felelősségeket
++ HSI-célokat és munkatermékeket életciklus-szakaszonként
++ felülvizsgálati feltételeket mérőszámokkal
++ a HSI-kockázatok azonosítását és kezelését
+- a dolgozók fizetését
+= Továbbá a módszereket, eszközöket, szabványokat és az összhangot a rendszermérnöki tervvel.
+
+@ sec-ek-hcd
+P: Párosítsd az ISO 9241-210 tevékenységét a tartalmával!
+~ a használati környezet megértése :: kik a felhasználók, mik a feladataik és milyen a környezet
+~ a felhasználói követelmények meghatározása :: mit kell a felhasználónak a rendszerrel elérnie
+~ tervezési megoldások előállítása :: prototípusok és megoldások kidolgozása
+~ értékelés :: a terv vizsgálata a felhasználókkal, iteratívan
+= Ha az értékelés szerint a megoldás nem megfelelő, a ciklus újraindul.
+
+T: Mely alapelveket fogalmaz meg az ISO 9241-210?
++ a tervezés a felhasználók, feladatok és a környezet kifejezett megértésén alapul
++ a felhasználók végig részt vesznek
++ a folyamat iteratív
++ a csapat multidiszciplináris
+- a tervezés egyetlen lépésben, véglegesen történik
+= További elvek: a felhasználóközpontú értékelés vezérli a tervezést, és a teljes felhasználói élményt figyelembe veszi.
+
+T: Melyek a használhatóság összetevői az ISO 9241-11 szerint?
++ eredményesség
++ hatékonyság
++ megelégedettség
+- a termék ára
+= Mindhárom meghatározott felhasználók, célok és használati környezet mellett értelmezendő.
+
+E: Melyik egy jól verifikálható használhatósági követelmény a ForgácsTech műszakvezetői felületére?
++ „A műszakvezetőknek egy hét gyakorlattal egy gépleállás által érintett rendelések azonosítását a próbák legalább 95%-ában hibátlanul, legfeljebb 30 s alatt kell elvégezniük, és a SUS-pontszám legalább 70 legyen.”
+- „A felület legyen felhasználóbarát.”
+- „A felület legyen modern és szép.”
+- „A műszakvezetők szeressék a felületet.”
+= A jó követelmény megnevezi a felhasználót, a célt, a környezetet és mindhárom használhatósági összetevőt.
+
+@ sec-ek-kepessegek
+P: Párosítsd a helyzettudatosság szintjét (Endsley) a KoboCella példájával!
+~ észlelés :: a kezelő látja, hogy a csavarozás leállt
+~ megértés :: a felület jelzi, hogy a nyomatékhiba a 3. csavarnál ismétlődik
+~ előrevetítés :: a felület jelzi, hogy a bitbetét 40 ciklus múlva cserére szorul
+= Dinamikus rendszereknél a helyzettudatosság a kezelőfelületek kulcsmércéje.
+
+E: A törzs előrehajlása rövid ideig 35°. Hogyan értékeled az ISO 11226 szerint?
++ a 20–60° közötti zónába esik, elfogadhatósága a tartási időtől és a megtámasztástól függ; érdemes a munkahelyet átalakítani, hogy a hajlítás 20° alá kerüljön
+- elfogadható, mert 60° alatt van
+- nem elfogadható, mert 20° fölött van
+- az ISO 11226 nem foglalkozik a törzzsel
+= A 0–20° elfogadható, a 60° fölötti nem; a KoboCella R-05 követelményének 20°-a innen ered.
+
+E: Milyen testméret-tartományra tervezik szokás szerint a munkahelyet?
++ a felhasználók nagy többségére, jellemzően az 5. és a 95. percentilis közé eső testméretekre; ahol ez nem érhető el, állíthatóság kell
+- az átlagos felhasználóra
+- a legnagyobb felhasználóra
+- a tervező saját méreteire
+= Állítható magasságú munkaasztal, ülés, kijelző.
+
+I-: A rövid távú emlékezet kapacitása a mai kutatások szerint is pontosan hét elem.
+= Cowan (2001) szerint csoportosítás nélkül inkább három–öt egység; Miller „hét plusz-mínusz kettő” szabályát a későbbi kutatások finomították.
+
+@ sec-ek-feladatelemzes
+E: Mi a terv szerepe a hierarchikus feladatelemzésben (HTA)?
++ megadja a részcélok végrehajtásának sorrendjét és feltételeit (egymás után, választás szerint, ismételve, feltételtől függően)
+- a feladat költségét adja meg
+- a feladatot végző személyt nevezi meg
+- a feladatok időtartamát összesíti
+= A HTA a feladatot célok és részcélok hierarchiájaként írja le.
+
+E: Mi a különbség a funkcióelemzés és a feladatelemzés között?
++ a funkcióelemzés azt írja le, mit kell a rendszernek tennie; a feladatelemzés azt, hogy az embernek mit kell tennie a rá bízott funkciók ellátásához
+- a kettő ugyanaz
+- a feladatelemzés csak gépekre vonatkozik
+- a funkcióelemzés csak emberekre vonatkozik
+= A KoboCella kezelői HTA-jában a motorszerelés öt művelete 18 s, ami egyezik a ciklusidő-költségvetés kezelői részével.
+
+@ sec-ek-meres
+S: SUS-kérdőív: a válaszadó minden páratlan (pozitív) állításra 4-et, minden páros (negatív) állításra 2-t adott. Mekkora a SUS-pontszám? (páratlan: válasz − 1; páros: 5 − válasz; az összeg × 2,5)
+> 75 ± 0
+= Páratlanok: 5 · 3 = 15, párosak: 5 · 3 = 15; (15 + 15) · 2,5 = 75.
+
+E: Egy alkalmazás SUS-pontszáma 72. Mit mondhatunk róla?
++ az átlag (68) fölött van, „jó” minősítés környéki; de nem mondja meg, eredményesen és hatékonyan használják-e, sem azt, melyik funkcióval van gond
+- az alkalmazás hibátlan
+- a felhasználók 72%-a elégedett
+- az alkalmazás használhatatlan
+= A SUS azt méri, hogyan élik meg a használatot; a megfigyelést nem helyettesíti.
+
+P: Párosítsd a mérési eszközt azzal, amit mér!
+~ SUS (System Usability Scale) :: a használhatósággal kapcsolatos megelégedettség
+~ NASA-TLX :: a szubjektív munkaterhelés hat alskálán
+~ megfigyelés, feladatmérés :: eredményesség és hatékonyság (hibák, feladatidő)
+= Brooke (SUS), Hart és Staveland (1988, NASA-TLX).

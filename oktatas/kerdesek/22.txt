@@ -1,0 +1,87 @@
+# 22. Integráció és interfészmenedzsment
+
+@ sec-integ-strategiak
+P: Párosítsd az integrációs stratégiát a jellemzőjével!
+~ egyszerre (big bang) :: kis, jól ismert rendszernél gyors, de a hiba nehezen lokalizálható
+~ alulról felfelé :: minden szinten ellenőrzött elemek kerülnek össze, a rendszerszintű működés későn látszik
+~ felülről lefelé :: a vezérlő logika korán kipróbálható, a hiányzó elemeket csonkok helyettesítik
+~ szálanként :: egy teljes funkció a bemenettől a kimenetig korán működik
+= A gyakorlatban a stratégiákat vegyesen alkalmazzák.
+
+E: Mikor választanád a felülről lefelé integrációt?
++ ha a vezérlés a legkockázatosabb, és a hiányzó elemek helyettesítői (csonkok, szimulátorok) olcsón elkészíthetők
+- ha minden elem egyszerre készül el
+- ha a fizikai illesztés a legkritikusabb
+- ha nincs vezérlő logika
+= Alulról felfelé akkor jó, ha az elemek korán elkészülnek, és a fizikai illesztés a kritikus.
+
+E: Miért nem egyszeri esemény az integráció?
++ mert elemzéssel és szimulációval kezdődik, egyre valószerűbb összeállításokon át jut el a végtermékig, és a rendszerhierarchia minden szintjén ismétlődik
+- mert a beszállítók mindig késnek
+- mert a szabvány három integrációt ír elő
+- mert minden elemet kétszer kell összeszerelni
+= Tervezését már a koncepciónál el kell kezdeni.
+
+@ sec-integ-interfesz
+P: Párosítsd az interfészdokumentumot a tartalmával!
+~ interfészkövetelmény-dokumentum (IRD) :: az interfész követelményei, lehetőleg megoldás előírása nélkül
+~ interfészvezérlő dokumentum (ICD) :: a követelmények részletes megvalósítása (méretek, protokollok, jelszintek)
+~ interfészvezérlési terv :: az IRD-k és ICD-k kezelésének folyamata
+= DAU és NASA gyakorlata szerint.
+
+E: Miért nem szabad az IRD-ben megoldást előírni?
++ mert szükségtelenül szűkíti a tervezési teret, és egy később jobb megoldás csak követelményváltozással vezethető be
+- mert az IRD-t a vevő írja
+- mert a megoldás titkos
+- mert az IRD-t senki sem olvassa
+= Az IRD a „mit”, az ICD a „hogyan”.
+
+P: Párosítsd az interfésztípust a robotporszívó példájával!
+~ mechanikai :: a kefe rögzítése
+~ energetikai :: a töltőállomás érintkezői
+~ adat és jel :: a mobilalkalmazás és a robot kapcsolata
+~ ember–gép :: a gombok és a hangjelzések
+~ környezeti :: a padló, a küszöbök, a por
+= Az interfészen anyag, energia, információ vagy erőhatás halad át.
+
+I+: Az interfészkezelés az egész életcikluson átívelő tevékenység: az interfészeket azonosítani, dokumentálni és változásaikat szabályozottan kezelni kell.
+= Minden interfésznek gazdája kell legyen.
+
+@ sec-integ-terv
+T: Mit tartalmaz az integrációs terv egy lépésének leírása?
++ az integrálandó elemeket és a tevékenység helyét
++ a szükséges segédeszközöket (szoftver, teszteszköz, csonk, meghajtó)
++ a lépést lezáró verifikációt
++ a felelősöket és az ütemezést
+- a projektvezető fizetését
+= A terv indokolja a választott stratégiát is.
+
+E: Miért hasznos, ha minden integrációs lépést ellenőrzés zár?
++ mert így a hiba a legutóbb hozzáadott elemben vagy interfészében keresendő, és a hibakeresés gyors
+- mert így kevesebb teszt kell
+- mert a vevő így fizet
+- mert így elmarad a rendszerverifikáció
+= Enélkül a hibák összeadódnak, és a lokalizálásuk nehéz.
+
+E: Miért került a KoboCella integrációjában elsőként a vezérlés és a biztonsági áramkör össze?
++ mert minden további lépés csak működő biztonsági funkciók mellett végezhető biztonságosan
+- mert ezek a legolcsóbbak
+- mert ezek érkeztek meg utoljára
+- mert a MES ezt kérte
+= A csapat alulról felfelé és szálanként vegyes stratégiát választott.
+
+@ sec-integ-kockazatok
+T: Melyek a jellegzetes integrációs kockázatok?
++ későn rögzített vagy kétértelmű interfészek
++ beszállítói elemek ismeretlen viselkedése határhelyzetekben
++ a teszt- és az üzemi környezet eltérése
++ szoftver- és firmware-változatok változása integráció közben
+- túl korán elkészült interfészdokumentáció
+= A segédeszközök hiánya is kockázat: a lépés csak akkor végezhető el, amikor minden elem megérkezett.
+
+E: Mi a FAT és a SAT, és miért nem helyettesíti az egyik a másikat?
++ a FAT a gyártónál, a SAT a felhasználás helyén zajló átvételi teszt; a környezet (energiaellátás, padló, hálózat, kezelők, anyagok) eltér, ezért a helyszínen új hibák jelentkezhetnek
+- a kettő ugyanaz
+- a FAT a szoftver, a SAT a hardver tesztje
+- a SAT csak papíron történik
+= „Úgy tesztelj, ahogy használni fogják, és úgy használd, ahogy tesztelted.”

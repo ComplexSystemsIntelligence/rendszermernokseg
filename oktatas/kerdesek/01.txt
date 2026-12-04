@@ -1,0 +1,147 @@
+# 1. Rendszerek és rendszerszemlélet
+
+@ sec-rsz-fogalom
+T: Mely építőelemekkel írja le a rendszert Blanchard és Fabrycky?
++ komponensek (elemek)
++ attribútumok
++ kapcsolatok
+- költségek
+= Ehhez jön a határ, amely a rendszert a környezetétől elválasztja.
+
+E: Miért fontos, hogy a szabványos rendszerdefiníció az embereket és az eljárásokat is a rendszer elemei közé sorolja?
++ mert a rendszer teljesítménye a technikai elemek és az emberek kölcsönhatásán múlik; ha az operátort környezetnek tekintjük, a tervezés kihagyhatja például a behelyezés idejét és az ergonómiát
+- mert az emberek a legdrágább elemek
+- mert az eljárásokat jogszabály írja elő
+- mert enélkül nem lehet rajzot készíteni
+= A KoboCellában az operátor, a munkautasítás és a karbantartási eljárás ugyanúgy része a rendszernek, mint a szervomotor.
+
+E: Mi az emergens tulajdonság?
++ olyan tulajdonság, amely csak az egészen, az elemek kölcsönhatásából jelenik meg, és nem vezethető le egyetlen elemből
+- az a tulajdonság, amely vészhelyzetben jelenik meg
+- a legfontosabb elem tulajdonsága
+- az elemek tulajdonságainak összege
+= Példák: a KoboCella ciklusideje, a VárosiBringa elérhetősége, a biztonság.
+
+I+: A biztonság emergens tulajdonság: megbízható alkatrészekből is épülhet veszélyes rendszer.
+= A veszély az elemek kölcsönhatásából is eredhet; a kívánt tulajdonságokat nem lehet egy-egy elemre „rátervezni”.
+
+E: Mit jelent, hogy a rendszert a határa választja el a környezetétől?
++ a környezet az, amire a rendszer hat és ami rá hat, de amit a fejlesztés során nem tervezünk meg; a határt mi jelöljük ki
+- a határ mindig fizikai fal vagy kerítés
+- a környezet nem befolyásolja a rendszert
+- a határ a szerződésben rögzített költségkeret
+= A ForgácsTech csapata a rendelés felvételétől a kiszállításig tartó információs és anyagáramlást vette a rendszerhez.
+
+@ sec-rsz-hierarchia
+E: Mi a befoglaló rendszer?
++ az a nagyobb rendszer, amelynek a mi rendszerünk egy eleme
+- a rendszer legkisebb, tovább nem bontott része
+- a fejlesztő cég szervezete
+- a rendszer tesztkörnyezete
+= A KoboCella befoglaló rendszere a gyár termelési rendszere.
+
+E: Miért kell ismerni a befoglaló rendszert?
++ mert az határozza meg a bemeneteket és a kimeneteket; a KoboCellánál kiderült, hogy az anyagmozgatás óránként egyszer, 120 darabos ládákban szállít
+- mert a befoglaló rendszer költségét is nekünk kell fizetni
+- mert a befoglaló rendszert is újra kell tervezni
+- mert a szabvány előírja a nevét
+= A befoglaló rendszert sokszor csak a tervfelülvizsgálaton „fedezik fel”, ami drága.
+
+P: Párosítsd a hierarchiaszintet a KoboCella példájával!
+~ befoglaló rendszer :: a gyár termelési rendszere
+~ rendszer :: a KoboCella
+~ alrendszer :: a csavarozó egység
+~ alkatrész :: a tovább már nem bontott elemi rész
+= A hierarchiát termékszerkezetként (PBS) rögzítjük; a WBS is erre épül.
+
+E: Mi jellemzi a rendszerek rendszerét (SoS)?
++ elemei maguk is önálló tulajdonosú, önállóan működő rendszerek
+- csak egy tulajdonosa van
+- minden eleme azonos típusú
+- nincs környezete
+= A VárosiBringa a buszhálózattal, a kártyarendszerrel és a navigációs alkalmazásokkal együtt teremt igazi értéket.
+
+@ sec-rsz-muszaki-gazdasagi
+E: Hol szakad meg a ForgácsTech irányítási köre?
++ az információs alrendszerben: a termelésvezető hétfőn osztja ki a munkát, de csak péntek délután tudja meg, mi készült el, így a kör egyhetes késleltetéssel zárul
+- a műszaki alrendszerben, mert a gépek elavultak
+- a gazdasági alrendszerben, mert a cég veszteséges
+- a vevőknél
+= A műszaki–gazdasági rendszer műszaki, gazdasági és információs alrendszerekből, illetve irányítási és irányított alrendszerből áll.
+
+@ sec-rsz-komplexitas
+E: Mi jellemzi a komplex helyzetet a Cynefin-keret szerint?
++ az ok-okozati kapcsolat csak utólag ismerhető fel; biztonságos kísérletekkel és gyors visszacsatolással kell haladni
+- az ok és az okozat mindenki számára nyilvánvaló
+- az ok-okozati kapcsolat szakértői elemzéssel előre megismerhető
+- nincs felismerhető ok-okozati kapcsolat, először cselekedni kell
+= Snowden és Boone (2007); bonyolult helyzetben a szakértői elemzés működik, komplexben nem.
+
+E: Mi a gyakori hiba, ha egy komplex problémát bonyolultként kezelünk?
++ hónapokig készül a „tökéletes” terv, amely az első valós használat után összeomlik, mert a felhasználók másként viselkednek
+- túl sok prototípus készül
+- a rendszer túl egyszerű lesz
+- elmarad a dokumentáció
+= Az ellenkező hiba: egy jól elemezhető feladatot drága próbálgatással oldanak meg.
+
+P: Párosítsd az alapfeladatot azzal, mi az ismeretlen!
+~ rendszerelemzés (direkt feladat) :: a kimenet
+~ rendszertervezés (első inverz feladat) :: maga a rendszer
+~ rendszerirányítás (második inverz feladat) :: a bemenet
+= A rendszermérnökség középpontjában a tervezés áll; az inverz feladatoknak általában sok megoldásuk van.
+
+E: Milyen feladat a következő: „Hány állomás és mekkora flotta kell, hogy a kölcsönzések 95%-a sikeres legyen?”
++ tervezés, mert magát a rendszert keressük
+- elemzés, mert a kimenetet keressük
+- irányítás, mert a bemenetet keressük
+- egyik sem
+= Ezzel szemben „hány kerékpár lesz reggel 8-kor egy állomáson” elemzés, az áthelyező autó gyakoriságának megválasztása irányítás.
+
+@ sec-rsz-visszacsatolas
+E: Határidő-csúszás → túlóra → fáradtság → selejt → határidő-csúszás. Milyen hurok ez?
++ megerősítő, mert minden kapcsolat pozitív; a túlóra hosszabb távon rontja a helyzetet
+- kiegyenlítő, mert a túlóra megoldja a csúszást
+- nem hurok, mert nincs visszacsatolás
+- semleges
+= A tüneti kezelés csapdájának tipikus esete.
+
+E: Mi a kiegyenlítő (negatív) visszacsatolás?
++ a változás önmagát korlátozza, és a rendszert egy cél vagy egyensúly felé tereli
+- a változás önmagát erősíti
+- a rendszer kimenete mindig csökken
+- a rendszer visszatér a kezdőállapotba, bármi történik
+= A VárosiBringa B1 hurka: a dombos domborzat miatt a használat maga rontja az elérhetőséget.
+
+@ sec-rsz-harom-fogalom
+E: Mi a különbség a rendszerszemlélet és a rendszermérnökség között?
++ a rendszerszemlélet általános gondolkodásmód; a rendszermérnökség ennek mérnöki alkalmazása egy konkrét rendszer életciklusán át, saját folyamatokkal és felelősségekkel
+- a kettő ugyanaz
+- a rendszerszemlélet csak a szoftverre vonatkozik
+- a rendszermérnökség filozófiai irányzat
+= A mérnöki rendszerek kifejezés a nagy sociotechnikai rendszerekre utal.
+
+E: Mit fejez ki Boehm klasszikus kérdéspárja?
++ nem elég jól megépíteni a terméket (teljesíti a követelményeket), azt is el kell érni, hogy a jó terméket építsük meg (szolgálja a valódi igényt)
+- a termék legyen olcsó és gyors
+- a terméket kétszer kell tesztelni
+- a terméket két csapatnak kell fejlesztenie
+= Ez a verifikáció és a validáció különbsége.
+
+@ sec-rsz-rendszermernok
+I+: Sheard rendszermérnöki szerepei nem munkakörök: egy kis projektben akár egyetlen mérnök is elláthatja őket.
+= Nagy projektben külön emberek, kicsiben egy mérnök vagy a projektvezető látja el a szerepeket.
+
+@ sec-rsz-ipar50
+T: Mely értékeket teszi az Ipar 5.0 a tervezés kiindulópontjává?
++ emberközpontúság
++ fenntarthatóság
++ reziliencia (ellenállóképesség)
+- a létszám minimalizálása
+= Az Ipar 5.0 nem új technológiák listája, hanem értékválasztás.
+
+E: Miért nem elegendő, ha egy kollaboratív robotcella célkitűzése a létszám felére csökkentése?
++ mert kizárólag a költségre összpontosít, és figyelmen kívül hagyja a munkavállalókat mint érdekelt feleket; az emberközpontúság szerint a technológiának az ember képességeit kell támogatnia
+- mert a létszámcsökkentés tilos
+- mert a robot drágább az embernél
+- mert a cella így lassabb lesz
+= Tipikus Ipar 4.0-s célkitűzés, amelyet az Ipar 5.0 szemlélet kiegészít.

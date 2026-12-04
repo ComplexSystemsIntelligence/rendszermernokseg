@@ -1,0 +1,103 @@
+# 20. Folyamatmodellezés BPMN-nel
+
+@ sec-bpmn-eletciklus
+E: Mi a folyamatmenedzsment életciklusának helyes sorrendje Dumas és szerzőtársai szerint?
++ azonosítás → feltárás → elemzés → újratervezés → bevezetés → monitorozás és irányítás
+- feltárás → bevezetés → azonosítás → elemzés → monitorozás → újratervezés
+- elemzés → azonosítás → újratervezés → feltárás → bevezetés → monitorozás
+- bevezetés → monitorozás → azonosítás → feltárás → elemzés → újratervezés
+= A ciklus ismétlődő, és a V-modell lépéseivel összeilleszthető.
+
+P: Párosítsd az életciklus-szakaszt a kimenetével!
+~ azonosítás :: folyamatarchitektúra
+~ feltárás :: a jelenlegi állapot modellje
+~ elemzés :: a gyengeségek és hatásuk
+~ újratervezés :: a jövőbeli állapot modellje
+= A monitorozás megfelelőségi és teljesítményadatokat ad.
+
+@ sec-bpmn-feltaras
+E: Miért kevés egyetlen feltárási módszer?
++ mert mindegyiknek más a gyengesége: a dokumentum elavult lehet, a megfigyelés kevés esetet lát, az interjú egy ember nézőpontját adja
+- mert a módszerek drágák
+- mert a szabvány többet ír elő
+- mert egy módszer mindig hamis eredményt ad
+= A gyakorlatban a módszereket kombináljuk, és a vázlatot workshopon hagyjuk jóvá.
+
+@ sec-bpmn-jeloles
+E: Mi a különbség a szekvenciafolyam és az üzenetfolyam között?
++ a szekvenciafolyam a végrehajtás sorrendjét mutatja egy résztvevőn belül, az üzenetfolyam két önálló résztvevő (medence) közötti kommunikációt
+- a kettő ugyanaz, csak más színű
+- az üzenetfolyam a sorrendet mutatja
+- a szekvenciafolyam két medencét köt össze
+= Két medence között csak üzenetfolyam lehet.
+
+P: Párosítsd az átjárót a példájával!
+~ kizáró (XOR) :: a rendelést vagy jóváhagyják, vagy elutasítják
+~ párhuzamos (ÉS) :: a CAM-program és az anyag előkészítése egyszerre fut
+~ befogadó (VAGY) :: hőkezelés, felületkezelés vagy mindkettő kellhet
+= A BPMN 2.0 az OMG szabványa (2011), ISO/IEC-ként is elfogadták.
+
+P: Párosítsd a BPMN-elemet a jelentésével!
+~ medence :: önálló résztvevő (szervezet, vevő, informatikai rendszer)
+~ sáv :: a medencén belüli szerep vagy szervezeti egység
+~ alfolyamat :: önálló modellben részletezett tevékenység
+~ köztes esemény :: a folyamat közben bekövetkező történés (például üzenet érkezése)
+= Az indító esemény elindítja, a záró esemény befejezi a folyamatot.
+
+@ sec-bpmn-iranyelvek
+T: Melyek a 7PMG modellezési irányelvek közül?
++ a modell a lehető legkevesebb elemből álljon
++ egy indító és egy záró esemény legyen
++ minden elágazó átjárónak legyen azonos típusú összefutó párja
++ a tevékenységek neve „ige + tárgy” szerkezetű legyen
+- minél több befogadó (VAGY) átjárót használjunk
+= Mendling, Reijers és van der Aalst (2010); a befogadó átjárókat kerülni kell.
+
+@ sec-bpmn-szimulacio
+S: Egy folyamat három soros lépésből áll (1, 2 és 1 óra). A második és harmadik közé 30% valószínűséggel egy 4 órás ellenőrzés ékelődik. Mennyi az átlagos ciklusidő?
+> 5,2 ± 0,01 óra
+= 1 + 2 + 0,3 · 4 + 1 = 5,2 óra: a kizáró ág idejét a valószínűségével súlyozzuk.
+
+S: Egy 2 órás lépést 20% valószínűséggel meg kell ismételni. Mennyi a várható ideje?
+> 2,5 ± 0,01 óra
+= T/(1 − r) = 2/(1 − 0,2) = 2,5 óra.
+
+S: Két párhuzamos ág 3 és 5 óráig tart. Mennyi idő alatt fut le a párhuzamos szakasz?
+> 5 ± 0 óra
+= ÉS-átjárónál a leghosszabb ág határoz: max(3; 5) = 5 óra.
+
+S: ForgácsTech visszaigazolás: rögzítés 0,5 óra, kapacitásbecslés 16 óra, a rendelések 40%-ánál 24 órás határidő-egyeztetés, küldés 0,5 óra. Mennyi az átlagos ciklusidő?
+> 26,6 ± 0,05 óra
+= 0,5 + 16 + 0,4 · 24 + 0,5 = 26,6 óra.
+
+E: Mikor van szükség szimulációra a folyamatáram-elemzés helyett?
++ ha az erőforrás-versengés és az ingadozás hatását is vizsgálni kell, mert az áramelemzés csak átlagos ciklusidőt ad várakozás nélkül
+- soha
+- csak ha a folyamat soros
+- csak ha nincs adat
+= A teljesítményt idő, költség, minőség és rugalmasság szerint mérjük.
+
+@ sec-bpmn-banyaszat
+P: Párosítsd a folyamatbányászati feladatot a leírásával!
+~ feltárás :: a naplóból modell készül, előzetes modell nélkül
+~ megfelelőség-ellenőrzés :: a meglévő modellt vetjük össze a naplóval
+~ bővítés :: a modellt a napló adataival (várakozási idők, szűk keresztmetszetek) gazdagítjuk
+= Az eseménynapló minden sora egy esemény: esetazonosító, tevékenység, időbélyeg.
+
+E: Melyik folyamatbányászati feladattal derítenéd ki, hogy a dolgozók megkerülik-e a jóváhagyási lépést?
++ megfelelőség-ellenőrzéssel: azokat az eseteket keressük, amelyekben a jóváhagyás hiányzik vagy a sorrend eltér
+- feltárással
+- bővítéssel
+- egyikkel sem
+= A ForgácsTech naplója a rendelések 17%-ánál egy, a modellben nem szereplő „átsorolás” lépést mutatott.
+
+@ sec-bpmn-llm
+E: Miért kell egy nyelvi modellel készített folyamatmodellt a folyamat résztvevőivel is jóváhagyatni?
++ mert a nyelvi modell csak a kapott leírásból és általános tudásából dolgozik: kitölthet hiányokat „szokásos” lépésekkel, és nem tudhatja, mi történik valójában
+- mert a nyelvi modell nem ismeri a BPMN-t
+- mert a résztvevők így kevesebbet dolgoznak
+- mert a szabvány előírja a mesterséges intelligencia tilalmát
+= Kétlépcsős munkamenet: előbb csak értelmezés, utána modell; majd ellenőrzés modellezőeszközben.
+
+I-: A jelenlegi folyamat feltárásakor a nyelvi modell nyugodtan optimalizálhatja és egészítheti ki a leírást a bevált gyakorlat szerint.
+= Kifejezetten kérni kell, hogy ne optimalizáljon és ne egészítsen ki: a jelenlegi állapotot a leírás szerint kell modellezni, különben a szabályzatot rajzolja le a valóság helyett.

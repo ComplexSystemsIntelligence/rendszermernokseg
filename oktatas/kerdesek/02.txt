@@ -1,0 +1,118 @@
+# 2. A rendszerfejlesztés életciklusa és a V-modell
+
+@ sec-eletciklus
+E: Mit mutat a DAU-tól származó, az INCOSE kézikönyvében közölt költség-elköteleződési ábra?
++ a koncepciószakasz végére, a munka mintegy 8%-ánál a döntések az életciklusköltség kb. 70%-át már elkötelezik, a tervezés végére kb. 85%-át
+- a költségek egyenletesen oszlanak el az életciklusban
+- a legtöbb költség a koncepciószakaszban keletkezik
+- a tervezés a költségek 8%-át költi el és 8%-át köti le
+= A ténylegesen elköltött összeg ekkor még csak töredéke; a számok szemléltetők.
+
+E: Mit jelent, hogy a tervezés a költségek nagy részét „elkötelezi”, de csak kis részét költi el?
++ a viszonylag olcsó tervezési döntések (anyag, architektúra, technológia) meghatározzák a későbbi gyártási, üzemeltetési és karbantartási költségeket
+- a tervezők túl sokat költenek
+- a tervezési költségeket később visszafizetik
+- a tervezés nem befolyásolja a költségeket
+= Például az öntött alumínium dokkolóház a szerszámot, a darabárat és a javítást is eldönti, mielőtt egy darab elkészülne.
+
+I+: Az üzemeltetés során felfedezett hiba kijavítása akár ezerszer annyiba is kerülhet, mint a koncepciónál.
+= Minél később változtatunk, annál több kész munkát kell kidobni és újra ellenőrizni.
+
+T: Melyek egy műszaki rendszer általános életciklus-szakaszai?
++ koncepció és fejlesztés
++ gyártás
++ használat és támogatás
++ kivonás
+- értékesítési kampány
+= A rendszert a teljes életciklusára tervezzük a koncepciótól a kivonásig.
+
+@ sec-eletciklus-modellek
+P: Párosítsd az életciklus-modellt a lényegével!
+~ vízesés :: egymást követő szakaszok, mindegyik dokumentummal zárul
+~ V-modell :: az ellenőrzés korai tervezése a bal és jobb ág megfeleltetésével
+~ spirálmodell :: a kockázatok vezérlik a folyamatot
+~ agilis fejlesztés :: rövid ciklusok működő részeredménnyel
+= A gyakorlatban gyakori a hibrid megoldás.
+
+E: Milyen projektjellemzők szólnak a spirálmodell mellett a V-modellel szemben?
++ új, kipróbálatlan technológia, nagy műszaki vagy piaci bizonytalanság, prototípussal csökkenthető kockázatok, változó igények
+- jól ismert technológia és stabil követelmények
+- kis költségvetés és rövid határidő
+- egyetlen érdekelt fél
+= Boehm (1988): ott és annyit kell elemezni, ahol a legnagyobb a kockázat.
+
+I+: Winston Royce, akinek 1970-es cikkére a vízesésmodellt visszavezetik, éppen a tisztán egyirányú folyamat kockázataira figyelmeztetett.
+= Royce a szakaszok közötti visszacsatolást és egy előzetes próbaváltozatot javasolt.
+
+@ sec-v-bejaras
+E: Mi a V-modell bal ágának feladata?
++ fentről lefelé a rendszer lebontása és meghatározása a problémától a részletes tervig
+- az alkatrészek gyártása
+- a rendszer összeépítése és ellenőrzése
+- a rendszer üzemeltetése
+= A jobb ágon lentről felfelé építjük össze és ellenőrizzük a rendszert.
+
+E: Mi a V-modell vízszintes megfeleltetéseinek gyakorlati üzenete?
++ amikor a bal ágon megfogalmazunk valamit, azt is el kell döntenünk, hogyan igazoljuk majd a jobb ágon
+- a két ág egymástól független
+- a teszteket a gyártás után kell megtervezni
+- a vízszintes vonalak a költségeket jelölik
+= Ha egy követelményhez nem tudjuk megmondani a vizsgálatot, valószínűleg nem elég pontos: a korai tesztterv a bal ági munka minőségének próbája.
+
+P: Párosítsd a fogalmat Boehm kérdésével!
+~ verifikáció :: jól építjük-e meg a terméket?
+~ validáció :: a jó terméket építjük-e?
+~ komponens-verifikáció :: megfelel-e az elem a részletes tervnek?
+= Az ISO/IEC/IEEE 15288 mindkettőt objektív bizonyítékkal alátámasztott megerősítésként határozza meg.
+
+E: Egy termosztát követelménye: ±0,5 °C pontosság. Melyik validációs kérdés?
++ a lakók egy téli hónap alatt kényelmesnek érzik-e a lakást, és be tudják-e állítani segítség nélkül a programot
+- klímakamrában a beállított értéket ±0,5 °C-on belül tartja-e
+- a hőmérő kalibrációja megfelelő-e
+- a panel megfelel-e a rajznak
+= A klímakamrás mérés verifikáció: a rögzített követelmény teljesülését igazolja.
+
+E: A V-modell jobb ágán hol kerülnek jellemzően felszínre az interfészhibák?
++ az integráció és az alrendszer-verifikáció során, az elemek lépésenkénti összeépítésekor
+- a komponens-verifikációnál
+- a validációnál
+- az üzemeltetés során
+= Az integrációval a 9. fejezet foglalkozik.
+
+@ sec-rekurzio
+E: Mi a különbség a rekurzió és az iteráció között a rendszermérnöki folyamatban?
++ rekurzió: ugyanazokat a folyamatokat a termékszerkezet egymás alatti szintjein alkalmazzuk; iteráció: egy szinten belül többször bejárjuk őket
+- a kettő ugyanaz
+- a rekurzió a tesztelés, az iteráció a tervezés
+- a rekurzió csak szoftvernél fordul elő
+= ISO/IEC/IEEE 15288, 5.8.2. szakasz.
+
+E: Mi lesz a rendszerszintű V architektúradöntéseiből az alrendszerek számára?
++ az alrendszerek követelményei
+- az alrendszerek tesztjegyzőkönyvei
+- a rendszer validációja
+- a gyártási költség
+= A KoboCella csavarozóegységének beszállítója például „8 csavar meghúzása 4,0 ± 0,2 Nm nyomatékkal” követelményt kap.
+
+@ sec-felulvizsgalatok
+E: Mi az alapvonal?
++ a rendszerleírás jóváhagyott állapota, amely csak szabályozott változáskezeléssel módosítható
+- a projekt költségvetésének alsó határa
+- a tesztelés első napja
+- az első prototípus
+= Az alapvonal teszi lehetővé, hogy mindenki ugyanarról a változatról beszéljen.
+
+P: Párosítsd a technikai felülvizsgálatot a kérdésével!
+~ követelmény-felülvizsgálat (SRR) :: teljesek, egyértelműek és ellenőrizhetők-e a követelmények?
+~ előzetes tervfelülvizsgálat (PDR) :: teljesítheti-e a választott architektúra a követelményeket?
+~ részletes tervfelülvizsgálat (CDR) :: kész-e a terv a gyártásra, kódolásra?
+~ tesztkészültségi felülvizsgálat (TRR) :: felkészültünk-e a formális tesztre?
+= Az elnevezések szervezetenként eltérnek.
+
+@ sec-v-esetek
+E: Melyik a KoboCella egyik tipikus rendszerkövetelmény-témája a V-modell táblázatában?
++ ciklusidő és első átmenetes kihozatal
+- dokkolózár és töltés
+- adatgyűjtési lefedettség
+- kölcsönzési idő
+= A dokkolózár a VárosiBringa, az adatgyűjtési lefedettség a ForgácsTech munkaterméke.

@@ -1,0 +1,94 @@
+# 26. Technikai tervezés és irányítás
+
+@ sec-men-tervezes
+E: Mi a különbség a termékfa és a munkalebontási struktúra (WBS) között?
++ a termékfa a rendszer elemeinek hierarchiája; a WBS erre épül, de a teljes munkát tartalmazza (projektirányítás, rendszermérnöki munka, integráció, verifikáció, képzés, dokumentáció)
+- a kettő ugyanaz
+- a WBS csak a költségeket tartalmazza
+- a termékfa a munkacsomagok listája
+= A WBS termékorientált, hierarchikus munkafelosztás.
+
+E: Mit mond ki a WBS 100%-szabálya?
++ minden szint pontosan a felette álló elem teljes munkáját tartalmazza, se többet, se kevesebbet
+- a munka 100%-át az első hónapban kell elvégezni
+- minden munkacsomag 100 órás
+- a költségvetés 100%-át előre ki kell fizetni
+= Enélkül munka maradhat ki a tervből, vagy ugyanaz kétszer szerepelhet.
+
+E: Miért kell a kritikus utat folyamatosan figyelni?
++ mert a kritikus út a projekt időtartamát meghatározó tevékenységsorozat, és változik: ha egy nem kritikus tevékenység tartaléka elfogy, kritikussá válik
+- mert a kritikus út mindig ugyanaz
+- mert a kritikus úton lévő tevékenységek a legolcsóbbak
+- mert a kritikus út a kockázatokat mutatja
+= A hálós ütemterv megadja a tevékenységek függéseit.
+
+I+: A rendszermérnöki irányítási terv (SEMP) fő értéke a tervezési munka, és folyamatosan frissíteni kell.
+= A SEMP a legfelső szintű technikai irányítási terv.
+
+@ sec-men-kovetes
+P: Párosítsd az EVM-mennyiséget a meghatározásával!
+~ tervezett érték (PV) :: az adott időpontig tervezett munka tervezett költsége
+~ megszerzett érték (EV) :: a ténylegesen elvégzett munka tervezett költsége
+~ tényleges költség (AC) :: az elvégzett munka tényleges költsége
+= A megszerzett érték módszere a költséget és az ütemezést együtt követi.
+
+S: Egy projektben PV = 50, EV = 45, AC = 55 MFt. Mekkora a költségteljesítmény-index (CPI)? (két tizedesre)
+> 0,82 ± 0,01
+= CPI = EV/AC = 45/55 ≈ 0,82; az SPI = EV/PV = 0,90.
+
+S: Ugyanebben a projektben a költségvetés 120 MFt. Mekkora a becsült teljes költség (EAC = BAC/CPI)? (egészre)
+> 147 ± 1 MFt
+= EAC = 120/(45/55) ≈ 146,7 MFt; ha így folytatódik, mintegy 27 MFt-os túllépés várható.
+
+S: Mekkora a költségeltérés (CV = EV − AC) ugyanebben a projektben?
+> -10 ± 0 MFt
+= CV = 45 − 55 = −10 MFt; az ütemeltérés SV = 45 − 50 = −5 MFt.
+
+@ sec-men-konfiguracio
+T: Melyek a konfigurációkezelés elemei?
++ tervezés és irányítás
++ azonosítás
++ változáskezelés
++ nyilvántartás, valamint ellenőrzés és auditálás
+- a konfiguráció titokban tartása
+= A cél, hogy a termék konfigurációja mindig ismert legyen és tükröződjön a termékinformációkban.
+
+E: Mikor jelentős (I. osztályú) egy változás?
++ ha az alapvonal dokumentációját jelentősen érinti: utólagos átalakítást kíván, vagy érinti a specifikációt, a költséget, a biztonságot, az interfészeket vagy a kezelők képzését
+- ha a mérnök sokat dolgozott rajta
+- ha a változás kicsi
+- ha a változást a beszállító kéri
+= A KoboCella második nyugtázó gombja a kezelők képzését és a kezelőfelület interfészdokumentumát érintette, ezért volt jelentős.
+
+E: Mi a különbség a változtatás és az eltérési engedély között?
++ a változtatás az alapvonalat módosítja; az eltérési engedély dokumentált megállapodás egy követelmény szándékos elengedéséről, az alapvonal változatlan marad
+- a kettő ugyanaz
+- az eltérési engedély az alapvonalat módosítja
+- a változtatáshoz nem kell jóváhagyás
+= A jelentős változásokról a konfigurációs bizottság (CCB) dönt.
+
+@ sec-men-felulvizsgalat
+E: Mi teszi hatékonnyá a technikai felülvizsgálatot?
++ előre rögzített belépési és sikerességi feltételek, a dokumentumok időben való kiküldése, és az intézkedések felelőssel és határidővel történő lezárása
+- a felülvizsgálat minél rövidebb időtartama
+- a bírálók kizárása
+- a dokumentumok felülvizsgálat utáni elkészítése
+= A VárosiBringa PDR-jén a bírálók tíz nappal előtte kapták meg a dokumentumokat.
+
+E: Mi a szakmai átvizsgálás (peer review) legszigorúbb formája?
++ Fagan inspekciós módszere
+- a nyilvános bemutató
+- a vezetői jóváhagyás
+- a beszállítói audit
+= A fajtáikat az IEEE 1028 szabvány rendszerezi.
+
+@ sec-men-agilis
+E: Mikor ajánlott hardvert is tartalmazó rendszereknél a hibrid irányítás?
++ ha a rendszerszintű követelmények, az architektúra és a biztonsági igazolás stabil alapvonalat kíván, de a szoftver vagy egyes alrendszerek rövid ciklusokban fejleszthetők
+- soha
+- ha nincs szoftver a rendszerben
+- ha a projekt nagyon kicsi
+= A hosszú beszerzési idők, a biztonsági igazolás és a fizikai integráció nem bontható kéthetes ciklusokra.
+
+I-: Az agilis visszajelzés mindig megbízható, függetlenül attól, milyen környezetben próbálják ki a részeredményt.
+= A visszajelzés csak olyan jó, amilyen valószerű a kipróbálás környezete; a valós használat feltételeit a próbában is képviselni kell.

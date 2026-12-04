@@ -1,0 +1,110 @@
+# 17. Biztonságkritikus rendszerek
+
+@ sec-bizt-funkcionalis
+E: Mi a funkcionális biztonság az IEC 61508 szerint?
++ a teljes biztonságnak az a része, amely a biztonsággal kapcsolatos rendszerek helyes működésén múlik
+- a rendszer megbízhatósága
+- a munkavédelmi oktatás minősége
+- a rendszer teljes kockázatmentessége
+= A szabvány az elektromos, elektronikus és programozható elektronikus rendszerekre vonatkozik.
+
+E: Mi a különbség a megbízhatóság és a biztonság között?
++ a megbízhatóság a követelményeknek megfelelő működés valószínűsége, a biztonság az elfogadhatatlan kockázattól való mentesség; egy rendszer lehet megbízható, mégis veszélyes
+- a kettő ugyanaz
+- a biztonság a megbízhatóság egy fajtája
+- a megbízható rendszer mindig biztonságos
+= Példa: egy hibátlanul működő, védőburkolat nélküli szállítószalag behúzhatja a kezelő ruháját.
+
+P: Párosítsd a hibamodell elemét a liftajtó példájával!
+~ hibaok (fault) :: az ajtó fényérzékelőjének lencséje szennyezett
+~ hiba (error) :: a vezérlés úgy „látja”, hogy a nyílás szabad
+~ hibajelenség (failure) :: az ajtó záródik, miközben valaki a nyílásban áll
+= Egy alrendszer hibajelensége a befoglaló rendszer hibaoka lehet.
+
+E: Miért nem kezelhető a szoftverhiba redundanciával ugyanúgy, mint a hardverhiba?
++ mert szisztematikus: két azonos szoftverpéldány azonos bemenetre ugyanúgy hibázik, így a redundáns példányok egyszerre esnek ki
+- mert a szoftver nem hibásodik meg
+- mert a szoftver redundanciája túl drága
+- mert a szoftver mindig véletlenszerűen hibázik
+= Ellene a fejlesztési folyamat minősége vagy eltérő elvű (diverz) megoldás véd.
+
+P: Párosítsd a hibaok típusát a védekezési módjával!
+~ véletlen hibaok (hardveröregedés) :: redundancia, diagnosztika, rendszeres próba
+~ szisztematikus hibaok (tervezési, szoftverhiba) :: a fejlesztési folyamat minősége: felülvizsgálat, verifikáció, konfigurációkezelés
+~ közös okú hiba :: diverzitás és a rétegek valódi függetlensége
+= A véletlen hibaok valószínűséggel jellemezhető, a szisztematikus nem.
+
+@ sec-bizt-sil
+S: Egy biztonsági funkció átlagos hibavalószínűsége igénykor 0,004 (alacsony igényű üzem). Melyik SIL-szintet teljesíti?
+> 2 ± 0
+= A 0,004 a 10⁻³–10⁻² tartományba esik: SIL 2.
+
+S: Mekkora kockázatcsökkentést ad ez a biztonsági funkció?
+> 250 ± 0
+= 1/0,004 = 250-szeres.
+
+P: Párosítsd az integritási skálát a szabványával!
+~ SIL :: IEC 61508 (általános funkcionális biztonság)
+~ PL :: ISO 13849-1 (gépek biztonsággal kapcsolatos vezérlésrészei)
+~ ASIL :: ISO 26262 (közúti járművek)
+= A magasabb szint ritkább veszélyes hibát és szigorúbb fejlesztést jelent.
+
+I+: Az IEC 61508 jelenlegi kiadása szerint alacsony igényű üzemmódban a biztonsági funkciót legfeljebb évente egyszer kell működtetni.
+= Nagy igényű vagy folyamatos üzemben a veszélyes hiba óránkénti átlagos gyakoriságát kell vizsgálni.
+
+@ sec-bizt-retegek
+T: Mikor számít egy réteg független védelmi rétegnek?
++ ha önmagában hatékony, vagyis meg tudja akadályozni a következményt
++ ha független a kiinduló eseménytől és a többi rétegtől
++ ha működése ellenőrizhető
+- ha a többi réteggel közös érzékelőt használ
+= A függetlenség a leggyakoribb gyenge pont.
+
+E: Miért nem független két réteg, amely ugyanazt az érzékelőt használja?
++ mert az érzékelő egyetlen hibája mindkét réteget kiejti, tehát valójában egy rétegről van szó
+- mert két réteg mindig egy
+- mert az érzékelő túl drága
+- mert a szabvány csak egy réteget enged
+= A LOPA egyszerűsített eseményfaként számszerűsíti a független rétegek hatását.
+
+S: Egy kiinduló esemény gyakorisága évi 0,1; két független védelmi réteg hibavalószínűsége igénykor 0,1 és 0,01. Mekkora a következmény várható gyakorisága évente?
+> 0,0001 ± 0,00001
+= 0,1 · 0,1 · 0,01 = 10⁻⁴ évente.
+
+@ sec-bizt-stpa
+E: Mi az STPA alapgondolata Leveson szerint?
++ a biztonság irányítási probléma: a balesetek jelentős része a hibátlan elemek veszélyes kölcsönhatásából, nem alkatrészhibából fakad
+- minden baleset egy alkatrész meghibásodásából indul
+- a biztonság csak a hardvertől függ
+- a balesetek véletlenszerűek
+= Az STPA a szoftver, az ember és a szervezet hibáit ugyanabban a keretben vizsgálja, mint a hardverét.
+
+P: Párosítsd a nem biztonságos beavatkozás típusát a közlekedési lámpa példájával!
+~ nem adja ki :: nem vált pirosra, amikor a gyalogos átkelést kér, és jön egy autó
+~ kiadja, és veszélyes :: zöldet ad mindkét keresztező iránynak
+~ rossz időzítés vagy sorrend :: sárga nélkül vált pirosra, vagy túl későn vált
+~ túl rövid ideig tart :: a gyalogos zöld túl rövid az átkeléshez
+= Minden beavatkozásra ezt a négy kérdést tesszük fel.
+
+T: Melyek az STPA lépései?
++ a veszteségek és a rendszerszintű veszélyek meghatározása
++ az irányítási struktúra modellezése
++ a nem biztonságos beavatkozások azonosítása
++ a veszteséghez vezető forgatókönyvek azonosítása
+- a felelősök megnevezése
+= Az irányító folyamatmodellje (amit a folyamatról „hisz”) gyakran a forgatókönyvek kulcsa.
+
+@ sec-bizt-kobot
+E: Miért mondja a 2025-ös robotbiztonsági szabvány, hogy nem a robot, hanem az alkalmazás együttműködő?
++ mert a biztonság az alkalmazás egészén (szerszám, munkadarab, becsípődési helyek, feladatok) múlik, nem csak a roboton
+- mert a robotok nem tudnak együttműködni
+- mert a szabvány csak szoftvert vizsgál
+- mert az alkalmazás olcsóbb
+= Az ISO 10218 2025-ös kiadása beépítette a korábbi ISO/TS 15066 tartalmát.
+
+E: Miért nem elegendő a teljesítmény- és erőkorlátozás a KoboCella csavarozófejénél?
++ mert az éles bitbetét és a befogó becsípődési helyei miatt a biomechanikai határértékek kis erőnél is túlléphetők, és a kezelő keze rendszeresen a közös térben van
+- mert a robot túl gyenge
+- mert a kezelő nem visel kesztyűt
+- mert a szabvány tiltja a csavarozást
+= Sebesség- és távolságfelügyelet szükséges, amely az érintkezést megakadályozza.

@@ -1,0 +1,133 @@
+# 6. Követelmények meghatározása
+
+@ sec-kov-fogalom
+E: Milyen két részre érdemes Gilb nyomán bontani a mennyiségi követelményt?
++ mértékre (amit mérünk) és értékre (amit a mértéknek teljesítenie kell)
+- funkcióra és formára
+- célra és eszközre
+- költségre és haszonra
+= Például: mérték a ciklusidő, érték legfeljebb 75 s.
+
+P: Párosítsd az ISO/IEC/IEEE 29148 segédigéjét a jelentésével!
+~ shall (kell) :: kötelező, verifikálandó követelmény
+~ should (célszerű) :: kívánatos, de nem kötelező cél
+~ may (lehet) :: javaslat vagy lehetőség
+~ will :: tény, jövőbeli állapot vagy szándék, nem követelmény
+= A követelményt meg kell különböztetni a céltól, a ténymegállapítástól és a korláttól.
+
+E: „A VárosiBringa alkalmazásának a kölcsönzést 2 másodpercen belül jóvá kell hagynia az esetek 99%-ában.” Milyen formájú a mérték?
++ valószínűségi: a jóváhagyási idő legfeljebb 2 s az esetek legalább 99%-ában
+- determinisztikus egyetlen érték
+- minőségi, nem mérhető
+- költségjellegű
+= Mérték: a jóváhagyás ideje; érték: ≤ 2 s, 99%-os gyakorisággal.
+
+@ sec-kov-tipusok
+P: Párosítsd a követelménytípust a példájával!
+~ funkcionális :: a cellának minden csavar meghúzási nyomatékát rögzítenie kell
+~ teljesítmény :: a nyomatékot ±2% pontossággal kell mérni
+~ környezeti :: a dokkolónak −20 és +40 °C között működnie kell
+~ interfész :: a cella a MES felé a meglévő protokollon küld adatot
+= A funkcionális követelmény önmagában nem mondja meg, milyen jól kell a funkciót ellátni.
+
+I+: Szoftverintenzív rendszereknél az ISO/IEC 25010 minőségi jellemzői jó ellenőrzőlistát adnak a nem funkcionális követelményekhez.
+= A könyv szerint a szabvány kilenc minőségi jellemzőt különböztet meg.
+
+@ sec-kov-jo
+T: Melyek a jól formált egyedi követelmény ismérvei az ISO/IEC/IEEE 29148 és az INCOSE szerint?
++ szükséges és megfelelő szintű
++ egyértelmű és teljes
++ egyedi (szinguláris) és megvalósítható
++ verifikálható
+- a lehető leghosszabb
+= Továbbá helyes és szabályos (az írási szabályoknak megfelelő).
+
+E: Mi a hiba a következő követelményben: „Az alkalmazás jelenítse meg a térképet és a díjakat, és tegye lehetővé a fizetést.”?
++ nem egyedi (szinguláris): három külön képességet fogalmaz meg, ezért három követelményre kell bontani
+- túl rövid
+- nem tartalmaz funkciót
+- nem az alkalmazásra vonatkozik
+= Mindegyik külön követelmény saját teljesítményjellemzőt kaphat.
+
+E: Mi a hiba a „A dokkolónak megfelelő méretűnek kell lennie” követelménnyel?
++ nem egyértelmű és nem verifikálható; mérhető értékre kell átírni (például „a járdára merőleges kiterjedés legfeljebb 0,8 m”)
+- nem tartalmaz „kell” segédigét
+- túl részletes
+- nem megvalósítható
+= A „megfelelő” típusú szavak kerülendők.
+
+P: Párosítsd az EARS-mintát a szerkezetével!
+~ eseményvezérelt :: Amikor ‹kiváltó esemény›, a ‹rendszer›nek ‹válasz› kell.
+~ állapotvezérelt :: Amíg ‹állapot›, a ‹rendszer›nek ‹válasz› kell.
+~ nem kívánt viselkedés :: Ha ‹nem kívánt feltétel›, akkor a ‹rendszer›nek ‹válasz› kell.
+~ opcionális jellemző :: Ahol ‹jellemző megléte›, a ‹rendszer›nek ‹válasz› kell.
+= Mavin és mtsai (2009) a Rolls-Royce-nál dolgozták ki a mintákat.
+
+E: Melyik EARS-mintát használnád arra, hogy a kobotnak meg kell állnia, ha emberi kezet érzékel a csavarozási zónában?
++ a nem kívánt viselkedés mintát („Ha … érzékeli, akkor a kobotnak … ms-on belül meg kell állnia.”)
+- az állandó mintát
+- az opcionális jellemző mintát
+- az eseményvezérelt mintát egy hirdetéshez
+= A reakcióidő értékét a kockázatértékelés határozza meg.
+
+T: Mely attribútumok tartoznak minden követelményhez?
++ azonosító és indoklás
++ forrás és prioritás
++ verifikációs mód, felelős és állapot
+- a szerző fizetése
+= Az attribútumok teszik a követelményt kezelhetővé és visszakövethetővé.
+
+@ sec-kov-mertekek
+P: Párosítsd a mérőszámot a nézőpontjával!
+~ MOE (hatékonyság mérőszáma) :: az érdekelt fél nézőpontja: sikeres-e a rendszer a működési környezetben
+~ MOP (teljesítmény mérőszáma) :: a szállító nézőpontja: egy jellemző vagy alrendszer teljesítménye
+~ TPM (műszaki teljesítmény mérőszáma) :: a kritikus jellemzők követése a fejlesztés során
+= Roedler és Jones (2005); a TPM tűrésmezőből való kilépése korai figyelmeztetés.
+
+E: Melyik a ForgácsTech egyik MOE-ja?
++ a rendelések legalább 95%-a határidőre teljesül
+- a gépállapot-adatok legfeljebb 1 perc késéssel jelennek meg
+- a beállítási idő átlaga legfeljebb 35 perc
+- a MES-szerver memóriája 64 GB
+= A gépállapot-adatok késése és a beállítási idő MOP-ok, amelyek a MOE eléréséhez járulnak hozzá.
+
+@ sec-kov-lebontas
+S: Egy cella ciklusidő-költségvetése 61 s, a követelmény 70 s. Hány százalék a tartalék a követelményhez viszonyítva? (egy tizedesre)
+> 12,9 ± 0,1 százalék
+= (70 − 61)/70 ≈ 0,129; ha a CDR-en a becslés 68 s, a tartalék ≈ 3%-ra csökken, ami korai figyelmeztetés.
+
+E: Mi a levezetett követelmény?
++ olyan követelmény, amely nem közvetlenül egy érdekelt fél elvárásából, hanem egy tervezési döntésből vagy magasabb szintű követelményből következik
+- egy elvetett követelmény
+- a megrendelő által közvetlenül megfogalmazott követelmény
+- egy követelmény másolata
+= Az allokáció a rendszerszintű követelmény teljesítésének szétosztása az alrendszerek között, tartalékkal.
+
+E: Mit tesz a rendszermérnök egy olyan követelménnyel, amelynek nincs szülője a nyomonkövetési mátrixban?
++ megvizsgálja, elfogadható levezetett követelmény-e; ha igen, dokumentálja, ha nem, pótolja a visszakövetést vagy aranyozásként törli
+- automatikusan törli
+- jóváhagyja, mert minden követelmény hasznos
+- a legmagasabb prioritást adja neki
+= Ami nem vezethető vissza egy érdekelt fél elvárására, az aranyozás.
+
+P: Párosítsd a verifikációs módot a példájával!
+~ vizsgálat :: megvan-e a vészleállító és a feliratok
+~ elemzés :: megbízhatósági számítás vagy ciklusidő-szimuláció
+~ bemutatás :: a kezelő végre tudja-e hajtani a típusváltást
+~ teszt :: ciklusidő-mérés próbaüzemben
+= A verifikáció módját már a követelmény megfogalmazásakor el kell dönteni.
+
+@ sec-kov-valtozas
+E: Mi a követelmények burjánzása (requirements creep), és mi az ellenszere?
++ a követelmények fokozatos, ellenőrizetlen bővülése; ellenszere a jóváhagyott alapvonal, a változtatási kérelmek hatáselemzése és minden új követelmény forrásának és indoklásának megkövetelése
+- a követelmények számának csökkenése; ellenszere a brainstorming
+- a követelmények elavulása; ellenszere a törlés
+- a követelmények lefordítása angolra
+= Egyenként minden bővítés kicsinek tűnik, együtt felborítják a költségvetést és az ütemtervet.
+
+E: Miért drágább egy követelményváltozás a részletes terv után, mint a koncepció szakaszában?
++ mert már elkészült terveket, beszerzett alkatrészeket, szoftvert és interfészeket érint, amelyeket újra kell tervezni, verifikálni és dokumentálni
+- mert a mérnökök drágábbak lesznek
+- mert a szabvány bírságot ír elő
+- nem drágább
+= Az SRR után a követelmények változását konfigurációkezelés (CCB) szabályozza.

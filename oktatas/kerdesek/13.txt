@@ -1,0 +1,103 @@
+# 13. Emberi teljesítmény és emberi hiba
+
+@ sec-hiba-szemlelet
+E: Mi a különbség a személyközpontú és a rendszerszemléletű megközelítés között Reason szerint?
++ a személyközpontú az egyént hibáztatja és próbálja megváltoztatni; a rendszerszemléletű a hibát a feltételek következményének tekinti, és a feltételeket változtatja meg
+- a kettő ugyanaz
+- a rendszerszemléletű a gépet hibáztatja
+- a személyközpontú a vezetőt hibáztatja
+= A rendszerszemléletű megközelítés vezet tartós javuláshoz, mert a következő ember már nem kerül ugyanabba a csapdába.
+
+E: Mit ír le a svájcisajt-modell?
++ a védelem több rétegből áll, mindegyiknek vannak lyukai; baj akkor történik, ha a lyukak egy vonalba kerülnek
+- a sajtgyártás minőségügyét
+- egy egyetlen rétegű védelem működését
+- a hibák véletlenszerű eloszlását
+= A lyukak lehetnek aktív hibák (az első vonalban) és lappangó feltételek (tervezés, szervezés).
+
+I-: Ha a balesetvizsgálat megállapítja, hogy „az operátor hibázott”, a vizsgálat befejezhető.
+= Ez kiindulópont, nem magyarázat: azt kell megérteni, miért tűnt ésszerűnek a cselekvés, és milyen lappangó feltételek tették lehetővé (Dekker, 2014).
+
+@ sec-hiba-tipusok
+P: Sorold be az esetet Reason kategóriája szerint!
+~ a kezelő a szokott helyen nyomja meg a gombot, de az új felületen ott a „törlés” van :: megcsúszás
+~ egy telefonhívás után a karbantartó elfelejti visszaszerelni a védőburkolatot :: kihagyás
+~ szokatlan hibánál a megszokott újraindítást alkalmazza, de az itt nem segít :: szabályalapú tévedés
+~ a dolgozók rendszeresen kikerülik a lassú biztonsági ellenőrzést :: rutinszerű szabályszegés
+= Reason (1990); az eltérő típusok ellen eltérő eszközök hatásosak.
+
+P: Párosítsd Rasmussen viselkedési szintjét a példájával!
+~ készségalapú :: begyakorolt mozdulatsor, például egy alkatrész behelyezése
+~ szabályalapú :: ismert helyzetre tanult szabály alkalmazása
+~ tudásalapú :: új, ismeretlen helyzetben elemzés és következtetés
+= Rasmussen (1983); a megcsúszások és kihagyások jellemzően a készségalapú szinthez tartoznak.
+
+E: Mi jellemzi a szabályszegést (violation)?
++ szándékos eltérés az előírt eljárástól, jellemzően nem ártó szándékkal, hanem mert az előírás nehézkes vagy lassú
+- figyelmi hibából eredő rossz mozdulat
+- elfelejtett lépés
+- hibás terv
+= A rutinszerű szabályszegés gyakran az eljárás tervezési hibáját jelzi.
+
+@ sec-hiba-tenyezok
+P: Párosítsd Norman tervezési elvét a tartalmával!
+~ jelzés (signifier) :: a felület mutassa meg, mit lehet vele tenni és hogyan
+~ leképezés (mapping) :: a kezelőszervek elrendezése feleljen meg a vezérelt dolgokénak
+~ visszajelzés (feedback) :: a cselekvés eredménye azonnal és érthetően látsszon
+~ kényszerítő funkció :: a helytelen cselekvés fizikailag ne legyen végrehajtható
+= Norman (2013); a korlátok szűkítik a lehetséges, és ezzel a hibás cselekvéseket.
+
+@ sec-hiba-hra
+S: HEART: a névleges hibavalószínűség 0,003. Két feltétel érvényesül: 11-es szorzó 20%-ban és 3-as szorzó 50%-ban. Mekkora a becsült hibavalószínűség?
+> 0,018 ± 0,0005
+= ((11 − 1) · 0,2 + 1) = 3,0 és ((3 − 1) · 0,5 + 1) = 2,0; HEP = 0,003 · 3,0 · 2,0 = 0,018.
+
+E: Miért értékes a HEART akkor is, ha az abszolút értékei bizonytalanok?
++ mert a változatok összehasonlításához a relatív különbségek elegendők, és megmutatja, melyik feltétel járul hozzá leginkább a hibához
+- mert az abszolút értékek pontosak
+- mert jogszabály írja elő
+- mert gyorsabb a THERP-nél, és ezért pontosabb
+= Williams (1988); a THERP részletes feladatlebontáson alapul (Swain és Guttmann, 1983).
+
+T: Melyek a HRA fő lépései Kirwan szerint?
++ a lehetséges emberi hibák azonosítása
++ a hibavalószínűség becslése
++ a hibák csökkentésének módjai
+- a felelősök megbüntetése
+= Az emberi megbízhatóság-elemzés célja a hibák azonosítása, számszerűsítése és csökkentése.
+
+@ sec-hiba-megelozes
+E: Mi a hibák elleni védekezés hatékonysági sorrendje?
++ lehetetlenné tétel → azonnali észlelés → a következmény korlátozása → az ember felkészítése
+- felkészítés → észlelés → korlátozás → lehetetlenné tétel
+- észlelés → felkészítés → lehetetlenné tétel → korlátozás
+- mindegyik egyformán hatékony
+= A lista elején álló megoldások a rendszerbe épülnek, és nem függenek az ember figyelmétől.
+
+P: Párosítsd a kényszerítő funkció típusát a példájával!
+~ reteszelés :: a présgép csak zárt védőajtónál indul
+~ benntartás :: a vezérlő nem engedi befejezni a szerszámcserét, amíg minden csavar nincs meghúzva
+~ kizárás :: a karbantartás idejére lelakatolt villamos főkapcsoló
+= A poka-yoke Shingo nevéhez fűződik, a nulla hibás gyártás egyik alapeszköze.
+
+E: Miért jobb egy hibabiztos kialakítás, mint egy figyelmeztető felirat?
++ mert a felirat az ember figyelmén múlik, amely fáradtság, időnyomás és rutin mellett kihagy; a hibabiztos kialakítás a helytelen cselekvést fizikailag lehetetlenné teszi
+- mert a felirat drágább
+- mert a feliratot nem lehet lefordítani
+- mert a szabvány tiltja a feliratokat
+= A felkészítés szükséges, de egyedül nem elegendő.
+
+@ sec-hiba-szervezet
+E: Hogyan építhetők be a HTA lépései egy folyamat-FMEA-ba?
++ a HTA minden művelete folyamatlépés lesz, amelyhez felsoroljuk a lehetséges emberi hibamódokat, hatásukat, okukat és a meglévő ellenőrzést
+- a HTA-t nem lehet az FMEA-ban használni
+- csak a HTA legfelső célja kerül az FMEA-ba
+- az FMEA-ban csak műszaki hibák szerepelhetnek
+= Az emberi hibákat ugyanúgy be kell építeni a kockázatelemzésbe, mint a műszaki meghibásodásokat.
+
+E: Mi kell ahhoz, hogy a szervezet tanulni tudjon a hibákból és a „majdnem bekövetkezett” eseményekből?
++ méltányos jelentési kultúra: a jelentés ne vonjon maga után automatikus büntetést
+- a hibázók azonnali elbocsátása
+- a jelentések titokban tartása
+- a jelentési kötelezettség megszüntetése
+= Reason szerint ez a rendszerszemléletű szervezetek egyik jellemzője.
