@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Önellenőrző teszt – 9. Koncepciógenerálás és kreatív problémamegoldás</title><style>
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#E07B39;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
+header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
+header::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:190px;background:var(--kiemel);transform:skewX(-20deg);opacity:.9}
+header .pe-logo{flex:0 0 auto;position:relative;z-index:1;padding-right:16px;border-right:1px solid rgba(255,255,255,.35)}
+header .pe-logo img{height:44px;display:block}
+header .szoveg{position:relative;z-index:1;max-width:calc(100% - 170px)}
+header h1{font-family:'Raleway','Segoe UI',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+header p{margin:.15rem 0 0;font-size:.9rem;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+section{background:#fff;border:1px solid #dbe2ea;border-left:5px solid var(--kek);border-radius:6px;padding:16px 20px;margin:14px 0}
+h2{font-family:'Raleway','Segoe UI',sans-serif;font-weight:700;font-size:1.15rem;color:var(--sotet);margin:.2rem 0 .8rem;line-height:1.35}
+.allitas{font-style:italic;font-size:1.05rem}
+.halado{height:6px;background:#dde5ee;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.csik{height:100%;background:var(--kek)}
+.qfej{display:flex;justify-content:space-between;font-size:.85rem;color:var(--szurke)}
+.qfej .tipus{font-style:italic}
+.opcio{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid #d3dbe4;border-radius:5px;cursor:pointer;background:#fff}
+.opcio:hover{background:var(--halvany)}
+.opcio input{margin-top:.3rem}
+.opcio .betu{font-weight:700;color:var(--kek);min-width:1.3rem}
+.opcio.helyes{border-color:var(--zold);background:var(--zoldh)}
+.opcio.rossz{border-color:var(--piros);background:var(--pirosh)}
+.parsor{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:6px 8px;margin:5px 0;border-radius:5px;border:1px solid #e1e7ee}
+.parsor.helyes{background:var(--zoldh);border-color:var(--zold)}.parsor.rossz{background:var(--pirosh);border-color:var(--piros)}
+.parsor .bal{font-weight:600}
+select,input[type=text]{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9c6d3;border-radius:4px;width:100%;background:#fff}
+.szamsor{display:flex;gap:10px;align-items:center;max-width:360px}
+.egyseg{white-space:nowrap;color:var(--szurke)}
+.megj{font-size:.85rem;color:var(--szurke)}
+.gombok{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:.95rem;background:var(--kek);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button.masodlagos{background:#fff;color:var(--kek);border:1px solid var(--kek)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cc0e4;outline-offset:2px}
+.visszajelzes{margin-top:14px;padding:12px 14px;border-radius:5px}
+.visszajelzes p{margin:.4rem 0 0}
+.visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
+.visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
+.visszajelzes.figyelem{background:#FFF4E5;border-left:4px solid var(--kiemel)}
+.link a,a{color:var(--kek)}
+.eredmeny{border-left-color:var(--zold)}
+.osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}
+.osszesito li{margin:6px 0}
+.osszesito .jel{display:inline-block;min-width:4.6rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.osszesito li.jo .jel{color:var(--zold)}.osszesito li.nemjo .jel{color:var(--piros)}
+.kis{font-size:.85rem}
+footer{max-width:860px;margin:0 auto;padding:0 18px 30px;font-size:.82rem;color:var(--szurke)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--halvany);color:var(--sotet);text-align:left;padding:7px 8px;border-bottom:2px solid var(--kek)}
+td{padding:7px 8px;border-bottom:1px solid #e3e8ee;vertical-align:top}
+td.sz{white-space:nowrap;font-weight:700;color:var(--kek)}
+@media (max-width:600px){header .szoveg{max-width:calc(100% - 60px)}header::after{width:80px}.parsor{grid-template-columns:1fr}body{font-size:16px}}
+</style></head>
+<body><header><div class="szoveg"><h1>Önellenőrző teszt – 9. Koncepciógenerálás és kreatív problémamegoldás</h1><p>Rendszermérnökség</p></div></header>
+<main><section id="bevezeto"><h2>9. fejezet: Koncepciógenerálás és kreatív problémamegoldás</h2></section><div id="tartalom"></div></main><footer><a href="../index.html">Az összes óra anyagai</a> · <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html">A fejezet a tankönyvben</a> · Rendszermérnökség – Abonyi János, Pannon Egyetem</footer><script>window.BANK={"fejezet": "09", "kerdesek": [{"tipus": "egy", "kerdes": "Miért kell a divergens és a konvergens gondolkodást időben szétválasztani?", "valaszok": ["mert a korai kritika elfojtja a további ötleteket, és a csoport az első elfogadható megoldásnál megáll", "mert a két szakaszt más-más csapat végzi", "mert a divergens szakasz drágább", "mert a szabvány előírja"], "helyes": 0, "szakasz": "sec-kre-folyamat", "magyarazat": "A divergens szakaszban az ítéletet felfüggesztjük, és a mennyiségre, változatosságra törekszünk (Guilford, 1950).", "id": "09-01"}, {"tipus": "par", "kerdes": "Párosítsd Wallas kreatív folyamatának szakaszát a tartalmával!", "parok": [["előkészítés", "a probléma alapos megismerése"], ["lappangás", "a tudatos foglalkozás szüneteltetése"], ["megvilágosodás", "az ötlet megjelenése"], ["igazolás", "az ötlet tudatos ellenőrzése és kidolgozása"]], "szakasz": "sec-kre-folyamat", "magyarazat": "Wallas klasszikus négyszakaszos modellje.", "id": "09-02"}, {"tipus": "egy", "kerdes": "Mi a tervezési fixáció?", "valaszok": ["a látott példamegoldások jellemzői akkor is megjelennek az új tervekben, ha hibásak", "a terv rögzítése a konfigurációkezelésben", "a tervező ragaszkodása a határidőhöz", "a rögzítőelemek kiválasztása"], "helyes": 0, "szakasz": "sec-kre-gatak", "magyarazat": "Jansson és Smith kísérletei dokumentálták; a versenytársak megoldásait csak az első önálló ötletgyűjtés után érdemes megmutatni.", "id": "09-03"}, {"tipus": "tobb", "kerdes": "Mely gyakorlatok segítenek a tervezési fixáció ellen?", "valaszok": ["megoldássemleges funkció megfogalmazása", "előbb ötletek, aztán példák", "a hallgatólagos feltevések kimondása", "távoli analógiák keresése", "a legelső ötlet azonnali kidolgozása"], "helyes": [0, 1, 2, 3], "szakasz": "sec-kre-gatak", "magyarazat": "A kilencpontos fejtörő azért nehéz, mert feltételezzük, hogy a vonalak nem léphetnek ki a pontok által kijelölt négyzetből.", "id": "09-04"}, {"tipus": "tobb", "kerdes": "Melyek Osborn ötletroham-szabályai?", "valaszok": ["az ítélet felfüggesztése", "a mennyiségre törekvés", "a szokatlan ötletek bátorítása", "az ötletek kombinálása és továbbfejlesztése", "a legjobb ötlet azonnali kiválasztása"], "helyes": [0, 1, 2, 3], "szakasz": "sec-kre-csoport", "magyarazat": "Az ötletroham csak javasol, nem dönt.", "id": "09-05"}, {"tipus": "egy", "kerdes": "Miért állítanak elő a szóban ötletelő csoportok kevesebb ötletet, mint ugyanannyi elkülönülten dolgozó ember?", "valaszok": ["főként a produkciós blokkolás miatt: egyszerre csak egy ember beszélhet, a többiek közben elfelejtik vagy elvetik ötleteiket", "mert a csoportokban mindenki lusta", "mert a csoportok kevesebb időt kapnak", "mert az egyének okosabbak"], "helyes": 0, "szakasz": "sec-kre-csoport", "magyarazat": "Diehl és Stroebe kísérletei; az ötletírás és a névleges csoporttechnika kiküszöböli a blokkolást.", "id": "09-06"}, {"tipus": "szam", "kerdes": "A 6-3-5 módszerben hat résztvevő hat körben egyenként három ötletet ír. Legfeljebb hány ötlet születik?", "szakasz": "sec-kre-csoport", "valasz": 108.0, "tures": 0.0, "magyarazat": "6 × 3 × 6 = 108 ötlet harminc perc alatt (Rohrbach, 1969).", "id": "09-07"}, {"tipus": "egy", "kerdes": "Mi jellemzi a névleges csoporttechnikát (NGT)?", "valaszok": ["csendes egyéni ötletgyűjtés, tisztázó megbeszélés vita nélkül, majd egyéni rangsorolás és összesítés", "hangos, kötetlen vita", "névtelen, több körös szakértői becslés levélben", "egyetlen vezető dönt"], "helyes": 0, "szakasz": "sec-kre-csoport", "magyarazat": "Delbecq és Van de Ven; akkor hasznos, ha az ötletek mellett rangsor is kell.", "id": "09-08"}, {"tipus": "tobb", "kerdes": "Mely jellemzők határozzák meg a Delphi-módszert Rowe és Wright szerint?", "valaszok": ["a résztvevők névtelensége", "a több körös iteráció", "a szabályozott visszacsatolás", "a csoportvélemény statisztikai összesítése", "a szemtől szembeni vita"], "helyes": [0, 1, 2, 3], "szakasz": "sec-kre-csoport", "magyarazat": "A RAND Corporation kutatói, Dalkey és Helmer dolgozták ki.", "id": "09-09"}, {"tipus": "szam", "kerdes": "Egy morfológiai dobozban öt részfunkció megoldásainak száma rendre 3, 4, 2, 5 és 3. Hány elvi kombináció van?", "szakasz": "sec-kre-morfologia", "valasz": 360.0, "tures": 0.0, "magyarazat": "N = 3 · 4 · 2 · 5 · 3 = 360; ha a második részfunkcióból egy megoldást kizárunk, 270 marad.", "id": "09-10"}, {"tipus": "egy", "kerdes": "Hogyan kezelhető a morfológiai doboz kombinatorikus robbanása?", "valaszok": ["összeférhetetlenségi és követelményszűréssel, majd vezérelvek szerinti válogatással", "az összes kombináció részletes kidolgozásával", "a részfunkciók számának egyre csökkentésével", "véletlenszerű kiválasztással"], "helyes": 0, "szakasz": "sec-kre-morfologia", "magyarazat": "Hat részfunkció és négy megoldás esetén már 4⁶ = 4096 kombináció adódik.", "id": "09-11"}, {"tipus": "par", "kerdes": "Párosítsd az ellentmondás fajtáját a példájával!", "parok": [["műszaki ellentmondás", "ha erősebbre tervezzük a kereket, nehezebb lesz"], ["fizikai ellentmondás", "a dokkoló talapzata legyen könnyen mozdítható és mozdíthatatlan is"], ["elválasztás időben", "telepítéskor könnyű elemek, üzemben ballaszttal rögzített szerkezet"]], "szakasz": "sec-kre-triz", "magyarazat": "A műszaki ellentmondásokhoz a 39 paraméter, a 40 elv és az ellentmondásmátrix, a fizikaiakhoz az elválasztási elvek adnak irányt.", "id": "09-12"}, {"tipus": "tobb", "kerdes": "Milyen elválasztási elvekkel oldja fel a TRIZ a fizikai ellentmondásokat?", "valaszok": ["időben", "térben", "feltétel szerint", "rendszerszint szerint", "költség szerint"], "helyes": [0, 1, 2, 3], "szakasz": "sec-kre-triz", "magyarazat": "Altsuller az 1940-es évektől szabadalmak tömegét elemezte.", "id": "09-13"}, {"tipus": "par", "kerdes": "Párosítsd de Bono kalapját a gondolkodásmóddal!", "parok": [["fehér", "tények, adatok, információ"], ["piros", "érzelmek, megérzések"], ["fekete", "óvatosság, kockázatok, kritika"], ["zöld", "kreativitás, új lehetőségek"], ["kék", "a gondolkodási folyamat irányítása"]], "szakasz": "sec-kre-kalap", "magyarazat": "A sárga kalap az előnyöké és az optimizmusé; a kék kalapot általában a moderátor viseli.", "id": "09-14"}, {"tipus": "egy", "kerdes": "Miért jó, hogy a hat kalap módszere nem tiltja a kritikát?", "valaszok": ["mert a kritika kijelölt helyet kap: a kritikus résztvevők sem hallgatnak el, a kreatív szakaszban viszont nem lövik le az ötleteket", "mert a kritika mindig hasznos, bármikor", "mert a fekete kalap a legfontosabb", "mert a kritikát a végén el lehet hagyni"], "helyes": 0, "szakasz": "sec-kre-kalap", "magyarazat": "A módszer a gondolkodásmódokat időben választja szét.", "id": "09-15"}, {"tipus": "egy", "kerdes": "Mi a természet ihlette tervezés két iránya?", "valaszok": ["problémavezérelt (egy műszaki problémához biológiai analógiát keresünk) és megoldásvezérelt (egy biológiai megoldásból indulunk ki)", "elméleti és gyakorlati", "olcsó és drága", "szoftveres és hardveres"], "helyes": 0, "szakasz": "sec-kre-bio", "magyarazat": "Vincent és mtsai BioTRIZ-elemzése szerint a biológia és a technika megoldási elvei jelentősen eltérnek.", "id": "09-16"}, {"tipus": "egy", "kerdes": "Miért nem találhatja meg egy genetikus algoritmus a fix állomás koncepciót, ha a kódolás a kobot pályapontjait tartalmazza?", "valaszok": ["mert az algoritmus csak a kódolás által leírt tervezési téren belül keres; egy más koncepció kívül esik ezen", "mert a genetikus algoritmus véletlenszerű", "mert túl kevés generációt futtattak", "mert a fix állomás rossz megoldás"], "helyes": 0, "szakasz": "sec-kre-szamitogepes", "magyarazat": "A genetikus algoritmus és a részecskeraj-optimalizálás a koncepción belüli paraméterkeresésre való (Holland, 1975; Kennedy és Eberhart, 1995).", "id": "09-17"}, {"tipus": "tobb", "kerdes": "Mely mérőszámokkal mérhető az ötletgenerálás eredményessége Shah és szerzőtársai szerint?", "valaszok": ["mennyiség", "változatosság", "újdonság", "minőség", "a résztvevők száma"], "helyes": [0, 1, 2, 3], "szakasz": "sec-kre-ertekeles", "magyarazat": "A korai szakaszban a változatosság a legfontosabb: száz ötlet egyetlen működési elvre építve gyenge eredmény.", "id": "09-18"}]};window.KONYV={"rovid": "rendszermernokseg", "hivatkozasok": {"sec-kre-folyamat": {"szam": "9.1.", "cim": "A kreatív folyamat", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-folyamat"}, "sec-kre-gatak": {"szam": "9.2.", "cim": "A kreativitás gátjai", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-gatak"}, "sec-kre-csoport": {"szam": "9.3.", "cim": "Csoportos ötletgenerálás", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-csoport"}, "sec-kre-morfologia": {"szam": "9.4.", "cim": "Rendszerezett koncepcióalkotás: a morfológiai doboz", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-morfologia"}, "sec-kre-triz": {"szam": "9.5.", "cim": "TRIZ: az ellentmondások feloldása", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-triz"}, "sec-kre-kalap": {"szam": "9.6.", "cim": "Hat gondolkodó kalap", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-kalap"}, "sec-kre-bio": {"szam": "9.7.", "cim": "Természet ihlette tervezés", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-bio"}, "sec-kre-szamitogepes": {"szam": "9.8.", "cim": "Számítógépes koncepciókeresés", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-szamitogepes"}, "sec-kre-ertekeles": {"szam": "9.9.", "cim": "Az ötletgenerálás eredményességének értékelése", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/09-kreativitas.html#sec-kre-ertekeles"}}};</script><script>// Önellenőrző teszt: kérdésbankból sorsolt kérdések, azonnali magyarázattal.
+// Az adatok (BANK, KONYV) a generátor által beágyazott JSON-ból jönnek. Külső függőség nincs.
+(function () {
+  'use strict';
+  const B = window.BANK, K = window.KONYV;
+  const DB = 12;
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const kever = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = Math.random;
+  const tarol = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privát mód */ } }
+  };
+  const kulcs = 'teszt:' + K.rovid + ':' + B.fejezet;
+
+  // ---- sorsolás: szakaszonként rétegzett, típusban vegyes
+  function sorsol(osszes) {
+    const kerd = B.kerdesek.slice();
+    if (osszes) return kever(kerd, rnd);
+    const szak = {};
+    kever(kerd, rnd).forEach(q => { (szak[q.szakasz || '-'] = szak[q.szakasz || '-'] || []).push(q); });
+    const sorok = kever(Object.values(szak), rnd);
+    const ki = [];
+    while (ki.length < Math.min(DB, kerd.length)) {
+      let volt = false;
+      for (const s of sorok) { if (s.length && ki.length < DB) { ki.push(s.shift()); volt = true; } }
+      if (!volt) break;
+    }
+    return ki;
+  }
+
+  let sor = [], idx = 0, pont = 0, valaszok = [];
+
+  function szam(s) { return parseFloat(String(s).replace(/\s/g, '').replace(',', '.')); }
+  function fmt(x) { return String(x).replace('.', ','); }
+
+  function szakaszLink(q) {
+    if (!q.szakasz || !K.hivatkozasok[q.szakasz]) return null;
+    const h = K.hivatkozasok[q.szakasz];
+    return el('a', { href: h.url, target: '_blank', rel: 'noopener' }, 'Tankönyv: ' + h.szam + ' ' + h.cim);
+  }
+
+  function kerdesNezet() {
+    const q = sor[idx];
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const halado = el('div', { class: 'halado' }, el('div', { class: 'csik', style: 'width:' + (100 * idx / sor.length) + '%' }));
+    const fej = el('div', { class: 'qfej' }, el('span', {}, (idx + 1) + '. kérdés / ' + sor.length), el('span', { class: 'tipus' }, {
+      egy: 'egy helyes válasz', tobb: 'több helyes válasz is lehet', igaz: 'igaz vagy hamis', szam: 'számolás', par: 'párosítás'
+    }[q.tipus] || ''));
+    const doboz = el('section', { class: 'kerdes', 'aria-live': 'polite' });
+    doboz.append(el('h2', {}, q.kerdes || q.allitas));
+    if (q.tipus === 'igaz' && q.kerdes && q.allitas) doboz.append(el('p', { class: 'allitas' }, '„' + q.allitas + '”'));
+    const urlap = el('form', { class: 'valaszok', onsubmit: e => { e.preventDefault(); ellenoriz(); } });
+    let olvas;
+    if (q.tipus === 'egy' || q.tipus === 'tobb') {
+      const sorrend = kever(q.valaszok.map((v, i) => i), rnd);
+      const t = q.tipus === 'egy' ? 'radio' : 'checkbox';
+      sorrend.forEach((i, j) => {
+        urlap.append(el('label', { class: 'opcio' }, el('input', { type: t, name: 'v', value: i }), el('span', { class: 'betu' }, 'ABCDEFGH'[j] + ')'), el('span', {}, q.valaszok[i])));
+      });
+      olvas = () => [...urlap.querySelectorAll('input:checked')].map(x => +x.value);
+    } else if (q.tipus === 'igaz') {
+      ['Igaz', 'Hamis'].forEach((v, i) => urlap.append(el('label', { class: 'opcio' }, el('input', { type: 'radio', name: 'v', value: i === 0 ? '1' : '0' }), el('span', {}, v))));
+      olvas = () => { const x = urlap.querySelector('input:checked'); return x ? x.value === '1' : null; };
+    } else if (q.tipus === 'szam') {
+      const inp = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Válasz' });
+      urlap.append(el('div', { class: 'szamsor' }, inp, el('span', { class: 'egyseg' }, q.egyseg || '')));
+      urlap.append(el('p', { class: 'megj' }, 'Tizedesvesszőt és tizedespontot is elfogadunk' + (q.tures ? '; a tűrés ±' + fmt(q.tures) + (q.relativ ? ' %' : '') + '.' : '.')));
+      olvas = () => inp.value.trim() === '' ? null : szam(inp.value);
+      setTimeout(() => inp.focus(), 50);
+    } else if (q.tipus === 'par') {
+      const jobb = kever(q.parok.map((p, i) => i), rnd);
+      q.parok.forEach((p, i) => {
+        const s = el('select', { 'data-i': i }, el('option', { value: '' }, '– válassz –'), ...jobb.map(j => el('option', { value: j }, q.parok[j][1])));
+        urlap.append(el('div', { class: 'parsor' }, el('span', { class: 'bal' }, p[0]), s));
+      });
+      olvas = () => [...urlap.querySelectorAll('select')].map(s => s.value === '' ? null : +s.value);
+    }
+    const gombok = el('div', { class: 'gombok' }, el('button', { type: 'submit' }, 'Ellenőrzés'));
+    urlap.append(gombok);
+    doboz.append(urlap);
+    const visszajelzes = el('div', { class: 'visszajelzes', hidden: '' });
+    urlap.insertBefore(visszajelzes, gombok);
+    tart.append(halado, fej, doboz);
+
+    function ellenoriz() {
+      const v = olvas();
+      if (v == null || (Array.isArray(v) && (v.length === 0 || v.some(x => x == null) && q.tipus === 'par'))) {
+        visszajelzes.hidden = false; visszajelzes.className = 'visszajelzes figyelem';
+        visszajelzes.textContent = 'Előbb válaszolj!'; return;
+      }
+      let jo = false, reszpont = 0, helyesSzoveg = '';
+      if (q.tipus === 'egy') { jo = v.length === 1 && v[0] === q.helyes; helyesSzoveg = q.valaszok[q.helyes]; }
+      else if (q.tipus === 'tobb') {
+        const h = new Set(q.helyes); jo = v.length === h.size && v.every(x => h.has(x));
+        helyesSzoveg = q.helyes.map(i => q.valaszok[i]).join('; ');
+      } else if (q.tipus === 'igaz') { jo = v === q.helyes; helyesSzoveg = q.helyes ? 'igaz' : 'hamis'; }
+      else if (q.tipus === 'szam') {
+        const t = q.relativ ? Math.abs(q.valasz) * (q.tures || 1) / 100 : (q.tures != null ? q.tures : Math.abs(q.valasz) * 0.01);
+        jo = Math.abs(v - q.valasz) <= t + 1e-9; helyesSzoveg = fmt(q.valasz) + (q.egyseg ? ' ' + q.egyseg : '');
+      } else if (q.tipus === 'par') {
+        const db = v.filter((x, i) => x === i).length; reszpont = db / q.parok.length; jo = db === q.parok.length;
+        helyesSzoveg = q.parok.map(p => p[0] + ' – ' + p[1]).join('; ');
+      }
+      const kapott = jo ? 1 : (q.tipus === 'par' ? reszpont : 0);
+      pont += kapott;
+      valaszok.push({ q, jo, kapott });
+      urlap.querySelectorAll('input,select').forEach(x => x.disabled = true);
+      // a választási lehetőségek megjelölése
+      if (q.tipus === 'egy' || q.tipus === 'tobb') {
+        const h = new Set(q.tipus === 'egy' ? [q.helyes] : q.helyes);
+        urlap.querySelectorAll('label.opcio').forEach(l => {
+          const i = +l.querySelector('input').value;
+          if (h.has(i)) l.classList.add('helyes');
+          else if (l.querySelector('input').checked) l.classList.add('rossz');
+        });
+      }
+      if (q.tipus === 'par') {
+        urlap.querySelectorAll('select').forEach((s, i) => s.parentElement.classList.add(+s.value === i ? 'helyes' : 'rossz'));
+      }
+      visszajelzes.hidden = false;
+      visszajelzes.className = 'visszajelzes ' + (jo ? 'jo' : 'nemjo');
+      visszajelzes.innerHTML = '';
+      visszajelzes.append(el('strong', {}, jo ? 'Helyes.' : (q.tipus === 'par' && kapott > 0 ? 'Részben helyes (' + Math.round(kapott * 100) + '%).' : 'Nem helyes.')));
+      if (!jo) visszajelzes.append(el('p', {}, 'A helyes válasz: ' + helyesSzoveg));
+      if (q.magyarazat) visszajelzes.append(el('p', {}, q.magyarazat));
+      const l = szakaszLink(q); if (l) visszajelzes.append(el('p', { class: 'link' }, l));
+      gombok.innerHTML = '';
+      gombok.append(el('button', { type: 'button', onclick: () => { idx++; idx < sor.length ? kerdesNezet() : eredmeny(); } }, idx + 1 < sor.length ? 'Következő kérdés' : 'Eredmény'));
+      gombok.querySelector('button').focus();
+    }
+  }
+
+  function eredmeny() {
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const sz = Math.round(100 * pont / sor.length);
+    const legjobb = tarol.get(kulcs) || 0;
+    if (sz > legjobb) tarol.set(kulcs, sz);
+    const ert = sz >= 85 ? 'Kiváló: a fejezet fő gondolatai biztosan a tiéd.' : sz >= 65 ? 'Jó eredmény; az alábbi hibás válaszok szakaszait érdemes újraolvasni.' :
+      sz >= 40 ? 'Részben sikerült. Olvasd újra a megjelölt szakaszokat, majd próbálkozz új kérdéssorral.' : 'Érdemes a fejezetet újra átolvasni, és utána új kérdéssort kérni.';
+    tart.append(el('section', { class: 'eredmeny' },
+      el('h2', {}, 'Eredmény: ' + (Math.round(pont * 10) / 10).toString().replace('.', ',') + ' / ' + sor.length + ' pont (' + sz + '%)'),
+      el('p', {}, ert),
+      el('p', { class: 'megj' }, 'Eddigi legjobb eredményed ezen a gépen: ' + Math.max(sz, legjobb) + '%. (Az adat csak a böngésződben tárolódik.)')));
+    const lista = el('ol', { class: 'osszesito' });
+    valaszok.forEach(v => {
+      const l = szakaszLink(v.q);
+      lista.append(el('li', { class: v.jo ? 'jo' : 'nemjo' }, el('span', { class: 'jel' }, v.jo ? 'helyes' : (v.kapott > 0 ? 'részben' : 'hibás')), ' ', v.q.kerdes || v.q.allitas, l ? el('span', { class: 'kis' }, ' · ', l) : null));
+    });
+    tart.append(lista);
+    tart.append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Új kérdéssor'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal (' + B.kerdesek.length + ')')));
+  }
+
+  function indit(osszes) {
+    sor = sorsol(osszes); idx = 0; pont = 0; valaszok = [];
+    $('#bevezeto').hidden = true;
+    kerdesNezet();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const l = tarol.get(kulcs);
+    $('#bevezeto').append(el('p', {}, 'A ' + B.kerdesek.length + ' kérdéses bankból minden indításkor ' + Math.min(DB, B.kerdesek.length) +
+      ' kérdést sorsolunk, a fejezet szakaszait arányosan lefedve. Minden válasz után magyarázatot és a tankönyv megfelelő szakaszára mutató hivatkozást kapsz.' +
+      (l != null ? ' Eddigi legjobb eredményed: ' + l + '%.' : '')));
+    $('#bevezeto').append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Teszt indítása'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Gyakorlás a teljes kérdésbankkal')));
+  });
+})();
+</script>
+</body></html>
