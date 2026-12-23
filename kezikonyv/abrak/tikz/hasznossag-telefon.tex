@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=7.6cm, xmin=4.6, xmax=7.5, ymin=0, ymax=1.12,
+    xlabel={a kijelző átlója [hüvelyk]}, ylabel={hasznosság $u(x)$},
+    xtick={5,5.5,6,6.5,7,7.5}, ytick={0,0.2,...,1}, grid=major, grid style={peSzurke!20},
+    tick label style={font=\footnotesize}, label style={font=\small}, axis lines=left,
+    legend style={font=\footnotesize, at={(0.5,-0.22)}, anchor=north, draw=peSzurke!50, legend columns=1}, clip=false]
+  \addplot[peKek, line width=1.6pt, mark=*, mark size=1.6pt] coordinates {(4.7,0) (5.0,0.2) (5.8,0.9) (6.1,1.0) (6.4,0.8) (6.9,0.2) (7.2,0)};
+  \addlegendentry{egykezes használó (zsebben hordja, menet közben használja)}
+  \addplot[peKiemelSz, line width=1.6pt, mark=square*, mark size=1.6pt] coordinates {(5.0,0) (5.8,0.4) (6.4,0.8) (6.7,1.0) (7.0,0.9) (7.4,0.5)};
+  \addlegendentry{filmnéző (táskában hordja, sokat néz videót)}
+  \draw[peSzurke, dash pattern=on 2pt off 2pt] (axis cs:5.8,0) -- (axis cs:5.8,1.07);
+  \node[font=\footnotesize\bfseries, text=peSotet, anchor=south] at (axis cs:5.8,1.07) {T1};
+  \draw[peSzurke, dash pattern=on 2pt off 2pt] (axis cs:6.3,0) -- (axis cs:6.3,1.07);
+  \node[font=\footnotesize\bfseries, text=peSotet, anchor=south] at (axis cs:6.3,1.07) {T2};
+  \draw[peSzurke, dash pattern=on 2pt off 2pt] (axis cs:6.8,0) -- (axis cs:6.8,1.07);
+  \node[font=\footnotesize\bfseries, text=peSotet, anchor=south] at (axis cs:6.8,1.07) {T3};
+\end{axis}
+\end{tikzpicture}
+\end{document}

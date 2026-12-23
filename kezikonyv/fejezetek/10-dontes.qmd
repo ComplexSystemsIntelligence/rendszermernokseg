@@ -130,7 +130,19 @@ A kritériumok különböző mértékegységűek: másodperc, százalék, fok, m
 
 A hasznossági függvény alakja nem mindig lineáris ([-@fig-hasznossagi-fuggvenyek]. ábra). Egy mobiltelefon kijelzőjénél például a nagyobb méret egy határig jobb, azon túl rosszabb: a függvény nem monoton. A kapacitástartaléknál az első néhány százalék nagyon értékes, a további egyre kevésbé: a függvény konkáv, telítődő. A normalizálás módjától függetlenül a legfontosabb a skála **működtethető definíciója**: minden fokozatnak megismételhető, mérhető tartalma legyen [@keeney2005attr]. A „magas” például jelentheti azt, hogy „legalább 67% valószínűség”, az „alacsony” pedig azt, hogy „legfeljebb 33% valószínűség”. A transzformációt minden esetben dokumentálni kell.
 
-![A hasznossági függvények jellemző alakjai. A lineáris függvény a leggyakoribb, de nem mindig a legjobb közelítés.](../abrak/gen/hasznossagi-fuggvenyek.svg){#fig-hasznossagi-fuggvenyek width=100%}
+![A hasznossági függvények jellemző alakjai. A lineáris függvény a leggyakoribb, de nem mindig a legjobb közelítés: a telítődő és a nem monoton alak sok valódi kritériumot pontosabban ír le.](../abrak/gen/hasznossagi-fuggvenyek.svg){#fig-hasznossagi-fuggvenyek width=100%}
+
+::: {.pelda title="Mekkora legyen a telefon kijelzője?"}
+**A feladat.** Két barátod új telefont választ. Mindketten három készülék közül döntenek, amelyek kijelzőjének átlója 5,8 (T1), 6,3 (T2) és 6,8 hüvelyk (T3). Milyen hasznosságot rendel a kijelzőmérethez egyikük és másikuk?
+
+**A hasznossági függvények.** Az első barátod a telefont a farmerzsebében hordja, és sokszor egy kézzel, menet közben használja. Számára a túl kicsi kijelző nehezen olvasható, a túl nagy viszont nem fér el a zsebben, és egy kézzel nem éri el a képernyő sarkát. Hasznossági függvénye 6,1 hüvelyknél éri el a csúcsát, és azon túl gyorsan esik. A második barátod a telefont táskában hordja, és sok videót néz rajta. Az ő függvénye 6,7 hüvelyknél tetőzik, és a nagyobb méretet is jóval elnézőbben fogadja ([-@fig-hasznossag-telefon]. ábra). A függvényeket töréspontjaikkal adtuk meg, a köztes értékeket lineáris interpolációval kapjuk.
+
+**Az eredmény.** Az egykezes használónak a T1 hasznossága 0,90, a T2-é 0,87, a T3-é csak 0,32. A filmnézőnek ugyanez 0,40, 0,73 és 0,97. Ugyanaz a mérhető jellemző, ugyanaz a három készülék, és a sorrend megfordul.
+
+**A tanulság.** A hasznossági függvény nem a termék tulajdonsága, hanem a termék és a használat kapcsolatáé. Ezért kell a függvényeket az érdekelt felekkel és a működési koncepcióból levezetve felvenni ([-@sec-problema]. és [-@sec-erdekelt-felek]. fejezet), és ezért nem szabad egy „átlagos felhasználó” függvényével dolgozni, ha a felhasználók csoportjai valóban különböznek. A példa adatai kitaláltak; a számításuk a `_shared/esetek/dontes_peldak.py` szkriptben található.
+:::
+
+![Két felhasználó nem monoton hasznossági függvénye a telefonkijelző méretére. A szaggatott vonalak a három vizsgált készüléket jelölik: az egykezes használónál a kisebb, a filmnézőnél a nagyobb kijelző nyer, vagyis ugyanazon a mérhető jellemzőn a sorrend megfordul. Kitalált, szemléltető adatok; saját szerkesztés.](../abrak/gen/hasznossag-telefon.svg){#fig-hasznossag-telefon width=92%}
 
 Lineáris hasznossági függvénynél, ha az $x$ érték a „rossz” $x^{-}$ és a „jó” $x^{+}$ szint között van, a pontszám
 
@@ -215,7 +227,7 @@ A ForgácsTech csapata három MES-koncepciót hasonlított össze: M1 a teljes M
 A sajátvektor-módszer szerint a súlyok: K1 0,522, K2 0,200, K3 0,200, K4 0,078. A legnagyobb sajátérték 4,043, így $\mathrm{CI} = 0{,}014$ és $\mathrm{CR} = 0{,}016$, ami jóval a 0,10-es határ alatt van. Az alternatívák kritériumonkénti páros összehasonlítása után a globális prioritások: M1 0,417, M2 0,182, M3 0,401 ([-@fig-ahp-hierarchia]. ábra). Az M1 és az M3 közötti különbség alig 4%, ami az ítéletek bizonytalanságához képest nem tekinthető érdemi különbségnek. Az AHP tehát az M2-t egyértelműen kiszűrte, az M1 és az M3 között azonban nem döntött. A csapat ezért költség–haszon elemzést is végzett ([-@sec-dont-koltseg-haszon]. szakasz).
 :::
 
-![A ForgácsTech MES-döntésének AHP-hierarchiája a kritériumsúlyokkal és az alternatívák globális prioritásaival.](../abrak/gen/ahp-hierarchia.svg){#fig-ahp-hierarchia width=100%}
+![A ForgácsTech MES-döntésének AHP-hierarchiája. A cél alatt a négy kritérium áll a páros összehasonlításból kapott súlyokkal, alattuk a három alternatíva a globális prioritásával; minden alternatívát minden kritérium szerint összehasonlítunk, ezért a második és a harmadik szint között minden kapcsolat létezik.](../abrak/gen/ahp-hierarchia.svg){#fig-ahp-hierarchia width=100%}
 
 Az AHP-t széles körben használják, de kritikusai is vannak. Belton és Gear mutatott rá elsőként, hogy egy új, az eddigiek egyikével azonos alternatíva hozzáadása megfordíthatja a korábbi alternatívák rangsorát (rangsorfordulás) [@belton1983]. A jelenség oka a prioritások normálása. A gyakorlatban ezért érdemes az alternatívák listáját az AHP előtt véglegesíteni, és az eredményt más módszerrel is ellenőrizni.
 
@@ -224,6 +236,18 @@ Az AHP-t széles körben használják, de kritikusai is vannak. Belton és Gear 
 A súlyozott értékelés és az AHP egyetlen számmá aggregálja a kritériumokat. Ehhez súlyokat kell meghatározni, ami értékítélet. A **dominanciavizsgálat** súlyok nélkül is szűkíti az alternatívák körét. Maximalizálandó kritériumok esetén egy alternatíva akkor dominál egy másikat, ha minden jellemzőben legalább olyan jó, és legalább egyben jobb. A dominált alternatívát nyugodtan elvethetjük, mert van nála minden szempontból legalább olyan jó lehetőség.
 
 A dominancia páros összehasonlítással vizsgálható. Az eredmény a **dominanciamátrix**: a sorok és oszlopok az alternatívák, a $j$-edik sor $k$-adik eleme 1, ha a $j$-edik alternatíva dominálja a $k$-adikat. A $j$-edik sor összege azt mutatja meg, hány másik alternatívát dominál a $j$-edik, a $k$-adik oszlop összege pedig azt, hány másik alternatíva dominálja a $k$-adikat. Azok az alternatívák, amelyek oszlopösszege nulla, a **nem dominált** megoldások.
+
+::: {.pelda title="Laptopválasztás két szempont szerint"}
+**A feladat.** Nyolc laptop közül választasz. Két szempontod van: az ár legyen minél kisebb, az akkumulátoros üzemidő minél hosszabb. A súlyokon még gondolkodsz. Melyik gépeket hagyhatod el már most, súlyok nélkül?
+
+**A dominanciavizsgálat.** Vedd sorra a gépeket, és mindegyiknél nézd meg, van-e olyan másik, amely legalább olyan olcsó *és* legalább olyan sokáig bírja, és legalább az egyikben jobb. Az L3 (350 ezer Ft, 8 óra) ilyen: az L2 olcsóbb (300 ezer Ft), és tovább bírja (9 óra). Az L7-et (380 ezer Ft, 7 óra) az L2 és az L3 is dominálja, az L5-öt (450 ezer Ft, 10 óra) az L4 (400 ezer Ft, 12 óra), az L8-at (550 ezer Ft, 14 óra) az L6 (500 ezer Ft, 15 óra).
+
+**Az eredmény.** Négy gép marad: L1, L2, L4 és L6 ([-@fig-pareto-dominancia]. ábra). Közöttük már nincs „ingyen ebéd”: amelyik olcsóbb, az rövidebb ideig bírja. Az ábrán a színezett téglalap az L4 által dominált tartomány: minden gép, amely ide esik, drágább és rövidebb üzemidejű az L4-nél, ezért nem érdemes tovább vizsgálni.
+
+**A tanulság.** A dominanciavizsgálat nem dönt helyetted, de a döntést a valódi kompromisszumokra szűkíti. A súlyozásra csak a front négy gépe között van szükség, és ott is jól látszik, mennyi üzemidőt kapsz egy-egy újabb százezer forintért. A példa adatai kitaláltak; a számításuk a `_shared/esetek/dontes_peldak.py` szkriptben található.
+:::
+
+![Dominancia és Pareto-front két szempont szerint. A kitöltött pontok a nem dominált gépek, a lépcsős vonal a közöttük húzódó front; a színezett téglalap az L4 által dominált tartomány, ahová az L5 is esik. Kitalált, szemléltető adatok; saját szerkesztés.](../abrak/gen/pareto-dominancia.svg){#fig-pareto-dominancia width=88%}
 
 A nem dominált megoldások halmaza a **Pareto-front**. Egy fontos finomság: minden Pareto-optimális pont nem dominált, de nem minden nem dominált pont Pareto-optimális. Ha csak néhány tervváltozatot vizsgálunk, a közöttük nem dominált változatok csak *közelítik* a valódi Pareto-frontot, amely a teljes tervezési tér nem dominált pontjaiból áll. A teljes front közelítésére a többcélú evolúciós algoritmusok alkalmasak ([-@sec-kre-szamitogepes]. szakasz).
 
@@ -235,7 +259,7 @@ A VárosiBringa csapata tizenkét tervváltozatot vizsgált, amelyek a kerékpá
 A dominanciavizsgálat öt változatot kiszűrt. A legtanulságosabb a V6 (350 kerékpár, 30 dokkoló, 1 furgon) esete volt: ezt a V10 (300 kerékpár, 35 dokkoló, 1 furgon) dominálta, amely olcsóbb (76 MFt/év a 78 helyett) és jobb elérhetőségű (94% a 93 helyett). Vagyis a kerékpárok számának növelése helyett az állomássűrűség növelése a hatékonyabb út, ami egybevág a minőségház eredményével, ahol az állomássűrűség holtversenyben az első helyen végzett, és a Gyakorlati útmutató QFD-notebookjának érzékenységvizsgálata szerint ez a jellemző tartotta meg legstabilabban az élmezőnyben elfoglalt helyét ([-@sec-qfd-pelda]. szakasz). A Pareto-frontra hét változat került. A 80 MFt/éves költségkeret alatt a V10 kínálta a legjobb elérhetőséget. Az eredeti terv (V4) a fronton van, de a V10 évi 4 MFt többletköltségért 2 százalékpontnyi elérhetőség-javulást ad. A választás a két változat között már értékítélet, amelyet a város döntéshozóinak kell meghozniuk.
 :::
 
-![A VárosiBringa tervváltozatai a költség–elérhetőség síkon. A narancs pontok a nem dominált változatok, a vonal a közelítő Pareto-front.](../abrak/gen/pareto-bringa.svg){#fig-pareto-bringa width=92%}
+![A VárosiBringa tervváltozatai a költség–elérhetőség síkon. A kitöltött türkiz pontok a nem dominált változatok, az üres körök a dominált változatok, a vonal a közelítő Pareto-front. A V6-ot például a V10 dominálja: olcsóbb, és jobb az elérhetősége.](../abrak/gen/pareto-bringa.svg){#fig-pareto-bringa width=92%}
 
 ## Költség–haszon elemzés {#sec-dont-koltseg-haszon}
 
@@ -365,15 +389,4 @@ Saját fejlesztési feladatodhoz:
 6. írj egyoldalas döntési jelentést a [-@sec-dont-dokumentalas]. szakaszban leírt szerkezetben.
 
 A Pugh-módszer, a súlyozott értékelés, a MAUT, az AHP, a Pareto-front és a költség–haszon elemzés sablonja és notebookja a Gyakorlati útmutatóban található.
-:::
-
-::: {.forras}
-- @parnell2013: a döntéselemzés gyakorlati kézikönyve a célok, a kritériumok és a bizonytalanság kezeléséről.
-- @boardman2018: a költség–haszon elemzés részletes, alkalmazott tankönyve.
-- @keeney1976: a többszempontú hasznosságelmélet alapműve.
-- @saaty1990: az AHP rövid, olvasmányos bemutatása a szerzőtől.
-- @pugh1991: a Pugh-módszer eredeti leírása a teljes terméktervezési folyamat részeként.
-- @tversky1974: az ítéletalkotási heurisztikák és torzítások klasszikus tanulmánya.
-- @nasa2016seh, 6.8. szakasz: a döntéselemzési folyamat, a kritériumok, a robusztusság és a dokumentálás.
-- @goldberg1994toolbox, 2.1–2.2. szakasz: a súlyozott értékelés, az AHP és a költség–haszon elemzés részletes eljárása kidolgozott példákkal.
 :::

@@ -1,0 +1,55 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    lep/.style={rounded corners=2.5pt, line width=0.9pt, align=left, inner sep=4pt,
+      text width=42mm, minimum height=15mm},
+    bal/.style={lep, draw=peKek, fill=peHalvany},
+    jobb/.style={lep, draw=peZold, fill=peZoldH},
+    csucs/.style={lep, draw=peKiemelSz, fill=peKiemelH, text width=52mm},
+    lcim/.style={font=\small\bfseries, text=peSotet},
+    fej/.style={font=\footnotesize, text=peSzoveg},
+    sz/.style={circle, fill=peKek, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.4mm},
+    szz/.style={sz, fill=peZold},
+    szk/.style={sz, fill=peKiemelSz},
+    par/.style={draw=peSzurke!70, line width=0.6pt, dash pattern=on 3pt off 2.5pt}]
+  \newcommand{\f}[3][sz]{\tikz[baseline=-0.6ex]\node[#1]{#2};\,#3}
+  \def\dy{2.3}
+  % bal ág
+  \node[bal] (b1) at (2.3,0)       {{\small\bfseries\color{peSotet} Probléma és koncepció}\\[2pt]{\footnotesize \f{4}{probléma és ConOps}}};
+  \node[bal] (b2) at (3.1,-\dy)    {{\small\bfseries\color{peSotet} Érdekelt felek}\\[2pt]{\footnotesize \f{5}{az érdekelt felek elemzése}}};
+  \node[bal] (b3) at (3.9,-2*\dy)  {{\small\bfseries\color{peSotet} Követelmények}\\[2pt]{\footnotesize \f{6}{követelmények}\\[1pt]\f{7}{QFD és a minőségház}}};
+  \node[bal] (b4) at (4.7,-3*\dy)  {{\small\bfseries\color{peSotet} Architektúra és koncepció}\\[2pt]{\footnotesize \f{8}{architektúra}\\[1pt]\f{9}{koncepciógenerálás}\\[1pt]\f{10}{döntéstámogatás}}};
+  \node[bal] (b5) at (5.5,-4*\dy)  {{\small\bfseries\color{peSotet} Részletes tervezés}\\[2pt]{\footnotesize \f{11}{az ember a rendszerben}\\[1pt]\f{12}{kockázat, megbízhatóság}\\[1pt]\f{13}{robusztus tervezés}}};
+  % csúcs
+  \node[csucs] (m) at (9.6,-5.15*\dy) {{\small\bfseries\color{peSotet} Megvalósítás és folyamattervezés}\\[2pt]{\footnotesize \f[szk]{14}{folyamatelemzés} \f[szk]{15}{BPMN}\\[1pt]\f[szk]{16}{ütemezés, készlet, sorbanállás}}};
+  % jobb ág
+  \node[jobb] (j5) at (13.7,-4*\dy) {{\small\bfseries\color{peSotet} Komponens-verifikáció}\\[2pt]{\footnotesize \f[szz]{18}{verifikáció}}};
+  \node[jobb] (j4) at (14.5,-3*\dy) {{\small\bfseries\color{peSotet} Integráció}\\[2pt]{\footnotesize \f[szz]{17}{integráció, interfészek}}};
+  \node[jobb] (j3) at (15.3,-2*\dy) {{\small\bfseries\color{peSotet} Rendszerverifikáció}\\[2pt]{\footnotesize \f[szz]{18}{verifikáció}}};
+  \node[jobb] (j2) at (16.1,-\dy)   {{\small\bfseries\color{peSotet} Validáció}\\[2pt]{\footnotesize \f[szz]{19}{validáció}}};
+  \node[jobb] (j1) at (16.9,0)      {{\small\bfseries\color{peSotet} Átadás és üzemeltetés}\\[2pt]{\footnotesize \f[szz]{20}{üzemeltetés, fejlesztés}}};
+  % párok
+  \begin{scope}[on background layer]
+    \foreach \a/\b/\t in {2/2/validációs terv, 3/3/verifikációs terv, 4/4/integrációs terv, 5/5/komponensteszt-terv}
+      \draw[par] (b\a.east) -- node[above, font=\scriptsize\itshape, text=peSzurke, fill=white, inner sep=1.5pt] {\t} (j\b.west);
+  \end{scope}
+  % lefelé és felfelé haladás
+  \foreach \a/\b in {1/2,2/3,3/4,4/5}
+    \draw[nyil, draw=peKek] (b\a.south) -- (b\a.south |- b\b.north);
+  \draw[nyil, draw=peKek] (b5.south) |- (m.west);
+  \draw[nyil, draw=peZold] (m.east) -| (j5.south);
+  \foreach \a/\b in {5/4,4/3,3/2,2/1}
+    \draw[nyil, draw=peZold] (j\a.north) -- (j\a.north |- j\b.south);
+  % részek
+  \node[font=\cimbetu\small, text=peKek, anchor=south west] at (0.2,0.95) {II. rész: a V bal ága};
+  \node[font=\cimbetu\small, text=peZold!80!black, anchor=south east] at (19.0,0.95) {IV. rész: a V jobb ága};
+  \node[font=\cimbetu\small, text=peKiemelSz, anchor=north] at (m.south) [yshift=-1mm] {III. rész: a V csúcsa};
+  % alapok és átívelő menedzsment
+  \node[sotetdoboz, text width=184mm, align=center, font=\small, minimum height=9mm] (alap) at (9.6,2.4)
+    {\textbf{I. rész – Alapok:}\enspace \f[sz, fill=white, text=peKek]{1}{rendszerszemlélet}\quad \f[sz, fill=white, text=peKek]{2}{életciklus és V-modell}\quad \f[sz, fill=white, text=peKek]{3}{modellek és MBSE}};
+  \node[draw=peKiemelSz, fill=peKiemel, text=white, rounded corners=2pt, text width=184mm, align=center,
+        font=\small, minimum height=9mm] (atfo) at (9.6,-14.0)
+    {\textbf{V. rész – Átívelő:}\enspace \f[sz, fill=white, text=peKiemelSz]{21}{technikai tervezés és irányítás: ütemterv, kockázat, konfiguráció, felülvizsgálat}};
+\end{tikzpicture}
+\end{document}

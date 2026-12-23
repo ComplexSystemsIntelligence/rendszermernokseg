@@ -1,0 +1,30 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    lep/.style={draw=peKek, fill=peHalvany, line width=0.9pt, minimum width=20mm, minimum height=9mm, font=\footnotesize\bfseries},
+    adat/.style={draw=peKek, fill=white, line width=0.7pt, text width=18mm, font=\scriptsize, align=left, inner sep=2pt},
+    kesz/.style={regular polygon, regular polygon sides=3, draw=pePiros, fill=pePirosH, line width=0.8pt, minimum size=9mm, inner sep=0pt, font=\scriptsize},
+    mag/.style={font=\footnotesize, align=left, anchor=west, text width=44mm}]
+  % 1. folyamatlépés és adatdoboz
+  \node[lep] (p) at (0,0) {Megmunkálás};
+  \node[adat, anchor=north] (d) at (p.south) {C/T = 42 perc\\C/O = 48 perc\\rendelkezésre állás 81\%};
+  \node[mag] at (1.5,-0.3) {\textbf{folyamatlépés és adatdoboz:} ciklusidő (C/T), átállási idő (C/O), rendelkezésre állás, műszakok};
+  % 2. készlet
+  \node[kesz] (k) at (8.2,0.05) {I};
+  \node[font=\scriptsize, anchor=north] at (8.2,-0.4) {3 nap};
+  \node[mag] at (8.9,-0.1) {\textbf{készlet (várakozó munka):} darabszámmal vagy napokban};
+  % 3. tolás és húzás
+  \draw[line width=2.2pt, draw=peSotet, -{Triangle[length=3mm,width=4mm]}, dash pattern=on 5pt off 3pt] (-1,-2.6) -- (1,-2.6);
+  \node[mag] at (1.5,-2.6) {\textbf{tolás:} a lépés a tervezett mennyiséget gyártja, függetlenül attól, kell-e a következőnek};
+  \draw[line width=1.4pt, draw=peZold, -{Stealth[length=3mm]}] (7.2,-2.6) arc[start angle=180, end angle=-120, radius=0.45];
+  \node[mag] at (8.9,-2.6) {\textbf{húzás:} a lépés csak azt gyártja, amit a következő elvitt (például kanbannal)};
+  % 4. információáramlás és idővonal
+  \draw[line width=0.9pt, draw=peKozep, -{Stealth[length=2.4mm]}] (-1,-4.4) -- (-0.4,-4.4) -- (0.0,-4.0) -- (0.4,-4.8) -- (0.8,-4.4) -- (1.0,-4.4);
+  \node[mag] at (1.5,-4.4) {\textbf{elektronikus információ:} rendelés, ütemterv, előrejelzés};
+  \draw[line width=1pt, draw=peSotet] (7.0,-4.0) -- (7.6,-4.0) -- (7.6,-4.7) -- (8.2,-4.7) -- (8.2,-4.0) -- (8.6,-4.0);
+  \node[font=\scriptsize, anchor=south] at (7.3,-4.0) {3 nap}; \node[font=\scriptsize, anchor=north] at (7.9,-4.7) {42 p};
+  \node[mag] at (8.9,-4.4) {\textbf{idővonal:} fent a várakozás, lent a műveleti idő; ebből számítjuk a folyamathatékonyságot};
+\end{tikzpicture}
+\end{document}

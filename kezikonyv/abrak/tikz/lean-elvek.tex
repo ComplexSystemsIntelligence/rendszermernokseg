@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    elv/.style={rounded corners=2.5pt, line width=1pt, align=center, text width=27mm, minimum height=30mm,
+      inner sep=3pt, font=\footnotesize, anchor=north, execute at begin node={\hyphenpenalty=10000}},
+    szam/.style={circle, fill=#1, text=white, font=\small\bfseries, minimum size=7mm, inner sep=0pt}]
+  \foreach \i/\c/\ch/\t/\d in {
+      1/peKek/peHalvany/Érték/{határozd meg a vevő szemével: mit fizetne meg, és mit hiányolna, ha elhagynánk},
+      2/peKozep/peHalvany/Értékáram/{térképezd fel a termék útját, és vedd észre a nem értékteremtő lépéseket},
+      3/peKiemelSz/peKiemelH/Áramlás/{a megmaradt lépések kövessék egymást megszakítás és várakozás nélkül},
+      4/peZold/peZoldH/Húzás/{csak akkor gyárts, ha a következő lépés vagy a vevő kéri},
+      5/peLila/peLilaH/Tökéletesség/{kezdd újra: minden körben kevesebb a veszteség}} {
+    \pgfmathsetmacro{\x}{(\i-1)*3.3}
+    \node[szam=\c] (n\i) at (\x,0.55) {\i};
+    \node[elv, draw=\c, fill=\ch] (e\i) at (\x,0) {\textbf{\t}\\[3pt]\d};
+  }
+  \foreach \i/\j in {1/2,2/3,3/4,4/5} \draw[nyil] (e\i.east) -- (e\j.west);
+  \draw[nyil, draw=peLila] (e5.south) -- ++(0,-0.45) -| node[pos=0.25, below, felirat, text=peLila] {folyamatos fejlesztés: a kör újraindul} (e1.south);
+\end{tikzpicture}
+\end{document}

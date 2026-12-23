@@ -1,62 +1,74 @@
 # Előszó {.unnumbered}
 
-Ez a könyv arról szól, hogyan lesz egy homályos igényből működő, biztonságos, használható és gazdaságos rendszer. A rendszer lehet mechatronikai berendezés, gyártócella, informatikai alkalmazás vagy egy szervezet működési folyamata. A rendszermérnökség az a gondolkodásmód és módszertan, amely ezt az utat végigköveti. Az érdekelt felek igényeinek feltárásától a követelményeken, a koncepciókon és a terveken át a megvalósításig, az ellenőrzésig, az üzemeltetésig, sőt a kivonásig tart.
+1999\. szeptember 23-án a NASA Mars Climate Orbiter nevű szondája a Mars körüli pályára állás közben elhallgatott, és többé nem jelentkezett. Kilenc hónapnyi utazás és évek gondos tervezőmunkája veszett oda. A vizsgálóbizottság megállapította, hogy a baj gyökere egy földi navigációs szoftver egyetlen állománya volt, amely angolszász mértékegységben adta át az adatokat, miközben a fogadó fél metrikusat várt [@nasa1999mco]. Senki nem számolt rosszul. A hiba két csapat, két program és két feltételezés *között* lakott, és a fejlesztés ellenőrzési folyamatai nem vették észre.
+
+Ez a történet a könyv kulcsa. Ma egy prémium kategóriás autóban hetven–száz vezérlőegység fut, és a bennük működő szoftver együtt közel százmillió programsorból áll [@charette2009]. Egy gyártócella digitális átállásában gépészek, villamosmérnökök, informatikusok, minőségügyesek, kezelők, beszerzők és vezetők dolgoznak együtt. Egy közösségi közlekedési szolgáltatásban pedig a műszaki megoldás csak az egyik szereplő a városvezetés, a felhasználók és az üzemeltető mellett. Az ötlettől a működő megoldásig vezető út ma hosszabb és bonyolultabb, mint valaha. A rendszer túl nagy ahhoz, hogy egyetlen ember átlássa, az érdekelt felek túl sokan vannak ahhoz, hogy maguktól egyetértsenek, a döntések pedig túl drágák ahhoz, hogy menet közben kelljen kitalálni, mit is akartunk. Ilyenkor összehangolásra és módszertani támogatásra van szükség.
+
+Ezt adja a **rendszermérnökség**: transzdiszciplináris és integratív megközelítés, amely a rendszerelvek és -fogalmak, valamint tudományos, technológiai és vezetési módszerek segítségével teszi lehetővé, hogy a mérnöki rendszerek sikeresen megvalósuljanak, működjenek és kivonásra kerüljenek [@incose2019def]. A rendszermérnök nem helyettesíti a szakterületek mérnökeit. Ő az, aki a részletek mellett az egészet is szem előtt tartja: aki megkérdezi, mi a valódi probléma, kiknek kell megfelelnünk, mit jelent pontosan a „jó”, hol találkoznak a részek, mi romolhat el, és honnan tudjuk, hogy elkészült, amit akartunk.
+
+Nem véletlen, hogy a NASA a rendszermérnökség egyik legfontosabb műhelye. Egy űrszondát nem lehet a garanciális szervizbe visszavinni, minden küldetés egyedi, a hibák ára pedig óriási. Ezért a NASA évtizedek óta rendszerezi és közreadja a tapasztalatait. A *NASA Systems Engineering Handbook* a teljes rendszermérnöki folyamatot írja le [@nasa2016seh], a Marshall Űrrepülési Központ 1994-es *System Engineering „Toolbox” for Design-Oriented Engineers* kiadványa pedig ötvenöt eszközt mutat be egységes szerkezetben: leírás, alkalmazás, lépések, példa, előnyök, korlátok és források [@goldberg1994toolbox]. Ez a kis kézikönyv inspirálta ezt a könyvet és különösen a gyakorlati kötetét. Az eszközlapok gondolata, a kidolgozott példák és az a meggyőződés, hogy a módszereket nem elég ismerni, használni is kell tudni őket, innen ered. A módszereket azonban a mai szabványok, a mai szakirodalom és a mai problémák felől gondoltam újra.
+
+## Miért írtam ezt a könyvet?
+
+Pályám nagy részében komplex rendszerekkel foglalkoztam: folyamatok modellezésével, adatelemzéssel, gépi tanulással, és azzal, hogyan lehet ezekből olyan megoldásokat építeni, amelyek valódi üzemekben, valódi emberek kezében is működnek. Kutatócsoportunkkal Ipar 4.0 és Ipar 5.0 megoldásokat fejlesztünk. Vizsgáltuk, milyen technológiák támogatják a gyártásban dolgozó embert [@ruppert2018operator], demonstrációs laboratóriumot építettünk, amelyben régi gépeket digitalizálunk, digitális ikerrel irányítunk, és amelyben a hallgatók az ember- és társadalomközpontú Ipar 5.0 megoldásait tanulják [@ruppert2023labor]. Az üzleti folyamatmenedzsment életciklusára építve adatvezérelt módszertant dolgoztunk ki Ipar 4.0 megoldások fejlesztésére [@czvetko2022bpm], és hálózati módszerekkel gondoltuk újra a vevő hangjának a tervezésbe fordítását [@abonyi2022qfd]. Ezek a munkák mind ugyanarra tanítottak: a technológia ritkán a szűk keresztmetszet. Sokkal gyakrabban az a baj, hogy a problémát nem értettük meg elég jól, valakinek az igénye kimaradt, két részrendszer másképp értette ugyanazt, vagy a kész megoldásról nem derült ki időben, hogy nem azt oldja meg, amire szükség van.
+
+Vezetőként, üzleti folyamatok fejlesztésében és társadalmi innovációs kezdeményezésekben ugyanezt tapasztaltam. Egy szervezet működése, egy új szolgáltatás bevezetése vagy egy térségi együttműködés ugyanúgy rendszer, mint egy robotcella: vannak elemei, kapcsolatai, határai és érdekelt felei, és ugyanúgy elromolhat a részek *között*. A rendszermérnöki gondolkodás ezért nem csak a mérnököké. Aki megtanulja, az egy olyan munkamódot sajátít el, amely a gépteremtől a tárgyalóteremig használható.
+
+Ezt a munkamódot szeretném átadni neked. Úgy írtam a könyvet, ahogyan egy tapasztalt kolléga magyarázná a módszereit: elmondom, miért születtek, mire valók, hogyan használd őket, és hol vannak a határaik. A fejezetek végére nem csak tudni fogod, mi az FMEA vagy a minőségház, hanem kezdeni is tudsz velük valamit egy valódi feladatban. Ez a különbség a rendszermérnöki ismeretek és a rendszermérnöki szakértelem között, és ez a könyv az utóbbihoz akar elvezetni.
 
 ## Kinek szól a könyv?
 
-Elsősorban mérnöki alapszakos hallgatóknak: műszaki menedzsereknek, mechatronikai mérnököknek és mindazoknak, akik informatikai fejlesztésben vesznek részt. A könyv önálló tanulásra készült. A fogalmakat lépésről lépésre vezeti be, minden módszert kidolgozott példán mutat be, és a fejezetek végén önellenőrző kérdések és projektfeladatok segítik a gyakorlást. A gyakorló mérnökök kézikönyvként is használhatják, egy-egy módszer gyors felidézésére.
+Elsősorban **mérnökhallgatóknak**: műszaki menedzsereknek, mechatronikai mérnököknek, és mindazoknak, akik informatikai fejlesztésben vesznek részt. A könyv önálló tanulásra készült. A fogalmakat lépésről lépésre vezeti be, minden módszert kidolgozott példán mutat be, és minden fejezet önellenőrző kérdésekkel és egy fejlesztési projekt soron következő lépésével zárul.
 
-## A könyv felépítése: a V-modell mentén
-
-A könyv a rendszerfejlesztés V-modelljét követi ([-@fig-v]. ábra). Az I. rész az alapokat teszi le: a rendszerszemléletet, az életciklust és a V-modellt, valamint a modellek szerepét. A II. rész a V bal ágán halad lefelé, a problémától és az érdekelt felektől a követelményeken, a koncepciókon és a döntéseken át a részletes tervezésig. Ide tartoznak az emberközpontú tervezés, a kockázat-, a megbízhatósági és a biztonsági elemzések is. A III. rész a V csúcsán a megvalósítással és a gyártó- és szolgáltatófolyamatok tervezésével foglalkozik. A IV. rész a V jobb ágán halad felfelé az integrációtól a verifikáción és a validáción át az üzemeltetésig és a folyamatos fejlesztésig. Az V. rész a teljes V-n átívelő technikai menedzsmentet foglalja össze.
-
-Minden fejezet egy kis V-térképpel kezdődik, amely megmutatja, a fejlesztés melyik lépésénél tartunk.
+Legalább ennyire szól a **gyakorló mérnököknek**, fejlesztőknek, minőségügyi szakembereknek és projektvezetőknek. Ha egy módszerre gyorsan szükséged van, a kézikönyv fejezetei önállóan is olvashatók, a párkötet, a *Rendszermérnöki eszköztár – Gyakorlati útmutató* pedig kifejezetten neked készült. Ötvenöt eszközlapja egységes szerkezetben mutatja be, mikor és hogyan használd az egyes módszereket, és mindegyikhez kidolgozott mintafeladat tartozik. A módszerek többségéhez letölthető Excel-sablon és böngészőben futtatható Python-notebook is van, valamint mintapromptok, amelyekkel egy nagy nyelvi modell a munkád segítője lehet, nem pedig a helyettesítője. Az oktatóknak a könyv minden fejezetéhez szerkeszthető diasort és önellenőrző tesztet is mellékeltem. A kézikönyv, az eszköztár, a sablonok, a notebookok, a diák és a tesztek együtt alkotnak egy csomagot, és ugyanarra a három futó esetre épülnek.
 
 ## Mit fogsz tudni a könyv végére?
 
-A könyv tanulási eredményei a Magyar Képesítési Keretrendszer (MKKR) négy dimenziójában fogalmazódnak meg: tudás, képességek, attitűd, valamint autonómia és felelősség [@mkkr2012]. A szint az alapképzés végzettségi szintjének felel meg, amely az Európai Képesítési Keretrendszer 6. szintjével egyenértékű [@eu2017eqf]. A [-@tbl-mkkr]. táblázat a könyv egészére vonatkozó eredményeket foglalja össze; az egyes fejezetek elején ezek részletes, a fejezethez kötött változata áll.
+A könyv tanulási eredményei a Magyar Képesítési Keretrendszer (MKKR) négy dimenziójában fogalmazódnak meg: tudás, képességek, attitűd, valamint autonómia és felelősség [@mkkr2012]. A szint az alapképzés végzettségi szintjének felel meg, amely az Európai Képesítési Keretrendszer 6. szintjével egyenértékű [@eu2017eqf]. A négy dimenzió együtt írja le, mit jelent a rendszermérnöki szakértelem ([-@fig-mkkr]. ábra). A tudás önmagában kevés: a képességek teszik használhatóvá, az attitűd megbízhatóvá, az autonómia és a felelősség pedig olyanná, amit egy csapat vagy egy megrendelő rád bízhat. Az egyes fejezetek elején ezeknek a fejezethez kötött, részletes változata áll.
 
-| Dimenzió | A könyv feldolgozása után… |
-|:--|:--|
-| **Tudás** | ismered a rendszer, az életciklus és a V-modell fogalmát, a rendszermérnöki folyamatokat az ISO/IEC/IEEE 15288 szerint, valamint a követelmények, az architektúra, a döntéstámogatás, a kockázat-, megbízhatósági és biztonsági elemzés, a verifikáció és a validáció alapvető módszereit és azok korlátait. |
-| **Képességek** | egy valós fejlesztési feladatban azonosítod az érdekelt feleket és a problémát, mérhető követelményeket és működési koncepciót írsz, koncepcióváltozatokat dolgozol ki és választasz közülük indokolt módszerrel, elvégzed a legfontosabb kockázati és megbízhatósági elemzéseket, és verifikációs és validációs tervet készítesz. A módszereket táblázatkezelőben és Pythonban is alkalmazni tudod. |
-| **Attitűd** | a rendszert egészében és a teljes életciklusában szemléled; nyitott vagy más szakterületek és az érdekelt felek nézőpontjára; a döntéseidet adatokkal és forrásokkal támasztod alá; és kritikusan kezeled a modellek, a szoftveres eszközök és a nagy nyelvi modellek eredményeit. |
-| **Autonómia és felelősség** | egy kisebb fejlesztési projekt rendszermérnöki feladatait önállóan, egy csapat tagjaként végzed; felelősséget vállalsz a munkatermékeid minőségéért és nyomonkövethetőségéért; és felismered, mikor kell egy döntést a hatáskörrel rendelkező érdekelt felekre bízni, különösen a biztonságot és az embert érintő kérdésekben. |
+![A könyv egészére vonatkozó tanulási eredmények az MKKR négy dimenziója szerint. A tudástól a felelősségig haladva a „mit ismersz” kérdésétől a „mit bízhatnak rád” kérdéséig jutunk el; a rendszermérnöki szakértelemhez mind a négy kell. Saját szerkesztés @mkkr2012 alapján.](abrak/gen/mkkr-eredmenyek.svg){#fig-mkkr width=100%}
 
-: A könyv egészére vonatkozó tanulási eredmények az MKKR dimenziói szerint. {#tbl-mkkr tbl-colwidths="[22,78]"}
+## A könyv felépítése: a V-modell mentén
+
+A könyv a rendszerfejlesztés V-modelljét követi, és ez a szerkezet a tartalom gerince is ([-@fig-felepites]. ábra). A V azt fejezi ki, hogy a fejlesztés két irányban halad. A bal ágon *lefelé* haladunk: a homályos igénytől egyre pontosabb meghatározások felé, a rendszer egészétől a részei felé. A jobb ágon *felfelé*: a megvalósított részeket egyre nagyobb egységekké építjük össze, és minden szinten ellenőrizzük, hogy azt kaptuk-e, amit a bal ág megfelelő szintjén elterveztünk.
+
+![A könyv felépítése a V-modell mentén. Minden fejezet egy-egy fejlesztési lépéshez tartozik; a szaggatott vonalak a bal ág meghatározásait kötik össze a jobb ág ellenőrzéseivel, és azt jelzik, hogy minden meghatározás egyben a hozzá tartozó ellenőrzés terve is. Az alapok és a technikai irányítás a teljes V-n átívelnek. Saját szerkesztés.](abrak/gen/konyv-felepites.svg){#fig-felepites width=100%}
+
+**Az I. rész** az alapokat teszi le. Az [-@sec-rendszerek]. fejezet a rendszerszemléletet és a rendszermérnök szerepét mutatja be, a [-@sec-v-modell]. fejezet az életciklust, a V-modellt és a fejlesztés két hurkát: a verifikációt, amely azt kérdezi, *jól építjük-e* a rendszert, és a validációt, amely azt, hogy *a jó rendszert építjük-e*. A [-@sec-modellek]. fejezet arról szól, hogyan segítenek a modellek a dokumentumok helyett vagy mellett gondolkodni.
+
+**A II. rész** a V bal ágán halad lefelé. Előbb megértjük a problémát és megfogalmazzuk a működési koncepciót ([-@sec-problema]. fejezet), feltárjuk az érdekelt feleket és igényeiket ([-@sec-erdekelt-felek]. fejezet), majd az igényeket mérhető követelményekké fordítjuk ([-@sec-kovetelmenyek]. és [-@sec-qfd]. fejezet). Ezután a megoldás terébe lépünk: architektúrát építünk ([-@sec-architektura]. fejezet), koncepcióváltozatokat generálunk ([-@sec-kreativitas]. fejezet), és indokoltan választunk közülük ([-@sec-dontes]. fejezet). A részletes tervezés három nagy szempontja zárja a részt: az ember a rendszerben ([-@sec-ember]. fejezet), a kockázat, a megbízhatóság és a biztonság ([-@sec-kockazat-megb]. fejezet), valamint a robusztus tervezés és a tűrések ([-@sec-robusztus]. fejezet).
+
+**A III. rész** a V csúcsán, a megvalósításnál áll meg. Itt a termék mellett a folyamat is tervezési tárgy: hogyan elemezzük és javítjuk a gyártó- és szolgáltatófolyamatokat ([-@sec-folyamatelemzes]. fejezet), hogyan modellezzük őket BPMN-nel ([-@sec-bpmn]. fejezet), és hogyan ütemezzük a munkát, a készleteket és a sorbanállást ([-@sec-utemezes]. fejezet).
+
+**A IV. rész** a V jobb ágán halad felfelé: az integrációtól és az interfészek kezelésétől ([-@sec-integracio]. fejezet) a verifikáción ([-@sec-verifikacio]. fejezet) és a validáción ([-@sec-validacio]. fejezet) át az átadásig, az üzemeltetésig és a folyamatos fejlesztésig ([-@sec-uzemeltetes]. fejezet).
+
+**Az V. rész** a teljes V-n átívelő technikai tervezést és irányítást foglalja össze ([-@sec-menedzsment]. fejezet): az ütemtervet és a kritikus utat, a kockázatok és a konfiguráció kezelését, a felülvizsgálatokat és a műszaki mérőszámokat.
+
+Minden fejezet egy kis V-térképpel kezdődik, amely kiemeli, a fejlesztés melyik lépésénél tartunk. Ha elveszítenéd a fonalat, ez a térkép mindig visszavezet a nagy képhez.
 
 ## Hogyan tanulj a könyvből?
 
-A könyv önálló tanulásra készült. Egy fejezet feldolgozásához a következő sorrendet javasoljuk:
+A könyvet úgy írtam, hogy önállóan is feldolgozhasd. Egy fejezethez ezt a sorrendet javaslom:
 
-1. Olvasd el a fejezet elején a **tanulási eredményeket** és a V-térképet: ezekből látod, mit kell a fejezet végére tudnod, és hol tartunk a fejlesztésben.
+1. Olvasd el a fejezet elején a **tanulási eredményeket** és nézd meg a V-térképet: ezekből látod, mit kell a fejezet végére tudnod, és hol tartunk a fejlesztésben.
 2. Haladj végig a szövegen, és a **futó esetek** dobozainál állj meg: ezek mutatják meg, hogyan működik a módszer egy konkrét rendszeren.
-3. Számold végig a **kidolgozott példákat** papíron vagy a Gyakorlati útmutató sablonjaiban; a számok újraszámolása többet tanít, mint az olvasásuk.
+3. Számold végig a **kidolgozott példákat** papíron vagy a Gyakorlati útmutató sablonjaiban. A számok újraszámolása többet tanít, mint az elolvasásuk.
 4. Válaszolj az **önellenőrző kérdésekre**, mielőtt a megoldást megnéznéd. Ha egy kérdés nem megy, térj vissza a hozzá tartozó szakaszhoz.
-5. Végezd el a **projektlépést** a saját féléves projekteden. A projektlépések egymásra épülnek: a félév végére egy kisebb rendszer teljes rendszermérnöki dokumentációja áll össze.
+5. Lépj tovább a saját **fejlesztési projekteden**. Válassz egy kisebb fejlesztési feladatot, egyedül vagy csapatban, és vidd végig a V-modell lépésein. A fejezetek végén álló projektlépések egymásra épülnek: a végére egy kisebb rendszer teljes rendszermérnöki dokumentációja áll össze.
 
 ## Válogatott útvonalak
 
-A fejezetek önállóan is olvashatók: mindegyik elején ott vannak a tanulási eredmények, és ahol egy korábbi fejezetre épül, ezt hivatkozás jelzi. Néhány javasolt útvonal, ha csak egy-egy témakörben haladnál:
+A fejezetek önállóan is olvashatók: mindegyik elején ott vannak a tanulási eredmények, és ahol egy korábbi fejezetre épül, ezt hivatkozás jelzi. Ha csak egy témakörben szeretnél elmélyedni, válassz a [-@fig-utvonalak]. ábra útvonalai közül. Egy minőségügyi szakembernek például a minőségház, a kockázatelemzés, a robusztus tervezés és a folyamatos fejlesztés fejezetei adják a legtöbbet, egy informatikai fejlesztőnek a követelmények, az architektúra, az ember és az ellenőrzés fejezetei.
 
-| Útvonal | Ajánlott fejezetek |
-|:--|:--|
-| A rendszermérnökség alapjai | 1., 2., 4., 5., 6., 23., 24. |
-| Minőségfejlesztés | 5., 7., 15., 16., 18., 25. |
-| Döntéstámogatás | 5., 9., 10., 14. |
-| Ember a rendszerben | 5., 11., 12., 13., 24. |
-| Folyamatok és működés | 19., 20., 21., 25. |
-| Informatikai fejlesztés | 2., 3., 4., 5., 6., 8., 11., 22., 23., 24. |
-
-: Javasolt útvonalak a könyvben. {tbl-colwidths="[40,60]"}
+![Válogatott olvasási útvonalak a könyvben. Minden sor egy témakör, a pöttyök a hozzá ajánlott fejezetek; a fejléc színei a könyv öt részét jelölik. Az útvonalak keresztezik egymást: az érdekelt felek elemzése szinte mindegyikben szerepel. Saját szerkesztés.](abrak/gen/olvasasi-utvonalak.svg){#fig-utvonalak width=100%}
 
 ## A futó esettanulmányok
 
-A könyv ugyanazon a három, kitalált, de életszerű rendszeren mutatja be a módszereket:
+A könyv ugyanazon a három, kitalált, de életszerű rendszeren mutatja be a módszereket. A három eset szándékosan különböző: egy gép, egy szolgáltatás és egy szervezet. Így minden módszert háromféle terepen láthatsz működni.
 
-- **KoboCella:** kollaboratív robotos összeszerelő cella egy beszállító üzemben;
-- **VárosiBringa:** közösségi elektromos kerékpárrendszer egy dombos egyetemi városban;
-- **ForgácsTech:** egy CNC-alkatrészgyártó üzem digitális átállása.
+- **KoboCella:** kollaboratív robotos összeszerelő cella egy beszállító üzemben, ahol ember és robot egymás mellett dolgozik, és ahol a ciklusidő, a minőség és a kezelő biztonsága egyszerre számít;
+- **VárosiBringa:** közösségi elektromos kerékpárrendszer egy dombos egyetemi városban, ahol a műszaki megoldásnak a városvezetés, az üzemeltető és nagyon különböző felhasználók igényeit kell összehangolnia;
+- **ForgácsTech:** egy CNC-alkatrészgyártó kisvállalat digitális átállása, ahol a legnehezebb kérdések nem a technológiáról, hanem a folyamatokról és az emberekről szólnak.
 
 Az esetek részletes leírása az A. függelékben található.
 
@@ -68,20 +80,17 @@ A szövegben visszatérő dobozok segítik a tájékozódást:
 - **Fogalom:** pontos meghatározás;
 - **Futó eset:** a módszer alkalmazása az esettanulmányokon (kék: KoboCella, zöld: VárosiBringa, lila: ForgácsTech);
 - **Kidolgozott példa:** lépésről lépésre végigszámolt feladat;
-- **Gyakori buktató:** tipikus hibák;
+- **Gyakori buktató:** tipikus hibák, és hogyan kerüld el őket;
 - **Kitekintés:** a terület kutatási frontja, újabb irányok;
-- **Összefoglalás:** a fejezet lényege;
+- **Összefoglalás:** a módszer vagy a fejezet lényege egy helyen;
 - **Önellenőrzés:** kérdések megoldással;
-- **Projektlépés:** a féléves projekt soron következő feladata;
-- **Továbbolvasás:** a legfontosabb források.
+- **Projektlépés:** a saját fejlesztési projekted soron következő feladata.
 
-## Források és a Gyakorlati útmutató
+## Források
 
-A könyv elméleti gerincét a rendszermérnökség nemzetközi szabványai adják: az életciklus-folyamatokat leíró ISO/IEC/IEEE 15288:2023 [@iso15288_2023], az életciklus-kezelés ISO/IEC/IEEE 24748-1 szabványa [@iso24748_1_2024] és a követelménymérnökség ISO/IEC/IEEE 29148 szabványa [@iso29148_2018]. A gyakorlati tudást az INCOSE rendszermérnöki kézikönyve [@incose2023seh], a szabadon elérhető rendszermérnöki tudástár (SEBoK) [@sebok2025] és a klasszikus tankönyvek [@blanchard2011; @kossiakoff2011] összegzik. Az egyes módszereket mindig az eredeti szakirodalmuk és a rájuk vonatkozó szabványok alapján mutatom be, a minőségügy, a döntéstámogatás, a biztonságtechnika és az emberközpontú tervezés újabb eredményeivel kiegészítve. A példák ipari, szolgáltatási és informatikai rendszerekből származnak. Kiegészítő olvasmányként két szabadon hozzáférhető, sokféle mintát és ellenőrzőlistát tartalmazó gyűjteményt is ajánlunk: a NASA rendszermérnöki kézikönyvét [@nasa2016seh] és a tervezőmérnököknek szóló NASA-eszköztárat [@goldberg1994toolbox]; a fejezetek továbbolvasási listái megadják, melyik részük kapcsolódik az adott témához.
+A könyv elméleti gerincét a rendszermérnökség nemzetközi szabványai adják: az életciklus-folyamatokat leíró ISO/IEC/IEEE 15288:2023 [@iso15288_2023], az életciklus-kezelés ISO/IEC/IEEE 24748-1 szabványa [@iso24748_1_2024] és a követelménymérnökség ISO/IEC/IEEE 29148 szabványa [@iso29148_2018]. A gyakorlati tudást az INCOSE rendszermérnöki kézikönyve [@incose2023seh], a szabadon elérhető rendszermérnöki tudástár (SEBoK) [@sebok2025] és a klasszikus tankönyvek [@blanchard2011; @kossiakoff2011] összegzik. Az egyes módszereket mindig az eredeti szakirodalmuk és a rájuk vonatkozó szabványok alapján mutatom be, a minőségügy, a döntéstámogatás, a biztonságtechnika és az emberközpontú tervezés újabb eredményeivel kiegészítve. A hivatkozások a szövegben, ott állnak, ahol egy gondolat vagy egy adat forrására szükség van; a könyv végén az irodalomjegyzék mindet összegyűjti.
 
-A könyv párja a **Rendszermérnöki eszköztár – Gyakorlati útmutató**. Ez ugyanebben a sorrendben, egységes eszközlapokon mutatja be a módszereket, letölthető sablonokkal, mintapromptokkal és a féléves projekt teljes útmutatójával. A két kötet kölcsönösen hivatkozik egymásra.
-
-A könyv anyaga a Pannon Egyetem Rendszermérnöki ismeretek tantárgyának több éves oktatási tapasztalatára épül.
+A könyv anyaga a Pannon Egyetem Rendszermérnöki ismeretek tantárgyának több éves oktatási tapasztalatára és kutatócsoportunk ipari projektjeire épül.
 
 ## Szabad felhasználás
 
@@ -91,6 +100,10 @@ A könyv kiadásait a Zenodo archiválja. Hivatkozáskor ezt az adatot használd
 
 > Abonyi János (2026): *Rendszermérnöki ismeretek és módszerek – Ötlettől a működő rendszerig a V-modell mentén* (kézikönyv és gyakorlati útmutató). Pannon Egyetem, Veszprém. DOI: [10.5281/zenodo.24414135](https://doi.org/10.5281/zenodo.24414135)
 
-Veszprém, 2026. november
+## Útravaló
+
+Nem kell az elejétől a végéig olvasnod. Lehet, hogy most egy követelménylistával küzdesz, és csak a [-@sec-kovetelmenyek]. fejezetre van szükséged; lehet, hogy egy kockázatelemzéshez keresel fogódzót; és lehet, hogy egy egész fejlesztés előtt állsz, és a teljes utat szeretnéd bejárni. Remélem, hogy bármelyik úton indulsz el, megtalálod benne azt, ami neked fontos és hasznos, és hogy a könyv letétele után kicsit másképp nézel majd a körülötted lévő rendszerekre.
+
+Veszprém, 2026. december
 
 Abonyi János

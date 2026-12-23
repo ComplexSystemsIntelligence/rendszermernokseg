@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=8.6cm, xmin=200, xmax=600, ymin=4, ymax=17,
+    xlabel={ár [ezer Ft] (kisebb a jobb)}, ylabel={üzemidő [óra] (nagyobb a jobb)},
+    xtick={200,250,...,600}, ytick={4,6,...,16}, grid=major, grid style={peSzurke!20},
+    tick label style={font=\footnotesize}, label style={font=\small},
+    axis lines=left, clip=false]
+  % L4 dominált tartománya
+  \fill[pePirosH, opacity=0.75] (axis cs:400,4) rectangle (axis cs:600,12);
+  \draw[pePiros, dash pattern=on 3pt off 2pt, line width=0.7pt] (axis cs:400,4) -- (axis cs:400,12) -- (axis cs:600,12);
+  \node[font=\footnotesize, text=pePiros, align=center] at (axis cs:520,7.2) {az L4 által\\dominált tartomány};
+  % Pareto-front: lépcsős vonal a nem dominált pontok között
+  \draw[peKiemelSz, line width=1.6pt] (axis cs:250,6) -- (axis cs:300,6) -- (axis cs:300,9) -- (axis cs:400,9) -- (axis cs:400,12) -- (axis cs:500,12) -- (axis cs:500,15);
+  % pontok
+  \node[circle, fill=peKiemel, draw=peKiemelSz, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKiemelSz]above left:L1}] at (axis cs:250,6) {};
+  \node[circle, fill=peKiemel, draw=peKiemelSz, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKiemelSz]above left:L2}] at (axis cs:300,9) {};
+  \node[circle, fill=peKiemel, draw=peKiemelSz, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKiemelSz]above left:L4}] at (axis cs:400,12) {};
+  \node[circle, fill=peKiemel, draw=peKiemelSz, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKiemelSz]above left:L6}] at (axis cs:500,15) {};
+  \node[circle, fill=white, draw=peSzurke, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize, text=peSzurke]below right:L3}] at (axis cs:350,8) {};
+  \node[circle, fill=white, draw=peSzurke, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize, text=peSzurke]below right:L5}] at (axis cs:450,10) {};
+  \node[circle, fill=white, draw=peSzurke, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize, text=peSzurke]below left:L7}] at (axis cs:380,7) {};
+  \node[circle, fill=white, draw=peSzurke, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize, text=peSzurke]below right:L8}] at (axis cs:550,14) {};
+  % jelmagyarázat
+  \node[anchor=north west, font=\footnotesize, align=left, draw=peSzurke!50, fill=white, inner sep=4pt] at (axis cs:205,16.6)
+    {\tikz\node[circle, fill=peKiemel, draw=peKiemelSz, minimum size=2.6mm, inner sep=0pt]{};\ nem dominált (Pareto-front)\\[1pt]
+     \tikz\node[circle, fill=white, draw=peSzurke, minimum size=2.6mm, inner sep=0pt]{};\ dominált\\[1pt]a jobb irány: balra és felfelé};
+\end{axis}
+\end{tikzpicture}
+\end{document}

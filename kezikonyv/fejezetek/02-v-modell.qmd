@@ -15,7 +15,9 @@ A fejezet feldolgozása után képes leszel:
 - saját fejlesztési projektedhez elkészíteni a projekt V-tervét.
 :::
 
-Ez a fejezet a könyv gerince. Mielőtt bármelyik módszerrel (érdekeltfél-elemzéssel, QFD-vel, FMEA-val vagy folyamatmodellezéssel) foglalkoznánk, látnunk kell azt a pályát, amelyen ezek a módszerek elhelyezkednek. Először a rendszer teljes életét tekintjük át, és megnézzük, miért dől el olyan korán a projekt sorsa. Ezután összevetjük a legfontosabb életciklus-modelleket. A fejezet közepén részletesen bejárjuk a V-modellt, amely a könyv szerkezetét is adja. Végül megmutatjuk, hogyan ismétlődik a V a rendszer különböző szintjein, mit jelentenek a felülvizsgálatok és az alapvonalak, és hogyan néz ki a V a három futó esettanulmányban ([-@sec-esettanulmanyok]. függelék).
+Képzeld el, hogy egy új szerelősor átadásán állsz. A gépek működnek, minden mérés a tűrésen belül van, a szállító büszkén mutatja a jegyzőkönyveket. Aztán az első műszak után kiderül, hogy a kezelők nem érik el kényelmesen a tárolót, a termékváltás kétszer annyi ideig tart, mint remélték, és a karbantartó nem fér hozzá a hajtáshoz anélkül, hogy a fél burkolatot leszerelné. Senki nem hibázott a saját feladatában. A hiba ott volt, ahol a fejlesztés elején el kellett volna dönteni, mit és kinek építünk, és hogyan derül ki menet közben, hogy jó úton járunk.
+
+Ez a fejezet a könyv gerince: azt a pályát mutatja meg, amelyen a későbbi fejezetek módszerei (az érdekeltfél-elemzés, a QFD, az FMEA vagy a folyamatmodellezés) elhelyezkednek. Először a rendszer teljes életét tekintjük át, és megnézzük, miért dől el olyan korán a projekt sorsa. Ezután összevetjük a legfontosabb életciklus-modelleket. A fejezet közepén részletesen bejárjuk a V-modellt, amely a könyv szerkezetét is adja, és tisztázzuk a verifikáció és a validáció különbségét. Végül megmutatjuk, hogyan ismétlődik a V a rendszer különböző szintjein, mit jelentenek a felülvizsgálatok és az alapvonalak, és hogyan néz ki a V a három futó esettanulmányban ([-@sec-esettanulmanyok]. függelék).
 
 ## Egy rendszer élete a koncepciótól a kivonásig {#sec-eletciklus}
 
@@ -65,7 +67,7 @@ Az idő ebben az összefüggésben a költséghez hasonlóan viselkedik. A rends
 
 ## Életciklus-modellek: hogyan haladunk végig a szakaszokon? {#sec-eletciklus-modellek}
 
-Az életciklus-szakaszok azt írják le, *mi* történik a rendszerrel. Az **életciklus-modell** azt, hogy a fejlesztés során *milyen sorrendben, milyen visszacsatolásokkal és milyen ismétlésekkel* haladunk végig a tevékenységeken. A szakirodalom sokféle modellt ismer. Itt a négy legfontosabbat vetjük össze ([-@fig-modellek]. ábra, [-@tbl-modellek]. táblázat).
+Az életciklus-szakaszok azt írják le, *mi* történik a rendszerrel. Az **életciklus-modell** azt, hogy a fejlesztés során *milyen sorrendben, milyen visszacsatolásokkal és milyen ismétlésekkel* haladunk végig a tevékenységeken. A szakirodalom sokféle modellt ismer; a szabadon elérhető rendszermérnöki tudástár (SEBoK) ezeket külön fejezetekben, gyakorlati példákkal tárgyalja [@sebok2025]. Itt a négy legfontosabbat vetjük össze ([-@fig-modellek]. ábra, [-@tbl-modellek]. táblázat).
 
 ![Négy alapvető életciklus-modell vázlata: (a) vízesés, (b) V-modell, (c) spirálmodell, (d) inkrementális és agilis fejlesztés. Saját szerkesztés.](../abrak/gen/eletciklus-modellek.svg){#fig-modellek width=100%}
 
@@ -96,6 +98,33 @@ A könyv további része a [-@fig-v]. ábrán látható V-modellt követi. Az á
 
 ![A rendszerfejlesztés V-modellje, ahogyan ez a könyv használja. A bal ág a dekompozíció és a definíció, a jobb ág az integráció és az ellenőrzés. A vízszintes vonalak jelzik, hogy minden meghatározási szint egyben a hozzá tartozó ellenőrzés terve is. @forsberg1991 és @incose2023seh alapján, saját szerkesztés.](../abrak/gen/v-modell.svg){#fig-v width=100%}
 
+### Két kérdés, két hurok {#sec-ket-hurok}
+
+Mielőtt végigmennénk a V lépésein, tisztázzunk egy különbséget, amelyre a könyv minden fejezete épít. A V jobb ágán kétféle kérdést teszünk fel, és a kettő nem ugyanaz.
+
+::: {.fogalom title="Verifikáció és validáció"}
+Az ISO/IEC/IEEE 15288 szabvány a két fogalmat így választja szét [@iso15288_2023]:
+
+- **Verifikáció:** objektív bizonyítékokkal alátámasztott megerősítése annak, hogy a termék teljesíti a rögzített követelményeket. A bizonyítékot vizsgálat, elemzés, bemutatás vagy teszt adja, vagy ezek kombinációja. Boehm rövid kérdésével: *jól építjük-e meg a terméket?* [@boehm1984]
+- **Validáció:** objektív bizonyítékokkal alátámasztott megerősítése annak, hogy a termék a tervezett használatra, a tervezett környezetben alkalmas, vagyis betölti a rendeltetését, és megfelel a megrendelő és a többi érdekelt fél elvárásainak. Boehm kérdésével: *a jó terméket építjük-e?*
+
+A verifikáció a jóváhagyott követelményekre hivatkozik, a validáció a működési koncepcióra és az érdekelt felek elvárásaira. Validálni nemcsak a végén lehet és kell: a korai szakaszokban modellekkel, makettekkel és szimulációval is feltehető a kérdés, hogy a megfelelő terméket építjük-e a felhasználóinknak [@incose2023seh].
+:::
+
+A két kérdés két különböző visszacsatolási hurkot zár ([-@fig-vv-kapcsolat]. ábra). A **verifikációs hurok** rövid, és sokszor záródik: a V minden szintjén a bal ági meghatározás és a jobb ági ellenőrzés között. A komponenst a komponensszintű követelményeihez, az integrált alrendszert az alrendszer-követelményekhez, a rendszert a rendszerkövetelményekhez mérjük. Ha valami nem stimmel, a hiba általában ugyanazon a szinten, vagy eggyel lejjebb van, és viszonylag olcsón javítható.
+
+A **validációs hurok** hosszú: a V két felső sarka, az érdekelt felek valódi igénye és a rendszer valódi használata között záródik. Ha csak a fejlesztés legvégén zárjuk, a kiderülő hibák a legdrágábbak, mert a bal ág legelső döntéseire mutatnak vissza: rosszul értettük meg a problémát, vagy valakinek az igényét nem fordítottuk le követelménnyé. Ezért a jó gyakorlat az, hogy a validációs hurkot már korán, többször is zárjuk: makettekkel, prototípusokkal, szimulációval és a felhasználók bevonásával, jóval azelőtt, hogy a kész rendszer elkészülne.
+
+![A verifikáció és a validáció két hurka. A verifikáció a V minden szintjén a követelményekhez méri a megvalósított elemet („jól építettük-e meg?”), a validáció a V két felső sarka között az érdekelt felek valódi igényéhez és a tervezett használathoz („a jó terméket építettük-e?”). A zöld felirat a korai validációra emlékeztet: modellel, makettel, prototípussal a hosszú hurok jóval a fejlesztés vége előtt is zárható. Saját szerkesztés.](../abrak/gen/vv-kapcsolat.svg){#fig-vv-kapcsolat width=100%}
+
+::: {.eset eset="B" title="VárosiBringa: verifikáció vagy validáció?"}
+Az egyik rendszerkövetelmény így szól: *„A kerékpár kölcsönzésének elindítása az alkalmazásban a QR-kód beolvasásától a zár nyitásáig legfeljebb 5 másodpercig tarthat, a kölcsönzések legalább 95%-ában.”* Ennek ellenőrzése **verifikáció**: tesztkörnyezetben, mért időkkel igazolható.
+
+A validáció más kérdést tesz fel: *képesek-e a 65 év feletti lakók esős időben, kesztyűben, segítség nélkül kölcsönözni?* Lehet, hogy az 5 másodperces követelmény teljesül, a felhasználók mégis elakadnak, mert a QR-kód a dokkoló alján, rossz szögben van. A rendszer ilyenkor átmegy a verifikáción, a validáción viszont elbukik. A hiba forrása a bal ág felső szintjein keresendő: valamelyik érdekelt fél elvárását nem tártuk fel, vagy nem fordítottuk le követelménnyé.
+:::
+
+A két hurok különbsége a könyv szerkezetében is megjelenik: a verifikációval a [-@sec-verifikacio]., a validációval a [-@sec-validacio]. fejezet foglalkozik részletesen, a V-modell két külön lépéseként.
+
 ### A bal ág: a problémától a részletes tervig
 
 A bal ágon minden lépés egy kérdésre felel, és egy munkaterméket (dokumentumot, modellt vagy döntést) állít elő, amely a következő lépés bemenete lesz.
@@ -123,21 +152,6 @@ A jobb ágon lentről felfelé haladva állítjuk össze és ellenőrizzük a re
 ### Vízszintes megfeleltetések: korai tesztterv
 
 A V-modell legfontosabb gyakorlati üzenete a vízszintes vonalakban rejlik. **Amikor a bal ágon megfogalmazunk valamit, egyúttal azt is el kell döntenünk, hogyan fogjuk a jobb ágon igazolni.** Ha egy követelményről a megfogalmazás pillanatában nem tudjuk megmondani, milyen vizsgálattal ellenőrizzük majd, akkor az a követelmény valószínűleg nem elég pontos. Így a korai tesztterv nem bürokratikus többletmunka, hanem a bal ági munka minőségének próbája.
-
-::: {.fogalom title="Verifikáció és validáció"}
-Az ISO/IEC/IEEE 15288 szabvány a két fogalmat így választja szét [@iso15288_2023]:
-
-- **Verifikáció:** objektív bizonyítékokkal alátámasztott megerősítése annak, hogy a termék teljesíti a rögzített követelményeket. A bizonyítékot vizsgálat, elemzés, bemutatás vagy teszt adja, vagy ezek kombinációja. Boehm rövid kérdésével: *jól építjük-e meg a terméket?* [@boehm1984]
-- **Validáció:** objektív bizonyítékokkal alátámasztott megerősítése annak, hogy a termék a tervezett használatra, a tervezett környezetben alkalmas, vagyis betölti a rendeltetését, és megfelel a megrendelő és a többi érdekelt fél elvárásainak. Boehm kérdésével: *a jó terméket építjük-e?*
-
-A verifikáció a jóváhagyott követelményekre hivatkozik, a validáció a működési koncepcióra és az érdekelt felek elvárásaira. Validálni nemcsak a végén lehet és kell: a korai szakaszokban modellekkel, makettekkel és szimulációval is feltehető a kérdés, hogy a megfelelő terméket építjük-e a felhasználóinknak [@incose2023seh].
-:::
-
-::: {.eset eset="B" title="VárosiBringa: verifikáció vagy validáció?"}
-Az egyik rendszerkövetelmény így szól: *„A kerékpár kölcsönzésének elindítása az alkalmazásban a QR-kód beolvasásától a zár nyitásáig legfeljebb 5 másodpercig tarthat, a kölcsönzések legalább 95%-ában.”* Ennek ellenőrzése **verifikáció**: tesztkörnyezetben, mért időkkel igazolható.
-
-A validáció más kérdést tesz fel: *képesek-e a 65 év feletti lakók esős időben, kesztyűben, segítség nélkül kölcsönözni?* Lehet, hogy az 5 másodperces követelmény teljesül, a felhasználók mégis elakadnak, mert a QR-kód a dokkoló alján, rossz szögben van. A rendszer ilyenkor átmegy a verifikáción, a validáción viszont elbukik. A hiba forrása a bal ág felső szintjein keresendő: valamelyik érdekelt fél elvárását nem tártuk fel, vagy nem fordítottuk le követelménnyé.
-:::
 
 ### A V-modell és a szabványos folyamatok
 
@@ -266,13 +280,4 @@ Válassz egy fejlesztési feladatot a [Gyakorlati útmutató](https://complexsys
 - minden bal ági lépés mellé írd fel, hogyan fogod a jobb ágon ellenőrizni.
 
 Jelölj ki legalább három felülvizsgálati pontot belépési feltételekkel. A részletes útmutatót és a sablont a Gyakorlati útmutató *Projekt V-terve* eszközlapja tartalmazza.
-:::
-
-::: {.forras}
-- @incose2023seh, 2. fejezet: az életciklus-fogalmak és -modellek részletes, szabványokra épülő tárgyalása.
-- @iso24748_1_2024: az életciklus-szakaszok és -modellek szabványos kerete.
-- @sebok2025: az életciklus-modellekről és a felülvizsgálatokról szóló, szabadon elérhető fejezetek.
-- @forsberg1991: a rendszermérnöki V-modell eredeti cikke.
-- @boehm1988: a kockázatvezérelt spirálmodell klasszikus leírása.
-- @nasa2016seh, 2. és 3. fejezet: a rendszermérnöki motor és a projektfázisok gyakorlati leírása.
 :::

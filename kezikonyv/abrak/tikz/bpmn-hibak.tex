@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usepackage{pebpmn}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, t/.style={bt, text width=13mm, minimum width=15mm, minimum height=9mm, font=\footnotesize},
+    pc/.style={font=\small\bfseries, anchor=west}, fl/.style={font=\scriptsize, text=peSotet, align=center},
+    tok/.style={circle, fill=peKiemel, draw=peKiemelSz, minimum size=2.6mm, inner sep=0pt}]
+  % jó minta: ÉS - ÉS
+  \node[pc, text=peZold] at (-0.5,1.55) {a) Helyes: az ÉS-elágazást ÉS-összefutás zárja};
+  \node[bgw] (g1) at (0.5,0) {}; \pic at (0.5,0) {and};
+  \node[t] (a) at (2.6,0.75) {A}; \node[t] (b) at (2.6,-0.75) {B};
+  \node[bgw] (g2) at (4.7,0) {}; \pic at (4.7,0) {and};
+  \draw[bsz] (-0.6,0) -- (g1); \draw[bsz] (g1) |- (a); \draw[bsz] (g1) |- (b); \draw[bsz] (a) -| (g2); \draw[bsz] (b) -| (g2); \draw[bsz] (g2) -- (5.8,0);
+  \node[tok] at (1.6,0.75) {}; \node[tok] at (1.6,-0.75) {};
+  \node[fl] at (2.6,-1.75) {két token indul, és az összefutás\\mindkettőt megvárja};
+  % holtpont: XOR - ÉS
+  \begin{scope}[shift={(7.4,0)}]
+  \node[pc, text=pePiros] at (-0.5,1.55) {b) Holtpont: XOR-elágazás, ÉS-összefutás};
+  \node[bgw] (g1) at (0.5,0) {}; \pic at (0.5,0) {xor};
+  \node[t] (a) at (2.6,0.75) {A}; \node[t] (b) at (2.6,-0.75) {B};
+  \node[bgw, draw=pePiros] (g2) at (4.7,0) {}; \pic at (4.7,0) {and};
+  \draw[bsz] (-0.6,0) -- (g1); \draw[bsz] (g1) |- (a); \draw[bsz] (g1) |- (b); \draw[bsz] (a) -| (g2); \draw[bsz] (b) -| (g2); \draw[bsz] (g2) -- (5.8,0);
+  \node[tok] at (1.6,0.75) {};
+  \node[fl] at (2.6,-1.75) {csak egy token indul, az összefutás\\a másikra örökké vár};
+  \end{scope}
+  % szinkronizáció hiánya: ÉS - XOR
+  \begin{scope}[shift={(14.8,0)}]
+  \node[pc, text=pePiros] at (-0.5,1.55) {c) Kettős futás: ÉS-elágazás, XOR-összefutás};
+  \node[bgw] (g1) at (0.5,0) {}; \pic at (0.5,0) {and};
+  \node[t] (a) at (2.6,0.75) {A}; \node[t] (b) at (2.6,-0.75) {B};
+  \node[bgw, draw=pePiros] (g2) at (4.7,0) {}; \pic at (4.7,0) {xor};
+  \draw[bsz] (-0.6,0) -- (g1); \draw[bsz] (g1) |- (a); \draw[bsz] (g1) |- (b); \draw[bsz] (a) -| (g2); \draw[bsz] (b) -| (g2); \draw[bsz] (g2) -- (5.8,0);
+  \node[tok] at (1.6,0.75) {}; \node[tok] at (1.6,-0.75) {};
+  \node[fl] at (2.6,-1.75) {két token indul, és mindkettő\\továbbhalad: a folytatás kétszer fut le};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

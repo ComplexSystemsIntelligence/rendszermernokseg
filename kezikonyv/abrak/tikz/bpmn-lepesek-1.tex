@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usepackage{pebpmn}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, t/.style={bt, text width=19mm, minimum width=21mm, minimum height=11mm, font=\footnotesize},
+    pc/.style={font=\small\bfseries, text=peKek, anchor=west}, fl/.style={font=\scriptsize, text=peSotet}]
+  % (a) sorrend
+  \node[pc] at (-0.6,1.25) {a) A lépések sorrendje};
+  \node[bstart] (s) at (0,0) {}; \node[fl, below=1mm of s, align=center] {laptop\\beérkezett};
+  \node[t] (a1) at (2.2,0) {hiba felmérése};
+  \node[t] (a2) at (5.2,0) {laptop javítása};
+  \node[t] (a3) at (8.2,0) {laptop átadása};
+  \node[bvege] (e) at (10.4,0) {}; \node[fl, below=1mm of e, align=center] {ügy\\lezárva};
+  \draw[bsz] (s) -- (a1); \draw[bsz] (a1) -- (a2); \draw[bsz] (a2) -- (a3); \draw[bsz] (a3) -- (e);
+  % (b) kizáró elágazás
+  \begin{scope}[shift={(0,-4.0)}]
+  \node[pc] at (-0.6,1.95) {b) Döntés: kizáró (XOR) átjáró};
+  \node[bstart] (s) at (0,0) {};
+  \node[t] (b1) at (2.2,0) {hiba felmérése};
+  \node[bgw] (g1) at (4.3,0) {}; \pic at (4.3,0) {xor}; \node[fl, anchor=north east, align=right] at ([yshift=-1.5mm]g1.west) {megéri\\javítani?};
+  \node[t] (b2) at (6.6,1.0) {laptop javítása};
+  \node[t] (b3) at (6.6,-1.0) {ajánlat új gépre};
+  \node[bgw] (g2) at (8.9,0) {}; \pic at (8.9,0) {xor};
+  \node[t] (b4) at (11.0,0) {laptop átadása};
+  \node[bvege] (e) at (13.0,0) {};
+  \draw[bsz] (s) -- (b1); \draw[bsz] (b1) -- (g1);
+  \draw[bsz] (g1) |- node[fl, pos=0.75, above] {igen} (b2); \draw[bsz] (g1) |- node[fl, pos=0.75, below] {nem} (b3);
+  \draw[bsz] (b2) -| (g2); \draw[bsz] (b3) -| (g2);
+  \draw[bsz] (g2) -- (b4); \draw[bsz] (b4) -- (e);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

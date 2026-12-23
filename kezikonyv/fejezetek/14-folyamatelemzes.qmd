@@ -17,8 +17,12 @@ A fejezet feldolgozása után képes leszel:
 - kiszámítani a munkatartalmat, a ciklusidőt és az átlagos munkaerő-kihasználtságot;
 - kiszámítani az ütemidőt, Yamazumi-diagrammal értékelni egy szerelősor kiegyenlítettségét, és javaslatot tenni az átrendezésre;
 - kiszámítani és értelmezni az OEE-t és az OLE-t, felismerni a hat nagy veszteséget és a mutatók korlátait;
-- értékáram-térképpel feltárni a veszteségeket, és a SMED módszerével csökkenteni a beállítási időt.
+- ismertetni a lean gondolkodás öt elvét, felismerni a veszteségek nyolc fajtáját és a muda, a mura és a muri különbségét;
+- értékáram-térképet készíteni a jelenlegi állapotról, kiszámítani a folyamathatékonyságot, és a jövőbeli állapotot a bevált irányelvek szerint megtervezni;
+- a SMED módszerével csökkenteni a beállítási időt, és megindokolni, hogyan érdemes a megtakarítást felhasználni.
 :::
+
+Állj meg egy pillanatra egy forgalmas postán vagy egy gyorsétteremben, és figyeld a sort. Az ablakok mögött mindenki dolgozik, sokan rohannak is, a sor mégis lassan halad. A csomag vagy a rendelés idejének nagy részében semmi nem történik vele: vár. Ha egyszer megtanulod meglátni ezt a várakozást, többé nem tudsz nem észrevenni: a gyártósor előtt felhalmozódó alkatrészekben, a jóváhagyásra váró számlákban, a szerviz polcán álló kerékpárokban ugyanazt a jelenséget látod.
 
 A V-modell csúcsán a tervekből valóság lesz. Ha a fejlesztés tárgya maga egy gyártó- vagy szolgáltatófolyamat (egy szerelősor, egy javítóműhely, egy rendelésteljesítési lánc), a megvalósítás magja a folyamat megtervezése és méretezése. Az ISO/IEC/IEEE 15288 megvalósítási folyamata a rendszerelemek legyártását, beszerzését vagy újrafelhasználását és a gyártás előkészítését foglalja magában [@iso15288_2023, 6.4.7. szakasz; @nasa2016seh, 5.1. szakasz]. A folyamat megtervezésének és javításának alapeszköze a folyamatábra: láthatóvá teszi a folyamat lépéseit és azok kapcsolatát, és segít kiszűrni a nem értékteremtő lépéseket [@rother1999; @goldberg1994toolbox, 7.15–7.16. szakasz].
 
@@ -144,17 +148,52 @@ Az OEE népszerűségét egyszerűsége adja, korlátait azonban ismerni kell. M
 
 Az OEE gondolata a munkára is kiterjeszthető. A **teljes munkaerő-hatékonyság** (Overall Labour Effectiveness, OLE) a munkaerő rendelkezésre állásának, teljesítményének és minőségének szorzata: a rendelkezésre állást a távollétek, a várakozás és a szervezési veszteségek, a teljesítményt a normaidőhöz viszonyított lassúság, a minőséget az utómunka csökkenti. Braglia és szerzőtársai bírálták a mutató hagyományos formáját, mert a veszteségek egy része nehezen mérhető, és olyan veszteségstruktúrát javasoltak, amely közvetlenül mérhető mennyiségekre épül, és a szakaszos gyártásban is alkalmazható [@braglia2021ole]. A VárosiBringa műhelyének egyik szerelője egy 450 perces műszakban 405 percig dolgozhatott (a többi idő megbeszélésre és alkatrészre várásra ment el), a 405 perc alatt elvégzett munkák normaideje 340 perc volt, és a javítások 95%-a elsőre sikerült. Ekkor $\text{OLE} = 0{,}90 \cdot 0{,}84 \cdot 0{,}95 \approx 0{,}72$. A mutató értelme nem a dolgozók rangsorolása, hanem a munkaszervezési veszteségek feltárása: a 45 perces várakozás oka az alkatrész-ellátásban van, nem a szerelőben.
 
-## Értékáram és veszteségek {#sec-fa-ertekaram}
+## Lean gondolkodás: érték, áramlás és veszteség {#sec-fa-ertekaram}
 
-A Toyota termelési rendszerének egyik alapgondolata, hogy a termelésben minden tevékenység vagy értéket teremt a vevő számára, vagy veszteség. Ohno hét veszteségfajtát különböztetett meg: a túltermelést, a várakozást, a szállítást, a felesleges feldolgozást, a készletet, a felesleges mozgást és a hibás termék előállítását [@ohno1988]. Közülük a túltermelést tartotta a legsúlyosabbnak, mert a többi veszteséget eltakarja.
+A Toyota termelési rendszere a második világháború utáni Japánban született, szűkös erőforrások között. Ohno Taiicsi, a rendszer egyik megalkotója abból indult ki, hogy a termelésben minden tevékenység vagy értéket teremt a vevő számára, vagy veszteség, és a feladat a veszteség könyörtelen felszámolása [@ohno1988]. Womack és Jones a nyugati vállalatok tapasztalatai alapján öt elvben foglalta össze ezt a gondolkodásmódot, és a *lean* (karcsú) jelzőt tették a nevévé [@womack1996]. Az öt elv egymásra épül, és körbe visz ([-@fig-lean-elvek]. ábra):
 
-Az **értékáram-térkép** (value stream mapping, VSM) a termék útját ábrázolja a nyersanyagtól a vevőig: a folyamatlépéseket, az anyag- és információáramlást, a lépések közötti készleteket, és alul egy lépcsős idővonalon a várakozási és a műveleti időket [@rother1999]. Az idővonalból számítható a **folyamathatékonyság**, a műveleti idő és az átfutási idő hányadosa:
+1. **Érték:** határozd meg, mi az érték a végső vevő szemével, termékcsaládonként. Az a lépés teremt értéket, amelyet a vevő hajlandó megfizetni, és amelynek elhagyását kifogásolná.
+2. **Értékáram:** térképezd fel egy termékcsalád minden lépését a nyersanyagtól vagy a rendeléstől a vevőig, és ahol lehet, szüntesd meg a nem értékteremtő lépéseket.
+3. **Áramlás:** a megmaradt, értékteremtő lépések kövessék egymást szorosan, megszakítás és várakozás nélkül.
+4. **Húzás:** ahol az áramlás megszakad, a lépés csak azt állítsa elő, amit a következő lépés vagy a vevő ténylegesen igényelt.
+5. **Tökéletesség:** kezdd újra az egészet, mert minden körben újabb veszteség válik láthatóvá.
+
+![A lean gondolkodás öt elve Womack és Jones nyomán. Az elvek sorban épülnek egymásra, a tökéletesség pedig nem végállapot, hanem a kör újraindítása: a folyamatos fejlesztés. Saját szerkesztés @womack1996 alapján.](../abrak/gen/lean-elvek.svg){#fig-lean-elvek width=100%}
+
+### A veszteségek fajtái
+
+Ohno hét veszteségfajtát különböztetett meg [@ohno1988], a nyugati szakirodalom pedig Liker nyomán egy nyolcadikkal, a kihasználatlan emberi kreativitással egészíti ki a listát [@liker2004]. A [-@tbl-vesztesegek]. táblázat mindegyikre ad egy gyártási és egy szolgáltatási vagy irodai példát. Ohno a túltermelést tartotta a legsúlyosabbnak, mert a többi veszteséget eltakarja: a fölösleges darab készletet, mozgatást és tárolást igényel, és elfedi a hibákat és az egyenetlenségeket.
+
+| Veszteség | Mit jelent? | Gyártási példa | Szolgáltatási, irodai példa |
+|:--|:--|:--|:--|
+| túltermelés | többet vagy korábban állítunk elő, mint ami kell | készletre gyártott alkatrész | senki által nem olvasott jelentés |
+| várakozás | ember, gép vagy termék tétlenül vár | gép előtt álló rendelés | jóváhagyásra váró számla |
+| szállítás | fölösleges anyag- vagy információmozgatás | raktár és gép közötti oda-vissza út | dokumentum több rendszerbe másolása |
+| felesleges feldolgozás | többet teszünk, mint amit a vevő kér | indokolatlanul szűk tűrés | ugyanazt az adatot többször bekérő űrlap |
+| készlet | a szükségesnél több anyag, félkész termék vagy munka | félkész termék a gépek között | félbehagyott ügyek a csapat tábláján |
+| felesleges mozgás | az ember fölösleges mozdulatai, járkálása | szerszám keresése a műhelyben | adat keresése mappák és levelek között |
+| hibás termék | selejt, utómunka, javítás, reklamáció | utómunkára visszaküldött alkatrész | hibásan kiállított, újra kiküldött számla |
+| kihasználatlan kreativitás | nem hallgatjuk meg, nem vonjuk be a munkatársakat | a kezelő javaslata elsikkad | a sorban állást jól ismerő ügyintéző ötlete nem jut el a vezetésig |
+
+: A veszteségek nyolc fajtája példákkal. Az első hét Ohno, a nyolcadik Liker nyomán. {#tbl-vesztesegek tbl-colwidths="[17,27,28,28]"}
+
+A Toyota-rendszerben a veszteség (japánul *muda*) mellett két további fogalom is szerepel ([-@fig-muda-mura-muri]. ábra) [@liker2004]. A **mura** az egyenetlenség: a munka hol torlódik, hol elfogy, és ez az ingadozás maga is veszteséget szül. A **muri** a túlterhelés: ember vagy gép a képességei határán vagy afölött dolgozik, ami hibához, balesethez és meghibásodáshoz vezet. A három fogalom összefügg. Aki csak a mudát irtja, de az egyenetlenséget és a túlterhelést nem kezeli, az a veszteséget gyakran csak áthelyezi: egy kiegyenlítetlen sorban a „felesleges” várakozás megszüntetése egy másik állomás túlterheléséhez vezet. Ezért kapcsolódik szorosan a veszteségek felszámolásához az ütemidő és a sorkiegyenlítés ([-@sec-fa-utemido]. szakasz).
+
+![A muda, a mura és a muri. A veszteség a ráfordítás nem értékteremtő része, az egyenetlenség a terhelés ingadozása, a túlterhelés pedig a képességhatár átlépése. A három összefügg: az egyenetlen terhelés csúcsai túlterhelést, völgyei várakozást okoznak. Saját szerkesztés @liker2004 alapján.](../abrak/gen/muda-mura-muri.svg){#fig-muda-mura-muri width=100%}
+
+### Az értékáram-térkép
+
+Az **értékáram-térkép** (value stream mapping, VSM) Rother és Shook módszere arra, hogy a veszteséget egyetlen lapon láthatóvá tegyük [@rother1999]. A térkép egy termékcsalád útját ábrázolja a nyersanyagtól a vevőig: a folyamatlépéseket, a lépések közötti készleteket, az anyag- és az információáramlást, alul pedig egy lépcsős idővonalon a várakozási és a műveleti időket. A térkép néhány egyszerű, szabványosodott jelöléssel dolgozik ([-@fig-vsm-jelolesek]. ábra).
+
+![Az értékáram-térkép legfontosabb jelölései. A folyamatlépés alatt az adatdoboz áll a mért jellemzőkkel, a háromszög a várakozó munkát, a vastag szaggatott nyíl a tolást, a környíl a húzást, a törött vonal az elektronikus információt jelöli; az idővonal felső szintje a várakozás, alsó szintje a műveleti idő. Saját szerkesztés @rother1999 alapján.](../abrak/gen/vsm-jelolesek.svg){#fig-vsm-jelolesek width=100%}
+
+A térképezés két nagy lépésből áll. Előbb a **jelenlegi állapotot** rajzoljuk fel, mégpedig a gyártótérben vagy az ügyintézés helyszínén, a saját szemünkkel megfigyelt és mért adatokkal, nem a szabályzatból vagy az emlékezetből. Jellemzően a vevő felől indulunk visszafelé, mert így végig az a kérdés vezet, mit kér valójában a következő lépés. Az idővonalból számítható a **folyamathatékonyság** (process cycle efficiency, PCE), a műveleti idő és az átfutási idő hányadosa:
 
 $$
 \text{PCE} = \frac{\sum T_\mathrm{művelet}}{T_\mathrm{átfutás}}.
 $$ {#eq-pce}
 
-Rother és Shook módszerében a térképezés két lépésből áll: először a jelenlegi állapotot rajzoljuk fel a gyártótérben mért adatokkal, majd a jövőbeli állapotot tervezzük meg, amelyben a termék a lehető legkevesebb várakozással, a vevői ütemhez igazodva áramlik [@rother1999]. A térkép elkészítésének lépéseit a Gyakorlati útmutató folyamatábra- és értékáramtérkép-eszközlapja mutatja be.
+A legtöbb első térképen ez az arány meglepően kicsi: a termék vagy az ügy az idejének túlnyomó részében vár. Ezután tervezzük meg a **jövőbeli állapotot**. Rother és Shook ehhez irányelveket ad: gyárts az ütemidőhöz igazodva; ahol lehet, alakíts ki folyamatos áramlást; ahol nem lehet, a lépéseket húzórendszer (például ellenőrzött köztes tároló és kanban) kösse össze; a vevői ütemtervet csak egyetlen lépés, az ütemadó kapja meg; az ütemadónál a termékösszetételt és a mennyiséget is egyenletesen ossz el; és fejleszd a képességet arra, hogy minden terméket gyakran, kis sorozatban gyárts [@rother1999]. Az utolsó irányelv vezet közvetlenül a beállítási idő csökkentéséhez, a következő szakasz témájához. A térkép elkészítésének lépéseit a Gyakorlati útmutató folyamatábra- és értékáramtérkép-eszközlapja mutatja be.
 
 ::: {.eset eset="C" title="ForgácsTech: a rendelés értékárama"}
 A ForgácsTech csapata egy jellemző rendelés útját térképezte fel ([-@fig-ertekaram-forgacs]. ábra). A hat lépés műveleti ideje együtt 5,8 óra, a lépések előtti várakozás együtt 10 munkanap, ami két műszakkal 150 óra. A folyamathatékonyság $5{,}8/150 = 3{,}9\%$: a rendelés az idejének több mint 96%-át várakozással tölti. A leghosszabb várakozás (3 nap) a megmunkáló központ előtt, a második leghosszabb (2,5 nap) az anyag-előkészítés előtt keletkezik; ez egyezik a problémaelemzés megállapításával, hogy a késések fele a beállításnál és az anyagbeszerzésnél keletkezik ([-@sec-problema]. fejezet). A 10 napos átfutás a Little-törvénnyel számított értékkel is egyezik ([-@sec-fa-little]. szakasz). A jövőbeli állapotban a csapat a rendeléskiadást a megmunkáló központ kapacitásához köti, az anyagot a rendelés kiadásakor foglalja le, és a beállítási időt csökkenti.
@@ -164,7 +203,13 @@ A ForgácsTech csapata egy jellemző rendelés útját térképezte fel ([-@fig-
 
 ## A beállítási idő csökkentése: SMED {#sec-fa-smed}
 
-A beállítási (átállási) idő az az idő, amely az egyik termék utolsó jó darabja és a következő termék első jó darabja között telik el. Ha hosszú, a gyártó nagy sorozatokat gyárt, hogy ritkán kelljen átállni, a nagy sorozatok pedig nagy készletet és hosszú átfutást okoznak. Shingo **SMED** (single-minute exchange of die, percre kész szerszámcsere) módszere a beállítási időt tíz perc alá kívánja csökkenteni. Kiindulópontja a beállítási műveletek két csoportja [@shingo1985]:
+A beállítási (átállási) idő az az idő, amely az egyik termék utolsó jó darabja és a következő termék első jó darabja között telik el. Ha hosszú, a gyártó nagy sorozatokat gyárt, hogy ritkán kelljen átállni, a nagy sorozatok pedig nagy készletet és hosszú átfutást okoznak. Ez az ördögi kör a hagyományos tömeggyártás egyik alapja volt: a gazdaságos sorozatnagyság képlete az átállási időt adottságnak tekintette, és ahhoz igazította a sorozatot. A SMED megfordítja a kérdést: ne a sorozatot igazítsuk az átálláshoz, hanem rövidítsük le az átállást annyira, hogy kis sorozatban is gazdaságos legyen gyártani.
+
+::: {.kitekintes title="Honnan ered a SMED?"}
+A **SMED** a *single-minute exchange of die* rövidítése, magyarul nagyjából „szerszámcsere egyjegyű percszám alatt”. A *single-minute* nem egy percet jelent, hanem azt, hogy az átállás ideje egy számjeggyel, vagyis tíz percnél rövidebb idővel kifejezhető legyen. A módszer Shingo Sigeo japán ipari mérnök nevéhez fűződik, aki saját beszámolója szerint 1950-ben a Toyo Kogyónál (a mai Mazdánál) figyelt fel arra, hogy a beállítási műveletek két csoportra oszthatók: amelyeket csak álló gépen lehet elvégezni, és amelyeket a gép futása közben is. 1957-ben a Mitsubishi Nehézipari hirosimai hajógyárában egy második munkaasztallal a gép futása alatt készítették elő a következő munkadarabot, 1969-ben pedig a Toyotánál egy nagy prés átállásán dolgozott, ahol a módszer végleges formát kapott [@shingo1985]. A Toyota egykori mérnökei hozzáteszik, hogy a vállalat már az 1940-es évek végétől saját erőből is csökkentette az átállási időket: 1962-re az átlagos átállás 15 percre, 1971-re a préseknél 3 percre rövidült, és Shingo érdeme elsősorban a belső és a külső műveletek megkülönböztetése és a módszer széles körű elterjesztése volt [@kato2006shingo]. A történet így arról is szól, hogy egy jó módszer ritkán egyetlen ember lángeszéből születik: a műhelyek sok kis kísérletéből áll össze, és attól lesz igazán hatásos, hogy valaki rendszerezi és tanítja.
+:::
+
+Shingo módszerének kiindulópontja a beállítási műveletek két csoportja [@shingo1985]:
 
 - **belső** műveletek: csak álló gépen végezhetők (például a szerszám behelyezése, a munkadarab befogása);
 - **külső** műveletek: a gép futása közben is elvégezhetők (például a következő szerszám és készülék előkészítése, a program betöltése, a mérőeszközök odakészítése).
@@ -178,7 +223,7 @@ A módszer három szakaszból áll [@shingo1985]:
 ::: {.eset eset="C" title="ForgácsTech: a megmunkáló központ átállása"}
 A csapat videóra vette a megmunkáló központ átállásait, és minden lépést belsőnek vagy külsőnek minősített. A 48 perces átállásból 29 perc olyan tevékenység volt, amely a gép futása alatt is elvégezhető: a szerszámok és készülékek kikeresése, a program betöltése és ellenőrzése, a mérőeszközök odakészítése ([-@fig-smed]. ábra). Az első szakaszban ezeket a gép futása alatt végezték el, így a gépállás 19 percre csökkent. A második szakaszban a szerszámokat egy gépen kívüli előbeállító készüléken állították be, ami további 8 percet tett külsővé. A harmadik szakaszban nullponti gyorsbefogó rendszert vezettek be a készülékekhez, és a gépállás 8 percre csökkent.
 
-![A beállítási idő csökkentése a SMED három szakaszával a ForgácsTech megmunkáló központján.](../abrak/gen/smed.svg){#fig-smed width=92%}
+![A beállítási idő csökkentése a SMED három szakaszával a ForgácsTech megmunkáló központján. Az első szakasz, a külső műveletek kiemelése a gépállásból, beruházás nélkül adja a legnagyobb megtakarítást; a második és a harmadik szakasz már előbeállító készüléket és gyorsbefogókat igényel.](../abrak/gen/smed.svg){#fig-smed width=92%}
 
 A megtakarítás kétféleképpen használható fel. Ha az átállások száma marad (műszakonként kettő), a rendelkezésre állás $(450 - 16 - 20)/450 = 0{,}92$-re, az OEE változatlan teljesítmény- és minőségi tényező mellett $0{,}92 \cdot 0{,}838 \cdot 0{,}943 = 0{,}727$-re nő. Ha a csapat a sorozatokat felezi, és műszakonként négyszer áll át, a rendelkezésre állás $0{,}884$, az OEE $0{,}699$, ami még mindig jóval meghaladja a kiindulási 0,587-et, a gép előtt várakozó munka viszont a felére csökken, és a Little-törvény szerint vele együtt a gép előtti várakozási idő is. A ForgácsTech a második utat választotta, mert céljai között a határidő-tartás és az átfutás csökkentése szerepel, és nem a gépkihasználás maximalizálása.
 :::
@@ -234,16 +279,4 @@ Ha saját fejlesztési feladatod egy gyártó- vagy szolgáltatófolyamatot is �
 4. ha a folyamat ütemezett, számítsd ki az ütemidőt, és készíts Yamazumi-diagramot;
 5. számítsd ki egy kritikus berendezés OEE-jét, vagy készíts értékáram-térképet a teljes folyamatról;
 6. használd a Gyakorlati útmutató folyamatábra-, kapacitás-, sorkiegyenlítési és OEE-eszközlapját.
-:::
-
-::: {.forras}
-- @cachon2013, 2–4. fejezet: a folyamatelemzés alapjai, a kapacitás, a kihasználtság és a munkaerő-termelékenység; a fejezet számpéldái is erre a könyvre épülnek.
-- @hopp2008: a gyártórendszerek „fizikája”: a Little-törvény, a változékonyság és a kihasználtság hatása az átfutásra.
-- @little2011: a Little-törvény elmélete és gyakorlata ötven év távlatából.
-- @nakajima1988 és @muchiri2008: az OEE eredete, a hat nagy veszteség, valamint a mutató változatainak és korlátainak áttekintése.
-- @rother1999: az értékáram-térképezés gyakorlati kézikönyve.
-- @shingo1985: a SMED-módszer eredeti leírása.
-- @scholl2006: a szerelősor-kiegyenlítés pontos és heurisztikus megoldási módszereinek áttekintése.
-- @lakatos_termelesi: a termelési rendszerek magyar nyelvű egyetemi jegyzete.
-- @goldberg1994toolbox, 7.15–7.16. szakasz: a folyamatábra és a munkafolyamat-elemzés gyakorlati leírása.
 :::

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, l/.style={rounded corners=2pt, draw=peLila, fill=peLilaH, line width=0.8pt, font=\footnotesize, align=center, minimum height=11mm, text width=19mm},
+    v/.style={regular polygon, regular polygon sides=3, draw=pePiros, fill=pePirosH, minimum size=7mm, inner sep=0pt, font=\scriptsize}]
+  \foreach \i/\t in {0/{rendelés\\felvétele}, 1/{gyártás-\\előkészítés}, 2/{anyag\\darabolása}, 3/{CNC-\\megmunkálás}, 4/{3D mérés}, 5/{csomagolás,\\szállítás}}
+    \node[l] (p\i) at (\i*2.7,0) {\t};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5} {\draw[nyil] (p\i) -- (p\j);}
+  \foreach \i/\d in {1/1,2/2,3/3,4/1,5/1} \node[v] at ({\i*2.7-1.35},0.95) {};
+  \node[felirat, anchor=south] at (6.75,1.45) {várakozó rendelések a lépések előtt: együtt kb. 10 munkanap, a műveleti idő 5,8 óra};
+  \draw[peKiemelSz, line width=1pt, rounded corners=3pt, fill=peKiemelH] (-1.0,-2.6) rectangle (14.5,-1.5);
+  \node[font=\footnotesize, text=peKiemelSz] at (6.75,-2.05) {\textbf{a cél:} gyártásirányítási rendszer (MES): gépi adatgyűjtés, OEE, ütemezés, digitális munkautasítás};
+  \foreach \i in {0,1,3,4} \draw[nyil, draw=peKiemelSz, densely dashed] (p\i.south) -- (p\i.south |- 0,-1.5);
+\end{tikzpicture}
+\end{document}

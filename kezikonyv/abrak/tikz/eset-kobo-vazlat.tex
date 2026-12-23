@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, e/.style={doboz=28mm, font=\footnotesize, minimum height=11mm, align=center},
+    k/.style={rounded corners=2pt, draw=peSzurke, fill=peSzurkeH, line width=0.6pt, font=\footnotesize, minimum height=9mm, align=center, text width=30mm}]
+  \draw[peKek, line width=1pt, rounded corners=4pt, fill=peHalvany!40] (-0.6,-2.5) rectangle (10.4,1.5);
+  \node[font=\small\bfseries, text=peKek, anchor=north west] at (-0.5,1.45) {a KoboCella};
+  \node[e] (op) at (1.0,0) {kezelő\\(fedél behelyezése,\\ellenőrzés)};
+  \node[e] (fx) at (4.7,0) {készülék a\\motorházzal};
+  \node[e] (rb) at (8.8,0) {kobot\\csavarozó fejjel};
+  \node[e, text width=26mm] (hmi) at (1.0,-1.65) {kezelőfelület};
+  \node[e, text width=26mm] (biz) at (8.8,-1.65) {biztonsági vezérlés,\\sebességfelügyelet};
+  \draw[ketnyil] (op) -- (fx);
+  \draw[ketnyil] (rb) -- (fx);
+  \draw[ketnyil] (op) -- (hmi); \draw[ketnyil] (rb) -- (biz);
+  \node[k] (in) at (-2.9,0) {szerelősor:\\motorház érkezik};
+  \node[k] (out) at (12.7,0) {következő\\állomás};
+  \draw[nyil] (in) -- (op.west);
+  \draw[nyil] (rb.east) -- (out);
+  \node[k] (mes) at (4.9,2.6) {gyártásirányítás (MES)};
+  \draw[nyil, draw=peKiemelSz] (rb.north) |- node[pos=0.75, above, felirat, text=peKiemelSz] {nyomatékgörbék} (mes.east);
+  \draw[nyil, draw=peKiemelSz] (mes.west) -| node[pos=0.25, above, felirat, text=peKiemelSz] {rendelés, változat} (op.north);
+  \node[felirat, anchor=north] at (4.7,-2.55) {ciklusidő-cél $\le 75$ s $\cdot$ éves igény 90 ezerről 140 ezer darabra $\cdot$ utómunka 3,5\% $\to$ cél: 0,5\% alatt};
+\end{tikzpicture}
+\end{document}

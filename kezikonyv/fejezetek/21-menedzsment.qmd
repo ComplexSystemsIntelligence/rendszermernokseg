@@ -17,6 +17,8 @@ A fejezet feldolgozása után képes leszel:
 - a projekt előrehaladását technikai mérőszámokkal és a megszerzett érték módszerével követni;
 - megtervezni a konfigurációkezelést, és szabályozottan kezelni a változtatási kérelmeket;
 - technikai felülvizsgálatot előkészíteni és lebonyolítani;
+- hálótervet készíteni, előre- és visszafelé menettel kiszámítani a tartalékokat és a kritikus utat;
+- háromértékes PERT-becsléssel megbecsülni egy határidő teljesülésének valószínűségét, és ismerni a módszer korlátait;
 - mérlegelni, mikor és hogyan illeszthetők az agilis módszerek egy rendszerfejlesztésbe.
 :::
 
@@ -46,11 +48,55 @@ A WBS legfontosabb szabálya a **100%-szabály**: minden szint pontosan a felett
 
 ![A KoboCella-projekt munkalebontási struktúrájának két felső szintje a költségvetéssel.](../abrak/gen/wbs-kobo.svg){#fig-wbs-kobo width=100%}
 
-### Ütemezés és költségvetés
+### Ütemezés: a hálóterv és a kritikus út {#sec-men-cpm}
 
-A WBS munkacsomagjai időt igényelnek, és sorrendi kapcsolatban állnak egymással. A hálós ütemterv kifejezetten megadja az egyes tevékenységek függését más tevékenységektől, az erőforrások rendelkezésre állásától és a külső beszállításoktól. A **kritikus út** a függő tevékenységek leghosszabb sorozata, amely a projekt időtartamát meghatározza [@kelley1959]. A kritikus út a projekt előrehaladásával változik, ezért folyamatosan figyelni kell; a módszert a Gyakorlati útmutató integrációs terv és WBS eszközlapja mutatja be. A tapasztalat szerint a költség- és műszaki problémák gyakran először ütemezési problémaként jelentkeznek, ezért a csúszás korai jelzés.
+A WBS munkacsomagjai időt igényelnek, és sorrendi kapcsolatban állnak egymással: a cella integrációja nem kezdődhet el, amíg a robot meg nem érkezett, a kezelők képzése pedig nem kezdődhet el, amíg a cella nem működik. A **hálóterv** ezeket a függéseket teszi kifejezetté. A tevékenységeket csomópontként rajzoljuk fel, a nyilak a megelőzési kapcsolatokat jelölik.
 
-A költségvetés a WBS-ből és az ütemtervből épül fel: a munkaerő- és egyéb erőforrásigényből, a közvetlen és közvetett költségekből, a beszállítói és anyagköltségekből és a tartalékból. A WBS, az ütemterv és a költségvetés egymástól kölcsönösen függ, és együtt kell kezelni őket [@fleming2010].
+Az 1950-es évek végén két, egymástól független fejlesztés tette a hálótervet a projektirányítás alapeszközévé. A DuPont vegyipari vállalat és a Remington Rand szakemberei a karbantartási és beruházási projektek ütemezésére a **kritikus út módszerét** (critical path method, CPM) dolgozták ki [@kelley1959]. Ugyanebben az időben az amerikai haditengerészet a Polaris tengeralattjáró-rakéta fejlesztésének irányítására a **PERT** (program evaluation and review technique) módszert vezette be, amely a bizonytalan időtartamokat is kezeli [@malcolm1959]. A két módszer ma együtt él: a CPM a szerkezetet és a tartalékokat, a PERT a bizonytalanságot adja.
+
+A CPM két menetben számol. Az **előremenő menetben** minden tevékenységre kiszámítjuk a legkorábbi kezdést ($ES$) és befejezést ($EF$): egy tevékenység akkor kezdődhet, amikor minden előzménye befejeződött, $ES_j = \max_{i \to j} EF_i$, és $EF_j = ES_j + d_j$. A projekt időtartama a legnagyobb $EF$. A **visszafelé menetben** a projekt végéről indulunk, és kiszámítjuk a legkésőbbi befejezést ($LF$) és kezdést ($LS$): $LF_i = \min_{i \to j} LS_j$, és $LS_i = LF_i - d_i$. A kettő különbsége a **teljes tartalék**:
+
+$$
+t_i = LS_i - ES_i = LF_i - EF_i .
+$$ {#eq-tartalek}
+
+A tartalék azt mondja meg, mennyit késhet egy tevékenység a projekt befejezésének veszélyeztetése nélkül. A **kritikus út** a nulla tartalékú tevékenységek láncolata: a függő tevékenységek leghosszabb sorozata, amely a projekt időtartamát meghatározza [@kelley1959].
+
+::: {.pelda title="A KoboCella-projekt kritikus útja"}
+**A feladat.** A KoboCella-projekt kilenc fő tevékenységből áll ([-@fig-halo-kobo]. ábra). A követelmények és a koncepció (A, 4 hét) után az architektúra és a biztonsági koncepció (B, 3 hét) következik. Erre négy párhuzamos munka épül: a robot és a csavarozó beszerzése (C, 10 hét), a biztonsági vezérlés tervezése (D, 5 hét), a kezelőfelület és a munkautasítás (E, 4 hét), valamint a készülékek tervezése és gyártása (F, 8 hét). Az integráció és a beüzemelés (G, 6 hét) a C, a D és az F befejezését igényli, a kezelők képzése (H, 2 hét) a G-t és az E-t, a próbaüzem és az átvétel (I, 4 hét) a képzést. Mennyi ideig tart a projekt, és mely tevékenységek késése veszélyezteti a határidőt?
+
+**Az előremenő menet.** Az A a 0. héten kezdődik, és a 4.-en ér véget, a B a 7.-en. A négy párhuzamos tevékenység a 7. héten indulhat, és a 17. (C), a 12. (D), a 11. (E) és a 15. héten (F) fejeződhet be. A G csak a három előzménye közül a legkésőbbi, a C befejezése után, a 17. héten kezdődhet, és a 23.-on ér véget. A H a 25., az I a 29. héten. A projekt tehát 29 hét.
+
+**A visszafelé menet és a tartalékok.** Visszafelé haladva az I legkésőbb a 25. héten kezdődhet, a H a 23.-on, a G a 17.-en. A D-nek legkésőbb a 17. hétre kell elkészülnie, ezért 5 hét tartaléka van; az F-nek 2, az E-nek, amelynek csak a 23. hétre kell elkészülnie, 12 hét. A kritikus út: A–B–C–G–H–I ([-@fig-gantt-kritikus]. ábra).
+
+**A tanulság.** A projekt időtartamát a beszerzés szabja meg, nem a tervezési munka. Ha a csapat gyorsítani akar, a kritikus úton kell beavatkoznia: a robotot korábban kell megrendelni, vagy a beszerzés egy részét párhuzamosítani. A kezelőfelület tervezésének gyorsítása egy napot sem hoz. Figyelni kell az F-re is: két hét tartaléka kicsi, egy beszállítói csúszás után a készülékek gyártása könnyen kritikussá válik. A számok a `_shared/esetek/utemezes_kobo.py` szkriptből származnak.
+:::
+
+![A KoboCella-projekt hálóterve. A csomópontok felső sorában a legkorábbi kezdés, az időtartam és a legkorábbi befejezés, alsó sorában a legkésőbbi kezdés, a tartalék és a legkésőbbi befejezés áll. A piros csomópontok és nyilak a kritikus utat jelölik: ezek késése közvetlenül a projekt befejezését tolja ki. Saját szerkesztés.](../abrak/gen/halo-kobo.svg){#fig-halo-kobo width=100%}
+
+![A KoboCella-projekt ütemterve sávos (Gantt-) diagramon. A piros sávok a kritikus út tevékenységei, a kék sávok után a szaggatott vonal a tartalékot mutatja. A determinisztikus terv 29 hét; a nyolc hónapos keret ehhez képest jelentős tartalékot ad, amelynek szükségességét a PERT-becslés mutatja meg. Saját szerkesztés.](../abrak/gen/gantt-kritikus.svg){#fig-gantt-kritikus width=100%}
+
+### Bizonytalan időtartamok: a PERT {#sec-men-pert}
+
+A fejlesztési munkák időtartama ritkán ismert pontosan. A PERT ezért minden tevékenységre három becslést kér: optimista ($a$), legvalószínűbb ($m$) és pesszimista ($b$) időt. Ezekből a várható időtartam és a szórás közelítése [@malcolm1959]:
+
+$$
+t_e = \frac{a + 4m + b}{6}, \qquad \sigma = \frac{b - a}{6} .
+$$ {#eq-pert}
+
+A kritikus út várható hossza a tevékenységek várható idejének összege, szórásnégyzete a szórásnégyzetek összege, és a központi határeloszlás-tétel alapján a projekt időtartama közelítőleg normális eloszlású. Ebből megbecsülhető, mekkora valószínűséggel teljesül egy határidő.
+
+::: {.pelda title="Mennyire biztos a 29 hét?"}
+A KoboCella csapata a kritikus út tevékenységeire háromértékes becslést készített. A robot beszerzésére például 8, 10 és 16 hetet adott meg: a legvalószínűbb 10 hét, de egy szállítási csúszás könnyen hathetes többletet okoz. Ebből $t_e = (8 + 4 \cdot 10 + 16)/6 = 10{,}67$ hét és $\sigma = (16 - 8)/6 = 1{,}33$ hét. A hat kritikus tevékenység várható ideje együtt 30,5 hét, a szórás 1,91 hét.
+
+Az eredmény elgondolkodtató. A determinisztikus tervben szereplő 29 hétre a becslés szerint csak 22% az esély, mert a pesszimista becslések a legvalószínűbb értéknél jóval nagyobbak, mint az optimisták kisebbek: az aszimmetria a várható időt kitolja. A 32 hétre 78%, a nyolc hónapos, nagyjából 35 hetes keretre 99% a teljesülés becsült valószínűsége. A csapat ezért a vezetőség felé nem a 29 hetet, hanem a 32 hetet kommunikálta reális célként, a nyolc hónapot pedig vállalt határidőként.
+:::
+
+A PERT közelítése hasznos, de optimista. Csak a kritikus utat veszi figyelembe, pedig egy közel kritikus út (a példában a két hét tartalékú F-et tartalmazó ág) a bizonytalanság miatt bármikor kritikussá válhat; ilyenkor a valódi befejezési idő nagyobb, mint amit a PERT ad. A háromértékes becslésből számított szórás is csak durva közelítés [@maccrimmon1964]. Ha a tét nagy, a hálótervet érdemes Monte Carlo-szimulációval kiértékelni, amely minden utat és a tevékenységek tetszőleges eloszlását kezeli; a módszer alapjait a tűréslánc-számításnál ([-@sec-rob-turesek]. szakasz) és a döntések érzékenységvizsgálatánál ([-@sec-dont-sulyozott]. szakasz) láttuk. A tapasztalat szerint a költség- és műszaki problémák gyakran először ütemezési problémaként jelentkeznek, ezért a kritikus út figyelése korai jelzőrendszer is.
+
+### Költségvetés
+
+A költségvetés a WBS-ből és az ütemtervből épül fel: a munkaerő- és egyéb erőforrásigényből, a közvetlen és közvetett költségekből, a beszállítói és anyagköltségekből és a tartalékból. A WBS, az ütemterv és a költségvetés egymástól kölcsönösen függ, és együtt kell kezelni őket [@fleming2010]. A gyakorlatban a háromból együtt születik meg a projekt **teljesítménymérési alapvonala**, amelyhez a következő szakaszban bemutatott megszerzett érték módszere a tényleges előrehaladást viszonyítja.
 
 ### A rendszermérnöki irányítási terv
 
@@ -168,13 +214,4 @@ Saját fejlesztési feladatodhoz:
 3. jelöld ki a konfigurációs elemeket, és írd le, hogyan kezeled a változtatási kérelmeket;
 4. tervezd meg a felülvizsgálatokat belépési és sikerességi feltételekkel;
 5. használd a Gyakorlati útmutató WBS, felülvizsgálati és konfigurációkezelési eszközlapját.
-:::
-
-::: {.forras}
-- @milhdbk61b és @milstd881f: a konfigurációkezelés és a munkalebontás részletes, gyakorlati útmutatói.
-- @ieee15288_2_2014 és @ieee1028_2008: a technikai felülvizsgálatok és a szakmai átvizsgálások szabványai.
-- @iso15288_2023, 6.3. szakasz; @iso10007_2017: a technikai irányítás és a konfigurációkezelés a szabványokban.
-- @pmi2019wbs; @kelley1959; @fleming2010: a munkalebontás, a kritikus út és a megszerzett érték módszere.
-- @beck2001agile; @schwaber2020; @boehm2014icsm; @incose2023seh: agilis és hibrid irányítás.
-- @nasa2016seh, 6. fejezet, B, J és N függelék: a technikai irányítás folyamatai, a WBS, a SEMP, a konfigurációkezelés, a technikai értékelés és a szakmai átvizsgálás.
 :::

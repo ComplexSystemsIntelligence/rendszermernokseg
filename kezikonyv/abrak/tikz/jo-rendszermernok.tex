@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    fej/.style={rounded corners=2.5pt, text=white, font=\footnotesize\bfseries, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, align=center, text width=31mm,
+      minimum height=13mm, inner sep=3pt},
+    tart/.style={rounded corners=2.5pt, line width=0.9pt, font=\footnotesize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, align=left, text width=31mm,
+      minimum height=36mm, inner sep=3pt, anchor=north}]
+  \newcommand{\p}[1]{\par\noindent\hangindent=2.6mm\hangafter=1\makebox[2.6mm][l]{\textbullet}#1\par\smallskip}
+  \node[sotetdoboz=170mm, minimum height=10mm, font=\cimbetu\normalsize] (k) at (7.0,1.6) {A kiemelkedő rendszermérnök};
+  \foreach \i/\c/\ch/\t/\a/\b/\cc in {
+      0/peKek/peHalvany/{Vezetés}/{csapatjátékos és vezető}/{magabiztos és döntésképes, de nem arrogáns}/{a műszaki munka irányának kijelölése},
+      1/peKiemelSz/peKiemelH/{Hozzáállás és\\személyes jellemzők}/{szellemi kíváncsiság}/{a változás és a bizonytalanság rugalmas kezelése}/{megfelelő mértékű „paranoia”},
+      2/peZold/peZoldH/{Kommunikáció}/{figyel és érthetően magyaráz}/{kétirányú, kivételes kommunikáció}/{a szakterületek nyelvének fordítása},
+      3/peLila/peLilaH/{Problémamegoldás és\\rendszergondolkodás}/{az egész látása a részletek elvesztése nélkül}/{felismeri, hol és kit érint egy döntés}/{kapcsolatok a rendszer szintjei között},
+      4/peSotet/peSzurkeH/{Műszaki\\jártasság}/{sokrétű műszaki tudás}/{józan ítélőképesség}/{tudja, mikor kell szakértőt bevonni}} {
+    \pgfmathsetmacro{\x}{\i*3.5}
+    \node[fej, fill=\c] (f\i) at (\x,0) {\t};
+    \node[tart, draw=\c, fill=\ch] (t\i) at (\x,-0.85) {\p{\a}\p{\b}\p{\cc}};
+    \draw[nyil, draw=\c] (k.south -| f\i) -- (f\i.north);
+  }
+\end{tikzpicture}
+\end{document}

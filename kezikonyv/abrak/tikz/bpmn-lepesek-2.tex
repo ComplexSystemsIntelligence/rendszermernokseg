@@ -1,0 +1,54 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usepackage{pebpmn}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, t/.style={bt, text width=18mm, minimum width=20mm, minimum height=11mm, font=\footnotesize, execute at begin node={\hyphenpenalty=10000}},
+    pc/.style={font=\small\bfseries, text=peKek, anchor=west}, fl/.style={font=\scriptsize, text=peSotet}]
+  % (c) párhuzamosság a javítási ágon
+  \node[pc] at (-0.6,1.95) {c) Párhuzamos munka: ÉS átjáró};
+  \node[bstart] (s) at (0,0) {};
+  \node[t] (c1) at (2.0,0) {hiba felmérése};
+  \node[bgw] (g1) at (4.0,0) {}; \pic at (4.0,0) {and};
+  \node[t] (c2) at (6.2,1.0) {alkatrész rendelése};
+  \node[t] (c3) at (6.2,-1.0) {ügyfél tájékoztatása};
+  \node[bgw] (g2) at (8.4,0) {}; \pic at (8.4,0) {and};
+  \node[t] (c4) at (10.5,0) {alkatrész cseréje};
+  \node[t] (c5) at (12.9,0) {laptop átadása};
+  \node[bvege] (e) at (14.8,0) {};
+  \draw[bsz] (s) -- (c1); \draw[bsz] (c1) -- (g1);
+  \draw[bsz] (g1) |- (c2); \draw[bsz] (g1) |- (c3);
+  \draw[bsz] (c2) -| (g2); \draw[bsz] (c3) -| (g2);
+  \draw[bsz] (g2) -- (c4); \draw[bsz] (c4) -- (c5); \draw[bsz] (c5) -- (e);
+  \node[fl, align=left, anchor=west] at (9.3,-1.25) {a csere csak akkor indul,\\ha mindkét ág befejeződött};
+  % (d) két résztvevő, üzenetek, határidő
+  \begin{scope}[shift={(0,-6.6)}]
+  \node[pc] at (-0.6,3.55) {d) Két résztvevő: medencék, üzenetfolyam, időzítő};
+  % ügyfél medence
+  \draw[peSotet, line width=0.8pt] (-0.9,1.6) rectangle (15.6,3.1);
+  \draw[peSotet, line width=0.6pt] (-0.4,1.6) -- (-0.4,3.1);
+  \node[font=\scriptsize\bfseries, rotate=90] at (-0.65,2.35) {Ügyfél};
+  \node[t, minimum height=9mm] (u1) at (5.7,2.35) {ajánlat elbírálása};
+  % szerviz medence
+  \draw[peSotet, line width=0.8pt] (-0.9,-1.4) rectangle (15.6,1.2);
+  \draw[peSotet, line width=0.6pt] (-0.4,-1.4) -- (-0.4,1.2);
+  \node[font=\scriptsize\bfseries, rotate=90] at (-0.65,-0.1) {Szerviz};
+  \node[bstart] (s) at (0.3,-0.1) {};
+  \node[t] (d1) at (2.1,-0.1) {árajánlat küldése};
+  \node[bgw] (g) at (4.4,-0.1) {}; \pic at (4.4,-0.1) {esemenyalapu};
+  \node[bkoztes] (m) at (6.3,0.55) {}; \pic at (6.3,0.55) {boritek}; \node[fl, right=1mm of m] {megjött};
+  \node[bkoztes] (o) at (6.3,-0.8) {}; \pic at (6.3,-0.8) {ora}; \node[fl, right=1mm of o] {3 nap};
+  \node[t] (d2) at (10.0,0.55) {laptop javítása};
+  \node[t] (d3) at (10.0,-0.8) {laptop visszaküldése};
+  \node[bgw] (g2) at (12.2,-0.1) {}; \pic at (12.2,-0.1) {xor};
+  \node[bvege] (e) at (14.2,-0.1) {};
+  \draw[bsz] (s) -- (d1); \draw[bsz] (d1) -- (g);
+  \draw[bsz] (g) |- (m); \draw[bsz] (g) |- (o);
+  \draw[bsz] (m) -- (d2); \draw[bsz] (o) -- (d3);
+  \draw[bsz] (d2) -| (g2); \draw[bsz] (d3) -| (g2); \draw[bsz] (g2) -- (e);
+  \draw[buz] (d1.north) |- node[fl, above, pos=0.75] {árajánlat} (u1.west);
+  \draw[buz] (u1.south -| 6.3,0) -- (m.north);
+  \node[fl, anchor=east] at (6.2,1.4) {jóváhagyás};
+  \node[fl, align=left, anchor=west] at (12.6,0.75) {ami előbb\\bekövetkezik,\\az dönt};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

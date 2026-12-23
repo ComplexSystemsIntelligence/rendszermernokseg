@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, st/.style={rounded corners=2pt, draw=peZold, fill=peZoldH, line width=0.8pt, font=\footnotesize, align=center, minimum height=9mm, text width=24mm},
+    sz/.style={rounded corners=2pt, draw=peKek, fill=peHalvany, line width=0.8pt, font=\footnotesize, align=center, minimum height=9mm, text width=28mm}]
+  % domborzat: lépcsős profil (vízszintes és függőleges szakaszok)
+  \fill[peZoldH!60] (-0.5,-1.6) -- (-0.5,-0.6) -- (2.6,-0.6) -- (2.6,0.4) -- (5.6,0.4) -- (5.6,1.4) -- (8.6,1.4) -- (8.6,-1.6) -- cycle;
+  \draw[peZold, line width=1pt] (-0.5,-0.6) -- (2.6,-0.6) -- (2.6,0.4) -- (5.6,0.4) -- (5.6,1.4) -- (8.6,1.4);
+  \node[st] (s1) at (1.05,0.2) {belváros, vasútállomás\\(lent)};
+  \node[st] (s2) at (4.1,1.2) {lakótelep\\(középen)};
+  \node[st] (s3) at (7.1,2.2) {egyetem, kollégiumok\\(dombtetőn)};
+  \node[felirat, anchor=north] at (4.1,-0.9) {a kerékpárok lefelé gyűlnek: a dombtetőn kiürülnek, lent megtelnek az állomások};
+  \node[sz] (app) at (11.8,2.0) {mobilalkalmazás:\\kölcsönzés, fizetés};
+  \node[sz] (bo) at (11.8,0.4) {háttérrendszer:\\flotta, adatok};
+  \node[sz] (fur) at (11.8,-1.2) {áthelyező furgon\\és javítóműhely};
+  \draw[ketnyil] (app) -- (bo); \draw[ketnyil] (bo) -- (fur);
+  \draw[nyil, draw=peKiemelSz, line width=1.1pt] (fur.west) -- (9.4,-1.2) |- node[pos=0.25, left, felirat, text=peKiemelSz, align=right] {áthelyezés\\a dombra} (s3.east);
+  \node[felirat, anchor=north] at (6.0,-2.0) {300 kerékpár $\cdot$ 30 dokkolóállomás $\cdot$ diákok, ingázók, turisták és idősebb lakók};
+\end{tikzpicture}
+\end{document}
