@@ -13,7 +13,7 @@ A notebook
 4. kiszámítja, hogyan változik az OEE és a sorozatnagyság, ha a beállítási idő csökken (SMED);
 5. a munkára is kiszámítja a hatékonyságot (OLE).
 
-A beépített példa a ForgácsTech megmunkáló központja 20 műszakon át, az OLE-példa a VárosiBringa javítóműhelye (kézikönyv 19. fejezet; Nakajima, 1988; Muchiri és Pintelon, 2008; Braglia és mtsai, 2021).
+A beépített példa a ForgácsTech megmunkáló központja 20 műszakon át, az OLE-példa a VárosiBringa javítóműhelye (kézikönyv 14. fejezet; Nakajima, 1988; Muchiri és Pintelon, 2008; Braglia és mtsai, 2021).
 """, sablon="oee_sablon.xlsx", eszkozlap="Gyakorlati útmutató, OEE-számítás eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött oee_sablon.xlsx

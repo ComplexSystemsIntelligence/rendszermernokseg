@@ -18,7 +18,7 @@ def keszit():
         "■ Pareto: a rangsorolt okok, arányok, kumulált arány és a diagram. Az A jelű okok együtt adják a hatás legalább 80%-át "
         "(az az ok is A, amelyik a 80%-ot átlépi).",
         "■ Rétegzés: a hatás gépenként és okonként (SUMIFS); legfeljebb 10 réteg.",
-        "A kitöltött példa a ForgácsTech egy havi állásidő-naplója a MES bevezetése után (kézikönyv 25. fejezet).",
+        "A kitöltött példa a ForgácsTech egy havi állásidő-naplója a MES bevezetése után (kézikönyv 20. fejezet).",
         "Források: Ishikawa: Guide to Quality Control (1982); Montgomery: Introduction to Statistical Quality Control (2020); "
         "NASA RP-1358 (1994), 5.5. és 5.6. szakasz.",
     ])

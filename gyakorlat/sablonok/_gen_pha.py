@@ -41,13 +41,13 @@ N = 40
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Előzetes veszélyelemzés (PHA) – sablon", [
-        "■ Mire való? A veszélyek korai leltára a fejlesztés koncepciószakaszában: energiaforrások, célpontok, kockázat, ellenintézkedések és maradó kockázat (Ericson, 2015; kézikönyv 14. fejezet).",
+        "■ Mire való? A veszélyek korai leltára a fejlesztés koncepciószakaszában: energiaforrások, célpontok, kockázat, ellenintézkedések és maradó kockázat (Ericson, 2015; kézikönyv 12.1. szakasz).",
         "1. Az „Energiaforrások” lapon jelöld, mely energiafajták vannak jelen a rendszerben, és hol. Ez a veszélyazonosítás vezérfonala.",
         "2. A „PHA” lapon soronként egy veszély: alrendszer, energiaforrás, veszély, kiváltó ok, célpont (személy, berendezés, termék, környezet), következmény, kiinduló súlyosság (S) és valószínűség (P).",
         "3. Írd le az ellenintézkedést, és jelöld a típusát az ISO 12100 sorrendje szerint: 1 eredendően biztonságos tervezés, 2 műszaki védőintézkedés, 3 használati információ (figyelmeztetés, képzés, egyéni védőeszköz).",
         "4. Add meg a maradó S-t és P-t. Ha a maradó kockázat az ALARP-tartományban van, írd le az indoklást, miért nem észszerű a további csökkentés.",
         "5. Minden intézkedéshez rendelj verifikációs módot; ezek a verifikációs terv elemei lesznek.",
-        "■ Példa: a KoboCella előzetes veszélyelemzése (kézikönyv 14. fejezet).",
+        "■ Példa: a KoboCella előzetes veszélyelemzése (kézikönyv 12.1. szakasz).",
     ])
     skala_lap(wb)
     e = wb.create_sheet("Energiaforrások")

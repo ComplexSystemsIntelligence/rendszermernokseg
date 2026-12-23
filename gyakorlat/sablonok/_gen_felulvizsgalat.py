@@ -65,7 +65,7 @@ def keszit():
         "■ Észrevételek: legfeljebb 60 észrevétel, súlyossággal (súlyos, közepes, kisebb, javaslat), válasszal, felelőssel, határidővel és állapottal.",
         "■ Összesítés: az észrevételek súlyosság és állapot szerint, a lejárt határidők, és a felülvizsgálat javasolt eredménye "
         "(sikeres / feltételesen sikeres / nem sikeres). Az eredményről a felülvizsgáló csoport dönt; a sablon csak a szabályt alkalmazza.",
-        "A kitöltött példa a VárosiBringa előzetes tervfelülvizsgálata (kézikönyv 26. fejezet).",
+        "A kitöltött példa a VárosiBringa előzetes tervfelülvizsgálata (kézikönyv 21. fejezet).",
         "Források: IEEE 15288.2-2014; IEEE 1028-2008; Fagan (1976); NASA Systems Engineering Handbook (2016), 6.7. szakasz és N függelék.",
     ])
 

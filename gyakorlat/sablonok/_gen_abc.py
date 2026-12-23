@@ -12,14 +12,14 @@ KESZLET = [29.8, 32.4, 33.1, 31.0, 30.2, 29.5, 31.8, 32.6, 30.9, 30.4, 31.5, 29.
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "ABC-elemzés és készlethatékonyság – sablon", [
-        "■ Mire való? Készlettételek csoportosítása éves felhasználási értékük (ABC) és felhasználásuk ingadozása (XYZ) szerint, a differenciált készletgazdálkodás megtervezéséhez; a készletforgás és a készlethatékonyság számítása (kézikönyv 21. fejezet; Silver és mtsai, 2016).",
+        "■ Mire való? Készlettételek csoportosítása éves felhasználási értékük (ABC) és felhasználásuk ingadozása (XYZ) szerint, a differenciált készletgazdálkodás megtervezéséhez; a készletforgás és a készlethatékonyság számítása (kézikönyv 16. fejezet; Silver és mtsai, 2016).",
         "1. A „Tételek” lapon soronként egy tétel: cikkszám, megnevezés, egységár (Ft), és a 12 havi felhasználás mennyiségben. Ha csak éves adatod van, írd az éves mennyiséget a januári oszlopba, és az XYZ-oszlopokat hagyd figyelmen kívül.",
         "2. A sablon kiszámítja az éves mennyiséget és értéket, a havi felhasználás relatív szórását (CV), a tétel érték szerinti rangját, és a „Pareto” lapon a kumulált érték- és tételarányokat.",
         "3. Az ABC-besorolás alapja választható: tételszám szerint (alapértelmezés: az első 20% A, a következő 40% B, a többi C) vagy érték szerint (a kumulált érték 80%-áig A, 95%-áig B). A határok a „Pareto” lap tetején módosíthatók.",
         "4. Az XYZ-besorolás a havi felhasználás relatív szórása szerint: X (egyenletes) legfeljebb 0,5, Y legfeljebb 1,0, Z (szórványos) felette; a határok módosíthatók.",
         "5. Az „Összesítés” lap csoportonként mutatja a tételszámot és az értéket, valamint az ABC–XYZ mátrixot a javasolt szabályozással.",
         "6. A „Készlethatékonyság” lap a havi készletértékekből és az éves felhasználásból számítja az átlagos készletet, a fordulatszámot, a készletnapokat és az 1000 Ft forgalomra jutó készletet.",
-        "■ Példa: a ForgácsTech anyag- és szerszámtételei (kézikönyv 21. fejezet).",
+        "■ Példa: a ForgácsTech anyag- és szerszámtételei (kézikönyv 16. fejezet).",
     ])
     t = wb.create_sheet("Tételek")
     cimsor(t, "Tételek és havi felhasználás")

@@ -15,12 +15,12 @@ NA, NK, NV, BE = 30, 20, 15, 5
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Hibafa – sablon", [
-        "■ Mire való? Egy nem kívánt csúcsesemény okainak logikai lebontása ÉS- és VAGY-kapukkal, és a csúcsesemény valószínűségének becslése (kézikönyv 16. fejezet; NUREG-0492).",
+        "■ Mire való? Egy nem kívánt csúcsesemény okainak logikai lebontása ÉS- és VAGY-kapukkal, és a csúcsesemény valószínűségének becslése (kézikönyv 12.3. szakasz; NUREG-0492).",
         "1. Az „Alapesemények” lapon add meg az alapeseményeket azonosítóval (E…), leírással, valószínűséggel (ugyanarra az időszakra!) és az adat forrásával.",
         "2. A „Kapuk” lapon soronként egy kapu: azonosító (G…), leírás, típus (ÉS / VAGY) és legfeljebb öt bemenet (alapesemény vagy másik kapu azonosítója). Az első sor legyen a csúcsesemény.",
         "3. A kapuk valószínűségét a lap független eseményeket feltételezve számolja: ÉS = szorzat, VAGY = 1 − Π(1 − p). Ha egy alapesemény több ágban is szerepel (ismétlődő esemény), ez a számítás hibás, és általában alábecsül!",
         "4. Ismétlődő eseménynél a „Vágathalmazok” lapon add meg a minimális vágathalmazokat (a hibafa notebook kiszámítja őket), és a csúcsesemény valószínűségét azokból becsüld.",
-        "■ Példa: a KoboCella biztonsági csúcseseménye; az E3 ismétlődő esemény (kézikönyv 16. fejezet).",
+        "■ Példa: a KoboCella biztonsági csúcseseménye; az E3 ismétlődő esemény (kézikönyv 12.3. szakasz).",
     ])
     a = wb.create_sheet("Alapesemények")
     cimsor(a, "Alapesemények")

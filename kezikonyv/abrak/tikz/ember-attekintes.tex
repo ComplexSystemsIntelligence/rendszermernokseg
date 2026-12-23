@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    fo/.style={sotetdoboz=46mm, font=\small\bfseries, minimum height=12mm},
+    al/.style={doboz=46mm, font=\footnotesize, minimum height=19mm, align=left},
+    kerdes/.style={font=\footnotesize\itshape, text=peKiemelSz, align=center, text width=46mm}]
+  \node[fo] (a) at (0,0) {1. Emberközpontú\\tervezés};
+  \node[fo] (b) at (6.7,0) {2. Funkciómegosztás\\és automatizálás};
+  \node[fo] (c) at (13.4,0) {3. Emberi teljesítmény\\és emberi hiba};
+  \node[kerdes, above=2mm of a] {Mit tud és mire van szüksége\\az embernek?};
+  \node[kerdes, above=2mm of b] {Mit végezzen az ember,\\és mit a gép?};
+  \node[kerdes, above=2mm of c] {Hol és miért hibázhat,\\és hogyan védekezünk?};
+  \node[al, below=4mm of a] (a2) {\textbullet\ képességek és korlátok\\\textbullet\ feladatelemzés (HTA)\\\textbullet\ használhatóság, terhelés\\\phantom{\textbullet\ }(SUS, NASA-TLX)};
+  \node[al, below=4mm of b] (b2) {\textbullet\ Fitts-lista, kritériumok\\\textbullet\ automatizálási szintek\\\textbullet\ az automatizálás iróniái\\\textbullet\ ember–robot együttműködés};
+  \node[al, below=4mm of c] (c2) {\textbullet\ hibatípusok, viselkedési szintek\\\textbullet\ befolyásoló tényezők\\\textbullet\ emberi megbízhatóság (HEART)\\\textbullet\ hibabiztos kialakítás};
+  \draw[nyil] (a) -- node[above, felirat, text=peSzoveg] {az ember} node[below, felirat, text=peSzoveg] {ismerete} (b);
+  \draw[nyil] (b) -- node[above, felirat, text=peSzoveg] {a megosztás} node[below, felirat, text=peSzoveg] {kockázatai} (c);
+  \draw[nyil, draw=peKiemelSz, dash pattern=on 3pt off 2pt] (c2.south) -- ++(0,-0.55) -| node[pos=0.25, below, felirat, text=peKiemelSz] {a hibaelemzés tanulságai visszahatnak a tervezésre} (a2.south);
+  \node[szurkedoboz=180mm, font=\footnotesize] at (6.7,-4.75) {emberi rendszerintegráció (HSI): a három szempont együtt, a fejlesztés minden szakaszában};
+\end{tikzpicture}
+\end{document}

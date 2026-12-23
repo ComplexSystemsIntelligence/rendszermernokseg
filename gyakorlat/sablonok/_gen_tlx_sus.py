@@ -49,7 +49,7 @@ def keszit():
         "SUS: tíz állítás ötfokú skálán (1 = egyáltalán nem értek egyet, 5 = teljesen egyetértek). A páratlan állításoknál (érték − 1), a párosaknál (5 − érték) a pontszám, ezek összegét 2,5-del szorozzuk: 0–100. A pontszám nem százalék.",
         "Értelmezés (Bangor és mtsai, Sauro–Lewis): átlag ≈ 68; 70 fölött elfogadható, 50 alatt elfogadhatatlan. Mindig a megfigyelt feladatsikerrel együtt értelmezd (Feladatsiker lap).",
         "Két változat összevetésénél ugyanazok a résztvevők értékeljék mindkettőt (páros összehasonlítás), és a sorrendet résztvevőnként váltogasd. A statisztikai összevetést a tlx_sus notebook végzi.",
-        "■ Példa: TLX – a KoboCella nyolc kezelője a jelenlegi kézi szerelésben és a kísérleti cellában; SUS – a VárosiBringa alkalmazás két prototípusa tizenkét résztvevővel (kézikönyv 11. fejezet).",
+        "■ Példa: TLX – a KoboCella nyolc kezelője a jelenlegi kézi szerelésben és a kísérleti cellában; SUS – a VárosiBringa alkalmazás két prototípusa tizenkét résztvevővel (kézikönyv 11.1. szakasz).",
     ])
     sw = wb.create_sheet("Súlyok")
     cimsor(sw, "NASA-TLX súlyok (15 páros összehasonlítás győzelmei alskálánként)")

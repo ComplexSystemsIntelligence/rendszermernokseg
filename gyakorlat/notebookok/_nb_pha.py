@@ -12,7 +12,7 @@ A notebook
 3. jelzi a hiányosságokat: elfogadhatatlan maradó kockázat, indoklás nélküli ALARP, súlyos veszély csak tájékoztatással kezelve, hiányzó verifikáció;
 4. összesíti a veszélyeket energiaforrásonként.
 
-A beépített példa a KoboCella előzetes veszélyelemzése (kézikönyv 14. fejezet).
+A beépített példa a KoboCella előzetes veszélyelemzése (kézikönyv 12.1. szakasz).
 """, sablon="pha_sablon.xlsx", eszkozlap="Gyakorlati útmutató, PHA eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött pha_sablon.xlsx

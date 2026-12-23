@@ -11,7 +11,7 @@ A notebook
 2. kirajzolja az eseményfát;
 3. megvizsgálja, hogyan változik a legsúlyosabb kimenet gyakorisága, ha egy réteg hibavalószínűsége tízszeresére nő vagy tizedére csökken.
 
-A beépített példa a VárosiBringa akkumulátorának túlmelegedése (kézikönyv 16. fejezet).
+A beépített példa a VárosiBringa akkumulátorának túlmelegedése (kézikönyv 12.3. szakasz).
 """, sablon="esemenyfa_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Eseményfa eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött esemenyfa_sablon.xlsx

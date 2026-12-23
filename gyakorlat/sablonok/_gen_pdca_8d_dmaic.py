@@ -42,8 +42,8 @@ def keszit():
         "■ DMAIC-projektlap: a probléma, a cél, a hatókör és a csapat; a fázisok fő kérdéseivel, eszközeivel, kimeneteivel és fázislezáró "
         "ellenőrző kérdéseivel; a mérőszám alakulása diagrammal.",
         "■ Intézkedések: a ciklusokból adódó intézkedések közös nyilvántartása (felelős, határidő, állapot, a hatékonyság ellenőrzése).",
-        "A kitöltött példák: PDCA – a KoboCella nyugtázó gombjának áthelyezése (kézikönyv 24. fejezet); 8D – a VárosiBringa téli zárhibái; "
-        "DMAIC – a ForgácsTech anyagra várása (kézikönyv 25. fejezet).",
+        "A kitöltött példák: PDCA – a KoboCella nyugtázó gombjának áthelyezése (kézikönyv 19. fejezet); 8D – a VárosiBringa téli zárhibái; "
+        "DMAIC – a ForgácsTech anyagra várása (kézikönyv 20. fejezet).",
         "Források: Deming: Out of the Crisis (1986); VDA QMC: 8D – Problem Solving in 8 Disciplines (2018); Schroeder és mtsai (2008); "
         "Montgomery: Introduction to Statistical Quality Control (2020).",
     ])

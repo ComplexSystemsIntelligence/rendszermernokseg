@@ -7,6 +7,7 @@ kezdőoldal borítóképe. Csak akkor fut le, ha a kép hiányzik vagy elavult.
 
 Használat: python3 _shared/scripts/borito.py kezikonyv [gyakorlat ...]
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ SABLON = r"""\documentclass[open=any,headings=standardclasses,chapterprefix=fals
 \setmainfont{IBM Plex Serif}\setsansfont{IBM Plex Sans}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\input{../_shared/latex/preamble.tex}
+\input{preamble.tex}
 \title{%(title)s}
 \subtitle{%(subtitle)s}
 \author{%(author)s}
@@ -53,10 +54,13 @@ def borito(konyv: str) -> None:
     tex = SABLON % {k: str(book.get(k, "")) for k in ("title", "subtitle", "author", "date")}
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "borito.tex").write_text(tex, encoding="utf-8")
+        env = dict(os.environ)
+        env["TEXINPUTS"] = os.pathsep.join([str(GYOKER / "_shared" / "latex"),
+                                            str(GYOKER / "_shared" / "logo" / "pdf"), ""]) + env.get("TEXINPUTS", "")
         for _ in range(2):  # remember picture: két futás kell
             subprocess.run(["lualatex", "-interaction=nonstopmode", "-halt-on-error",
                             f"-output-directory={tmp}", str(Path(tmp) / "borito.tex")],
-                           cwd=kdir, check=True, stdout=subprocess.DEVNULL)
+                           cwd=kdir, check=True, stdout=subprocess.DEVNULL, env=env)
         subprocess.run(["pdftocairo", "-png", "-singlefile", "-f", "1", "-l", "1",
                         "-scale-to-x", str(SZELESSEG), "-scale-to-y", "-1",
                         str(Path(tmp) / "borito.pdf"), str(Path(tmp) / "borito")], check=True)

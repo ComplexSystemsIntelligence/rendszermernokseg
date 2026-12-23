@@ -1,91 +1,94 @@
-# 21. Ütemezés, készlet és sorbanállás
+# 21. Technikai tervezés és irányítás
 
-@ sec-utem-szintek
-P: Párosítsd a döntést az ISA-95 (IEC 62264) szintjével!
-~ heti termelési terv :: 4. szint, üzleti tervezés és logisztika
-~ a műszakon belüli rendeléssorrend :: 3. szint, gyártásirányítás (MES)
-~ egy hajtás fordulatszám-szabályozása :: 1–2. szint, érzékelés és szabályozás
-= A MES a 3. szinten végzi a részletes ütemezést és a teljesítménykövetést.
-
-@ sec-utem-utemezes
-P: Párosítsd a gépkörnyezetet a leírásával!
-~ egy gép :: minden feladat ugyanazon az egy erőforráson
-~ párhuzamos gépek :: több azonos gép közül bármelyik elvégezheti a feladatot
-~ folyamatsor (flow shop) :: minden feladat ugyanabban a sorrendben halad át a gépeken
-~ műhelyrendszer (job shop) :: minden feladatnak saját útvonala van
-= Pinedo (2022) osztályozása szerint.
-
-P: Párosítsd a sorolási elvet azzal, amit minimalizál!
-~ SPT (legrövidebb műveleti idő elöl) :: az átlagos átfutási időt egy gépen
-~ EDD (legkorábbi határidő elöl) :: a legnagyobb késedelmet egy gépen
-~ Johnson-eljárás :: a teljes átfutást két gépes folyamatsorban
-= Az FCFS érkezési sorrendben szolgál ki, és egyik célra sem optimális.
-
-S: Négy feladat műveleti ideje 5, 2, 7 és 3 óra. Mekkora az átlagos átfutási idő SPT-sorrendben?
-> 8,5 ± 0,01 óra
-= SPT: 2, 3, 5, 7; befejezések 2, 5, 10, 17; átlag 34/4 = 8,5 óra.
-
-S: A feladatok határideje rendre 9, 4, 20 és 6 óra (műveleti idők 5, 2, 7, 3). Mekkora a legnagyobb késedelem EDD-sorrendben?
-> 1 ± 0 óra
-= EDD: 4, 6, 9, 20 határidejű feladatok; befejezések 2, 5, 10, 17; az első feladat 10 > 9, késedelme 1 óra.
-
-S: Négy feladat ideje az első és a második gépen: A (3, 6), B (5, 2), C (1, 2), D (6, 6). Mekkora a teljes átfutás Johnson-sorrendben?
-> 18 ± 0 óra
-= Sorrend: C, A, D, B. Első gép: 0–1, 1–4, 4–10, 10–15; második gép: 1–3, 4–10, 10–16, 16–18.
-
-E: Mi a késedelem és a pontatlanság különbsége?
-+ a pontatlanság L = befejezés − határidő (lehet negatív), a késedelem T = max{L, 0}
+@ sec-men-tervezes
+E: Mi a különbség a termékfa és a munkalebontási struktúra (WBS) között?
++ a termékfa a rendszer elemeinek hierarchiája; a WBS erre épül, de a teljes munkát tartalmazza (projektirányítás, rendszermérnöki munka, integráció, verifikáció, képzés, dokumentáció)
 - a kettő ugyanaz
-- a késedelem lehet negatív
-- a pontatlanság mindig pozitív
-= Lakatos jegyzete szerint.
+- a WBS csak a költségeket tartalmazza
+- a termékfa a munkacsomagok listája
+= A WBS termékorientált, hierarchikus munkafelosztás.
 
-@ sec-utem-des
-E: Hogyan halad a diszkrét eseményű szimuláció órája?
-+ mindig a következő esemény időpontjára ugrik, végrehajtja az esemény hatását, és az új eseményeket felveszi az eseménylistára
-- egyenletes, egy másodperces lépésekben
-- véletlenszerűen ugrál
-- visszafelé halad
-= A rendszer állapota csak eseményekkor változik (Law, 2015).
+E: Mit mond ki a WBS 100%-szabálya?
++ minden szint pontosan a felette álló elem teljes munkáját tartalmazza, se többet, se kevesebbet
+- a munka 100%-át az első hónapban kell elvégezni
+- minden munkacsomag 100 órás
+- a költségvetés 100%-át előre ki kell fizetni
+= Enélkül munka maradhat ki a tervből, vagy ugyanaz kétszer szerepelhet.
 
-E: Miért kell több független szimulációs futás egy sztochasztikus rendszer vizsgálatához?
-+ mert egy futás a véletlen sorsolások egyetlen kimenete; a jellemzők becsléséhez és a bizonytalanság számszerűsítéséhez több futás eredményének eloszlása kell
-- mert az első futás mindig hibás
-- mert a szimulációs program így gyorsabb
-- mert a szabvány előírja a tíz futást
-= A futásokból konfidenciaintervallum számolható.
+E: Miért kell a kritikus utat folyamatosan figyelni?
++ mert a kritikus út a projekt időtartamát meghatározó tevékenységsorozat, és változik: ha egy nem kritikus tevékenység tartaléka elfogy, kritikussá válik
+- mert a kritikus út mindig ugyanaz
+- mert a kritikus úton lévő tevékenységek a legolcsóbbak
+- mert a kritikus út a kockázatokat mutatja
+= A hálós ütemterv megadja a tevékenységek függéseit.
 
-@ sec-utem-sorbanallas
-S: Egy kiszolgálóhoz óránként 8 ügyfél érkezik, a kiszolgálás átlagosan 6 perc (M/M/1). Hány percet tölt egy ügyfél átlagosan a sorban?
-> 24 ± 0 perc
-= μ = 10/óra, ρ = 0,8; W_q = ρ/(μ − λ) = 0,8/2 óra = 24 perc.
+I+: A rendszermérnöki irányítási terv (SEMP) fő értéke a tervezési munka, és folyamatosan frissíteni kell.
+= A SEMP a legfelső szintű technikai irányítási terv.
 
-S: Ugyanebben a rendszerben hány ügyfél van átlagosan a rendszerben?
-> 4 ± 0
-= L = ρ/(1 − ρ) = 0,8/0,2 = 4.
+@ sec-men-kovetes
+P: Párosítsd az EVM-mennyiséget a meghatározásával!
+~ tervezett érték (PV) :: az adott időpontig tervezett munka tervezett költsége
+~ megszerzett érték (EV) :: a ténylegesen elvégzett munka tervezett költsége
+~ tényleges költség (AC) :: az elvégzett munka tényleges költsége
+= A megszerzett érték módszere a költséget és az ütemezést együtt követi.
 
-S: Kingman-közelítés: c_a = 1, c_s = 0,3, ρ = 0,8, a kiszolgálási idő 6 perc. Hány perc a sorban töltött idő? (egy tizedesre)
-> 13,1 ± 0,1 perc
-= W_q ≈ (1 + 0,09)/2 · 0,8/0,2 · 6 ≈ 13,1 perc; a kisebb változékonyság csökkenti a várakozást.
+S: Egy projektben PV = 50, EV = 45, AC = 55 MFt. Mekkora a költségteljesítmény-index (CPI)? (két tizedesre)
+> 0,82 ± 0,01
+= CPI = EV/AC = 45/55 ≈ 0,82; az SPI = EV/PV = 0,90.
 
-E: Mit jelöl a Kendall-féle M/M/1 jelölés?
-+ Markov- (Poisson-) érkezést, exponenciális kiszolgálási időt és egy kiszolgálót
-- egy gépet és egy mérnököt
-- minimális várakozást és maximális kihasználtságot
-- két kiszolgálót és egy sort
-= Az M/M/1 a véletlen érkezést és a nagyon ingadozó kiszolgálást feltételezi.
+S: Ugyanebben a projektben a költségvetés 120 MFt. Mekkora a becsült teljes költség (EAC = BAC/CPI)? (egészre)
+> 147 ± 1 MFt
+= EAC = 120/(45/55) ≈ 146,7 MFt; ha így folytatódik, mintegy 27 MFt-os túllépés várható.
 
-@ sec-utem-keszlet
-S: Egy cég éves anyagfelhasználása 120 millió Ft, átlagos készlete 20 millió Ft. Mekkora a készlet fordulatszáma?
-> 6 ± 0
-= 120/20 = 6; a készlet napokban 365/6 ≈ 61 nap.
+S: Mekkora a költségeltérés (CV = EV − AC) ugyanebben a projektben?
+> -10 ± 0 MFt
+= CV = 45 − 55 = −10 MFt; az ütemeltérés SV = 45 − 50 = −5 MFt.
 
-E: Miért nem elég az ABC-elemzés önmagában a készletszabályozás megtervezéséhez?
-+ mert csak a felhasználási értéket nézi; az igény változékonyságát, a beszerzési időt, a kritikusságot és az avulást nem
-- mert túl sok csoportot ad
-- mert csak olcsó tételekre alkalmazható
-- mert nem számol a forgalommal
-= Gyakran kiegészítik XYZ- (változékonysági) vagy kritikussági besorolással.
+@ sec-men-konfiguracio
+T: Melyek a konfigurációkezelés elemei?
++ tervezés és irányítás
++ azonosítás
++ változáskezelés
++ nyilvántartás, valamint ellenőrzés és auditálás
+- a konfiguráció titokban tartása
+= A cél, hogy a termék konfigurációja mindig ismert legyen és tükröződjön a termékinformációkban.
 
-I+: A készletforgás és a készletnapok a Little-törvény alkalmazásai.
-= A készlet napokban a „folyamatidő”, a fordulatszám az „áram” és a „készlet” hányadosa.
+E: Mikor jelentős (I. osztályú) egy változás?
++ ha az alapvonal dokumentációját jelentősen érinti: utólagos átalakítást kíván, vagy érinti a specifikációt, a költséget, a biztonságot, az interfészeket vagy a kezelők képzését
+- ha a mérnök sokat dolgozott rajta
+- ha a változás kicsi
+- ha a változást a beszállító kéri
+= A KoboCella második nyugtázó gombja a kezelők képzését és a kezelőfelület interfészdokumentumát érintette, ezért volt jelentős.
+
+E: Mi a különbség a változtatás és az eltérési engedély között?
++ a változtatás az alapvonalat módosítja; az eltérési engedély dokumentált megállapodás egy követelmény szándékos elengedéséről, az alapvonal változatlan marad
+- a kettő ugyanaz
+- az eltérési engedély az alapvonalat módosítja
+- a változtatáshoz nem kell jóváhagyás
+= A jelentős változásokról a konfigurációs bizottság (CCB) dönt.
+
+@ sec-men-felulvizsgalat
+E: Mi teszi hatékonnyá a technikai felülvizsgálatot?
++ előre rögzített belépési és sikerességi feltételek, a dokumentumok időben való kiküldése, és az intézkedések felelőssel és határidővel történő lezárása
+- a felülvizsgálat minél rövidebb időtartama
+- a bírálók kizárása
+- a dokumentumok felülvizsgálat utáni elkészítése
+= A VárosiBringa PDR-jén a bírálók tíz nappal előtte kapták meg a dokumentumokat.
+
+E: Mi a szakmai átvizsgálás (peer review) legszigorúbb formája?
++ Fagan inspekciós módszere
+- a nyilvános bemutató
+- a vezetői jóváhagyás
+- a beszállítói audit
+= A fajtáikat az IEEE 1028 szabvány rendszerezi.
+
+@ sec-men-agilis
+E: Mikor ajánlott hardvert is tartalmazó rendszereknél a hibrid irányítás?
++ ha a rendszerszintű követelmények, az architektúra és a biztonsági igazolás stabil alapvonalat kíván, de a szoftver vagy egyes alrendszerek rövid ciklusokban fejleszthetők
+- soha
+- ha nincs szoftver a rendszerben
+- ha a projekt nagyon kicsi
+= A hosszú beszerzési idők, a biztonsági igazolás és a fizikai integráció nem bontható kéthetes ciklusokra.
+
+I-: Az agilis visszajelzés mindig megbízható, függetlenül attól, milyen környezetben próbálják ki a részeredményt.
+= A visszajelzés csak olyan jó, amilyen valószerű a kipróbálás környezete; a valós használat feltételeit a próbában is képviselni kell.

@@ -12,7 +12,7 @@ A notebook
 3. Monte Carlo-szimulációval (váltakozó működés–javítás) ellenőrzi az analitikus eredményt, és megmutatja az éves állásidő szórását;
 4. egy $k$-ból-$n$ példán (a VárosiBringa dokkolóállomása) bemutatja, hogyan függ az állomás rendelkezésre állása a követelményként megadott $k$ értéktől.
 
-A beépített példa a KoboCella termelési funkciója az UM-7 kézi tartalékkal (kézikönyv 16. fejezet).
+A beépített példa a KoboCella termelési funkciója az UM-7 kézi tartalékkal (kézikönyv 12.3. szakasz).
 """, sablon="rbd_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Megbízhatósági blokkdiagram eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött rbd_sablon.xlsx

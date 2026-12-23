@@ -1,7 +1,12 @@
+---
+aliases:
+  - 23-verifikacio.html
+---
+
 # Verifikáció {#sec-verifikacio}
 
 ::: {.vterkep}
-![](../abrak/gen/vterkep-verifikacio.svg){fig-alt="V-térkép: a fejezet helye a rendszerfejlesztés folyamatában" width=62%}
+![](../abrak/gen/vterkep-verifikacio.svg){fig-alt="V-térkép: a fejezet helye a rendszerfejlesztés folyamatában" width=92%}
 :::
 
 ::: {.cel}
@@ -44,14 +49,14 @@ A szabványok és a szakirodalom jellemzően négy verifikációs módot külön
 
 | Mód | Mikor választjuk? | KoboCella-példa |
 |:--|:--|:--|
-| elemzés | nincs még kész termék, a teszt túl drága vagy nem kivitelezhető, valószínűségi követelmény | R-02: havi rendelkezésre állás megbízhatósági blokkdiagrammal ([-@sec-megbizhatosag]. fejezet) |
+| elemzés | nincs még kész termék, a teszt túl drága vagy nem kivitelezhető, valószínűségi követelmény | R-02: havi rendelkezésre állás megbízhatósági blokkdiagrammal ([-@sec-megbizhatosag]. szakasz) |
 | bemutatás | a képesség megléte a kérdés, részletes mérés nélkül | R-09: a nyomatékadatok megjelennek a MES-ben a motor azonosítójához rendelve |
 | vizsgálat | fizikai jellemző, felirat, méret, dokumentum | R-15: a cella elfér a 6 × 4 m-es területen |
 | teszt | mennyiségi teljesítménykövetelmény, ellenőrzött körülmények között | R-01: ciklusidő próbaüzemben; R-03: nyomaték kalibrált mérőeszközzel |
 
 : A verifikáció négy módja [@iso29148_2018; @incose2023seh]. {#tbl-ver-modok tbl-colwidths="[13,42,45]"}
 
-A választás mérlegelés kérdése. A verifikáció a fejlesztés egyik legnagyobb költség- és ütemezési tényezője [@engel2010], ezért a verifikációs módokról és a létesítményekről már az életciklus elején érdemes elemzéssel dönteni, például egy modellen végzett teszt és egy olcsóbb, de kevésbé feltáró elemzés között. A kockázatelemzés, például az FMEA, gyakran új aggályokat tár fel, amelyek további verifikációt indokolnak ([-@sec-fmea]. fejezet).
+A választás mérlegelés kérdése. A verifikáció a fejlesztés egyik legnagyobb költség- és ütemezési tényezője [@engel2010], ezért a verifikációs módokról és a létesítményekről már az életciklus elején érdemes elemzéssel dönteni, például egy modellen végzett teszt és egy olcsóbb, de kevésbé feltáró elemzés között. A kockázatelemzés, például az FMEA, gyakran új aggályokat tár fel, amelyek további verifikációt indokolnak ([-@sec-fmea]. szakasz).
 
 ## A verifikáció tervezése: a követelmény-verifikációs mátrix {#sec-ver-rvm}
 
@@ -90,7 +95,7 @@ A **verifikációs eljárás** és a **verifikációs jelentés** tartalmát el�
 
 **Végrehajtás.** A verifikáció a jóváhagyott eljárás szerint folyik; a vezető ellenőrzi, hogy az eljárást betartották, a mérőeszközöket helyesen kalibrálták, és az adatokat rögzítették. A verifikáció a termékhierarchia több szintjén zajlik; ha lehet, a végén a teljes működési láncot átfogó (end-to-end) teszt következik, amely működési forgatókönyvekkel igazolja az interfészek összeférhetőségét és a teljes funkcionalitást. A KoboCellánál ilyen teszt a motor útja a behelyezéstől a nyomatékadat MES-be kerüléséig.
 
-**Eltérések.** Ha a teszt során eltérés jelentkezik, vagyis bármilyen különbség a megkövetelt vagy várt eredménytől, a verifikációt le kell állítani, és eltérésjelentést kell készíteni. Ezután azt kell kideríteni, hogy a termék nem felel meg, vagy az eljárás, a környezet, illetve a végrehajtás hibás. Termékhiba esetén nem megfelelőségi jelentés készül; a javítás a terv módosítását és ismételt verifikációt igényelhet, vagy, ha a követelmény enyhítése elfogadható, eltérési engedélyt (waiver) kérnek. A nem megfelelőségek a kockázatkezelés bemenetei is ([-@sec-kockazat]. fejezet).
+**Eltérések.** Ha a teszt során eltérés jelentkezik, vagyis bármilyen különbség a megkövetelt vagy várt eredménytől, a verifikációt le kell állítani, és eltérésjelentést kell készíteni. Ezután azt kell kideríteni, hogy a termék nem felel meg, vagy az eljárás, a környezet, illetve a végrehajtás hibás. Termékhiba esetén nem megfelelőségi jelentés készül; a javítás a terv módosítását és ismételt verifikációt igényelhet, vagy, ha a követelmény enyhítése elfogadható, eltérési engedélyt (waiver) kérnek. A nem megfelelőségek a kockázatkezelés bemenetei is ([-@sec-kockazat]. szakasz).
 
 **Elemzés, jelentés, rögzítés.** Az adatokat minőség, épség, helyesség, következetesség és érvényesség szempontjából elemzik, lehetőleg még akkor, amikor a tesztkonfiguráció érintetlen, hogy egy esetleges ismétlés gyors legyen. Az eredmények a verifikációs mátrixba kerülnek. Az eredmények és a kapcsolódó adatok (döntések és indoklásuk, feltételezések, tanulságok) rögzítése nagyon fontos, de gyakran elhanyagolt lépés.
 
@@ -132,7 +137,7 @@ $$
 R^{\,n} \le 1 - C \quad\Longrightarrow\quad n \ge \frac{\ln(1-C)}{\ln R}
 $$ {#eq-sikeres-futas}
 
-[@oconnor2012]. A KoboCella R-03 követelményéhez ($R = 0{,}999$, $C = 0{,}9$) $n \ge \ln 0{,}1 / \ln 0{,}999 \approx 2302$ hibátlan kötés szükséges, ami 288 motornak, körülbelül hat üzemórának felel meg. A háromműszakos próbaüzem 1012 motorján 8096 kötés készült hiba nélkül; ez 90%-os konfidenciaszinten $R \ge 0{,}1^{1/8096} \approx 0{,}9997$ megbízhatóságot igazol. Ha egyetlen hiba is előfordul, a szükséges próbaszám jelentősen nő, ezért a nagy megbízhatóságú követelményeket elemzéssel és alacsonyabb szintű tesztekkel együtt szokás verifikálni ([-@sec-megbizhatosag]. fejezet).
+[@oconnor2012]. A KoboCella R-03 követelményéhez ($R = 0{,}999$, $C = 0{,}9$) $n \ge \ln 0{,}1 / \ln 0{,}999 \approx 2302$ hibátlan kötés szükséges, ami 288 motornak, körülbelül hat üzemórának felel meg. A háromműszakos próbaüzem 1012 motorján 8096 kötés készült hiba nélkül; ez 90%-os konfidenciaszinten $R \ge 0{,}1^{1/8096} \approx 0{,}9997$ megbízhatóságot igazol. Ha egyetlen hiba is előfordul, a szükséges próbaszám jelentősen nő, ezért a nagy megbízhatóságú követelményeket elemzéssel és alacsonyabb szintű tesztekkel együtt szokás verifikálni ([-@sec-megbizhatosag]. szakasz).
 
 ::: {.kitekintes title="Az első és a másodfajú hiba"}
 A verifikációs döntés két hibát ejthet. Elsőfajú hiba, ha a megfelelő terméket elutasítjuk; másodfajú, ha a nem megfelelőt elfogadjuk. A konfidenciaszint az utóbbit korlátozza: a 95%-os felső határral legfeljebb 5% az esélye annak, hogy a ténylegesen 75 s feletti átlagú cellát megfelelőnek nyilvánítjuk. A szükséges mintaelemszám a két hiba megengedett valószínűségétől, a mért jellemző szórásától és attól függ, mennyire van a várt érték a korlát alatt [@montgomery2020sqc]. A mintaelemszámot ezért a teszt megtervezésekor kell meghatározni, nem a mérés után.

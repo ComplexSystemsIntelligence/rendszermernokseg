@@ -69,14 +69,14 @@ def egytermek_lap(wb, nev, cim, napi, muszak, ber, sorok):
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Kapacitás és szűk keresztmetszet – sablon", [
-        "■ Mire való? Egy folyamat erőforrásainak kapacitása, a szűk keresztmetszet, a folyamat árama, az erőforrások és a munkaerő kihasználtsága, valamint a közvetlen munkaerőköltség egységenként (kézikönyv 19. fejezet; Cachon és Terwiesch, 2013, 3–4. fejezet).",
+        "■ Mire való? Egy folyamat erőforrásainak kapacitása, a szűk keresztmetszet, a folyamat árama, az erőforrások és a munkaerő kihasználtsága, valamint a közvetlen munkaerőköltség egységenként (kézikönyv 14. fejezet; Cachon és Terwiesch, 2013, 3–4. fejezet).",
         "1. Az „Alap” lapon add meg a napi keresletet, a napi munkaidőt és az órabért.",
         "2. Soronként egy erőforrás a folyamat sorrendjében: megnevezés, típus (dolgozó vagy gép), a párhuzamosan dolgozó egységek száma (m) és az egy egységre jutó munkaigény percben (p).",
         "3. A kapacitás 60 · m / p egység/óra. A szűk keresztmetszet a legkisebb kapacitású erőforrás; a folyamat árama a kereslet és a kapacitás közül a kisebb; a kihasználtság az áram és a kapacitás hányadosa.",
         "4. A munkaerő-mutatók csak a „dolgozó” típusú sorokra vonatkoznak: munkatartalom, létszám, kihasználatlan idő, átlagos munkaerő-kihasználtság = munkatartalom / (ciklusidő · létszám), közvetlen munkaerőköltség = létszám · órabér / áram.",
         "5. A „Változat” lap ugyanez egy másik helyzetre (például csúcsidőszak, átcsoportosított feladatok); így két változat közvetlenül összevethető.",
         "6. A „Többtermékes” lap akkor kell, ha több terméktípus eltérő munkaigénnyel halad át ugyanazokon az erőforrásokon: a származtatott kihasználtság az összesített igény és a rendelkezésre álló idő hányadosa; a legnagyobb értékű erőforrás a szűk keresztmetszet.",
-        "■ Példa: a VárosiBringa javítóműhelye (kézikönyv 19. fejezet). Az órabér példaérték.",
+        "■ Példa: a VárosiBringa javítóműhelye (kézikönyv 14. fejezet). Az órabér példaérték.",
     ])
     egytermek_lap(wb, "Alap", "Alapállapot: napi 40 kerékpár", 40, 7.5, 4000, ALAP)
     egytermek_lap(wb, "Változat", "Változat: nyári csúcs (napi 55 kerékpár), a lánctisztítás a mosóhoz kerül", 55, 7.5, 4000, CSUCS)

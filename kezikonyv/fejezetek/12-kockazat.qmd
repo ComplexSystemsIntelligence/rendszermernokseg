@@ -1,0 +1,721 @@
+---
+aliases:
+  - 14-kockazat.html
+  - 15-fmea.html
+  - 16-megbizhatosag.html
+  - 17-biztonsag.html
+---
+
+# Kockázat, megbízhatóság és biztonság {#sec-kockazat-megb}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-kockazat.svg){fig-alt="V-térkép: a fejezet a teljes fejlesztést átívelő kockázat-, megbízhatósági és biztonsági elemzésekkel foglalkozik" width=92%}
+:::
+
+::: {.cel}
+A fejezet feldolgozása után képes leszel:
+
+- elmagyarázni, mi a kockázatmenedzsment, és a veszély, a kockázat, a maradó kockázat és a biztonság fogalmát pontosan használni;
+- kockázati mátrixot szerkeszteni és kalibrálni, alkalmazni az ALARP-elvet, és előzetes veszélyelemzést (PHA) végezni;
+- végigvezetni egy FMEA-t a hét lépésén, és értelmezni a súlyosság, az előfordulás és az észlelhetőség értékelését, valamint a kockázati prioritásszám korlátait;
+- számolni a megbízhatósági függvénnyel, az exponenciális és a Weibull-eloszlással, és rendelkezésre állást meghatározni az MTTF, az MTBF és az MTTR alapján;
+- soros, párhuzamos, $k$-ból-$n$ és vegyes rendszerek megbízhatóságát kiszámolni blokkdiagrammal, és felismerni a közös okú hibák hatását;
+- hibafát és eseményfát szerkeszteni, minimális vágathalmazokat keresni, és a csúcsesemény valószínűségét kiszámolni;
+- értelmezni a funkcionális biztonság fogalmát, a biztonsági integritási szinteket és a független védelmi rétegeket, és egyszerű rendszerelméleti biztonságelemzést (STPA) végezni;
+- a módszerek közül a kérdésnek megfelelőt kiválasztani, és az eredményeiket egy kockázati nyilvántartásban összekapcsolni.
+:::
+
+Egy kerékpárt a fékjeiért, egy repülőgépet a hajtóművei megbízhatóságáért, egy gyógyszeradagoló pumpát azért veszünk komolyan, mert tudjuk, mi történik, ha nem működik. Minden mérnöki rendszer mögött ott van a kérdés: *mi romolhat el, mennyire valószínű, mennyire súlyos, és mit teszünk ellene?* A **kockázatmenedzsment** ennek a négy kérdésnek a módszeres, a fejlesztés teljes életciklusán végigvitt megválaszolása. Nem az a célja, hogy a bizonytalanságot megszüntesse, mert az lehetetlen, hanem hogy feltárja, mérlegelje és tudatosan kezelje, és hogy a döntések mögött ott legyenek az érvek és a számok.
+
+Ebben a fejezetben a kockázatmenedzsmentet egyetlen nagy keretként tárgyaljuk, mert a hozzá tartozó módszerek valójában egymás kiegészítői ([-@fig-kockazat-modszerek]. ábra). Az első szakasz a keretet rakja le: mit nevezünk kockázatnak, hogyan épül fel a folyamat, és hogyan döntjük el, hogy egy kockázat elfogadható-e. A második szakasz a hibamód- és hatáselemzés (FMEA): ez a legelterjedtebb eszköz arra, hogy egy termék vagy folyamat minden elemére végiggondoljuk, mi romolhat el. A harmadik szakasz a megbízhatóság és a rendelkezésre állás számszerű modelljeit, a blokkdiagramot, a hibafát és az eseményfát mutatja be. A negyedik szakasz azokkal a rendszerekkel foglalkozik, amelyek hibája embert sérthet: a biztonságkritikus rendszerekkel. A fejezet végére látni fogod, hogyan áll össze ezekből a módszerekből egy olyan érvelés, amely meggyőzi a megrendelőt, a hatóságot és saját magadat is arról, hogy a rendszer elég biztonságos és elég megbízható.
+
+![A kockázatmenedzsment folyamata és a lépéseihez tartozó módszerek. A türkiz keretes módszerekkel a fejezet második, harmadik és negyedik szakasza foglalkozik részletesen. @iso31000_2018 és @ericson2015 alapján, saját szerkesztés.](../abrak/gen/kockazat-modszerterkep.svg){#fig-kockazat-modszerek width=100%}
+
+## Mi a kockázatmenedzsment? {#sec-kockazat}
+
+Minden fejlesztés bizonytalanságban zajlik. Nem tudjuk biztosan, hogy a kiválasztott koncepció teljesíti-e a követelményeket, hogy a beszállító időben szállít-e, hogy a felhasználók elfogadják-e az új rendszert, és azt sem, hogy a rendszer üzem közben okozhat-e sérülést vagy kárt. A kockázatkezelés nem a bizonytalanság megszüntetése, hanem annak rendszeres feltárása, értékelése és tudatos kezelése. Az ISO/IEC/IEEE 15288 a technikai irányítás átívelő folyamatai között tárgyalja: a kockázatkezelés a fejlesztés teljes életciklusán végigkíséri a döntéseket [@iso15288_2023, 6.3.4. szakasz; @nasa2016seh, 6.4. szakasz]. A szakasz négy kérdésre válaszol: mit nevezünk kockázatnak, és mikor biztonságos egy rendszer; hogyan épül fel a kockázatkezelés folyamata; hogyan értékeljük és rangsoroljuk a kockázatokat; és hogyan azonosítjuk a veszélyeket, és mivel csökkentjük a kockázatot.
+
+### Veszély, kockázat, biztonság {#sec-kock-fogalmak}
+
+A biztonsági szabványok közös fogalomtára szerint a **kár** (harm) a személyek sérülése, egészségkárosodása, illetve a vagyon vagy a környezet károsodása; a **veszély** (hazard) a kár lehetséges forrása; a **veszélyes esemény** az az esemény, amely kárt okozhat; a **kockázat** (risk) pedig a kár bekövetkezési valószínűségének és súlyosságának kombinációja [@isoguide51_2014]. A műszaki rendszerek tipikus veszélyhelyzete az, hogy egy eszköz, anyag vagy berendezés a környezeténél magasabb energiaszinten van, és a tervezett üzemállapottól eltérés lép fel ([-@sec-kock-pha]. szakasz).
+
+A kockázatot gyakran egyetlen szorzattal fejezik ki:
+
+$$
+R = P \cdot S,
+$$ {#eq-kockazat}
+
+ahol $P$ a veszélyes esemény valószínűsége vagy gyakorisága egy adott expozíciós időre, $S$ a következmény súlyossága. A valószínűség mindig egy expozíciós időintervallumhoz tartozik: egy „évi 0,01” és egy „élettartam alatt 0,01” valószínűség teljesen más kockázatot jelent [@ericson2015].
+
+A projektmenedzsment tágabb kockázatfogalmat használ: a kockázat annak lehetősége, hogy a projekt nem teljesíti kitűzött céljait a biztonság, a műszaki teljesítmény, a költség vagy az ütemterv terén. Kaplan és Garrick klasszikus meghatározása szerint a kockázatot hármasok halmaza írja le: a nem kívánt állapothoz vezető **forgatókönyv**, ennek **valószínűsége** és a **következmény** súlyossága [@kaplan1981]. A meghatározás azért hasznos, mert arra kényszerít, hogy minden kockázatnál megkérdezzük: mi történhet, mennyire valószínű, és mi lenne a következménye? Az ISO 31000 még általánosabb: számára a kockázat a bizonytalanság hatása a célokra, amely lehet kedvező is [@iso31000_2018]. A fejezetben, mint a mérnöki gyakorlatban általában, elsősorban a kedvezőtlen kimenetekkel foglalkozunk, két területen: a rendszer üzemeltetésének **biztonsági kockázataival** és a fejlesztési projekt **technikai, költség- és ütemezési kockázataival**.
+
+A kockázatok kezelésük szempontjából is csoportosíthatók. Az **azonosított kockázatot** valamilyen elemzéssel feltártuk; a **nem azonosított** kockázatról nem tudunk. Az azonosított kockázat lehet **elfogadható**, amely további csökkentés nélkül is vállalható, vagy **elfogadhatatlan**, amelyet csökkenteni kell. A **maradó kockázat** a kockázatcsökkentés után megmaradó kockázat. A szabványok szerint a **biztonság** az elfogadhatatlan kockázattól való mentesség [@isoguide51_2014]. Ez fontos különbség: a biztonság nem a kockázat teljes hiánya, hanem az, hogy a megmaradt kockázat a társadalom, a jogszabályok és az érintettek által elfogadott határon belül van.
+
+### A kockázatkezelés folyamata {#sec-kock-folyamat}
+
+Az ISO 31000 szerint a kockázatkezelés folyamata a hatókör, a környezet és a kockázati kritériumok meghatározásával kezdődik. Ezt követi a **kockázatértékelés** három lépése (azonosítás, elemzés, minősítés), majd a **kockázatkezelés**, vagyis az intézkedések kiválasztása és végrehajtása. A folyamatot végigkíséri a kommunikáció és konzultáció az érdekelt felekkel, a nyomon követés és felülvizsgálat, valamint a dokumentálás [@iso31000_2018] ([-@fig-kockazat-folyamat]. ábra).
+
+![A kockázatkezelés folyamata az ISO 31000 szerkezetét követve.](../abrak/gen/kockazat-folyamat.svg){#fig-kockazat-folyamat width=80%}
+
+Az ISO/IEC/IEEE 15288 kockázatkezelési folyamata öt tevékenységből áll: a kockázatkezelés megtervezése, a kockázati profil kezelése, a kockázatok elemzése, a kockázatok kezelése és a kockázatok figyelése [@iso15288_2023, 6.3.4. szakasz]. A gyakorlatban két, egymást kiegészítő szemlélet fonódik össze. A **kockázatinformált döntéshozatal** (risk-informed decision making, RIDM) a nagy, irányt szabó tervezési döntéseket támogatja: az alternatívák kiválasztását a kockázati és bizonytalansági információk alapján ([-@sec-kock-ridm]. szakasz). A **folyamatos kockázatkezelés** (continuous risk management, CRM) ezután a fejlesztés és a megvalósítás során kezeli az egyes kockázatokat. A Carnegie Mellon Egyetem szoftvermérnöki intézetének (SEI) útmutatója szerint a CRM ciklusa az azonosítás, az elemzés, a tervezés, a nyomon követés és a beavatkozás, és mindegyiket a kommunikáció kíséri [@dorofee1996].
+
+A kockázatokat a projektben **kockázati nyilvántartás** (kockázati regiszter) rögzíti. Egy jó bejegyzés a kockázatot feltétel–következmény formában fogalmazza meg [@dorofee1996]: „mivel [feltétel, amely ma igaz], fennáll a lehetősége, hogy [esemény], ami [következmény a célokra]”. Ez a megfogalmazás elválasztja a tényt (a feltételt) a bizonytalan eseménytől, és megmutatja, hol lehet beavatkozni. A bejegyzéshez tartozik a valószínűség és a következmény becslése, a felelős, a kezelési mód, a beavatkozást kiváltó küszöb és az állapot. A kockázatok állapotáról rendszeresen, a küszöbhöz közeledő kockázatokról sűrűbben kell jelenteni, és a kockázatok állapotát minden életciklus-felülvizsgálaton ([-@sec-felulvizsgalatok]. szakasz) érdemes áttekinteni.
+
+### A kockázat minősítése: kockázati mátrix és ALARP {#sec-kock-matrix}
+
+A [-@eq-kockazat]. egyenlet szerint az azonos kockázatú pontok a valószínűség–súlyosság síkon hiperbolákon, úgynevezett **izokockázati görbéken** helyezkednek el. A görbék a síkot tartományokra osztják: elfogadható, feltételesen elfogadható és elfogadhatatlan kockázatra ([-@fig-kockazati-sik]. ábra). Mivel a valószínűség és a súlyosság ritkán ismert pontosan, a gyakorlatban a síkot kategóriákra bontjuk. Így jön létre a **kockázati mátrix**, amelynek cellái a folytonos görbéket közelítik [@cox2008].
+
+![A kockázati sík izokockázati görbékkel és a belőle képzett 5 × 5-ös kockázati mátrix.](../abrak/gen/kockazati-sik.svg){#fig-kockazati-sik width=100%}
+
+Cox elemzése szerint a kockázati mátrixok könnyen félrevezetnek: kis felbontásuk miatt a valóban eltérő kockázatokat azonos cellába sorolhatják, vagy a sorrendjüket meg is fordíthatják [@cox2008]. Cox elemzése és a rendszerbiztonsági gyakorlat [@milstd882e; @goldberg1994toolbox, 3.1. szakasz] alapján a mátrix szerkesztésének gyakorlati szabályai:
+
+- a szomszédos valószínűségi kategóriák nagyságrendben (tízszeres szorzóval) különbözzenek;
+- ne legyen túl sok cella, mert a szubjektív értékelés finomabb felbontása csak zavart okoz;
+- a zónák legyenek folytonosak: egy lépés a mátrixban legfeljebb egy zónahatárt lépjen át;
+- csak annyi zóna legyen, ahány különböző kezelési mód létezik (például elfogadhatatlan, felmentéssel elfogadható, rutinszerűen elfogadható);
+- a mátrixot egy ismert, mindenki által értett forgatókönyvvel kell **kalibrálni**;
+- a zónahatárokat nem az elemző, hanem a vezetés állapítja meg és hagyja jóvá.
+
+A kockázatot a **legrosszabb hihető** (worst credible), nem a legrosszabb elképzelhető következményre kell értékelni [@ericson2015]. A mátrixok kategóriái gyakran az amerikai védelmi szabvány rendszerbiztonsági gyakorlatából származnak, amely négy súlyossági kategóriát (katasztrofális, kritikus, mérsékelt, elhanyagolható) és hat valószínűségi szintet (gyakori, valószínű, alkalmi, ritka, valószínűtlen, kizárt) használ [@milstd882e]. A könyv eseteiben egy 5 × 5-ös változatot használunk ([-@tbl-kockazati-skalak]. táblázat).
+
+| Szint | Súlyosság (személy) | Valószínűség (egy cellára) |
+|:-:|:--|:--|
+| 5 | halál vagy maradandó egészségkárosodás | gyakori: legalább havonta (> 10/év) |
+| 4 | súlyos sérülés, kórházi ellátás, tartós munkaképtelenség | valószínű: évente néhányszor (1–10/év) |
+| 3 | orvosi ellátást igénylő sérülés | alkalmi: néhány évente (0,1–1/év) |
+| 2 | elsősegéllyel ellátható sérülés | ritka: az élettartam alatt előfordulhat (0,01–0,1/év) |
+| 1 | sérülés nélküli esemény | valószínűtlen: nem várható (< 0,01/év) |
+
+: A könyv eseteiben használt súlyossági és valószínűségi skála. A zónák: $S + P \geq 8$ elfogadhatatlan, $6 \leq S + P \leq 7$ ALARP, $S + P \leq 5$ elfogadható. {#tbl-kockazati-skalak tbl-colwidths="[8,46,46]"}
+
+A feltételesen elfogadható tartomány értelmezésére a brit munkavédelmi hatóság **ALARP-elve** (as low as reasonably practicable, olyan alacsony, amennyire észszerűen megvalósítható) terjedt el ([-@fig-alarp]. ábra). A felső, elfogadhatatlan tartományban a kockázat a haszontól függetlenül nem vállalható. A középső, tűrhető tartományban a kockázatot csökkenteni kell mindaddig, amíg a további csökkentés költsége nem válik aránytalanul nagyra a hasznához képest. Az alsó tartományban a kockázat általánosan elfogadható, de fenn kell tartani ezt a szintet [@hse2001]. Az ALARP tehát nem azt jelenti, hogy „elég jó”, hanem fordított bizonyítási terhet: a tervezőnek kell igazolnia, hogy a további csökkentés már nem észszerű.
+
+![Az ALARP-elv három tartománya.](../abrak/gen/alarp.svg){#fig-alarp width=80%}
+
+A kockázati mátrix egyszerű és szemléletes, de korlátai is vannak. Cox matematikai elemzése szerint a mátrixok felbontása gyenge: a véletlenszerűen választott kockázatpároknak csak kis hányadát tudják egyértelműen sorba rendezni, mennyiségileg nagyon különböző kockázatokat ugyanabba a cellába sorolhatnak, és előfordulhat, hogy a kisebb kockázat kap magasabb minősítést [@cox2008]. A mátrix ezért a kockázatok **előszűrésére** és a kommunikációra jó eszköz. Ha két intézkedés vagy két tervváltozat között kell dönteni, és vannak adatok, a mennyiségi elemzés (megbízhatósági modell, hibafa, eseményfa, [-@sec-megbizhatosag]. szakasz) megbízhatóbb.
+
+### Veszélyazonosítás: PHA és energia–gát elemzés {#sec-kock-pha}
+
+A kockázat csak akkor értékelhető, ha a veszélyt azonosítottuk. Az **előzetes veszélyelemzés** (preliminary hazard analysis, PHA) a fejlesztés korai szakaszában, a koncepció ismeretében készül. Célja a veszélyek leltárba vétele, a célpontok (személy, berendezés, termék, környezet) meghatározása, a kockázat első értékelése és az ellenintézkedések kijelölése. A PHA erőssége, hogy már a koncepció szakaszában leltárt ad a veszélyekről és az ellenintézkedésekről; korlátja, hogy nem foglalkozik az egyidejűleg fennálló hibák kombinációival, ezért a részletesebb elemzések (FMEA, hibafa) nem maradhatnak el [@ericson2015; @goldberg1994toolbox, 3.2. szakasz].
+
+A veszélyek azonosításának hatékony vezérfonala az **energia**. Haddon klasszikus megfigyelése szerint a sérülések nagy része energiaátadásból ered: a mozgási, helyzeti, hő-, villamos, kémiai és sugárzási energia olyan mértékben vagy ütemben jut el a célpontig, amelyet az nem tud elviselni. Haddon tíz stratégiát írt le a kár csökkentésére, a veszély létrehozásának elkerülésétől és mennyiségének csökkentésétől a forrás és a célpont térbeli vagy időbeli elválasztásán és a gátakon át a célpont ellenállóbbá tételéig és a kár enyhítéséig [@haddon1973]. Az **energia–gát elemzés** ezt a gondolatot követi: számba veszi a rendszer energiaforrásait, a célpontokat és a közöttük lévő gátakat, és megvizsgálja, hogy a gátak elegendőek-e [@ericson2015; @goldberg1994toolbox, 3.3. szakasz] ([-@fig-energia-gat]. ábra). A módszer korlátja, hogy azokat a veszélyeket, amelyeknél nem energiaáramlás okozza a kárt (például az oxigénhiányos zárt térben bekövetkező fulladást), nem azonosítja.
+
+![Az energia–gát szemlélet: a nem kívánt energiaáramlást a forrásnál, a terjedési úton és a célpontnál elhelyezett gátak állítják meg.](../abrak/gen/energia-gat.svg){#fig-energia-gat width=100%}
+
+::: {.eset eset="A" title="KoboCella: előzetes veszélyelemzés"}
+A KoboCella csapata a koncepció kiválasztása után PHA-t készített. Az energiaforrások listája (a kobot mozgó karja, a csavarozó orsó, a befogó szorítóereje, a villamos energia, a motorház helyzeti energiája, a vezérlőszoftver) és a kezelő HTA-ja ([-@sec-emberkozpontu]. szakasz) adta a kiindulópontot. A [-@tbl-pha-kobo]. táblázat a PHA egy részletét mutatja.
+
+| Veszély | Kiinduló $S$/$P$ | Ellenintézkedés | Maradó $S$/$P$ |
+|:--|:-:|:--|:-:|
+| a kobotkar ütközése a kezelővel | 3/4 (ALARP) | erő- és teljesítményhatárolás, sebesség- és távolságfelügyelet lézerszkennerrel, legfeljebb 250 mm/s a közös térben (R-11) | 2/3 (elfogadható) |
+| kéz becsípődése a befogó és a fedél között | 4/3 (ALARP) | a befogó csak zónaelhagyás után zár; korlátozott szorítóerő | 3/2 (elfogadható) |
+| forgó orsó, ruha vagy kesztyű behúzása | 3/3 (ALARP) | burkolat; az orsó csak zónaelhagyás után indul | 3/1 (elfogadható) |
+| áramütés a vezérlőszekrényben karbantartáskor | 5/2 (ALARP) | érintésvédelem, kizárási eljárás, csak képzett villamos szakember | 5/1 (ALARP, indokolva) |
+| ismétlődő törzshajlítás (ergonómia) | 3/5 (elfogadhatatlan) | munkamagasság a kezelőhöz állítható, legfeljebb 20° törzshajlítás (R-05) | 2/3 (elfogadható) |
+| váratlan indulás szoftverhiba miatt | 4/2 (ALARP) | a zónafelügyelet független biztonsági vezérlésen fut | 4/1 (elfogadható) |
+
+: A KoboCella előzetes veszélyelemzésének részlete. $S$: súlyosság, $P$: valószínűség a [-@tbl-kockazati-skalak]. táblázat skáláin. {#tbl-pha-kobo tbl-colwidths="[24,14,46,16]"}
+
+Az elemzés két fontos tanulsággal járt. Először: a legnagyobb kiinduló kockázat nem a robottól, hanem a jelenlegi kézi szerelés ergonómiai terheléséből származott; a cella ezt csökkenti. Másodszor: az áramütés kockázata a csökkentés után is az ALARP-tartományban maradt, mert a súlyosság nem csökkenthető. A csapat ezért írásban indokolta, miért nem észszerű a további csökkentés (a karbantartási munkák ritkák, a villamos szakemberek képzettek, a kizárási eljárás bevett), és a vezetés ezzel a maradó kockázatot elfogadta.
+:::
+
+### Kockázatcsökkentés {#sec-kock-csokkentes}
+
+A gépek biztonságának alapszabványa háromlépéses kockázatcsökkentést ír elő, rögzített sorrendben. Az első lépés az **eredendően biztonságos tervezés**: a veszély megszüntetése vagy csökkentése magával a kialakítással (kisebb energia, kisebb erő, a veszélyes zóna elkerülése). A második a **műszaki védőintézkedések**: védőburkolatok és védőberendezések (reteszelés, fényfüggöny, lézerszkenner). A harmadik a **használati információ**: figyelmeztetések, jelzések, utasítások, képzés [@iso12100_2010]. A sorrend nem véletlen: az eredendően biztonságos megoldás az ember figyelmétől és a védőberendezés működőképességétől függetlenül hat, a tájékoztatás viszont csak akkor, ha az ember tudja, emlékszik rá és be is tartja. Ugyanezt a logikát követi az energia–gát szemlélet: a forrásnál alkalmazott gát hatékonyabb, mint a célpontnál alkalmazott ([-@fig-energia-gat]. ábra), és az emberi hibák elleni védekezés hatékonysági sorrendje is ([-@sec-emberi-hiba]. szakasz).
+
+Az ISO 31000 általánosabban írja le a kockázatkezelési lehetőségeket: a kockázat elkerülése (a tevékenység elhagyásával), a kockázati forrás megszüntetése, a valószínűség vagy a következmény megváltoztatása, a kockázat megosztása (például szerződéssel vagy biztosítással), valamint a kockázat tudatos vállalása; kedvező kimenetnél akár a kockázat növelése is, egy lehetőség kihasználására [@iso31000_2018]. A projektkockázatoknál mindegyik lehetőség szóba jöhet, a biztonsági kockázatoknál a megosztás nem csökkenti a személyeket érintő kárt, ezért ott a háromlépéses sorrend az irányadó.
+
+Minden kockázatcsökkentő intézkedés után újra kell értékelni a kockázatot ([-@fig-kockazat-folyamat]. ábra), mert az intézkedés új veszélyt is behozhat. A KoboCellában például a lézerszkenner miatt a kezelő a zóna elhagyása nélkül nem indíthatja a ciklust; ha ez lassítja a munkát, a kezelők megkerülhetik a védelmet. Ezt a lehetőséget a csapat a HTA-ban szabályszegésként azonosította, és a megoldást is a tervezésben kereste: a teljes sebesség csak zónaelhagyás után engedélyezett, így a megkerülés nem gyorsítja a munkát.
+
+::: {.eset eset="B" title="VárosiBringa: az akkumulátor mint energiaforrás"}
+A VárosiBringa dokkolóállomásain az elektromos kerékpárok akkumulátorai töltődnek, köztéren, felügyelet nélkül. Az energia–gát elemzés legfontosabb energiaforrása a lítiumion-akkumulátor kémiai és villamos energiája lett, célpontként a járókelők, a dokkoló és a szomszédos kerékpárok. A csapat a gátakat Haddon stratégiái szerint rendezte: a töltés áramának korlátozása (a forrásnál), az akkumulátorkezelő rendszer hőmérséklet-figyelése és a töltés leállítása rendellenesség esetén (a felszabadulás megakadályozása), fémházas akkumulátortartó és távolság a dokkolóhelyek között (elválasztás), valamint automatikus riasztás az üzemeltetőnek (a kár enyhítése). A súlyosság itt nem csökkenthető a tájékoztatással, ezért a csapat a gátakat a forrás közelében sűrítette.
+:::
+
+### Kockázatinformált döntés és folyamatos kockázatkezelés {#sec-kock-ridm}
+
+A kockázat nemcsak a kész rendszer biztonsági tulajdonsága, hanem a fejlesztési döntések egyik szempontja is. A kockázatinformált döntéshozatalban a tervváltozatokat nemcsak a várható teljesítményük, hanem a teljesítmény bizonytalansága és a kudarc valószínűsége szerint is összevetjük [@parnell2013]. A [-@sec-dontes]. fejezet Monte Carlo-elemzései (a súlyozott értékelés és a költség–haszon elemzés bizonytalansága) éppen ezt teszik: egy változat, amely átlagosan jobb, de jelentős valószínűséggel kudarcot vall, kevésbé vonzó lehet, mint egy kissé gyengébb, de biztosabb változat.
+
+A kiválasztás után a folyamatos kockázatkezelés veszi át a szerepet. A kockázati nyilvántartás élő dokumentum: új kockázatok kerülnek bele, a régiek pontszáma az intézkedések hatására csökken, a bekövetkezett kockázatokból problémák lesznek, a megszűntek lezárulnak. A kockázatok alakulását sok projekt idősoros ábrán követi: a tervezett csökkentési lépések és a tényleges állapot összevetése megmutatja, ha egy kockázat nem a tervek szerint csökken.
+
+::: {.eset eset="C" title="ForgácsTech: a MES-bevezetés kockázatai"}
+A ForgácsTech csapata a fokozatos MES-bevezetés (M3, [-@sec-dontes]. fejezet) első ütemének indításakor kockázati nyilvántartást nyitott. Három bejegyzés:
+
+- „Mivel a régi gépek egy részének nincs digitális interfésze, fennáll a lehetősége, hogy a gépi adatgyűjtés csak kiegészítő hardverrel oldható meg, ami az első ütemet 2–3 hónappal késlelteti.” Valószínűség 4, következmény 3; kezelés: a gépek felmérése a szerződéskötés előtt, és a kiegészítő hardver beárazása tartalékként.
+- „Mivel a sürgős rendelések előresorolása eddig szóban történt, fennáll a lehetősége, hogy a műszakvezetők megkerülik az ütemezőt, így a határidő-teljesítés nem javul.” Valószínűség 3, következmény 4; kezelés: a műszakvezetők bevonása az ütemező szabályainak kialakításába, és az átsorolás naplózása ([-@sec-automatizalas]. szakasz).
+- „Mivel a platformot egyetlen beszállító fejleszti, fennáll a lehetősége, hogy a későbbi ütemek ára vagy ütemezése a beszállító helyzetétől függ.” Valószínűség 2, következmény 4; kezelés: nyílt adatexport és a második ütem árának rögzítése a keretszerződésben (kockázatmegosztás).
+
+A nyilvántartást a csapat havonta frissítette. A második kockázat a próbaüzem első hónapjában a vártnál lassabban csökkent: a naplók szerint az átsorolások harmada a rendszeren kívül történt. A csapat ezért a beavatkozási küszöb elérésekor a tervezett tartalékintézkedést indította el: a napi műszakindító megbeszélés napirendjére került az előző nap átsorolásainak áttekintése.
+:::
+
+::: {.kitekintes title="Kockázat és ellenálló képesség"}
+A klasszikus kockázatkezelés előre azonosított veszélyekből és forgatókönyvekből indul. Az összetett, sok szereplős rendszerekben azonban mindig lesznek előre nem látott helyzetek. Ezért a kockázatkezelést egyre gyakrabban egészíti ki az **ellenálló képesség** (reziliencia) szemlélete: a rendszer képessége, hogy a váratlan zavarokat észlelje, elviselje, alkalmazkodjon hozzájuk és helyreálljon. A rendszermérnök számára ez olyan tervezési jellemzőket jelent, mint a tartalékok, a leromlott üzemmódok (a KoboCella UM-7 üzemmódja), a moduláris felépítés és a gyors helyreállítást támogató megfigyelhetőség. A rendszerelméleti biztonságelemzés ([-@sec-biztonsag]. szakasz) ezt a gondolatot viszi tovább.
+:::
+
+::: {.hiba title="A kockázati mátrix mint döntési automata"}
+Gyakori hiba, hogy a mátrix színe „dönt”: ami zöld, azzal nem foglalkozunk, ami piros, azt bármi áron csökkentjük. A mátrix kategóriái durvák, a besorolás szubjektív, és a cellahatárok közelében kis becslési eltérés is más színt ad [@cox2008]. A mátrix arra való, hogy a figyelmet a fontos kockázatokra irányítsa és a kommunikációt egységessé tegye. A döntéshez az ALARP-elv szerinti indoklás, és ahol lehet, mennyiségi elemzés kell.
+:::
+
+::: {.osszefoglalo}
+- A veszély a kár lehetséges forrása, a kockázat a kár valószínűségének és súlyosságának kombinációja. A biztonság nem a kockázat hiánya, hanem az elfogadhatatlan kockázattól való mentesség; a maradó kockázatot tudatosan kell elfogadni.
+- A kockázatkezelés folyamata: hatókör és kritériumok, azonosítás, elemzés, minősítés, kezelés, a kommunikáció és a felülvizsgálat folyamatos kíséretében. A kockázatinformált döntéshozatal (RIDM) a nagy tervezési döntéseket, a folyamatos kockázatkezelés (CRM) az egyes kockázatok követését szolgálja.
+- A kockázati mátrix a kockázati sík izokockázati görbéit közelíti. Szerkesztésének szabályai: nagyságrendi valószínűségi lépések, kevés cella és zóna, folytonos zónahatárok, kalibrálás; a határokat a vezetés hagyja jóvá. Az ALARP-elv szerint a tűrhető tartományban a kockázatot addig kell csökkenteni, amíg a csökkentés költsége nem aránytalan.
+- A PHA a veszélyek korai leltára ellenintézkedésekkel; az energia–gát elemzés az energiaforrások, a célpontok és a gátak vizsgálatával azonosítja a veszélyeket.
+- A kockázatcsökkentés sorrendje: eredendően biztonságos tervezés, műszaki védőintézkedések, használati információ. Minden intézkedés után újra kell értékelni a kockázatot.
+:::
+
+## Hibamód- és hatáselemzés (FMEA) {#sec-fmea}
+
+A kockázatkezelés ([-@sec-kockazat]. szakasz) a veszélyekből és a projekt bizonytalanságaiból indul ki, felülről lefelé. A hibamód- és hatáselemzés (failure mode and effects analysis, FMEA) ezt alulról felfelé egészíti ki: a rendszer elemeit egyenként veszi sorra, és mindegyiknél megkérdezi, hogyan hibásodhat meg, mi lesz ennek a következménye, és mi okozhatja. Az FMEA a megelőző minőségügy módszere: a meglévő hibák elhárítása helyett a lehetséges hibák elkerülésére törekszik, ezért a vizsgálat szempontjából mindegy, hogy a hiba előfordult-e már, vagy csak lehetőség [@iec60812_2018].
+
+A szakasz négy kérdésre keres választ:
+
+- Mire való az FMEA, és milyen fajtái vannak?
+- Milyen lépésekből áll, és hogyan írjuk fel a hibaláncokat?
+- Hogyan értékeljük és rangsoroljuk a hibamódokat?
+- Hogyan lesz az FMEA-ból intézkedés és élő dokumentum?
+
+### Az FMEA célja és típusai {#sec-fmea-cel}
+
+Az FMEA szabványos leírását a nemzetközi szabvány [@iec60812_2018], a kritikusságelemzéssel kiegészített változatot (FMECA) az amerikai védelmi szabvány [@milstd1629a], az autóipari gyakorlatot az AIAG és a VDA közös kézikönyve [@aiagvda2019] adja meg. Az FMEA alapos módszer az egypontos hibák és következményeik azonosítására, a kritikusságelemzés pedig ezek kockázatát is értékeli. Korlátja, hogy munkaigényes, és egyszerre csak egy hibamódot vizsgál, a hibák kombinációit nem; erre a hibafa-elemzés való ([-@sec-megbizhatosag]. szakasz) [@iec60812_2018; @goldberg1994toolbox, 3.4. szakasz].
+
+A gyakorlatban két fő típust különítenek el [@aiagvda2019]:
+
+- A **tervezési (termék-) FMEA** a termék konstrukciós hibáit, gyenge pontjait tárja fel. A tervezéssel párhuzamosan fut, a tervdokumentáció jóváhagyásáig befejeződik, és a konstrukciós szervezet felelőssége. Szintje szerint lehet rendszer-, alrendszer- és alkatrész-FMEA.
+- A **folyamat-FMEA** a gyártási, szerelési, ellenőrzési és logisztikai folyamat hibáit elemzi. A tervezési FMEA-ra épül, a sorozatgyártás engedélyezéséig befejeződik, és a gyártás-előkészítés felelőssége.
+
+Az autóipari kézikönyv szerint az FMEA három helyzetben szükséges: új termék, technológia vagy folyamat esetén (teljes körűen); meglévő termék vagy folyamat módosításakor (a módosításra és hatásaira összpontosítva); és ha egy meglévő termék vagy folyamat új környezetbe, helyszínre vagy alkalmazásba kerül [@aiagvda2019]. A módszer legeredményesebben csoportmunkában végezhető: egy felelős vezeti, de a tervezés, a gyártás, a minőségügy, a karbantartás és lehetőség szerint a vevő és a beszállító is részt vesz.
+
+A rendszermérnöki fejlesztésben az FMEA helye a V bal ágán van: a koncepció és az architektúra kialakítása után a rendszer- és alrendszerszintű FMEA a tervezési döntéseket, a részletes tervezésben az alkatrész- és folyamat-FMEA a konstrukciót és a gyártást támogatja. A funkcióelemzésben a funkciókat érdemes a hibamódjaikkal és a hibák következményeivel együtt leírni ([-@sec-arch-funkcioelemzes]. szakasz), így a funkcióelemzés közvetlenül táplálja az FMEA-t.
+
+### Az FMEA lépései {#sec-fmea-lepesek}
+
+Az AIAG–VDA kézikönyv az FMEA-t hét lépésre bontja ([-@fig-fmea-het-lepes]. ábra) [@aiagvda2019]:
+
+![Az FMEA hét lépése az AIAG–VDA kézikönyv szerkezetében.](../abrak/gen/fmea-het-lepes.svg){#fig-fmea-het-lepes width=100%}
+
+1. **Tervezés és előkészítés:** a hatókör, a csapat, az ütemezés és az alkalmazott eszközök rögzítése; mit elemzünk, és mit nem.
+2. **Struktúraelemzés:** a vizsgált rendszer felbontása elemekre (rendszer, alrendszer, komponens; vagy folyamatnál folyamatlépés, munkaelem). Itt használható a fizikai architektúra és a HTA ([-@sec-emberkozpontu]. szakasz).
+3. **Funkcióelemzés:** az elemek funkcióinak és követelményeinek hozzárendelése a struktúrához, mérhető formában, a funkciófa ([-@sec-architektura]. fejezet) alapján.
+4. **Hibaelemzés:** minden funkcióhoz a hibamódok, ezek hatásai és okai, vagyis a **hibaláncok** felírása.
+5. **Kockázatelemzés:** a meglévő megelőző és észlelő intézkedések rögzítése, és a súlyosság, az előfordulás és az észlelhetőség értékelése.
+6. **Optimalizálás:** intézkedések a kockázat csökkentésére, felelőssel és határidővel, majd az új értékelés.
+7. **Az eredmények dokumentálása** és közlése.
+
+A hibaelemzés kulcsfogalmai a **hibamód**, a **hibahatás** és a **hibaok**. A hibamód az, ahogyan a vizsgált elem nem teljesíti a funkcióját (például „a nyomaték alacsony”). A hibahatás az, ahogyan a következmény a fölötte lévő szinten, végső soron a vevőnél megjelenik (a vevő lehet belső vevő is). A hibaok az, amiért a hibamód létrejön. A hibamódot fizikai, műszaki fogalmakkal kell leírni (repedés, meglazulás, szivárgás, nincs nyomatékátvitel, időszakos jelzés), nem pedig a vevő által tapasztalt tünettel. A hibaláncok a rendszer szintjei között összekapcsolódnak: egy szint hibamódja a fölötte lévő szint hibaoka és az alatta lévő szint hibahatása ([-@fig-hibalanc]. ábra).
+
+![A hibalánc a KoboCella szintjein: a csavarozó egység FMEA-jában a hibamód „alacsony a nyomaték”, a hibahatás a vevőhöz kerülő tömítetlen motor, a hibaok a kopott bitbetét.](../abrak/gen/hibalanc.svg){#fig-hibalanc width=100%}
+
+### Súlyosság, előfordulás, észlelhetőség {#sec-fmea-sod}
+
+A kockázatelemzés három tényezőt értékel, mindegyiket 1-től 10-ig terjedő skálán:
+
+- **Súlyosság** ($S$): a hibahatás jelentősége a vevő számára. A 10 a biztonságot vagy az egészséget, a 9 a jogszabályi megfelelést érintő hatásoké [@aiagvda2019], a 7–8 a funkció elvesztéséé vagy jelentős romlásáé, a 4–6 a kényelmi funkciók zavaráé, a 2–3 az alig észrevehető hibáké, az 1 a hatás nélküli hibáé. A súlyosság csak a konstrukció megváltoztatásával csökkenthető.
+- **Előfordulás** ($O$): annak valószínűsége, hogy a hibaok a termék élete során (vagy a folyamatban) bekövetkezik, a meglévő megelőző intézkedések mellett. A skála gyakorisági adatokhoz is kalibrálható, például az ezer egységre jutó hibák számához: a 10 pont a nagyon gyakori hibaokot (ezer egységből legalább száz hibás), az 1 pont a megelőző intézkedéssel gyakorlatilag kizárt hibaokot jelenti. Az AIAG–VDA kézikönyv az előfordulást már elsősorban a megelőző intézkedések hatékonysága alapján pontoztatja [@aiagvda2019]. Az előfordulás megelőző intézkedéssel (konstrukciós vagy folyamatbeli változtatással) csökkenthető.
+- **Észlelhetőség** ($D$): annak esélye, hogy a meglévő észlelő intézkedések felfedezik a hibát (vagy okát), mielőtt a vevőhöz ér. Itt a nagy szám a rossz: 1 pont, ha a hiba nyilvánvaló vagy a 100%-os automatikus ellenőrzés biztosan kiszűri; 9–10 pont, ha a hiba rejtett, vagy nincs ellenőrzés.
+
+Két gyakorlati szabályt érdemes betartani. Először: a skálák relatívak, egy FMEA-n belül érvényesek, ezért a csapatnak előre meg kell egyeznie a kiértékelési szempontokban, és azokat következetesen kell alkalmaznia. Másodszor: a 9-es és 10-es súlyossági fokozat a biztonsághoz és a jogszabályokhoz kötődik, ezért ezek kritériumait a csapat nem lazíthatja fel.
+
+::: {.eset eset="A" title="KoboCella: folyamat-FMEA a kezelői feladatokból"}
+A KoboCella csapata a folyamat-FMEA struktúráját a kezelő HTA-jából ([-@sec-emberkozpontu]. szakasz) és a cella gépi lépéseiből építette fel. A [-@tbl-fmea-kobo]. táblázat hat hibamódot mutat a kezdeti értékeléssel és a tervezett intézkedésekkel.
+
+| Folyamatlépés | Hibamód | Hibahatás | $S$ | $O$ | $D$ | RPN | Intézkedés | $O'$ | $D'$ | RPN' |
+|:--|:--|:--|:-:|:-:|:-:|:-:|:--|:-:|:-:|:-:|
+| 2.3 fedél ráhelyezése | fordított fedél | tömítetlen motor | 8 | 5 | 7 | 280 | aszimmetrikus illesztőcsapok | 1 | 1 | 8 |
+| 3.2 hibás darab kiválogatása | a darab a kiadóba kerül | hibás motor a vevőnél | 8 | 3 | 8 | 192 | a kiadó reteszelése a selejtdoboz jelzéséig | 3 | 2 | 48 |
+| 1.2 típusprogram | rossz program marad | rossz nyomaték egy sorozaton | 7 | 3 | 5 | 105 | a HMI a rendelés alapján tölti be a programot | 1 | 5 | 35 |
+| csavaradagolás | hiányzó csavar | laza fedél, tömítetlenség | 8 | 5 | 2 | 80 | töltöttségérzékelő az adagolóban | 3 | 2 | 48 |
+| csavarmeghúzás | alacsony nyomaték | laza kötés a vevőnél | 8 | 4 | 2 | 64 | bitcsere a ciklusszám alapján | 2 | 2 | 32 |
+| 2.2 motorház behelyezése | nem ül fel teljesen | a cella nem indul, időveszteség | 4 | 6 | 2 | 48 | – | – | – | 48 |
+
+: A KoboCella folyamat-FMEA-jának részlete. $O'$, $D'$, RPN': a tervezett intézkedés utáni értékelés; a súlyosság egyik esetben sem változik. {#tbl-fmea-kobo tbl-colwidths="[15,12,14,4,4,4,6,21,5,5,6]"}
+
+Az elemzés legfontosabb tanulsága a fordított fedél: a nagy előfordulás és a gyenge észlelhetőség együtt adta a legmagasabb RPN-t. A csapat itt nem az észlelést javította (érzékelő), hanem az előfordulást szüntette meg hibabiztos kialakítással, összhangban a HEART-összehasonlítással ([-@sec-emberi-hiba]. szakasz). Mivel a fordított fedél fizikailag nem helyezhető be, az észlelhetőség is a legjobb értéket kapta: a hiba nem jöhet létre. A táblázat utolsó két sora a következő szakasz problémáját is mutatja: a hiányzó csavar intézkedés utáni RPN-je (48) azonos a motorház behelyezéséével (48), holott az előbbi a vevőnél tömítetlen motort, az utóbbi csak időveszteséget okoz.
+:::
+
+### A kockázati prioritásszám és korlátai {#sec-fmea-rpn}
+
+A hagyományos FMEA a három tényező szorzatával, a **kockázati prioritásszámmal** rangsorol:
+
+$$
+\text{RPN} = S \cdot O \cdot D, \qquad 1 \leq \text{RPN} \leq 1000.
+$$ {#eq-rpn}
+
+Sok szervezet tájékoztató RPN-határokat is használ (például 100 fölött intézkedés szükséges), az autóipari kézikönyvek azonban kifejezetten nem javasolják, hogy az intézkedés szükségességét egyetlen RPN-küszöb döntse el [@aiagvda2019]. Az RPN egyszerű és elterjedt, de módszertani hibái jól dokumentáltak. Bowles elemzése szerint [@bowles2003]:
+
+- az RPN **sorrendi skálákat** kezel arányskálaként: a 8-as súlyosság nem „kétszer olyan súlyos”, mint a 4-es, így a szorzatnak nincs mennyiségi értelme;
+- a skála **lyukas**: az 1 és 1000 közötti egész számok közül csak 120 állhat elő három 1 és 10 közötti szám szorzataként, és a lehetséges értékek többsége a skála alsó részén sűrűsödik;
+- **azonos RPN mögött nagyon különböző kockázat** állhat: $10 \cdot 2 \cdot 4 = 80$ (biztonságkritikus, ritka, jól észlelhető) és $4 \cdot 5 \cdot 4 = 80$ (kényelmi, gyakoribb) ugyanazt a számot adja;
+- az RPN **érzékenysége egyenetlen**: egy pont változás az egyik tényezőben a többi tényező értékétől függően kicsi vagy nagy változást okoz.
+
+Liu és munkatársai 75 tanulmányt tekintettek át, amelyek az RPN hiányosságait különféle módszerekkel (fuzzy logika, többszempontú döntési módszerek, súlyozás) próbálják kiküszöbölni [@liu2013fmea]. Az AIAG–VDA kézikönyv a gyakorlat számára egyszerűbb utat választott: az RPN helyett **cselekvési prioritást** (action priority, AP) vezetett be, amely a három tényező minden kombinációjához magas, közepes vagy alacsony prioritást rendel egy táblázat alapján, és elsősorban a súlyosságra, azután az előfordulásra, végül az észlelhetőségre helyezi a hangsúlyt [@aiagvda2019]. Az elv a lényeg: a súlyos hatású hibamódok akkor is figyelmet kapnak, ha az előfordulásuk vagy az észlelhetőségük kedvező. A könyv sablonjai ezért az RPN mellett egy egyszerűsített szabályt is alkalmaznak: a 9 és 10 súlyosságú hibamódoknál minden esetben intézkedést kell mérlegelni, az RPN-től függetlenül.
+
+### FMECA és kritikusságelemzés {#sec-fmea-fmeca}
+
+Az FMECA (failure modes, effects and criticality analysis) az FMEA-t mennyiségi kritikusságelemzéssel egészíti ki. Az amerikai védelmi szabvány szerint egy hibamód kritikussági száma [@milstd1629a]:
+
+$$
+C_m = \beta \cdot \alpha \cdot \lambda_p \cdot t,
+$$ {#eq-fmeca}
+
+ahol $\lambda_p$ az alkatrész meghibásodási rátája, $\alpha$ a hibamód aránya (az alkatrész hibáinak hányad része ilyen módú), $\beta$ annak feltételes valószínűsége, hogy a hibamód a vizsgált súlyosságú hatást okozza, és $t$ az üzemidő. Az alkatrész kritikussági száma a hibamódjaié összegezve. A hibamódokat súlyossági kategória és kritikusság szerint **kritikussági mátrixba** rendezik, amely a kockázati mátrix ([-@sec-kockazat]. szakasz) mennyiségi változata.
+
+Tegyük fel például, hogy a KoboCella csavarozó egységének meghibásodási rátája $\lambda_p = 20$ hiba millió üzemóránként, a hibák 30%-a az alacsony nyomaték módja ($\alpha = 0{,}3$), és ennek a fele vezet tömítetlen motorhoz a vevőnél ($\beta = 0{,}5$). Évi 3450 üzemórával $C_m = 0{,}5 \cdot 0{,}3 \cdot 20 \cdot 10^{-6} \cdot 3450 \approx 0{,}01$, vagyis évente átlagosan 0,01 ilyen esemény várható. Az FMECA tehát nem pontszámot, hanem a megbízhatósági adatokból levezetett gyakoriságot ad; ehhez meghibásodási ráták kellenek ([-@sec-megbizhatosag]. szakasz).
+
+### Az FMEA a gyakorlatban {#sec-fmea-gyakorlat}
+
+A tervezési FMEA **élő dokumentum** [@aiagvda2019]: elkészítését a tervezési koncepció idején kell elkezdeni, folyamatosan naprakészen kell tartani minden változáskor és minden új információ birtokában, és teljesen készen kell lennie, mielőtt a gyártási dokumentációt kiadják a szerszámok elkészítéséhez. Az FMEA értéke nem a kitöltött táblázat, hanem a végrehajtott intézkedések: minden magas prioritású hibamódhoz felelős, határidő és az intézkedés utáni új értékelés tartozik.
+
+Néhány bevált gyakorlat:
+
+- **A funkcióból induljunk, ne az alkatrészből.** A „hogyan nem teljesíti a funkcióját?” kérdés teljesebb hibamódlistát ad, mint az „mi romolhat el rajta?”.
+- **Használjuk a korábbi tapasztalatokat.** A garanciális adatok, a reklamációk, a hasonló termékek FMEA-i és a karbantartási naplók a hibamódok legjobb forrásai; ezeket ötletroham egészíti ki.
+- **Az emberi hibamódok is hibamódok.** A folyamat-FMEA-ban a HTA minden lépéséhez meg kell vizsgálni a kihagyást, a rossz sorrendet, a rossz végrehajtást ([-@sec-emberi-hiba]. szakasz).
+- **A súlyosságot csak a konstrukció csökkenti.** Ha egy biztonságkritikus hibamódnál a csapat csak az észlelést javítja, a súlyosság változatlan marad, és a hibamód a következő változásnál ismét előkerül.
+- **Az FMEA nem helyettesíti a kombinációk elemzését.** Az egyidejű hibákat és a közös okú meghibásodásokat a hibafa ([-@sec-megbizhatosag]. szakasz), a vezérlési kölcsönhatásokat a rendszerelméleti elemzés ([-@sec-biztonsag]. szakasz) vizsgálja.
+
+::: {.eset eset="B" title="VárosiBringa: a dokkoló zárjának tervezési FMEA-ja"}
+A VárosiBringa csapata a dokkoló tervezési FMEA-jában a „kerékpár rögzítése” funkcióból indult. A „nem reteszel” hibamódhoz három okot talált: a kerékpár nincs ütközésig betolva (felhasználói megcsúszás, [-@sec-emberi-hiba]. szakasz), a reteszcsap kopása és a zárvezérlő szoftverhibája. A hibahatás mindhárom esetben ugyanaz: a kerékpár őrizetlenül áll, a kölcsönzés nem zárul le. Az első ok előfordulása messze a legnagyobb volt, ezért a csapat két irányban lépett. Az előfordulást a dokkoló bevezető formájának módosításával csökkentette (a kerékpár „beugrik” a végállásba), az észlelést a rögzítésérzékelővel, a fény- és hangjelzéssel és az alkalmazás értesítésével javította. A reteszcsap kopására a karbantartási terv kapott ellenőrzési pontot, a szoftverhibára pedig a verifikációs terv egy tesztesetet.
+:::
+
+::: {.kitekintes title="FMEA és digitális modellek"}
+A modellalapú rendszermérnökségben ([-@sec-modellek]. fejezet) a hibamódok a rendszermodell elemeihez köthetők, így az FMEA struktúrája és funkcióelemzése a modellből automatikusan előállítható, és a modell változásakor jelezhető, mely sorokat kell felülvizsgálni. Az üzemi adatok (gépi naplók, karbantartási rendszerek) pedig az előfordulás becslését teszik tényszerűbbé. Az elemzés lényegi része, a hibaláncok végiggondolása és az intézkedések kiválasztása azonban továbbra is szakértői csapatmunka.
+:::
+
+::: {.hiba title="Az FMEA mint papírmunka"}
+Gyakori, hogy az FMEA-t az auditra készítik el, a tervezés után, egy ember a meglévő dokumentációból. Az ilyen FMEA a már meghozott döntéseket igazolja, nem alakítja. Jelei: a hibamódok az alkatrészlistát követik, nincsenek hibaláncok a szintek között, minden RPN 100 alatt van, és az intézkedések oszlopa üres vagy „oktatás”. Az FMEA akkor hasznos, ha a tervezéssel párhuzamosan, csapatban készül, és a magas prioritású sorok konstrukciós változáshoz vezetnek.
+:::
+
+::: {.osszefoglalo}
+- Az FMEA alulról felfelé, elemenként vizsgálja a lehetséges hibamódokat, hatásaikat és okaikat. Fő típusai a tervezési (termék-) és a folyamat-FMEA; a kritikusságelemzéssel kiegészített változat az FMECA.
+- Az AIAG–VDA kézikönyv hét lépése: tervezés, struktúraelemzés, funkcióelemzés, hibaelemzés, kockázatelemzés, optimalizálás, dokumentálás. A hibaláncok a szintek között összekapcsolódnak: egy szint hibamódja a fölötte lévő szint hibaoka.
+- A kockázatot a súlyosság, az előfordulás és az észlelhetőség 1–10-es skáláján értékeljük. A súlyosság csak konstrukciós változtatással, az előfordulás megelőző, az észlelhetőség észlelő intézkedéssel javítható.
+- Az RPN sorrendi skálákat szoroz, csak 120 különböző értéket vehet fel, és azonos érték mögött nagyon különböző kockázat állhat. Az AIAG–VDA cselekvési prioritása a súlyosságot helyezi előtérbe.
+- Az FMECA a hibamódok kritikusságát meghibásodási rátákból számítja. Az FMEA élő dokumentum: értéke a végrehajtott intézkedésekben van.
+:::
+
+## Megbízhatóság és rendelkezésre állás {#sec-megbizhatosag}
+
+A kockázatelemzés ([-@sec-kockazat]. szakasz) és az FMEA ([-@sec-fmea]. szakasz) azonosítja, mi romolhat el. A megbízhatósági elemzés azt kérdezi, *milyen valószínűséggel* és *milyen gyakran*. Erre a követelményeknek is szükségük van: egy „a cella rendelkezésre állása legalább 98%” vagy „a biztonsági funkció veszélyes hibájának valószínűsége évente legfeljebb $10^{-4}$” követelmény csak akkor tervezhető és verifikálható, ha a rendszert az elemei megbízhatóságából modellezni tudjuk.
+
+A szakasz négy kérdésre keres választ:
+
+- Hogyan írjuk le egy elem megbízhatóságát az időben?
+- Mit jelent a rendelkezésre állás, és hogyan számoljuk?
+- Hogyan következik a rendszer megbízhatósága az elemekéből?
+- Hogyan modellezzük a hibák kombinációit és a következmények láncolatát?
+
+### A megbízhatóság alapfüggvényei {#sec-megb-alap}
+
+A **megbízhatóság** annak valószínűsége, hogy egy rendszer adott időtartamon át, adott feltételek mellett a követelményeknek megfelelően működik. Ha $T$ a meghibásodásig eltelő (véletlen) idő, akkor a megbízhatósági függvény és a hibavalószínűség:
+
+$$
+R(t) = P(T > t), \qquad F(t) = P(T \leq t) = 1 - R(t).
+$$ {#eq-megbizhatosag}
+
+A **meghibásodási ráta** $\lambda(t)$ annak a valószínűségnek az időegységre eső értéke, hogy a $t$ időpontig hibátlanul működő rendszer a következő pillanatban meghibásodik. A feltételes valószínűség definíciójából vezethető le [@oconnor2012]:
+
+$$
+\lambda(t) = \frac{f(t)}{R(t)}, \qquad R(t) = \exp\!\left(-\int_0^t \lambda(u)\,\mathrm{d}u\right),
+$$ {#eq-hibarata}
+
+ahol $f(t) = \mathrm{d}F/\mathrm{d}t$ a meghibásodási idő sűrűségfüggvénye [@oconnor2012].
+
+Sok műszaki rendszer meghibásodási rátája a **kádgörbét** követi ([-@fig-kadgorbe]. ábra): a beüzemelési szakaszban a rejtett gyártási hibák miatt a ráta magas és csökkenő, az üzemszerű szakaszban közel állandó (véletlen hibák), az öregedési szakaszban pedig a visszafordíthatatlan fizikai-kémiai folyamatok (kopás, kifáradás, korrózió) miatt növekvő.
+
+![A kádgörbe és a Weibull-eloszlás meghibásodási rátája három alakparaméterre.](../abrak/gen/kadgorbe.svg){#fig-kadgorbe width=100%}
+
+Állandó meghibásodási ráta esetén a meghibásodásig eltelő idő **exponenciális eloszlású**. Ez az elektronikus rendszerekre a hasznos élettartam alatt jellemzően jó közelítés [@oconnor2012]:
+
+$$
+R(t) = e^{-\lambda t}, \qquad \text{MTTF} = \frac{1}{\lambda}, \qquad t_{50\%} = \frac{\ln 2}{\lambda}.
+$$ {#eq-exponencialis}
+
+Ha például egy gép átlagos működési ideje a meghibásodásig $\text{MTTF} = 1000$ óra, akkor annak valószínűsége, hogy 500 óránál tovább üzemel, $R(500) = e^{-0{,}5} = 0{,}607$; annak, hogy addig meghibásodik, $F(500) = 0{,}393$. Az exponenciális eloszlás „emlékezet nélküli”: egy már 400 órája működő gép a következő 500 órát ugyanakkora valószínűséggel éli túl, mint egy új. Ez az öregedő alkatrészekre nyilvánvalóan nem igaz.
+
+A **Weibull-eloszlás** mindhárom szakaszt leírja [@weibull1951]:
+
+$$
+R(t) = \exp\!\left[-\left(\frac{t}{\eta}\right)^{\beta}\right], \qquad \lambda(t) = \frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta - 1},
+$$ {#eq-weibull}
+
+ahol $\eta$ a skálaparaméter (karakterisztikus élettartam), $\beta$ az alakparaméter. Ha $\beta < 1$, a ráta csökkenő (korai hibák), ha $\beta = 1$, állandó (exponenciális eset), ha $\beta > 1$, növekvő (elhasználódás). A gyakorlatban a Weibull-eloszlást meghibásodási adatokra illesztik, és $\beta$ értéke maga is diagnosztikai információ: megmutatja, hogy a hibákat gyártási, véletlen vagy kopási folyamatok okozzák-e, és így azt is, hogy a megelőző csere segít-e [@oconnor2012].
+
+### Javítható rendszerek: MTTF, MTBF, MTTR, rendelkezésre állás {#sec-megb-rendelkezes}
+
+A legtöbb ipari rendszert meghibásodás után megjavítják. A javítható rendszerekre a következő átlagos időket szokás megkülönböztetni [@oconnor2012]:
+
+- **MTTFF** (mean time to first failure): az első üzembe helyezéstől az első meghibásodásig eltelő átlagos idő;
+- **MTTF** (mean time to failure): egy javítás végétől a következő meghibásodásig eltelő átlagos idő;
+- **MTTR** (mean time to repair): a meghibásodástól a javítás végéig, az újbóli üzembe állásig eltelő átlagos idő;
+- **MTBF** (mean time between failures): két meghibásodás között eltelő átlagos idő, $\text{MTBF} = \text{MTTF} + \text{MTTR}$.
+
+A szakirodalom és a gyártói adatlapok a betűszavakat nem egységesen használják: sok helyen az MTBF a két hiba közötti átlagos *működési* időt jelenti. Egy adatlap értékét ezért mindig a definíciójával együtt kell átvenni.
+
+Ha a meghibásodás és a javítás is exponenciális eloszlású (állandó $\lambda$ meghibásodási és $\mu$ javítási rátával), a rendszer hosszú távon a ki nem esett idő meghatározott hányadában üzemképes. Ez a **belső (inherens) rendelkezésre állás**:
+
+$$
+A = \frac{\mu}{\lambda + \mu} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}.
+$$ {#eq-rendelkezesre-allas}
+
+Ha egy gép átlagosan 100 óránként hibásodik meg, és a javítási ráta $\mu = 0{,}05$ 1/óra ($\text{MTTR} = 20$ óra), akkor $A = 100/120 = 0{,}833$. A belső rendelkezésre állás csak a javítás tényleges idejét veszi figyelembe; a gyakorlati (operatív) rendelkezésre állás a logisztikai és adminisztratív várakozást (alkatrészre, szerelőre várás) is tartalmazza, és ezért kisebb. A gyártásban a rendelkezésre állás az OEE egyik tényezője is ([-@sec-folyamatelemzes]. fejezet).
+
+### Rendszerek elemekből: soros, párhuzamos és $k$-ból-$n$ kapcsolás {#sec-megb-rbd}
+
+Egy rendszer ritkán egyetlen alkatrész. Ha tudjuk, mennyire megbízhatók az elemei, hogyan kapjuk meg az egész megbízhatóságát? A válasz azon múlik, hogyan kell az elemeknek együttműködniük ahhoz, hogy a rendszer elvégezze a feladatát. Ezt a logikát a **megbízhatósági blokkdiagram** (reliability block diagram, RBD) rajzolja fel: a rendszer akkor működik, ha a bemenettől a kimenetig vezet út működő elemeken át [@iec61078_2016]. A blokkdiagram tehát nem kapcsolási rajz, hanem a siker logikai modellje. Két, fizikailag egymás mellett álló alkatrész a blokkdiagramon sorba kerül, ha mindkettőre szükség van, és két egymástól távoli egység párhuzamosan, ha bármelyik elvégzi a feladatot. Három alapkapcsolás van ([-@fig-rbd-alap]. ábra), a bonyolultabb szerkezetek ezekből épülnek fel. Mindhárom képlet független elemeket feltételez; erre a szakasz végén még visszatérünk.
+
+![A megbízhatósági blokkdiagram három alapkapcsolása. A soros rendszernek minden eleme kell, a párhuzamosnak elég egy, a $k$-ból-$n$ rendszernek legalább $k$ elem. Saját szerkesztés.](../abrak/gen/rbd-alapkapcsolasok.svg){#fig-rbd-alap width=100%}
+
+#### Soros kapcsolás: a lánc a leggyengébb szemnél is gyengébb
+
+Emlékszel a régi karácsonyfaizzó-füzérekre? Ha egyetlen izzó kiégett, az egész füzér elsötétült, és kezdődhetett a hibakeresés. Ez a **soros rendszer**: akkor működik, ha *minden* eleme működik. Független elemekre a rendszer megbízhatósága az elemek megbízhatóságának szorzata:
+
+$$
+R_{\text{soros}} = \prod_{i=1}^{n} R_i .
+$$ {#eq-soros}
+
+Mivel minden tényező 1-nél kisebb, a soros rendszer megbízhatósága kisebb a leggyengébb eleménél. Ennél is fontosabb, hogy a szorzat az elemek számával gyorsan fogy. Ha egy elem 0,99 valószínűséggel működik egy adott ideig, öt ilyen elem sorosan 0,951, húsz 0,818, ötven pedig már csak 0,605 valószínűséggel. Ez a bonyolultság ára: minden újabb nélkülözhetetlen alkatrész, csatlakozás és szoftvermodul egy újabb tényező a szorzatban. Ha az elemek meghibásodási rátája állandó, a rendszeré az elemek rátáinak összege, $\lambda_{\text{rendszer}} = \sum_i \lambda_i$, és az eredő átlagos élettartam ennek reciproka [@oconnor2012].
+
+#### Párhuzamos kapcsolás: a tartalék ereje
+
+A kerékpárodon két fék van, és ha az egyik elszakad, a másikkal még meg tudsz állni. Ez a **párhuzamos** (redundáns) **rendszer**: akkor működik, ha *legalább egy* eleme működik, vagyis csak akkor hibásodik meg, ha minden eleme meghibásodott. Független elemekre a hibavalószínűségek szorzódnak:
+
+$$
+R_{\text{párhuzamos}} = 1 - \prod_{i=1}^{n} (1 - R_i).
+$$ {#eq-parhuzamos}
+
+Két 0,90-es elem párhuzamosan 0,99, három 0,999, négy 0,9999 megbízhatóságot ad: minden újabb tartalék egy nagyságrenddel csökkenti a hibavalószínűséget, a hozzáadott érték azonban egyre kisebb, a költség, a tömeg és a karbantartási teher viszont egyre nagyobb. A képlet az **aktív** (meleg) **redundanciára** vonatkozik, amelyben minden elem folyamatosan működik. A **hideg tartalék** csak akkor indul, amikor a fő elem kiesik; így kevésbé kopik, viszont kell egy átkapcsoló, amelynek a megbízhatósága maga is a rendszer része, és a tartalék indulása is meghiúsulhat [@oconnor2012].
+
+#### $k$-ból-$n$ kapcsolás: szavazás és túlméretezés
+
+Sok rendszer valahol a két véglet között van. Egy négyhajtóműves repülőgép három hajtóművel még biztonságosan repül; egy tízhelyes kerékpárállomás nyolc működő dokkolóval még elvégzi a feladatát; egy biztonsági vezérlés három érzékelő közül kettő egybehangzó jelzésére lép működésbe. A **$k$-ból-$n$ rendszer** akkor működik, ha $n$ eleméből legalább $k$ működik. Azonos, független elemekre a binomiális eloszlással számolható:
+
+$$
+R_{k/n} = \sum_{j=k}^{n} \binom{n}{j} R^{j} (1 - R)^{n - j}.
+$$ {#eq-k-n}
+
+A soros és a párhuzamos rendszer ennek két szélső esete: a soros $n$-ből-$n$, a párhuzamos 1-ből-$n$. A biztonságtechnikában a jelölés angol rövidítése is elterjedt: 1oo2 (one out of two), 2oo3 (two out of three) és így tovább. A 2-ból-3 kapcsolás ($R = 3R^2 - 2R^3$ azonos elemekre) azért népszerű, mert egyszerre véd kétféle hiba ellen: egyetlen érzékelő hamis riasztása még nem állítja le a folyamatot, egyetlen érzékelő néma hibája pedig még nem akadályozza meg a védelmet. A [-@fig-rbd-gorbek]. ábra a négy alapesetet veti össze. 0,90-es elemekkel a 2-ból-3 kapcsolás 0,972, a két elem soros kapcsolása 0,81, a párhuzamosé 0,99 megbízhatóságot ad. Az ábra egy kevésbé nyilvánvaló tanulságot is mutat: ha az elemek megbízhatósága 0,5 alatt van, a szavazó rendszer rosszabb, mint egyetlen elem. A redundancia tehát csak jó elemekből épít jobb rendszert.
+
+![A rendszer megbízhatósága az elemek megbízhatóságának függvényében négy kapcsolásra. A sorba kötés mindig ront, a párhuzamos kapcsolás mindig javít, a 2-ból-3 szavazás csak akkor, ha egy elem megbízhatósága 0,5 fölött van. Saját szerkesztés.](../abrak/gen/rbd-gorbek.svg){#fig-rbd-gorbek width=88%}
+
+::: {.eset eset="B" title="VárosiBringa: hány dokkoló kell egy állomáson?"}
+Egy VárosiBringa-állomás tíz dokkolóhelyből áll, és a csapat úgy ítélte, hogy az állomás akkor teljesíti a funkcióját, ha legalább nyolc dokkoló működik. Egy dokkoló rendelkezésre állása 0,98. A [-@eq-k-n]. egyenlet szerint az állomás 0,999 valószínűséggel működik; ha mind a tíz dokkolóra szükség lenne, csak 0,82 valószínűséggel. A $k$-ból-$n$ szemlélet így a követelmény megfogalmazására is hat: a „minden dokkoló működik” követelmény a gyakorlatban teljesíthetetlen, a „legalább nyolc dokkoló működik” viszont jól mérhető, és illeszkedik a felhasználók igényéhez.
+:::
+
+#### Vegyes rendszerek: lépésenkénti egyszerűsítés
+
+A valós rendszerek blokkdiagramja soros és párhuzamos részek egymásba ágyazásából áll. Ilyenkor belülről kifelé haladunk: egy-egy tisztán soros vagy párhuzamos részt kiszámolunk, egyetlen egyenértékű blokkra cseréljük, és addig folytatjuk, amíg egyetlen blokk marad.
+
+::: {.pelda title="Otthoni munkavégzés egy munkanapra"}
+**Feladat.** Mekkora eséllyel tudsz egy teljes munkanapot otthonról végigdolgozni, ha ehhez működnie kell a laptopodnak (0,98), a routernek (0,99), az áramellátásnak (0,999) és az internetnek, amelyet két, egymástól független úton érsz el: vezetékesen (0,97) és tartalékként mobilnettel (0,95)?
+
+**Megoldás.** A két internetkapcsolat párhuzamos rész: $1 - 0{,}03 \cdot 0{,}05 = 0{,}9985$. Ezt egyetlen blokkra cserélve a rendszer már tisztán soros: $0{,}98 \cdot 0{,}99 \cdot 0{,}9985 \cdot 0{,}999 \approx 0{,}968$ ([-@fig-rbd-vegyes]. ábra). Mobilnet nélkül, csak a vezetékes kapcsolattal $0{,}940$ lenne.
+
+**Tanulság.** A tartalék internet a napok mintegy 3%-ában menti meg a munkanapot. A legnagyobb kockázat ezután már a laptop, amelynek nincs tartaléka: ha tovább akarsz javítani, ott érdemes.
+:::
+
+![A vegyes rendszer egyszerűsítése: a párhuzamos részt egy egyenértékű blokkra cseréljük, majd a soros láncot számoljuk. Saját szerkesztés.](../abrak/gen/rbd-vegyes.svg){#fig-rbd-vegyes width=100%}
+
+A rendelkezésre állásra ugyanezek a képletek érvényesek, ha az elemek egymástól függetlenül hibásodnak meg és javíthatók.
+
+::: {.eset eset="A" title="KoboCella: a cella rendelkezésre állása"}
+A KoboCella termelési funkciójához öt elem soros működése kell. A beszállítói adatlapok és a csapat becslése szerint az MTBF és az MTTR: kobot 8000 és 4 óra, csavarozó egység 2000 és 1 óra, csavaradagoló 1500 és 0,5 óra, lézerszkenner 20 000 és 2 óra, cellavezérlő 30 000 és 3 óra. A soros ág rendelkezésre állása 0,99847, ami évi 3450 üzemórával mintegy 5 óra műszaki állásidőt jelent ([-@fig-rbd-kobo]. ábra). A cella eredő meghibásodási rátája az elemek rátáinak összege, $\lambda = 1{,}375 \cdot 10^{-3}$ 1/óra, vagyis a cella átlagosan 727 óránként, évente mintegy 4,7-szer áll meg műszaki hiba miatt; egy 7,5 órás műszakot 0,99 valószínűséggel hiba nélkül teljesít.
+
+![A KoboCella termelési funkciójának megbízhatósági blokkdiagramja a leromlott üzemmód (UM-7) kézi tartalékával.](../abrak/gen/rbd-kobo.svg){#fig-rbd-kobo width=100%}
+
+A leromlott üzemmód (UM-7) párhuzamos ágként működik: ha a cella áll, a kézi szerelés folytatható. Ezzel a termelési funkció rendelkezésre állása 0,99997-re nő, de a kézi tartalék kisebb kapacitással dolgozik, ezért a ciklusidő-követelményt (R-01) leromlott üzemben nem teljesíti. A blokkdiagram tehát a funkció elérhetőségét mutatja, a teljesítményét nem. A legnagyobb hozzájárulás az állásidőhöz a kobottól és a csavarozó egységtől jön; a csapat a csavarozó egységhez tartalék orsót rendelt, amellyel az MTTR rövidebb lesz.
+:::
+
+A párhuzamos redundancia számított előnye a valóságban gyakran kisebb, és a blokkdiagrammal számított rendszer-megbízhatóság irreálisan magas lehet [@oconnor2012; @goldberg1994toolbox, 3.5. szakasz]. Ennek leggyakoribb oka a **közös okú meghibásodás**: ha a két redundáns elemet ugyanaz a tápellátás, ugyanaz a szoftver vagy ugyanaz a karbantartási hiba érinti, nem függetlenek, és a $1 - (1 - R)^2$ képlet túlbecsül. A funkcionális biztonsági szabvány ezt egy egyszerű modellel, a **$\beta$-tényezővel** kezeli: az elemek hibáinak $\beta$ hányada közös okú, és egyszerre üti ki az összes redundáns ágat [@iec61508_2010]. Két 0,90-es elem párhuzamosan függetlenséget feltételezve 0,99-et ad; ha a hibák tizede közös okú ($\beta = 0{,}1$), már csak 0,982-t. A hibavalószínűség így majdnem kétszeresére nő, és a további tartalékok szinte semmit nem javítanak rajta, mert a közös ok mindegyiket egyszerre éri. A redundáns ágakat ezért eltérő elvű, fizikailag elkülönített megoldásokkal érdemes kialakítani (diverzitás), ami a biztonsági rendszerek tervezésének egyik alapelve ([-@sec-biztonsag]. szakasz).
+
+### Hibafa-elemzés {#sec-megb-hibafa}
+
+A blokkdiagram a siker útjait keresi. Sokszor azonban egy konkrét, nagyon rossz kimenetel érdekel: *Mi kell ahhoz, hogy a kezelőt elüsse a robotkar? Hogyan hibásodhat meg a fékrendszer?* A **hibafa-elemzés** (fault tree analysis, FTA) erre a kérdésre ad választ. Egy kiválasztott nem kívánt eseményből, a **csúcseseményből** indul, és felülről lefelé, logikai kapukkal bontja le azokra az eseménykombinációkra, amelyek előidézhetik [@vesely1981; @iec61025_2006]. A módszer a hidegháborús rakétatechnikában született: a Bell Laboratories-ban dolgozták ki 1961–62-ben, hogy a Minuteman rakéták indítóvezérlésében megkeressék a véletlen indításhoz vezető hibakombinációkat, és innen terjedt el a repülésben, az atomenergetikában, a vegyiparban, majd az autóiparban [@ericson2015].
+
+A hibafa nyelve néhány jelből áll ([-@fig-hibafa-jelek]. ábra). Az **ÉS-kapu** kimenete akkor következik be, ha minden bemenete bekövetkezik; ez a redundancia, a több egymás utáni védelem nyelve. A **VAGY-kapu** kimenete akkor, ha legalább egy bemenete bekövetkezik; ez a soros lánc, a több lehetséges ok nyelve. A legalsó szint **alapeseményei** az alkatrészhibák, emberi hibák és külső események, amelyekhez valószínűséget rendelünk. Ha egy alapesemény több ágban is szerepel, **ismétlődő eseményről** beszélünk, és ezt külön jelöljük, mert megváltoztatja a számítást.
+
+![A hibafa legfontosabb jelei. Az ÉS-kapu a „mindnek kell” logikája, a VAGY-kapu az „egy is elég” logikája. @vesely1981 és @iec61025_2006 jelölése alapján, saját szerkesztés.](../abrak/gen/hibafa-szimbolumok.svg){#fig-hibafa-jelek width=100%}
+
+A hibafa építése fegyelmezett, ismétlődő gondolatmenet ([-@fig-hibafa-lepesek]. ábra). Minden köztes eseménynél ugyanazt kérdezzük: *mi kell közvetlenül ahhoz, hogy ez megtörténjen?* Ha a felsorolt okok közül egy is elég, VAGY-kaput rajzolunk, ha mindegyiknek egyszerre kell fennállnia, ÉS-kaput. A bontást addig folytatjuk, amíg olyan eseményekhez nem érünk, amelyek valószínűségét adatból vagy szakértői becslésből meg tudjuk adni. A leggyakoribb hiba, hogy a fa túl korán „ugrik” a csúcseseménytől az alkatrészhibákig, és kimaradnak a köztes logikai lépések: a lépésenkénti, kis ugrásokkal haladó bontás biztosítja, hogy semmi ne vesszen el [@vesely1981].
+
+![A hibafa-elemzés lépései: a csúcsesemény meghatározásától a tervezési következtetésig. A 3–5. lépés minden köztes eseményre ismétlődik. @vesely1981 és @ericson2015 alapján, saját szerkesztés.](../abrak/gen/hibafa-lepesek.svg){#fig-hibafa-lepesek width=100%}
+
+A hibafa minőségi eredménye a **minimális vágathalmazok** listája. Egy vágathalmaz olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt; minimális, ha egyetlen eleme sem hagyható el. A vágathalmazokból azonnal látszik a rendszer gyenge pontja: az egyelemű minimális vágathalmazok az **egypontos hibák**, amelyek egyedül is a csúcseseményhez vezetnek, a kételeműekhez két független hiba kell, és így tovább. A tervező ezért először az egypontos hibákat keresi, és ahol lehet, egy újabb gáttal kételeművé teszi őket.
+
+A mennyiségi kiértékelés a vágathalmazokon nyugszik. Független alapesemények esetén egy vágathalmaz valószínűsége elemeinek szorzata, a csúcseseményé kis valószínűségeknél jó közelítéssel a vágathalmazok valószínűségének összege (ritkaesemény-közelítés). A kapuk szintjén is lehet számolni (ÉS-kapu: a bemenetek szorzata; VAGY-kapu: $1 - \prod (1 - p_i)$), de csak akkor, ha nincs ismétlődő esemény; különben a számítás hibás, mégpedig mindig a túl optimista irányba. A hibafa legfőbb erőssége, hogy az egyidejűleg fennálló hibák valószínűségét is értékelni tudja; korlátja, hogy egyetlen, előre megnevezett csúcseseményt vizsgál, és a teljes fák nagyon nagyok lehetnek [@vesely1981; @ericson2015; @goldberg1994toolbox, 3.6. szakasz]. Az elemzés végén érdemes azt is megnézni, melyik alapesemény mennyit nyom a latban. A **fontossági mutatók** közül a Birnbaum-mutató azt méri, mennyit változik a csúcsesemény valószínűsége, ha az alapesemény biztosan bekövetkezik, illetve biztosan nem; a Fussell–Vesely-mutató azt, hogy a csúcsesemény valószínűségének mekkora része jön azokból a vágathalmazokból, amelyekben az esemény szerepel [@vesely1981].
+
+::: {.eset eset="A" title="KoboCella: hibafa egy biztonsági csúcseseményre"}
+A PHA ([-@sec-kock-pha]. szakasz) szerint a KoboCella legfontosabb biztonsági veszélye a kobotkar ütközése a kezelővel. A csapat hibafát szerkesztett arra a csúcseseményre, hogy a kezelőt teljes sebességű kobotkar éri ([-@fig-hibafa-kobo]. ábra). Ehhez három feltételnek kell együtt teljesülnie: a kezelő a közös térben van (E1), elmarad a sebességcsökkentés (a szkenner nem érzékel, E2, vagy a biztonsági vezérlés hibás, E3), és nem működik az erőhatárolás (E4 vagy ugyanaz az E3).
+
+![A KoboCella hibafája. Az E3 esemény két ágban is szerepel: ez határozza meg a fa viselkedését.](../abrak/gen/hibafa-kobo.svg){#fig-hibafa-kobo width=100%}
+
+A minimális vágathalmazok: $\{E1, E3\}$ és $\{E1, E2, E4\}$. Az évi valószínűség (a szkenner és az erőhatárolás veszélyes, fel nem fedezett hibáira vonatkozó becslésekkel) $P \approx 0{,}3 \cdot (0{,}001 + 0{,}01 \cdot 0{,}005) \approx 3{,}2 \cdot 10^{-4}$, és ennek 95%-a az első vágathalmazból jön. Ha valaki a fát a kapuk szintjén, a független események képleteivel számolná, $2{,}0 \cdot 10^{-5}$ adódna, tizenhatszor kevesebb: az E3 ismétlődő esemény, ezért a két VAGY-kapu kimenete nem független. A tanulság a tervezésnek is szól: a biztonsági vezérlés közös pont a két védelmi rétegben, ezért a csapat a sebességfelügyeletet és az erőhatárolást független csatornára tervezte ([-@sec-biztonsag]. szakasz). Az E3 a fontossági mutatók szerint is kiemelkedik: a csúcsesemény valószínűségének 95%-a olyan vágathalmazból jön, amelyben szerepel.
+:::
+
+### Eseményfa-elemzés {#sec-megb-esemenyfa}
+
+Az **eseményfa-elemzés** (event tree analysis, ETA) a hibafával ellentétes irányban halad: egy **kiinduló eseményből** indul, és előre követi, hogyan alakul a folyamat attól függően, hogy az egymás után következő védelmi rétegek (gátak, biztonsági funkciók, emberi beavatkozások) működnek-e [@iec62502_2010]. Minden réteg egy elágazás siker és hiba ágra, a végpontok a lehetséges kimenetek, gyakoriságuk a kiinduló esemény gyakoriságának és az ágak valószínűségének szorzata. Az eseményfa egyszerre dolgozik a siker és a hiba tartományában, és a végkimeneteket nem kell előre ismerni; korlátja, hogy egyetlen kiinduló eseményt vizsgál, és a részleges sikert nehezen tudja megkülönböztetni [@ericson2015].
+
+::: {.eset eset="B" title="VárosiBringa: az akkumulátor túlmelegedésének eseményfája"}
+A kockázatelemzésben ([-@sec-kockazat]. szakasz) azonosított akkumulátorveszélyre a VárosiBringa csapata eseményfát készített ([-@fig-esemenyfa-bringa]. ábra). A kiinduló esemény egy akkumulátor rendellenes melegedése töltés közben; a teljes flottára évi két ilyen eseménnyel számoltak. Három védelmi réteg követi egymást: az akkumulátorkezelő rendszer (BMS) leállítja a töltést, a hőmérséklet-riasztás az üzemeltetőhöz fut be, és a fémház megfékezi a tüzet.
+
+![A VárosiBringa akkumulátor-túlmelegedésének eseményfája.](../abrak/gen/esemenyfa-bringa.svg){#fig-esemenyfa-bringa width=100%}
+
+A legsúlyosabb kimenet, a tűz átterjedése a szomszédos kerékpárokra, évente $2 \cdot 0{,}01 \cdot 0{,}05 \cdot 0{,}1 = 10^{-4}$ gyakoriságú. Az eseményfa azt is megmutatta, hol a leghatékonyabb a beavatkozás: a BMS 0,99-es sikere a legerősebb réteg, de a riasztás és a fémház együtt további kétszázszoros csökkentést ad. Az egyes rétegek sikertelenségének valószínűségét a csapat külön hibafákkal becsülte meg, így a két módszer egymást egészítette ki.
+:::
+
+### A modellek kapcsolata {#sec-megb-atalakitas}
+
+A blokkdiagram, a hibafa és az eseményfa ugyanannak a rendszernek különböző nézetei, és egymásba alakíthatók [@vesely1981; @iec61078_2016; @goldberg1994toolbox, 3.9. szakasz]. A blokkdiagram a sikert, a hibafa a hibát modellezi: a soros blokkokból VAGY-kapu, a párhuzamos blokkokból ÉS-kapu lesz a hibák között ([-@fig-rbd-hibafa]. ábra). Az eseményfa egyes ágainak hibavalószínűsége hibafával számolható, a hibafa egy-egy alapeseménye pedig blokkdiagramból. Az átalakítás új információt nem ad, de segít abban, hogy az egyik módszer gyengeségét a másik erősségével ellensúlyozzuk.
+
+![A soros és a párhuzamos blokkdiagram megfelelője a hibafában.](../abrak/gen/rbd-hibafa.svg){#fig-rbd-hibafa width=80%}
+
+A módszerek kiválasztásában a kérdés a döntő ([-@tbl-megb-modszerek]. táblázat).
+
+| Kérdés | Módszer | Irány |
+|:--|:--|:--|
+| Mekkora a rendszer megbízhatósága, rendelkezésre állása? | blokkdiagram | a sikerből, alulról felfelé |
+| Milyen kombinációk vezetnek egy nem kívánt eseményhez, és mekkora valószínűséggel? | hibafa | a csúcseseményből, felülről lefelé |
+| Mi következhet egy kiinduló eseményből a védelmi rétegektől függően? | eseményfa | a kiinduló eseményből, előre |
+| Milyen hibamódok vannak, és mi a hatásuk egyenként? | FMEA ([-@sec-fmea]. szakasz) | az elemekből, alulról felfelé |
+
+: A megbízhatósági és biztonsági modellek alkalmazási területe. {#tbl-megb-modszerek tbl-colwidths="[50,22,28]"}
+
+::: {.kitekintes title="Adatok és állapotfüggő megbízhatóság"}
+A klasszikus megbízhatósági számítás alkatrész-adatbázisok és gyártói adatlapok rátáiból dolgozik (például a katonai elektronikai alkatrészekre kidolgozott meghibásodásiráta-modellekből). Az üzemelő rendszerekben ma egyre több a tényleges üzemi adat: a gépi naplók, a karbantartási rendszerek és az érzékelők alapján a Weibull-paraméterek folyamatosan frissíthetők, és a megbízhatóság az alkatrész tényleges állapotához köthető. Ez vezet az állapotalapú és előrejelző karbantartáshoz ([-@sec-uzemeltetes]. fejezet), amelyben a cserét nem a naptár, hanem a romlás mértéke vezérli.
+:::
+
+::: {.hiba title="Függetlenség ott, ahol nincs"}
+A soros és párhuzamos képletek, a hibafa kapuképletei és az eseményfa szorzatai mind függetlenséget feltételeznek. Ha egy esemény több ágban is szerepel (ismétlődő esemény), vagy a redundáns elemeknek közös okuk van (tápellátás, szoftver, karbantartó), a kapuszintű számítás nagyságrendekkel is tévedhet, és mindig a túl optimista irányba. A minimális vágathalmazokon alapuló számítás és a közös okú hibák külön vizsgálata a megoldás.
+:::
+
+::: {.osszefoglalo}
+- A megbízhatóság annak valószínűsége, hogy a rendszer adott ideig megfelelően működik. A meghibásodási ráta időbeli alakja a kádgörbe: korai hibák, véletlen hibák, elhasználódás.
+- Állandó rátánál az élettartam exponenciális eloszlású ($R = e^{-\lambda t}$, $\text{MTTF} = 1/\lambda$). A Weibull-eloszlás alakparamétere megmutatja, melyik szakaszban vagyunk.
+- Javítható rendszereknél az MTTF, az MTTR és az MTBF jellemzi a működést; a belső rendelkezésre állás $A = \text{MTTF}/(\text{MTTF} + \text{MTTR})$.
+- A blokkdiagramon a soros elemek megbízhatósága szorzódik, a párhuzamos elemek hibavalószínűsége szorzódik; a $k$-ból-$n$ rendszer binomiálisan számolható. A redundancia hasznát a közös okú hibák csökkentik.
+- A hibafa a csúcseseményből lefelé keresi a hibakombinációkat; eredménye a minimális vágathalmazok listája és a csúcsesemény valószínűsége. Az eseményfa a kiinduló eseményből előre követi a védelmi rétegek sikerét és kudarcát. A modellek egymásba alakíthatók.
+:::
+
+## Biztonságkritikus rendszerek {#sec-biztonsag}
+
+A megbízhatósági elemzés ([-@sec-megbizhatosag]. szakasz) azt kérdezi, működik-e a rendszer. A biztonsági elemzés azt, hogy ha nem működik, vagy éppen ha működik, de rossz helyzetben, okoz-e kárt. A két kérdés nem azonos. Egy megbízható rendszer lehet veszélyes, ha jól teljesíti a rossz parancsot; és egy kevésbé megbízható rendszer is lehet biztonságos, ha minden hiba után biztonságos állapotba kerül. A biztonság emergens tulajdonság ([-@sec-rendszerek]. fejezet): az elemek kölcsönhatásából születik, ezért nem elég az elemeket egyenként vizsgálni.
+
+Knight meghatározása szerint biztonságkritikus az a rendszer, amelynek hibája emberi életet vagy egészséget veszélyeztethet, illetve jelentős anyagi vagy környezeti kárt okozhat [@knight2002]. Az ilyen rendszer bizonyos jellemzőire ezért szigorú követelményeket rögzítünk, mert ezek nem teljesülése veszélyhelyzethez vezet.
+
+A szakasz négy kérdésre keres választ:
+
+- Hogyan vezet egy hibaok veszélyes hibajelenséghez, és hogyan védekezünk ellene?
+- Mennyire kell megbízhatónak lennie egy biztonsági funkciónak?
+- Hogyan épül fel a rétegezett védelem, és mikor független egy réteg?
+- Hogyan elemezzük a biztonságot, ha a baj nem alkatrészhibából, hanem az irányítás hiányosságaiból fakad?
+
+Ez a szakasz a biztonságkritikus rendszerek rendszermérnöki szempontból legfontosabb fogalmait és módszereit tekinti át. Aki mélyebbre szeretne ásni (a balesetmodellekben, a biztonsági életciklusban, a HAZOP-ban és az FMEDA-ban, a Markov-modellekben és a PFD-, PFH- és SIL-számításban, a biztonsági érvelésben, a gépi tanulás, a SOTIF és a kiberbiztonság kérdéseiben), annak ugyanebben a sorozatban külön tankönyvet ajánlok: a [*Biztonságkritikus rendszerek*](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/) című jegyzetünk ugyanazzal a szemlélettel halad tovább, ahol ez a szakasz megáll.
+
+### Funkcionális biztonság és a hibamodell {#sec-bizt-funkcionalis}
+
+Az elektromos, elektronikus és programozható elektronikus rendszerek biztonságának alapszabványa, az IEC 61508 szerint a **funkcionális biztonság** a teljes biztonságnak az a része, amely a biztonsággal kapcsolatos rendszerek helyes működésén múlik [@iec61508_2010]. A **biztonsági funkció** egy meghatározott veszélyes eseménnyel szemben biztonságos állapotot ér el vagy tart fenn: például a robot lelassítása, amikor ember lép a közös térbe. A szabvány szemléletét három gondolat foglalja össze: kockázatmentes állapot soha nem érhető el; a biztonságra a tervezés kezdetétől törekedni kell; és a nem tűrhető kockázatot csökkenteni kell [@iec61508_2010]. A szabvány szerint az irányított berendezés (equipment under control, EUC) alapvezérlésének el kell különülnie a biztonsági (védelmi) rendszertől; ma az adatátvitel közös hálózaton is történhet, de a két rendszer érzékelőinek és irányítóinak elkülönítése továbbra is követelmény.
+
+A hibák terjedését háromszintű modell írja le ([-@fig-hibaok-lanc]. ábra). A **hibaok** (fault) a hiba feltételezett oka: elállított érzékelő, tervezési hiba, kopott alkatrész. Ha aktiválódik, **hibát** (error), hibás belső állapotot okoz. Ha a hiba a rendszer szolgáltatásáig terjed, **hibajelenség** (failure) lép fel: a szolgáltatás eltér az elvárttól. Egy alrendszer hibajelensége a befoglaló rendszer számára hibaok, így a lánc szintről szintre folytatódik [@avizienis2004]. Ez ugyanaz a szerkezet, mint az FMEA hibalánca ([-@sec-fmea]. szakasz).
+
+![A hibaok, a hiba és a hibajelenség lánca a KoboCella egy lehetséges biztonsági eseményén.](../abrak/gen/hibaok-lanc.svg){#fig-hibaok-lanc width=100%}
+
+A hibaokok két nagy csoportja eltérő védekezést kíván. A **véletlen hibaok** (a hardver öregedése, alkatrészhiba) valószínűséggel jellemezhető, és megbízhatósági modellel kezelhető ([-@sec-megbizhatosag]. szakasz): redundanciával, diagnosztikával, rendszeres próbával. A **szisztematikus hibaok** (specifikációs, tervezési vagy szoftverhiba) azonos körülmények között mindig újra jelentkezik, ezért nem valószínűséggel, hanem a fejlesztési folyamat minőségével kezeljük: felülvizsgálattal, verifikációval, szigorú konfigurációkezeléssel. Avižienis és munkatársai rendszerezése szerint a megbízható rendszer négy eszközcsoportja a hibaokok megelőzése, tűrése, eltávolítása és előrejelzése [@avizienis2004]. Ugyanez a fejlesztés és az üzem szerint is felbontható: a hibaok elkerülése (a fejlesztés során), eltávolítása (tesztelés az üzembe helyezés előtt), a hiba észlelése (üzem közben) és elhárítása (beavatkozás, hogy hatása mielőbb mérséklődjön).
+
+### Biztonsági integritási szintek {#sec-bizt-sil}
+
+Teljes funkcionális biztonság nem létezik: egyetlen biztonsági rendszer sem zárja ki teljesen sem a véletlen, sem a szisztematikus hibát. A **biztonsági integritás** annak valószínűsége, hogy egy biztonsági rendszer az előírt biztonsági funkciókat adott időszakban, meghatározott körülmények között megfelelően végrehajtja. Az IEC 61508 ezt négy **biztonsági integritási szintbe** (safety integrity level, SIL) sorolja; a szint határozza meg a megengedett hibavalószínűséget és az alkalmazandó tervezési, fejlesztési és üzemeltetési módszerek szigorúságát [@iec61508_2010] ([-@tbl-sil]. táblázat). A folyamatiparban az IEC 61511 alkalmazza ugyanezt a rendszert [@iec61511_2016].
+
+| SIL | Alacsony igényű üzem: átlagos hibavalószínűség igénykor (PFD) | Magas igényű vagy folyamatos üzem: veszélyes hiba óránkénti valószínűsége (PFH) | Kockázatcsökkentés (alacsony igény) |
+|:-:|:-:|:-:|:-:|
+| 4 | $10^{-5}$–$10^{-4}$ | $10^{-9}$–$10^{-8}$ | $10\,000$–$100\,000$ |
+| 3 | $10^{-4}$–$10^{-3}$ | $10^{-8}$–$10^{-7}$ | $1000$–$10\,000$ |
+| 2 | $10^{-3}$–$10^{-2}$ | $10^{-7}$–$10^{-6}$ | $100$–$1000$ |
+| 1 | $10^{-2}$–$10^{-1}$ | $10^{-6}$–$10^{-5}$ | $10$–$100$ |
+
+: A biztonsági integritási szintek az IEC 61508 szerint. {#tbl-sil tbl-colwidths="[8,32,34,26]"}
+
+Az **alacsony igényű üzemmódban** a biztonsági funkciót ritkán kell működtetni: a szabvány jelenlegi kiadása szerint az igény legfeljebb évente egyszer jelentkezik (a szabvány első, 1998-as kiadása ezen felül azt is kikötötte, hogy az igény ne legyen gyakoribb a bizonyító próbák gyakoriságának kétszeresénél). Itt az a kérdés, hogy a funkció működik-e, amikor szükség van rá; erről a rejtett hibák felderítésére végzett **bizonyító próbák** (proof test) gondoskodnak, amelyek a rendszert az újszerű vagy a gyakorlatilag elérhető legbiztonságosabb állapotba hozzák vissza. A **magas igényű vagy folyamatos üzemmódban** a funkció gyakran vagy állandóan működik, ezért a veszélyes hibák óránkénti gyakorisága a mérték.
+
+Más ágazatok ugyanezt a gondolatot saját skálával fejezik ki. A gépek biztonsággal kapcsolatos vezérlésrészeire az ISO 13849-1 öt **teljesítményszintet** (performance level, PL a–e) határoz meg; a szükséges szintet kockázati gráf adja a sérülés súlyossága, a veszélynek való kitettség gyakorisága és a veszély elkerülésének lehetősége alapján [@iso13849_2023]. A közúti járművekre az ISO 26262 négy **autóipari biztonsági integritási szintet** (ASIL A–D) használ; a szintet a súlyosság (S), a kitettség (E) és az irányíthatóság (C) kombinációja adja, a D a legszigorúbb, a legalacsonyabb kockázatú esetek pedig a szokásos minőségirányítás (QM) körébe tartoznak [@iso26262_2018]. A három rendszer rendezési elve azonos: a magasabb szint ritkább veszélyes hibát és szigorúbb fejlesztési folyamatot jelent.
+
+### Védelmi rétegek {#sec-bizt-retegek}
+
+A biztonságot ritkán egyetlen intézkedés adja. A rétegezett védelem gondolata a folyamatipari kockázatelemzésből ismert ([-@fig-vedelmi-retegek]. ábra): a folyamat eredendően biztonságos tervezését az alapvezérlés, a riasztások és a kezelői beavatkozás, a független biztonsági funkció, a fizikai védelem és végül a vészhelyzeti reagálás veszi körül. A **védelmi rétegek elemzése** (layer of protection analysis, LOPA) egy kiinduló esemény gyakoriságát a független védelmi rétegek hibavalószínűségével szorozza, és az eredményt a tűrhető gyakorisággal veti össze [@ccps2001]. Ez az eseményfa ([-@sec-megbizhatosag]. szakasz) egyszerűsített, szabványosított változata.
+
+![A védelmi rétegek a folyamatipari gyakorlat szerint.](../abrak/gen/vedelmi-retegek.svg){#fig-vedelmi-retegek width=80%}
+
+Egy réteg csak akkor számít **független védelmi rétegnek**, ha hatékony (önmagában képes megakadályozni a következményt), független a kiinduló eseménytől és a többi rétegtől, és működése ellenőrizhető [@ccps2001]. A függetlenség a leggyakoribb gyenge pont. Reason sajtmodellje szerint a rétegek lyukai „vándorolnak” [@reason2000]: a tervezésből kimaradt kölcsönhatás, a riasztást figyelmen kívül hagyó kezelő, a karbantartás alatt álló védelmi elem egy időben is előfordulhat ([-@sec-emberi-hiba]. szakasz). A KoboCella hibafája ([-@sec-megbizhatosag]. szakasz) ugyanezt mutatta mennyiségileg: amíg a sebességfelügyelet és az erőhatárolás ugyanazon a biztonsági vezérlésen futott, a két réteg nem volt független, és a kockázat 95%-a ebből a közös pontból eredt.
+
+### Rendszerelméleti biztonságelemzés (STPA) {#sec-bizt-stpa}
+
+Az eddigi módszerek (FMEA, hibafa, eseményfa) a baleseteket hibaláncként értelmezik: egy elem meghibásodik, és a hiba végigterjed. Leveson szerint a mai, szoftverrel irányított, sok szereplős rendszerekben a balesetek jelentős része nem alkatrészhibából fakad, hanem abból, hogy az irányítás nem tartja be a biztonsági korlátokat: minden elem a specifikációja szerint működik, de kölcsönhatásuk veszélyes állapotot hoz létre [@leveson2011]. A biztonság ebben a szemléletben irányítási probléma. Erre épül a **rendszerelméleti folyamatelemzés** (system-theoretic process analysis, STPA), amelynek négy lépése [@leveson2018]:
+
+1. **A cél meghatározása:** a veszteségek (mit nem engedhetünk meg), a rendszerszintű veszélyek (a rendszer olyan állapotai, amelyek bizonyos körülmények között veszteséghez vezetnek) és a rendszerszintű biztonsági korlátok.
+2. **Az irányítási struktúra modellezése:** az irányítók (ember, szoftver, szervezet), a beavatkozások (control actions) és a visszacsatolások.
+3. **A nem biztonságos beavatkozások azonosítása:** minden beavatkozásra négy kérdés: veszélyes-e, ha *nem adják ki*; ha *kiadják*; ha *túl korán, túl későn vagy rossz sorrendben* adják ki; ha *túl sokáig tart vagy túl korán áll le*?
+4. **A veszteséghez vezető forgatókönyvek azonosítása:** miért adhatja ki az irányító a nem biztonságos beavatkozást (hibás folyamatmodell, hiányzó visszacsatolás, rossz algoritmus), és miért nem hajtódhat végre helyesen egy helyes beavatkozás?
+
+Az STPA ereje, hogy a szoftver, az ember és a szervezet hibáit ugyanabban a keretben vizsgálja, mint a hardverét. Az irányító **folyamatmodellje** (amit a szabályozott folyamatról „hisz”) központi fogalom: a nem biztonságos beavatkozások nagy része abból fakad, hogy az irányító modellje eltér a valóságtól. Ez az emberre is igaz; a helyzettudatosság ([-@sec-emberkozpontu]. szakasz) ennek az emberi oldala.
+
+::: {.eset eset="A" title="KoboCella: STPA a cella irányítására"}
+A KoboCella csapata a PHA két, vezérlésen múló veszélyére (ütközés, váratlan indulás) STPA-t végzett. A veszteségek: L1 a kezelő megsérül; L2 hibás motor jut a vevőhöz; L3 a termelés kiesik. A rendszerszintű veszélyek: H1 a kobot a kezelő közelében a biztonságos határt meghaladó sebességgel vagy erővel mozog (L1); H2 hibás kötésű motor hagyja el a cellát (L2); H3 a cella ok nélkül áll, vagy indokolatlanul leromlott üzemben marad (L3). Az irányítási struktúrát a [-@fig-stpa-kobo]. ábra mutatja.
+
+![A KoboCella irányítási struktúrája az STPA második lépésében.](../abrak/gen/stpa-kobo.svg){#fig-stpa-kobo width=100%}
+
+A „teljes sebesség engedélyezése” beavatkozásra (biztonsági vezérlés → kobot) a négy kérdés:
+
+| Típus | Nem biztonságos beavatkozás | Veszély |
+|:--|:--|:-:|
+| nem adja ki | – (a cella lassan dolgozik, ez nem veszélyes) | H3 |
+| kiadja | a teljes sebességet engedélyezi, miközben a kezelő a közös térben van | H1 |
+| túl korán | a teljes sebességet azelőtt engedélyezi, hogy a kezelő teljesen elhagyta a zónát | H1 |
+| túl sokáig | a kezelő belépése után is fenntartja a teljes sebességet | H1 |
+
+: Nem biztonságos beavatkozások a „teljes sebesség engedélyezése” beavatkozásra. {#tbl-uca-kobo tbl-colwidths="[16,70,14]"}
+
+A forgatókönyvek közül három vezetett tervezési változáshoz. Először: a szkenner védőmezejét karbantartás után rosszul állítják vissza, így a biztonsági vezérlés folyamatmodellje szerint a zóna üres, holott nem az; erre a mezőkonfiguráció ellenőrzése és a napi indítási próba lett a válasz (az FMEA F7 sora, [-@sec-fmea]. szakasz). Másodszor: a kezelő egy olyan irányból is beléphet, amelyet a tálcaállvány takar a szkenner elől; az elrendezést módosították. Harmadszor: a kezelő „nyugtázás” beavatkozása veszélyes, ha a hibás darab még nincs a selejtdobozban (H2). Ezt a forgatókönyvet a csapat a próbaüzemben meg is figyelte ([-@sec-automatizalas]. szakasz), és fizikai cselekvéshez kötötte. Az STPA tehát olyan okokat is feltárt, amelyek egyetlen alkatrész meghibásodásával sem írhatók le.
+:::
+
+### Ember–robot együttműködés biztonsága {#sec-bizt-kobot}
+
+Az ipari robotok biztonsági követelményeit az ISO 10218 szabvány két része rögzíti: az 1. rész a robotot, a 2. rész a robotalkalmazást és a robotcellát. A 2025-ös kiadás az együttműködő alkalmazásokra vonatkozó, korábban az ISO/TS 15066 műszaki specifikációban szereplő követelményeket is beépítette, és a „kobot” helyett az **együttműködő alkalmazás** fogalmát használja [@iso10218_1_2025; @iso10218_2_2025]. A szóváltás lényeges: nem a robot együttműködő, hanem az alkalmazás, és a biztonságot az adott alkalmazás kockázatértékelése alapozza meg. A szerszám, a munkadarab, az elrendezés és a kezelő feladatai legalább annyit számítanak, mint maga a robot.
+
+Az együttműködés négy alapvető módja (biztonsági felügyelt megállás, kézi vezetés, sebesség- és távolságfelügyelet, teljesítmény- és erőkorlátozás) a [-@sec-automatizalas]. szakaszban szerepelt. A biztonsági elemzés szempontjából két mód kíván különös figyelmet:
+
+- **Sebesség- és távolságfelügyeletnél** a robotnak meg kell állnia, mielőtt az ember elérné. A szükséges védőtávolság az ember közeledési sebességétől, a biztonsági vezérlés reakcióidejétől, a robot fékútjától és a mérési bizonytalanságoktól függ; ezért a szkenner, a vezérlés és a robot fékezése együtt alkotja a biztonsági funkciót, és együtt kell verifikálni.
+- **Teljesítmény- és erőkorlátozásnál** az érintkezés megengedett, de az erő és a nyomás nem haladhatja meg a testtájanként eltérő biomechanikai határértékeket, amelyeket az ISO/TS 15066 közölt először [@isots15066_2016]. Az éles, hegyes szerszámok és a becsípődési helyek ezt a módot kizárhatják, mert ott kis erő is sérülést okoz.
+
+A biztonsági funkciókhoz szükséges teljesítményszintet (PL) a kockázatértékelés alapján kell meghatározni és a megvalósítást verifikálni ([-@sec-verifikacio]. fejezet).
+
+::: {.eset eset="A" title="KoboCella: miért nem elég az erőkorlátozás?"}
+A [-@sec-automatizalas]. szakasz szerint a KoboCella csapata a sebesség- és távolságfelügyeletet választotta elsődleges védelemnek. A kockázatértékelés ezt három érvvel támasztotta alá. A csavarozó fej bitbetétje éles és hegyes, ezért a kéz és a fej érintkezésénél a biomechanikai határérték már kis erőnél is túlléphető. A befogó és a fedél között becsípődési hely van, ahol az erő a kezet csapdába ejtheti. A műszakmegfigyelés szerint a kezelő a ciklusidő mintegy 30%-ában a közös térben van (a HTA szerint 18 s a 58,6 s-ból), ezért az érintkezés nem kivételes, hanem rendszeres esemény lenne. Az erő- és teljesítménykorlátozás ezért második rétegként maradt meg, és a hibafa tanulsága nyomán ([-@sec-megbizhatosag]. szakasz) a csapat a két funkciót független csatornán valósította meg. A biztonsági funkciók szükséges teljesítményszintjét a csapat az ISO 13849-1 kockázati gráfjával határozta meg (súlyos sérülés lehetősége, gyakori kitettség, a csökkentett sebesség miatt korlátozottan elkerülhető veszély), és a verifikációs tervbe az ütközési erő mérését és a reakcióidő-mérést is felvette.
+:::
+
+::: {.kitekintes title="Biztonság és kiberbiztonság"}
+A hálózatra kötött gépekben a biztonsági funkciókat szándékos támadás is veszélyeztetheti: egy manipulált konfiguráció vagy szoftverfrissítés ugyanúgy hamis folyamatmodellt adhat a biztonsági vezérlésnek, mint egy véletlen hiba. A 2025-ös robotbiztonsági szabványok ezért már kiberbiztonsági szempontokat is tartalmaznak, és a rendszerelméleti szemlélet a szándékos fenyegetéseket is az irányítási struktúra keretében, hamis visszacsatolásként vagy jogosulatlan beavatkozásként vizsgálhatja. A ForgácsTech kockázati nyilvántartásának kibertámadási kockázata ([-@sec-kockazat]. szakasz) ugyanennek a kérdésnek a projektszintű megjelenése.
+:::
+
+::: {.hiba title="A biztonság mint utólagos ráépítés"}
+Gyakori, hogy a rendszert először a termelési funkciókra tervezik meg, és a biztonsági funkciókat a végén, a meglévő vezérlésre „ráépítve” egészítik ki. Ilyenkor a biztonsági funkció közös pontokat örököl az alapvezérléssel (közös érzékelő, közös szoftver), a függetlenség nem teljesül, és a verifikáció nehézkes. Az IEC 61508 alapelve szerint a biztonságra a tervezés kezdetétől törekedni kell: a veszélyelemzés a koncepcióval együtt indul, és a biztonsági követelmények a rendszerkövetelmények részei.
+:::
+
+::: {.osszefoglalo}
+- A funkcionális biztonság a biztonságnak az a része, amely a biztonsági rendszerek helyes működésén múlik. A hibaok aktiválódva hibát, a hiba terjedve hibajelenséget okoz; egy alrendszer hibajelensége a befoglaló rendszer hibaoka.
+- A véletlen hibaokok valószínűséggel kezelhetők (redundancia, diagnosztika, próba), a szisztematikusak a fejlesztési folyamat minőségével (felülvizsgálat, verifikáció, konfigurációkezelés).
+- A SIL (IEC 61508), a PL (ISO 13849-1) és az ASIL (ISO 26262) a biztonsági funkciók megengedett hibavalószínűségét és a fejlesztés szigorúságát rögzíti; a magasabb szint ritkább veszélyes hibát jelent.
+- A védelmi rétegek akkor csökkentik a kockázatot, ha hatékonyak, függetlenek és ellenőrizhetők; a LOPA ezt egyszerűsített eseményfaként számszerűsíti.
+- Az STPA a biztonságot irányítási problémaként kezeli: veszteségek, veszélyek, irányítási struktúra, nem biztonságos beavatkozások négy típusa, veszteséghez vezető forgatókönyvek. Feltárja a hibátlan elemek veszélyes kölcsönhatásait is.
+- Az együttműködő robotalkalmazás biztonságát az alkalmazás egészének kockázatértékelése alapozza meg; a szerszám, a becsípődési helyek és a kezelő feladatai döntik el, mely együttműködési mód elfogadható.
+:::
+
+::: {.onell}
+1. Mi a különbség a veszély és a kockázat között? Adj példát mindkettőre a saját környezetedből!
+2. Miért kell a valószínűséghez expozíciós időt rendelni?
+3. Egy kockázati mátrixban a valószínűségi kategóriák „ritka: évente egyszer” és „alkalmi: évente kétszer”. Mi a probléma ezzel a skálával?
+4. Mit jelent az ALARP-elv, és kit terhel a bizonyítás?
+5. Miért korlátozott egy kockázati mátrix felbontása? Mikor van szükség mennyiségi elemzésre?
+6. Végezz rövid energia–gát elemzést egy háztartási kenyérpirítóra!
+7. Miért a használati információ az utolsó a kockázatcsökkentés sorrendjében?
+8. Fogalmazz meg feltétel–következmény formájú kockázati állítást egy félévi projektfeladat egyik kockázatára!
+9. Mi a különbség a tervezési és a folyamat-FMEA között? Ki a felelőse az egyiknek és a másiknak?
+10. Írd fel egy kerékpárfék hibaláncát a rendszer (kerékpár), az alrendszer (fék) és a komponens (fékbetét) szintjén!
+11. Miért kell a hibamódot fizikai fogalmakkal, és nem a vevő által tapasztalt tünettel leírni?
+12. Melyik tényező csökkenthető megelőző és melyik észlelő intézkedéssel? Melyik csak konstrukciós változtatással?
+13. Két hibamód: $S = 9$, $O = 2$, $D = 3$ és $S = 3$, $O = 6$, $D = 3$. Számítsd ki az RPN-t! Mit mutat az eredmény?
+14. Hány különböző RPN-érték létezik? Miért probléma ez?
+15. Egy alkatrész meghibásodási rátája 50 hiba millió óránként, egy hibamód aránya 0,2, a súlyos hatás feltételes valószínűsége 0,4. Mennyi a hibamód kritikussági száma 2000 üzemórára?
+16. Miért nevezzük az FMEA-t élő dokumentumnak?
+17. Egy alkatrész meghibásodási rátája állandó, $\lambda = 2 \cdot 10^{-4}$ 1/óra. Mennyi az MTTF, és mennyi a valószínűsége, hogy 1000 órát hiba nélkül működik?
+18. Három gép meghibásodásainak időpontja (óra): 1. gép 500, 1300, 2600, 4300, 6000; 2. gép 800, 1500, 3300, 5000, 7100; 3. gép 400, 1200, 2500, 4000, 5500. A javítási időt elhanyagolva mennyi az egyes gépek MTBF-je?
+19. Egy gép meghibásodásai között átlagosan 100 óra telik el, a javítási ráta 0,05 1/óra. Mennyi a rendelkezésre állása?
+20. Két 0,9 megbízhatóságú elem: mennyi a rendszer megbízhatósága sorosan és párhuzamosan?
+21. Mit jelent a Weibull-eloszlás $\beta = 3$ alakparamétere, és milyen karbantartási következménye van?
+22. Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?
+23. Mi a minimális vágathalmaz? Mit jelent, ha egy minimális vágathalmaz egyelemű?
+24. Miért nem szabad egy ismétlődő eseményt tartalmazó hibafát a kapuk szintjén, a független események képleteivel kiértékelni?
+25. Mi a különbség a megbízhatóság és a biztonság között? Adj példát megbízható, de veszélyes rendszerre!
+26. Írd fel a hibaok–hiba–hibajelenség láncot egy lift ajtóérzékelőjére!
+27. Miért nem kezelhető a szoftverhiba redundanciával ugyanúgy, mint a hardverhiba?
+28. Egy biztonsági funkció átlagos hibavalószínűsége igénykor 0,004. Melyik SIL-szintet teljesíti alacsony igényű üzemben, és mekkora kockázatcsökkentést ad?
+29. Mitől lesz egy védelmi réteg független? Miért nem független két réteg, amely ugyanazt az érzékelőt használja?
+30. Sorold fel a nem biztonságos beavatkozások négy típusát, és adj mindegyikre példát egy közlekedési lámpa vezérlőjéből!
+31. Miért mondja a 2025-ös robotbiztonsági szabvány, hogy nem a robot, hanem az alkalmazás együttműködő?
+32. Miért nem elegendő a teljesítmény- és erőkorlátozás a KoboCella csavarozó fejénél?
+
+::: {.megoldas}
+1. A veszély a kár lehetséges forrása (például a forgó köszörűkorong), a kockázat a kár valószínűségének és súlyosságának kombinációja (például annak esélye, hogy egy évben a korong szilánkja szemsérülést okoz, és ennek súlyossága).
+2. Mert ugyanaz az esemény egy óra alatt, egy év alatt vagy a teljes élettartam alatt nagyon különböző valószínűséggel következik be; expozíciós idő nélkül a valószínűségek nem vethetők össze, és a kockázat nem értelmezhető.
+3. A két kategória között csak kétszeres különbség van, így a besorolás a becslési bizonytalanságon belül esik; a szomszédos kategóriák nagyságrendben különbözzenek.
+4. A tűrhető tartományban a kockázatot addig kell csökkenteni, amíg a további csökkentés költsége (pénz, idő, erőfeszítés) nem válik aránytalanul nagyra a kockázatcsökkentés hasznához képest. A bizonyítás a rendszer tervezőjét és üzemeltetőjét terheli: neki kell igazolnia, hogy a további csökkentés nem észszerű.
+5. Mert kevés kategóriája van, a besorolás szubjektív, ezért mennyiségileg nagyon különböző kockázatok kerülhetnek egy cellába, és a sorrend is hibás lehet. Mennyiségi elemzés kell, ha változatok között kell dönteni, ha a kockázat a zónahatár közelében van, vagy ha a súlyosság katasztrofális.
+6. Energiaforrások: villamos (hálózati feszültség), hő (izzó fűtőszálak). Célpontok: a felhasználó (áramütés, égés), a konyha (tűz). Gátak: kettős szigetelés és földelés (villamos), hőszigetelt ház, automatikus kikapcsolás időzítővel és hőbiztosítékkal, morzsatálca (tűz), használati utasítás (fém eszközt ne dugjunk bele).
+7. Mert hatása az ember tudásán, emlékezetén és szabálykövetésén múlik, amely fáradtság, időnyomás és rutin mellett megbízhatatlan; a tervezési és a műszaki intézkedés ettől függetlenül hat.
+8. Például: „Mivel a csapat két tagja a vizsgaidőszakban gyakornokoskodik, fennáll a lehetősége, hogy a validációs próba elmarad, ami miatt a zárójelentés a felhasználói visszajelzések nélkül készül el.”
+9. A tervezési FMEA a termék konstrukciós hibáit vizsgálja, a tervezéssel párhuzamosan fut, és a konstrukciós szervezet felelőssége; a folyamat-FMEA a gyártási, szerelési és ellenőrzési folyamat hibáit vizsgálja, a tervezési FMEA-ra épül, és a gyártás-előkészítés felelőssége.
+10. Komponens: a fékbetét elkopott (hibamód), oka a karbantartás elmaradása. Alrendszer: a fékerő elégtelen (hibamód), oka a kopott betét. Rendszer: a kerékpár nem áll meg időben (hatás), a felhasználó balesetet szenvedhet.
+11. Mert a tünet több hibamód következménye is lehet, ezért nem vezet el az okhoz és az intézkedéshez; a fizikai hibamód (például „a csavar meglazul”) egyértelműen azonosítja, mit kell megelőzni vagy észlelni.
+12. Az előfordulás megelőző intézkedéssel (például konstrukciós vagy folyamatbeli változtatással), az észlelhetőség észlelő intézkedéssel (ellenőrzés, teszt, érzékelő) javítható; a súlyosság csak a konstrukció megváltoztatásával.
+13. $9 \cdot 2 \cdot 3 = 54$ és $3 \cdot 6 \cdot 3 = 54$. Az RPN azonos, holott az első egy biztonsági hatású, ritka hibamód, a második egy enyhe, gyakoribb; az RPN nem különbözteti meg őket, ezért a súlyosságot külön is figyelni kell.
+14. 120. Probléma, mert a skála lyukas és egyenetlen: a számok közötti különbségek nem arányosak a kockázatok közötti különbségekkel, és a küszöbértékek (például 100) körül kis változás nagy ugrást okozhat.
+15. $C_m = 0{,}4 \cdot 0{,}2 \cdot 50 \cdot 10^{-6} \cdot 2000 = 0{,}008$.
+16. Mert a tervezés korai szakaszában kezdődik, minden változáskor és új információ (próba, reklamáció, üzemi adat) birtokában frissíteni kell, és értéke a végrehajtott intézkedésekben és az utána következő újraértékelésben van, nem az egyszeri kitöltésben.
+17. $\text{MTTF} = 1/\lambda = 5000$ óra; $R(1000) = e^{-0{,}2} = 0{,}819$.
+18. Az utolsó meghibásodás időpontja osztva a hibák számával: 1. gép $6000/5 = 1200$ óra, 2. gép $7100/5 = 1420$ óra, 3. gép $5500/5 = 1100$ óra.
+19. $\text{MTTR} = 1/0{,}05 = 20$ óra, $A = 100/(100 + 20) = 0{,}833$.
+20. Sorosan $0{,}9 \cdot 0{,}9 = 0{,}81$, párhuzamosan $1 - 0{,}1 \cdot 0{,}1 = 0{,}99$.
+21. A meghibásodási ráta az idővel növekszik (elhasználódás, kopás, kifáradás). Ilyenkor a megelőző csere egy alkalmas üzemidő után csökkenti a hibák számát; állandó rátánál ($\beta = 1$) a megelőző csere nem segítene.
+22. Mert a képlet a redundáns elemek független meghibásodását feltételezi, a valóságban viszont közös okok (közös táp, szoftver, környezet, karbantartási hiba) egyszerre több ágat is kiejthetnek.
+23. Olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt, és egyik eleme sem hagyható el. Az egyelemű minimális vágathalmaz egypontos hiba: egyetlen esemény önmagában előidézi a csúcseseményt.
+24. Mert az ismétlődő eseményt tartalmazó ágak nem függetlenek; a kapuszintű képletek a közös eseményt többször, egymástól függetlenként veszik figyelembe, és ezért (ÉS-kapuknál) nagyságrendekkel alábecsülhetik a valószínűséget. A helyes számítás a minimális vágathalmazokból indul.
+25. A megbízhatóság a követelményeknek megfelelő működés valószínűsége, a biztonság az elfogadhatatlan kockázattól való mentesség. Megbízható, de veszélyes: egy pontosan és hibátlanul működő szállítószalag, amely védőburkolat nélkül behúzhatja a kezelő ruháját.
+26. Hibaok: az ajtó fényérzékelőjének lencséje szennyezett. Hiba: a vezérlés úgy „látja”, hogy az ajtónyílás szabad. Hibajelenség: az ajtó záródik, miközben valaki a nyílásban áll.
+27. Mert a szoftverhiba szisztematikus: két azonos szoftverpéldány azonos bemenetre ugyanúgy hibázik, ezért a redundáns példányok egyszerre esnek ki. Ellene a fejlesztési folyamat minősége (felülvizsgálat, teszt) vagy eltérő elvű (diverz) megoldás véd.
+28. A 0,004 a $10^{-3}$–$10^{-2}$ tartományba esik: SIL 2; a kockázatcsökkentés $1/0{,}004 = 250$-szeres.
+29. Ha a kiinduló eseménytől és a többi rétegtől független (nincs közös érzékelő, táp, szoftver, kezelő), önmagában hatékony, és működése ellenőrizhető. Közös érzékelőnél az érzékelő egyetlen hibája mindkét réteget kiejti, tehát valójában egy rétegről van szó.
+30. Nem adja ki: nem vált pirosra, amikor a gyalogos átkelést kér, és jön egy autó. Kiadja: zöldet ad mindkét keresztező iránynak. Túl korán vagy későn: a pirosra váltás előtt nem ad sárgát, vagy túl későn vált. Túl sokáig tart vagy túl korán áll le: a gyalogos zöld túl rövid az átkeléshez.
+31. Mert a biztonság nem csak a robottól függ: ugyanaz a robot egy puha munkadarabbal és tompa szerszámmal biztonságosan együttműködhet, éles szerszámmal vagy becsípődési helyekkel viszont nem. A kockázatot az alkalmazás egészére kell értékelni.
+32. Mert a hegyes, éles bitbetét és a befogó becsípődési helyei miatt a biomechanikai határértékek már kis erőnél is túlléphetők, és a kezelő keze a ciklus jelentős részében a közös térben van, így az érintkezés rendszeres esemény lenne.
+:::
+:::
+
+::: {.projekt title="Projektlépés"}
+**Projektlépés: kockázatok**
+
+Saját fejlesztési feladatodhoz:
+
+1. készíts kockázati mátrixot a projekt jellegéhez igazított súlyossági és valószínűségi skálával, és kalibráld egy ismert forgatókönyvvel;
+2. végezz előzetes veszélyelemzést az energiaforrások és a felhasználói feladatok alapján, legalább hat veszéllyel, ellenintézkedésekkel és maradó kockázattal;
+3. nyiss kockázati nyilvántartást legalább öt projektkockázattal, feltétel–következmény formában, felelőssel és beavatkozási küszöbbel;
+4. a módszerekhez használd a Gyakorlati útmutató kockázati mátrix és PHA eszközlapját, sablonját és notebookját.
+
+**Projektlépés: FMEA**
+
+Saját fejlesztési feladatodhoz:
+
+1. válaszd ki a legkockázatosabb alrendszert vagy folyamatot (a PHA és a kockázati nyilvántartás alapján);
+2. készíts FMEA-t legalább nyolc hibamóddal, mindegyikhez hibahatással, hibaokkal, meglévő megelőző és észlelő intézkedéssel;
+3. értékeld a súlyosságot, az előfordulást és az észlelhetőséget, számíts RPN-t, és jelöld külön a 9–10 súlyosságú sorokat;
+4. a legmagasabb prioritású sorokhoz javasolj intézkedést, és add meg a várható új értékelést;
+5. használd a Gyakorlati útmutató FMEA eszközlapját, sablonját és notebookját.
+
+**Projektlépés: megbízhatóság**
+
+Saját fejlesztési feladatodhoz:
+
+1. készíts megbízhatósági blokkdiagramot a fő funkcióhoz, és becsüld meg a rendelkezésre állást adatlapok vagy becslések alapján (jelöld az adatok forrását);
+2. azonosítsd az egypontos hibákat, és vizsgáld meg, hol érdemes redundanciát vagy leromlott üzemmódot tervezni;
+3. a PHA legsúlyosabb veszélyére készíts hibafát, határozd meg a minimális vágathalmazokat, és értékeld a csúcsesemény valószínűségét;
+4. egy kiinduló eseményre készíts eseményfát a védelmi rétegekkel;
+5. használd a Gyakorlati útmutató blokkdiagram-, hibafa- és eseményfa-eszközlapját.
+
+**Projektlépés: biztonság**
+
+Saját fejlesztési feladatodhoz:
+
+1. azonosítsd a rendszer biztonsági funkcióit (ha vannak), és határozd meg, milyen veszélyes esemény ellen védenek;
+2. sorold fel a védelmi rétegeket egy kiinduló eseményre, és ellenőrizd a függetlenségüket;
+3. végezz STPA-t a rendszer egy irányítási hurkára: veszteségek, veszélyek, irányítási struktúra, legalább két beavatkozás nem biztonságos változatai a négy típus szerint, és legalább három forgatókönyv;
+4. használd a Gyakorlati útmutató STPA-eszközlapját, sablonját és notebookját.
+
+:::
+

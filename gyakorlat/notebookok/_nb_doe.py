@@ -12,7 +12,7 @@ A notebook
 3. kölcsönhatási ábrát rajzol a tervezési és a zajtényező között;
 4. a tervezési tényezők minden beállítására kiszámítja a válasz átlagát és a zajtényező hatását, és kiválasztja a robusztus beállítást.
 
-A beépített példa a KoboCella csavarozási nyomatéka (kézikönyv 18. fejezet).
+A beépített példa a KoboCella csavarozási nyomatéka (kézikönyv 13. fejezet).
 """, sablon="doe_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Kísérlettervezés eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött doe_sablon.xlsx

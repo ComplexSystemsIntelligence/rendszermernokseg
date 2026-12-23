@@ -15,12 +15,12 @@ NG = 4
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Eseményfa – sablon", [
-        "■ Mire való? Egy kiinduló eseményből előre követni, hogyan alakul a folyamat attól függően, hogy az egymást követő védelmi rétegek működnek-e, és mekkora az egyes kimenetek gyakorisága (kézikönyv 16. fejezet).",
+        "■ Mire való? Egy kiinduló eseményből előre követni, hogyan alakul a folyamat attól függően, hogy az egymást követő védelmi rétegek működnek-e, és mekkora az egyes kimenetek gyakorisága (kézikönyv 12.3. szakasz).",
         "1. A „Bemenet” lapon add meg a kiinduló esemény évi gyakoriságát és legfeljebb négy védelmi réteget a működés (siker) valószínűségével, időrendben.",
         "2. A „Lépcsős fa” lap a gyakori esetet számolja: a következő réteg csak akkor lép működésbe, ha az előző hibázott (például leállítás → riasztás → megfékezés). Minden kimenethez írj leírást és súlyosságot (1–5).",
         "3. A „Teljes fa” lap minden réteget minden ágban megkérdez (2ⁿ sorozat): akkor használd, ha a rétegek egymástól függetlenül, minden esetben működésbe lépnek.",
         "4. A réteg sikervalószínűsége maga is származhat hibafából (hibafa sablon). A szorzatok a rétegek függetlenségét feltételezik.",
-        "■ Példa: a VárosiBringa akkumulátorának túlmelegedése töltés közben (kézikönyv 16. fejezet).",
+        "■ Példa: a VárosiBringa akkumulátorának túlmelegedése töltés közben (kézikönyv 12.3. szakasz).",
     ])
     be = wb.create_sheet("Bemenet")
     cimsor(be, "Kiinduló esemény és védelmi rétegek")

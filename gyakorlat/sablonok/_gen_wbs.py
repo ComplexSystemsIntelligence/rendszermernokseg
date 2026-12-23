@@ -18,7 +18,7 @@ def keszit():
         "előzménnyel. Az előzmény csak korábbi sorban álló tevékenység lehet. A determinisztikus ütemterv a legvalószínűbb időkkel számol; "
         "a PERT a kritikus út várható idejéből és szórásából becsli a határidő teljesülésének valószínűségét.",
         "■ Megszerzett érték: havonta a tervezett érték (PV), a megszerzett érték (EV) és a tényleges költség (AC); SV, CV, SPI, CPI, EAC.",
-        "A kitöltött példa a KoboCella-projekt (kézikönyv 26. fejezet).",
+        "A kitöltött példa a KoboCella-projekt (kézikönyv 21. fejezet).",
         "Források: MIL-STD-881F (2022); PMI: Practice Standard for Work Breakdown Structures (2019); "
         "Kelley és Walker (1959); Malcolm és mtsai (1959); Fleming és Koppelman (2010); NASA Systems Engineering Handbook (2016), 6.1. szakasz és B függelék.",
     ])

@@ -66,7 +66,7 @@ def keszit():
         "■ Statisztika: (1) egyoldali konfidenciahatár egy felső vagy alsó korlátos követelményhez a mérési eredményekből "
         "(Student-féle t-eloszlás); (2) a szükséges mintaelemszám becslése; (3) sikeres futás próba: hány hibátlan próba kell "
         "R megbízhatóság C konfidenciaszintű igazolásához.",
-        "A kitöltött példa a KoboCella (kézikönyv 23. fejezet).",
+        "A kitöltött példa a KoboCella (kézikönyv 18. fejezet).",
         "Források: ISO/IEC/IEEE 15288:2023, 6.4.9.; ECSS-E-ST-10-02C Rev.1 (2018); Engel (2010); Montgomery (2020); "
         "O'Connor és Kleyner: Practical Reliability Engineering (2012); NASA Systems Engineering Handbook (2016), 5.3. szakasz és D függelék; NASA RP-1358 (1994), 6.1. és 6.5. szakasz.",
     ])

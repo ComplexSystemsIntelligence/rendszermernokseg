@@ -12,7 +12,7 @@ A notebook
 3. a feladatsikert korrigált Wald-intervallummal becsli (Sauro és Lewis ajánlása kis mintákra);
 4. ábrán mutatja az alskálánkénti és a résztvevőnkénti változást.
 
-A beépített példák: NASA-TLX – a KoboCella nyolc kezelője a kézi szerelésben és a kísérleti cellában; SUS – a VárosiBringa alkalmazás két prototípusa tizenkét résztvevővel (kézikönyv 11. fejezet).
+A beépített példák: NASA-TLX – a KoboCella nyolc kezelője a kézi szerelésben és a kísérleti cellában; SUS – a VárosiBringa alkalmazás két prototípusa tizenkét résztvevővel (kézikönyv 11.1. szakasz).
 """, sablon="tlx_sus_sablon.xlsx", eszkozlap="Gyakorlati útmutató, NASA-TLX és SUS eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött tlx_sus_sablon.xlsx

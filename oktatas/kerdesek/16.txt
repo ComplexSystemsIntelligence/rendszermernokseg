@@ -1,106 +1,91 @@
-# 16. Megbízhatóság és rendelkezésre állás
+# 16. Ütemezés, készlet és sorbanállás
 
-@ sec-megb-alap
-E: Mi a megbízhatóság?
-+ annak valószínűsége, hogy a rendszer adott időtartamon át, adott feltételek mellett a követelményeknek megfelelően működik
-- a rendszer élettartama években
-- a meghibásodások száma
-- a rendszer javításának költsége
-= R(t) = P(T > t), ahol T a meghibásodásig eltelő idő.
+@ sec-utem-szintek
+P: Párosítsd a döntést az ISA-95 (IEC 62264) szintjével!
+~ heti termelési terv :: 4. szint, üzleti tervezés és logisztika
+~ a műszakon belüli rendeléssorrend :: 3. szint, gyártásirányítás (MES)
+~ egy hajtás fordulatszám-szabályozása :: 1–2. szint, érzékelés és szabályozás
+= A MES a 3. szinten végzi a részletes ütemezést és a teljesítménykövetést.
 
-S: Egy alkatrész meghibásodási rátája állandó, λ = 2 · 10⁻⁴ 1/óra. Mennyi az MTTF?
-> 5000 ± 0 óra
-= MTTF = 1/λ = 5000 óra.
+@ sec-utem-utemezes
+P: Párosítsd a gépkörnyezetet a leírásával!
+~ egy gép :: minden feladat ugyanazon az egy erőforráson
+~ párhuzamos gépek :: több azonos gép közül bármelyik elvégezheti a feladatot
+~ folyamatsor (flow shop) :: minden feladat ugyanabban a sorrendben halad át a gépeken
+~ műhelyrendszer (job shop) :: minden feladatnak saját útvonala van
+= Pinedo (2022) osztályozása szerint.
 
-S: Ugyanennél az alkatrésznél mekkora a valószínűsége, hogy 1000 órát hiba nélkül működik? (három tizedesre)
-> 0,819 ± 0,002
-= R(1000) = e^(−λt) = e^(−0,2) ≈ 0,819.
+P: Párosítsd a sorolási elvet azzal, amit minimalizál!
+~ SPT (legrövidebb műveleti idő elöl) :: az átlagos átfutási időt egy gépen
+~ EDD (legkorábbi határidő elöl) :: a legnagyobb késedelmet egy gépen
+~ Johnson-eljárás :: a teljes átfutást két gépes folyamatsorban
+= Az FCFS érkezési sorrendben szolgál ki, és egyik célra sem optimális.
 
-P: Párosítsd a kádgörbe szakaszát a jellemzőjével!
-~ beüzemelési szakasz :: magas és csökkenő ráta, rejtett gyártási hibák
-~ hasznos élettartam :: közel állandó ráta, véletlen hibák
-~ elhasználódási szakasz :: növekvő ráta, kopás, kifáradás
-= A Weibull-eloszlás alakparamétere (β < 1, β = 1, β > 1) megmutatja, melyik szakaszban vagyunk.
+S: Négy feladat műveleti ideje 5, 2, 7 és 3 óra. Mekkora az átlagos átfutási idő SPT-sorrendben?
+> 8,5 ± 0,01 óra
+= SPT: 2, 3, 5, 7; befejezések 2, 5, 10, 17; átlag 34/4 = 8,5 óra.
 
-E: Mit jelent a Weibull-eloszlás β = 3 alakparamétere, és milyen karbantartási következménye van?
-+ a meghibásodási ráta az idővel növekszik (elhasználódás); a megelőző csere egy alkalmas üzemidő után csökkenti a hibák számát
-- a ráta állandó; a megelőző csere nem segít
-- a ráta csökkenő; a beüzemelést kell javítani
-- a rendszer soha nem hibásodik meg
-= Állandó rátánál (β = 1) a megelőző csere nem csökkentené a hibák számát.
+S: A feladatok határideje rendre 9, 4, 20 és 6 óra (műveleti idők 5, 2, 7, 3). Mekkora a legnagyobb késedelem EDD-sorrendben?
+> 1 ± 0 óra
+= EDD: 4, 6, 9, 20 határidejű feladatok; befejezések 2, 5, 10, 17; az első feladat 10 > 9, késedelme 1 óra.
 
-@ sec-megb-rendelkezes
-S: Egy gép két meghibásodása között átlagosan 100 óra működik, a javítási ráta 0,05 1/óra. Mekkora a rendelkezésre állása? (három tizedesre)
-> 0,833 ± 0,002
-= MTTR = 1/0,05 = 20 óra; A = 100/(100 + 20) ≈ 0,833.
+S: Négy feladat ideje az első és a második gépen: A (3, 6), B (5, 2), C (1, 2), D (6, 6). Mekkora a teljes átfutás Johnson-sorrendben?
+> 18 ± 0 óra
+= Sorrend: C, A, D, B. Első gép: 0–1, 1–4, 4–10, 10–15; második gép: 1–3, 4–10, 10–16, 16–18.
 
-P: Párosítsd a mutatót a jelentésével!
-~ MTTF :: egy javítás végétől a következő meghibásodásig eltelő átlagos idő
-~ MTTR :: a meghibásodástól a javítás végéig eltelő átlagos idő
-~ MTBF :: két meghibásodás között eltelő átlagos idő (MTTF + MTTR)
-= A gyártói adatlapok a betűszavakat nem egységesen használják, ezért az értéket a definíciójával együtt kell átvenni.
-
-S: Egy gép meghibásodásainak időpontjai (óra): 500, 1300, 2600, 4300, 6000. A javítási időt elhanyagolva mekkora az MTBF?
-> 1200 ± 0 óra
-= Az utolsó meghibásodás időpontja osztva a hibák számával: 6000/5 = 1200 óra.
-
-@ sec-megb-rbd
-S: Két 0,9 megbízhatóságú elem sorosan kapcsolva. Mekkora a rendszer megbízhatósága?
-> 0,81 ± 0,001
-= R = 0,9 · 0,9 = 0,81, kisebb a leggyengébb elemnél.
-
-S: Ugyanez a két elem párhuzamosan (redundánsan). Mekkora a rendszer megbízhatósága?
-> 0,99 ± 0,001
-= R = 1 − 0,1 · 0,1 = 0,99.
-
-S: Egy 2-ből-3 rendszer elemeinek megbízhatósága egyenként 0,9. Mekkora a rendszer megbízhatósága? (három tizedesre)
-> 0,972 ± 0,002
-= R = 3 · 0,9² · 0,1 + 0,9³ = 0,243 + 0,729 = 0,972.
-
-E: Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?
-+ mert független meghibásodást feltételez, a valóságban viszont közös okok (közös táp, szoftver, környezet, karbantartási hiba) egyszerre több ágat is kiejthetnek
-- mert a képlet hibás
-- mert a párhuzamos elemek mindig drágábbak
-- mert a képlet csak soros rendszerekre igaz
-= A redundancia hasznát a közös okú hibák csökkentik.
-
-@ sec-megb-hibafa
-E: Mi a minimális vágathalmaz?
-+ olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt, és egyik eleme sem hagyható el
-- a hibafa legnagyobb ága
-- az összes alapesemény halmaza
-- a csúcsesemény valószínűsége
-= Az egyelemű minimális vágathalmaz egypontos hiba: egyetlen esemény önmagában előidézi a csúcseseményt.
-
-P: Párosítsd a hibafa kapuját a kimenetével!
-~ ÉS-kapu :: a kimeneti esemény akkor következik be, ha minden bemeneti esemény bekövetkezik
-~ VAGY-kapu :: a kimeneti esemény akkor következik be, ha legalább egy bemeneti esemény bekövetkezik
-~ csúcsesemény :: a kiválasztott nem kívánt esemény, ahonnan a fa indul
-= Vesely és mtsai (1981); az FTA felülről lefelé halad.
-
-E: Miért nem szabad egy ismétlődő eseményt tartalmazó hibafát a kapuk szintjén, a független események képleteivel kiértékelni?
-+ mert az ismétlődő eseményt tartalmazó ágak nem függetlenek; a kapuképletek a közös eseményt többször, függetlenként veszik figyelembe, és ÉS-kapuknál nagyságrendekkel alábecsülhetik a valószínűséget
-- mert a hibafa túl nagy lenne
-- mert az ismétlődő eseményeket törölni kell
-- mert az ÉS-kapu nem használható
-= A helyes számítás a minimális vágathalmazokból indul.
-
-@ sec-megb-esemenyfa
-E: Miben különbözik az eseményfa-elemzés a hibafa-elemzéstől?
-+ az eseményfa egy kiinduló eseményből előre követi, hogyan alakul a folyamat a védelmi rétegek sikerétől vagy kudarcától függően; a hibafa a csúcseseményből visszafelé keresi az okokat
+E: Mi a késedelem és a pontatlanság különbsége?
++ a pontatlanság L = befejezés − határidő (lehet negatív), a késedelem T = max{L, 0}
 - a kettő ugyanaz
-- az eseményfa csak szoftverre vonatkozik
-- a hibafa előre halad időben
-= A VárosiBringa akkumulátor-eseményfája a BMS-t, a hőmérséklet-riasztást és a fémházat vizsgálja.
+- a késedelem lehet negatív
+- a pontatlanság mindig pozitív
+= Lakatos jegyzete szerint.
 
-S: Egy kiinduló esemény évente 2-szer fordul elő; két egymást követő védelmi réteg egyenként 0,01 valószínűséggel mond csődöt (függetlenül). Hányszor várható évente, hogy mindkét réteg kudarcot vall?
-> 0,0002 ± 0,00001
-= 2 · 0,01 · 0,01 = 0,0002 évente; közös ok esetén ez jelentősen nagyobb lehet.
+@ sec-utem-des
+E: Hogyan halad a diszkrét eseményű szimuláció órája?
++ mindig a következő esemény időpontjára ugrik, végrehajtja az esemény hatását, és az új eseményeket felveszi az eseménylistára
+- egyenletes, egy másodperces lépésekben
+- véletlenszerűen ugrál
+- visszafelé halad
+= A rendszer állapota csak eseményekkor változik (Law, 2015).
 
-@ sec-megb-atalakitas
-P: Párosítsd a kérdést a hozzá illő modellel!
-~ mekkora a rendszer megbízhatósága? :: blokkdiagram
-~ milyen kombinációk vezetnek egy nem kívánt eseményhez? :: hibafa
-~ mi következhet egy kiinduló eseményből? :: eseményfa
-~ milyen hibamódok vannak, és mi a hatásuk? :: FMEA
-= A modellek egymásba alakíthatók: a soros blokkokból VAGY-kapu, a párhuzamosakból ÉS-kapu lesz.
+E: Miért kell több független szimulációs futás egy sztochasztikus rendszer vizsgálatához?
++ mert egy futás a véletlen sorsolások egyetlen kimenete; a jellemzők becsléséhez és a bizonytalanság számszerűsítéséhez több futás eredményének eloszlása kell
+- mert az első futás mindig hibás
+- mert a szimulációs program így gyorsabb
+- mert a szabvány előírja a tíz futást
+= A futásokból konfidenciaintervallum számolható.
+
+@ sec-utem-sorbanallas
+S: Egy kiszolgálóhoz óránként 8 ügyfél érkezik, a kiszolgálás átlagosan 6 perc (M/M/1). Hány percet tölt egy ügyfél átlagosan a sorban?
+> 24 ± 0 perc
+= μ = 10/óra, ρ = 0,8; W_q = ρ/(μ − λ) = 0,8/2 óra = 24 perc.
+
+S: Ugyanebben a rendszerben hány ügyfél van átlagosan a rendszerben?
+> 4 ± 0
+= L = ρ/(1 − ρ) = 0,8/0,2 = 4.
+
+S: Kingman-közelítés: c_a = 1, c_s = 0,3, ρ = 0,8, a kiszolgálási idő 6 perc. Hány perc a sorban töltött idő? (egy tizedesre)
+> 13,1 ± 0,1 perc
+= W_q ≈ (1 + 0,09)/2 · 0,8/0,2 · 6 ≈ 13,1 perc; a kisebb változékonyság csökkenti a várakozást.
+
+E: Mit jelöl a Kendall-féle M/M/1 jelölés?
++ Markov- (Poisson-) érkezést, exponenciális kiszolgálási időt és egy kiszolgálót
+- egy gépet és egy mérnököt
+- minimális várakozást és maximális kihasználtságot
+- két kiszolgálót és egy sort
+= Az M/M/1 a véletlen érkezést és a nagyon ingadozó kiszolgálást feltételezi.
+
+@ sec-utem-keszlet
+S: Egy cég éves anyagfelhasználása 120 millió Ft, átlagos készlete 20 millió Ft. Mekkora a készlet fordulatszáma?
+> 6 ± 0
+= 120/20 = 6; a készlet napokban 365/6 ≈ 61 nap.
+
+E: Miért nem elég az ABC-elemzés önmagában a készletszabályozás megtervezéséhez?
++ mert csak a felhasználási értéket nézi; az igény változékonyságát, a beszerzési időt, a kritikusságot és az avulást nem
+- mert túl sok csoportot ad
+- mert csak olcsó tételekre alkalmazható
+- mert nem számol a forgalommal
+= Gyakran kiegészítik XYZ- (változékonysági) vagy kritikussági besorolással.
+
+I+: A készletforgás és a készletnapok a Little-törvény alkalmazásai.
+= A készlet napokban a „folyamatidő”, a fordulatszám az „áram” és a „készlet” hányadosa.

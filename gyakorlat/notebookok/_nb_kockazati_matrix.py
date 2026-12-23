@@ -11,7 +11,7 @@ A notebook
 2. ellenőrzi a zónák folytonosságát (egy lépés legfeljebb egy zónahatárt lépjen át), és Cox gondolatmenetét követve szimulációval megbecsüli, milyen gyakran rendezi helyesen a mátrix két véletlen kockázatot;
 3. ábrázolja az összes kockázati pontszám havi alakulását a tervezett csökkenéshez képest.
 
-A beépített példa a ForgácsTech MES-bevezetésének nyolc projektkockázata (kézikönyv 14. fejezet).
+A beépített példa a ForgácsTech MES-bevezetésének nyolc projektkockázata (kézikönyv 12.1. szakasz).
 """, sablon="kockazati_matrix_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Kockázati mátrix eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött kockazati_matrix_sablon.xlsx

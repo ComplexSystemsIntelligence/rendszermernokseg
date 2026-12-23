@@ -21,7 +21,7 @@ OLE = [("1. szerelő", 450, 45, 340, 20, 19), ("2. szerelő", 450, 30, 372, 22, 
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "OEE-számítás – sablon", [
-        "■ Mire való? Egy berendezés teljes eszközhatékonyságának (OEE) számítása műszakonkénti adatokból: rendelkezésre állás (A), teljesítmény (P), minőség (Q), a hat nagy veszteség percben, OEE-vízesés, a beállításiidő-csökkentés (SMED) hatása, valamint a munkaerő-hatékonyság (OLE) (kézikönyv 19. fejezet; Nakajima, 1988; Muchiri és Pintelon, 2008).",
+        "■ Mire való? Egy berendezés teljes eszközhatékonyságának (OEE) számítása műszakonkénti adatokból: rendelkezésre állás (A), teljesítmény (P), minőség (Q), a hat nagy veszteség percben, OEE-vízesés, a beállításiidő-csökkentés (SMED) hatása, valamint a munkaerő-hatékonyság (OLE) (kézikönyv 14. fejezet; Nakajima, 1988; Muchiri és Pintelon, 2008).",
         "1. Az „Adatok” lapon add meg a gép nevét és az ideális ciklusidőt (perc/db). Több termék esetén az ideális ciklusidő a termékösszetétellel súlyozott egyenérték, vagy a P tényezőt termékenként kell számolni.",
         "2. Soronként egy műszak (vagy nap): tervezett üzemidő (a műszakidő a tervezett szünetek nélkül), átállások száma és ideje, meghibásodások ideje, a rögzített kisebb leállások ideje, a legyártott, a jó és az indításkor selejtté vált darabok száma.",
         "3. A sablon kiszámítja a működési időt, az A, P, Q tényezőt és az OEE-t műszakonként, valamint az időszakra. Az időszaki értéket az összegekből számolja, nem a műszakonkénti arányok átlagából.",
@@ -29,7 +29,7 @@ def keszit():
         "5. A „SMED” lap azt mutatja, hogyan változik a rendelkezésre állás és az OEE, ha az átállás rövidebb, és ha a megtakarítást több átállásra (kisebb sorozatokra) fordítjuk.",
         "6. Az „OLE” lap a munkaerő rendelkezésre állását, teljesítményét és minőségét összesíti.",
         "■ Az OEE egy gép mutatója: a saját korábbi értékeihez érdemes hasonlítani, nem más gépekhez vagy üzemekhez. A kézzel rögzített kisebb leállások gyakran hiányosak; ha lehet, gépi adatgyűjtést használj.",
-        "■ Példa: a ForgácsTech megmunkáló központja, 20 műszak (kézikönyv 19. fejezet). Az OLE-példa a VárosiBringa javítóműhelye.",
+        "■ Példa: a ForgácsTech megmunkáló központja, 20 műszak (kézikönyv 14. fejezet). Az OLE-példa a VárosiBringa javítóműhelye.",
     ])
     ws = wb.create_sheet("Adatok")
     cimsor(ws, "Műszakonkénti adatok")

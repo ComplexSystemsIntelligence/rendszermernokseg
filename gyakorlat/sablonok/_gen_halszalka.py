@@ -42,7 +42,7 @@ def keszit():
         "■ Diagram: az okok csoportonként, halszálka-elrendezésben (automatikus). A rajzolt diagramot a notebook készíti el.",
         "■ 5 miért: a legvalószínűbb ok mélyebb okainak feltárása egymást követő miért-kérdésekkel, bizonyítékkal.",
         "■ Fontos: a diagram lehetséges okokat gyűjt. Gyökérok csak az az ok lehet, amelyet adatokkal igazoltak.",
-        "A kitöltött példa a ForgácsTech anyagra várási problémája (kézikönyv 25. fejezet).",
+        "A kitöltött példa a ForgácsTech anyagra várási problémája (kézikönyv 20. fejezet).",
         "Források: Ishikawa: Guide to Quality Control (1982); Montgomery (2020); NASA RP-1358 (1994), 7.2. szakasz.",
     ])
 

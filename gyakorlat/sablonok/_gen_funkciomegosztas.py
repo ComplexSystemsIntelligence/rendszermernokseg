@@ -28,7 +28,7 @@ def keszit():
         "3. Rögzítsd a döntést (ember / gép / megosztott) és az indoklást. A lap jelzi, ha a döntés ellentmond a jelöléseknek.",
         "4. Add meg az automatizálási szintet (1–10, Sheridan–Verplank) a négy szakaszra: információgyűjtés, információelemzés, döntés, végrehajtás (Parasuraman–Sheridan–Wickens).",
         "5. Rögzítsd, ki végzi a funkciót leromlott üzemben. Ha ott az ember, de normál üzemben a gép, a lap átvételi igényt jelez: ezt gyakoroltatni és a kezelőfelületen támogatni kell.",
-        "■ Példa: a KoboCella funkcióinak megosztása (kézikönyv 12. fejezet).",
+        "■ Példa: a KoboCella funkcióinak megosztása (kézikönyv 11.2. szakasz).",
     ])
     ws = wb.create_sheet("Megosztás")
     cimsor(ws, "Funkciómegosztás", "G = gép jobb, E = ember jobb, = egyforma. Automatizálási szint: 1 (teljesen kézi) – 10 (teljesen automatikus).")

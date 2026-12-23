@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    el/.style={doboz=22mm, minimum height=10mm, font=\footnotesize},
+    ek/.style={kiemeltdoboz=30mm, minimum height=10mm, font=\footnotesize},
+    v/.style={line width=0.8pt, draw=peSotet},
+    pont/.style={circle, fill=peSotet, inner sep=1.3pt}]
+  \node[cim, anchor=west] at (-0.4,2.55) {(a) a teljes rendszer};
+  \node[el] (l) at (1.5,1.0) {laptop\\$0{,}98$};
+  \node[el] (r) at (4.3,1.0) {router\\$0{,}99$};
+  \node[el] (vez) at (7.6,1.6) {vezetékes net\\$0{,}97$};
+  \node[el] (mob) at (7.6,0.4) {mobilnet\\$0{,}95$};
+  \node[el] (a) at (10.9,1.0) {áramellátás\\$0{,}999$};
+  \node[pont] (be) at (-0.2,1.0) {}; \node[pont] (ki) at (12.6,1.0) {};
+  \draw[v] (be) -- (l); \draw[v] (l) -- (r); \draw[v] (r) -- (5.75,1.0) coordinate (p1);
+  \draw[v] (p1) |- (vez.west); \draw[v] (p1) |- (mob.west);
+  \draw[v] (vez.east) -| (9.45,1.0) coordinate (p2); \draw[v] (mob.east) -| (p2);
+  \draw[v] (p2) -- (a); \draw[v] (a) -- (ki);
+  \node[pont] at (p1) {}; \node[pont] at (p2) {};
+  \draw[peKiemelSz, line width=0.7pt, rounded corners=3pt, dash pattern=on 3pt off 2pt] (5.95,-0.35) rectangle (9.25,2.35);
+  \node[font=\footnotesize, text=peKiemelSz] at (7.6,2.6) {párhuzamos részrendszer};
+  \node[cim, anchor=west] at (-0.4,-1.05) {(b) a párhuzamos rész egy blokkra cserélve};
+  \node[el] (l2) at (1.5,-2.3) {laptop\\$0{,}98$};
+  \node[el] (r2) at (4.3,-2.3) {router\\$0{,}99$};
+  \node[ek] (n2) at (7.6,-2.3) {internet\\$1-0{,}03\cdot0{,}05 = 0{,}9985$};
+  \node[el] (a2) at (10.9,-2.3) {áramellátás\\$0{,}999$};
+  \node[pont] (be2) at (-0.2,-2.3) {}; \node[pont] (ki2) at (12.6,-2.3) {};
+  \draw[v] (be2) -- (l2); \draw[v] (l2) -- (r2); \draw[v] (r2) -- (n2); \draw[v] (n2) -- (a2); \draw[v] (a2) -- (ki2);
+  \node[font=\small, text=peSotet] at (6.2,-3.55) {$R_{\mathrm{rendszer}} = 0{,}98 \cdot 0{,}99 \cdot 0{,}9985 \cdot 0{,}999 \approx 0{,}968$ \quad (csak vezetékes nettel: $0{,}940$)};
+\end{tikzpicture}
+\end{document}

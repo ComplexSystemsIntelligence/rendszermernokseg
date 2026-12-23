@@ -1,4 +1,4 @@
-"""Közös kockázati skála a kockázati mátrix és a PHA sablonhoz (kézikönyv 14. fejezet)."""
+"""Közös kockázati skála a kockázati mátrix és a PHA sablonhoz (kézikönyv 12.1. szakasz)."""
 from _kozos import *  # noqa: F401,F403
 from openpyxl.formatting.rule import FormulaRule
 

@@ -11,12 +11,12 @@ N = 15
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Tűréslánc – sablon", [
-        "■ Mire való? Egy funkcionálisan fontos méret (rés, átfedés, összenyomódás) eredő tűrésének számítása a lánc tagjaiból: legrosszabb eset, statisztikus (RSS) összegzés, kiesési arány és folyamatképesség (kézikönyv 18. fejezet).",
+        "■ Mire való? Egy funkcionálisan fontos méret (rés, átfedés, összenyomódás) eredő tűrésének számítása a lánc tagjaiból: legrosszabb eset, statisztikus (RSS) összegzés, kiesési arány és folyamatképesség (kézikönyv 13. fejezet).",
         "1. A „Lánc” lapon soronként egy tag: megnevezés, névleges érték, szimmetrikus tűrés (±T), érzékenység (lineáris láncban +1 vagy −1; nemlineáris láncnál a parciális derivált), eloszlás (normális: T = szint × σ; egyenletes a ±T tartományban), a középérték várható eltolódása, forrás.",
         "2. Add meg a követelmény alsó és felső határát, és hogy a normális eloszlású tagoknál a tűrés hány szórásnak felel meg (szokásosan 3).",
         "3. Az eredmények: névleges érték, legrosszabb eset tartománya, RSS-tűrés, az eredő szórás és középérték (az eltolásokkal), Cp, Cpk és a határon kívüli arány normális közelítéssel.",
         "4. Az RSS a tagok függetlenségét és közel normális eredő eloszlást feltételez. Eltolt középértéknél, kevés tagnál vagy nem normális tagoknál ellenőrizd a turesek notebook Monte Carlo-szimulációjával.",
-        "■ Példa: a KoboCella fedéltömítésének összenyomódása (kézikönyv 18. fejezet).",
+        "■ Példa: a KoboCella fedéltömítésének összenyomódása (kézikönyv 13. fejezet).",
     ])
     ws = wb.create_sheet("Lánc")
     cimsor(ws, "A tűréslánc tagjai")

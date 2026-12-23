@@ -21,7 +21,7 @@ from .forras import Konyv
 TIPUSOK = {"egy", "tobb", "igaz", "szam", "par"}
 
 CSS = """
-:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#E07B39;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#00B0B9;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
 *{box-sizing:border-box}
 body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
 header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .visszajelzes p{margin:.4rem 0 0}
 .visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
 .visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
-.visszajelzes.figyelem{background:#FFF4E5;border-left:4px solid var(--kiemel)}
+.visszajelzes.figyelem{background:#EAF8F9;border-left:4px solid var(--kiemel)}
 .link a,a{color:var(--kek)}
 .eredmeny{border-left-color:var(--zold)}
 .osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}

@@ -12,7 +12,7 @@ A notebook
 3. kezelő–gép idődiagramot rajzol a ciklusidő-költségvetés gépi részeivel, a ciklusidő-követelménnyel és a ütemidővel;
 4. összesíti az azonosított hibalehetőségeket típusonként.
 
-A beépített példa a KoboCella kezelőjének feladatai (kézikönyv 11. fejezet; a ciklusidő-költségvetés a 6. fejezetben).
+A beépített példa a KoboCella kezelőjének feladatai (kézikönyv 11.1. szakasz; a ciklusidő-költségvetés a 6. fejezetben).
 """, sablon="hta_sablon.xlsx", eszkozlap="Gyakorlati útmutató, HTA eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött hta_sablon.xlsx
@@ -132,8 +132,8 @@ hibak
 ## Értelmezés
 
 - A ciklusonként ismétlődő öt művelet összesen 18 s, pontosan a kezelő időkerete: a kezelői részben nincs tartalék, a cella tartaléka (16,4 s) a gépi részekből és a követelményből adódik. Ha a kezelői időbecslések a próbaüzemben nőnek, ezt a tartalékot fogyasztják.
-- A kezelő a soros ciklusnak csak mintegy harmadában van lekötve. A csavarozás alatti szabad idő a szemrevételezésre és a következő darab előkészítésére jut; a kézikönyv 12. fejezete szerint a csapat ide tette a minőségi ellenőrzést is, hogy a kezelő ne csak „adogató” legyen.
+- A kezelő a soros ciklusnak csak mintegy harmadában van lekötve. A csavarozás alatti szabad idő a szemrevételezésre és a következő darab előkészítésére jut; a kézikönyv 11.2. szakasza szerint a csapat ide tette a minőségi ellenőrzést is, hogy a kezelő ne csak „adogató” legyen.
 - A hibalehetőségek közül a 2.2 és a 2.3 (megcsúszás) és a 2.4 (szabályszegés) a ciklus része, tehát minden ciklusban előfordulhat: ezekre műszaki megoldás (érzékelő, poka-yoke, biztonsági reteszelés) kell, nem csak oktatás. A ritka 3-as részcélnál a tévedés és a kihagyás a jellemző: itt a HMI lépésenkénti vezetése segít.
-- A hibalehetőségek számszerű értékelését (HEART) és a megelőzés módjait a kézikönyv 13. fejezete tárgyalja.
+- A hibalehetőségek számszerű értékelését (HEART) és a megelőzés módjait a kézikönyv 11.3. szakasza tárgyalja.
 """),
 ]

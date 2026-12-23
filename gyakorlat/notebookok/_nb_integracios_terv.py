@@ -13,7 +13,7 @@ A notebook
 4. a kapcsolatok alapján integrációs sorrendet javasol, és összeveti a tervvel;
 5. a lépések előzményeiből kritikus út módszerrel ütemez, megmutatja a kritikus utat és a tartalékokat, és megvizsgálja, mit okoz egy lépés csúszása.
 
-A beépített példa a KoboCella integrációja (kézikönyv 22. fejezet; ISO/IEC/IEEE 15288:2023, 6.4.8.; Eppinger és Browning, 2012; Kelley és Walker, 1959; NASA SE Handbook, 5.2. szakasz és H függelék).
+A beépített példa a KoboCella integrációja (kézikönyv 17. fejezet; ISO/IEC/IEEE 15288:2023, 6.4.8.; Eppinger és Browning, 2012; Kelley és Walker, 1959; NASA SE Handbook, 5.2. szakasz és H függelék).
 """, sablon="integracios_terv_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Integrációs terv és interfészmátrix eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött integracios_terv_sablon.xlsx

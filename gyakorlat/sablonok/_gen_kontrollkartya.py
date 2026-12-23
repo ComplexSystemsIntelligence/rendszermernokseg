@@ -37,7 +37,7 @@ def keszit():
         "ugyanazon oldalán; R = a terjedelem a felső határ fölött.",
         "■ Képesség: Cp és Cpk a részcsoporton belüli szórásból, Pp és Ppk az összes egyedi érték szórásából. Csak stabil folyamatra értelmezhető.",
         "■ A diagramok az első 25 részcsoportot (X–R), illetve 40 értéket (I-MR) mutatják; több adatnál bővítsd a diagram tartományát.",
-        "A kitöltött példák: a KoboCella csavarozási nyomatéka és a ForgácsTech napi anyagra várása (kézikönyv 25. fejezet).",
+        "A kitöltött példák: a KoboCella csavarozási nyomatéka és a ForgácsTech napi anyagra várása (kézikönyv 20. fejezet).",
         "Források: Shewhart (1931); Montgomery: Introduction to Statistical Quality Control (2020); NASA RP-1358 (1994), 7.14. szakasz.",
     ])
 

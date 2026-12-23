@@ -86,14 +86,14 @@ def blokk_tabla(ws, kezdo, cim, sorok, ures, napi_cella):
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "BPMN-modellezés – sablon", [
-        "■ Mire való? Egy BPMN 2.0 folyamatmodell elemeinek és kapcsolatainak táblázatos rögzítése, szerkezeti ellenőrzése a modellezési irányelvek szerint, és a modell átlagos ciklusidejének kiszámítása folyamatáram-elemzéssel (kézikönyv 20. fejezet; OMG, 2011; Mendling és mtsai, 2010; Dumas és mtsai, 2018).",
+        "■ Mire való? Egy BPMN 2.0 folyamatmodell elemeinek és kapcsolatainak táblázatos rögzítése, szerkezeti ellenőrzése a modellezési irányelvek szerint, és a modell átlagos ciklusidejének kiszámítása folyamatáram-elemzéssel (kézikönyv 15. fejezet; OMG, 2011; Mendling és mtsai, 2010; Dumas és mtsai, 2018).",
         "1. A „Sávok” lapon sorold fel a résztvevőket (medencéket) és a sávokat felülről lefelé. Külső résztvevő (például a vevő) saját medence, belső működése nélkül.",
         "2. Az „Elemek” lapon soronként egy modellelem: azonosító, típus (indító, köztes vagy záró esemény, feladat, alfolyamat, XOR, ÉS, VAGY átjáró, külső résztvevő), név (feladatnál „ige + tárgy” szerkezetű), sáv, az elrendezéshez az oszlop sorszáma, átlagos idő órában (várakozással együtt), feladattípus.",
         "3. A „Kapcsolatok” lapon soronként egy folyam: honnan, hová, típus (szekvencia vagy üzenet), címke (feltétel), és a kizáró (XOR) átjárók kimenő ágainál a valószínűség.",
         "4. Az „Elemek” lap jobb oldala minden elemre megszámolja a bejövő és a kimenő szekvenciafolyamokat, és jelzi a szerkezeti problémákat; az „Ellenőrzés” lap a modell egészét értékeli a hét modellezési irányelv (7PMG) szerint.",
         "5. A „Folyamatáram” lapon a modellt soros blokkokra bontod: feladat; XOR (az ágak ideje és valószínűsége); ÉS (az ágak ideje, a leghosszabb számít); ismétlés (T: az ismételt lépés ideje, r: az ismétlés valószínűsége, javító lépés ideje; a blokk ideje (T + r · javító) / (1 − r)). Beágyazott blokknál az ág ideje egy másik blokk eredményére hivatkozhat.",
         "6. A bpmn notebook a két lapból BPMN 2.0 XML-fájlt készít (bpmn.io-ban megnyitható), szimulálja a ciklusidő eloszlását, és eseménynaplót generál a folyamatbányászati gyakorláshoz.",
-        "■ Példa: a ForgácsTech rendelésteljesítési folyamatának jövőbeli modellje (kézikönyv 20. fejezet).",
+        "■ Példa: a ForgácsTech rendelésteljesítési folyamatának jövőbeli modellje (kézikönyv 15. fejezet).",
     ])
     sv = wb.create_sheet("Sávok")
     cimsor(sv, "Résztvevők és sávok (felülről lefelé)")

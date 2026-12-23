@@ -67,7 +67,7 @@ def keszit():
         "■ Lépések: legfeljebb 20 lépés (az átvételi tesztek, a szállítás és a telepítés is lépés). Az előzmény csak korábbi sorban álló "
         "lépés lehet. A kezdés és a befejezés munkanapban számolódik, az időrács 30 napot mutat.",
         "■ Összesítés: a terv ellenőrzésének eredménye és a lépésenkénti interfészszám és kockázat.",
-        "A kitöltött példa a KoboCella integrációja (kézikönyv 22. fejezet). A kézikönyv nyolc fő interfészét a részletes tervezés során "
+        "A kitöltött példa a KoboCella integrációja (kézikönyv 17. fejezet). A kézikönyv nyolc fő interfészét a részletes tervezés során "
         "a cellavezérlés hat belső kapcsolatával egészítettük ki (I-09–I-14).",
         "Források: ISO/IEC/IEEE 15288:2023, 6.4.8.; INCOSE SE Handbook (2023); Eppinger és Browning (2012); NASA Systems Engineering Handbook (2016), 5.2. szakasz és H függelék.",
     ])

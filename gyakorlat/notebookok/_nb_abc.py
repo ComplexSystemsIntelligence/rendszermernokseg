@@ -19,7 +19,7 @@ A notebook
 3. a havi felhasználás relatív szórása szerint XYZ-csoportokba sorolja őket, és elkészíti az ABC–XYZ mátrixot;
 4. kiszámítja a készletforgást, a készletnapokat és a készlethatékonyságot.
 
-A beépített példa a ForgácsTech 20 anyag- és szerszámtétele (kézikönyv 21. fejezet; Silver és mtsai, 2016).
+A beépített példa a ForgácsTech 20 anyag- és szerszámtétele (kézikönyv 16. fejezet; Silver és mtsai, 2016).
 """, sablon="abc_sablon.xlsx", eszkozlap="Gyakorlati útmutató, ABC-elemzés és készlethatékonyság eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött abc_sablon.xlsx

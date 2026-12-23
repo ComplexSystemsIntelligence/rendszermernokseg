@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    lepes/.style={sotetdoboz=30mm, font=\small\bfseries, minimum height=11mm},
+    m/.style={doboz=30mm, font=\footnotesize, minimum height=8.5mm},
+    mk/.style={kiemeltdoboz=30mm, font=\footnotesize, minimum height=8.5mm}]
+  \node[cim] at (8.4,1.25) {A kockázatmenedzsment folyamata és módszerei};
+  \foreach \i/\t in {0/{Azonosítás\\mi romolhat el?}, 1/{Elemzés\\mennyire valószínű,\\mennyire súlyos?}, 2/{Minősítés\\elfogadható-e?}, 3/{Kezelés\\mit teszünk ellene?}, 4/{Követés\\működik-e,\\mi változott?}}
+    \node[lepes] (L\i) at (\i*3.5+1.4,0) {\t};
+  \foreach \i in {0,1,2,3} \draw[nyil] (L\i) -- (L\the\numexpr\i+1\relax);
+  % módszerek oszloponként
+  \node[m] at (1.4,-1.45) {előzetes veszély-\\elemzés (PHA)};
+  \node[m] at (1.4,-2.45) {energia–gát elemzés};
+  \node[mk] at (1.4,-3.45) {FMEA: hibamódok};
+  \node[m] at (1.4,-4.45) {STPA: nem biztonságos\\irányítási parancsok};
+  \node[m] at (4.9,-1.45) {kockázati mátrix:\\valószínűség × súlyosság};
+  \node[mk] at (4.9,-2.45) {FMEA: S, O, D};
+  \node[mk] at (4.9,-3.45) {blokkdiagram (RBD)};
+  \node[mk] at (4.9,-4.45) {hibafa, eseményfa};
+  \node[m] at (8.4,-1.45) {kockázati kritériumok};
+  \node[m] at (8.4,-2.45) {ALARP-elv};
+  \node[mk] at (8.4,-3.45) {biztonsági integritási\\szint (SIL)};
+  \node[m] at (11.9,-1.45) {eredendően biztonságos\\tervezés};
+  \node[mk] at (11.9,-2.45) {redundancia, diverzitás};
+  \node[mk] at (11.9,-3.45) {védelmi rétegek};
+  \node[m] at (11.9,-4.45) {intézkedési terv};
+  \node[m] at (15.4,-1.45) {kockázati nyilvántartás};
+  \node[m] at (15.4,-2.45) {kockázatinformált\\döntés (RIDM)};
+  \node[m] at (15.4,-3.45) {üzemi adatok,\\esetbejelentés};
+  \node[felirat, text=peKiemelSz, align=center, text width=120mm] at (8.4,-5.45) {a türkiz keretes módszerekkel a fejezet második, harmadik és negyedik nagy szakasza foglalkozik részletesen};
+\end{tikzpicture}
+\end{document}

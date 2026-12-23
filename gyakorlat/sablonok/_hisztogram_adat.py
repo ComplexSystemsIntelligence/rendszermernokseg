@@ -2,7 +2,7 @@
 
 Két tétel (A: korábbi beszállítói gyártóhely, B: új gyártóhely), tételenként 60 kötés.
 X: a bitbetéttel addig végzett csavarozások száma [ezer]; Y: a mért nyomaték [Nm].
-A kétlépcsős csavarozási stratégiánál a kopás hatása kicsi (kb. −0,0014 Nm/ezer csavarozás, kézikönyv 18. fejezet).
+A kétlépcsős csavarozási stratégiánál a kopás hatása kicsi (kb. −0,0014 Nm/ezer csavarozás, kézikönyv 13. fejezet).
 """
 import random
 

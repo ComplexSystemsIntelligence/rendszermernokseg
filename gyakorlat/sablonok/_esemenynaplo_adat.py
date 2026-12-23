@@ -2,8 +2,8 @@
 
 Közös adat a folyamatbányászati sablonhoz és notebookhoz. A napló a valós (jelenlegi) működést
 utánozza: a rendelések kb. 17%-át a termelésvezető átsorolja (a jövőbeli modellben ez a lépés nem
-szerepel, kézikönyv 20. fejezet); az átsorolt rendelés a gép sorában előre kerül, de az anyagát csak a
-következő műszak elején adják ki (kézikönyv 25. fejezet). Néhány rendelésnél utómunka kell, néhánynál
+szerepel, kézikönyv 15. fejezet); az átsorolt rendelés a gép sorában előre kerül, de az anyagát csak a
+következő műszak elején adják ki (kézikönyv 20. fejezet). Néhány rendelésnél utómunka kell, néhánynál
 a mérés kimarad (megfelelőségi eltérés).
 
 Időegység a szimulációban: munkanap (0,25 = 6:00, 0,583 = 14:00); a dátumok a hétvégéket kihagyják.

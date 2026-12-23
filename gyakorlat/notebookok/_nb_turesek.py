@@ -12,7 +12,7 @@ A notebook
 3. megmutatja, melyik tag mekkora részben felel az eredő szórásért;
 4. megvizsgálja, mekkora középérték-eltolódás fér bele a követelménybe egy kiválasztott tagnál.
 
-A beépített példa a KoboCella fedéltömítésének összenyomódása (kézikönyv 18. fejezet; Chase és Parkinson, 1991).
+A beépített példa a KoboCella fedéltömítésének összenyomódása (kézikönyv 13. fejezet; Chase és Parkinson, 1991).
 """, sablon="turesek_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Tűréslánc eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött turesek_sablon.xlsx

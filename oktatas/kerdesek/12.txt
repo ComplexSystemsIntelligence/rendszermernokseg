@@ -1,114 +1,417 @@
-# 12. Funkciómegosztás és automatizálás
+# 12. Kockázat, megbízhatóság és biztonság
 
-@ sec-auto-feladat
-E: Miért mondják a funkciómegosztásra, hogy „inkább művészet, mint tudomány”?
-+ mert a döntés sok, nehezen összemérhető szemponton múlik (képességek, költség, elfogadás, a munka minősége, ritka helyzetek), és nincs rá mechanikus szabály
-- mert a mérnökök nem tudják kiszámolni
-- mert csak művészek végezhetik
-- mert nincs hozzá szabvány
-= A tervezői ítéletnek itt különösen nagy a szerepe.
+@ sec-kock-fogalmak
+P: Párosítsd a fogalmat a meghatározásával!
+~ kár :: személyek sérülése, egészségkárosodása, vagyon vagy környezet károsodása
+~ veszély :: a kár lehetséges forrása
+~ kockázat :: a kár valószínűségének és súlyosságának kombinációja
+~ maradó kockázat :: a kockázatcsökkentés után megmaradó, tudatosan elfogadott kockázat
+= A biztonság nem a kockázat hiánya, hanem az elfogadhatatlan kockázattól való mentesség.
 
-T: Melyek a funkciómegosztás lépései?
-+ a funkciók azonosítása
-+ annak meghatározása, ki a legmegfelelőbb: ember, automatika vagy a kettő együtt
-+ annak eldöntése, hogy a megosztás statikus vagy dinamikus
-- a funkciók véletlenszerű kiosztása
-= A funkciómegosztás a funkciófára épül, és az allokációs táblázatban jelenik meg.
+E: Miért kell a valószínűséghez expozíciós időt rendelni?
++ mert ugyanaz az esemény egy óra, egy év vagy a teljes élettartam alatt nagyon különböző valószínűséggel következik be; enélkül a kockázatok nem vethetők össze
+- mert a szabvány előírja az órát mint mértékegységet
+- mert a súlyosság az idővel nő
+- mert a valószínűség nem lehet 1-nél nagyobb
+= Egy „évi 0,01” és egy „élettartam alatt 0,01” valószínűség teljesen más kockázat.
 
-E: Honnan származik a Fitts-lista?
-+ Fitts 1951-es, a légiforgalmi irányítás emberi tényezőiről szóló jelentéséből
-- egy autógyári szabványból
-- az ISO 9241-ből
-- a NASA holdprogramjából
-= A lista összeveti, miben jobb az ember és miben a gép.
+S: Egy veszélyes esemény évi valószínűsége 0,02, a következmény súlyossága 50 egység. Mekkora a kockázat R = P · S szerint?
+> 1 ± 0
+= R = 0,02 · 50 = 1 egység évente.
 
-E: Mi a Fitts-lista fő kritikája?
-+ az embert és a gépet helyettesítőként kezeli, nem egymást kiegészítő partnerekként
-- túl hosszú
-- csak szoftverre alkalmazható
-- nem veszi figyelembe a gépek képességeit
-= Mégis máig hasznos kiindulópont.
+E: Mi a projektmenedzsment tágabb kockázatfogalma?
++ annak lehetősége, hogy a projekt nem teljesíti céljait a biztonság, a műszaki teljesítmény, a költség vagy az ütemterv terén
+- csak a balesetek valószínűsége
+- csak a pénzügyi veszteség
+- a beszállítók csődje
+= Kaplan és Garrick szerint a kockázat a forgatókönyvek, valószínűségük és következményeik együttese.
 
-P: Párosítsd a komissiózási funkciót a Fitts-lista szerinti végrehajtóval!
-~ a változatos tételek felismerése és megfogása :: ember (mintafelismerés, ügyesség)
-~ a kiszedett mennyiség ellenőrzése :: gép (pontosság, következetesség)
-~ a ritka, váratlan helyzet kezelése :: ember (rugalmas ítélőképesség)
-= A gépi látás fejlődésével a határ eltolódhat.
+@ sec-kock-folyamat
+E: Milyen formában fogalmazzon meg egy jó kockázati bejegyzést a nyilvántartás?
++ feltétel–következmény formában: „mivel [ma igaz feltétel], fennáll a lehetősége, hogy [esemény], ami [következmény]”
+- egyetlen szóban („késés”)
+- csak a felelős nevével
+- csak egy pontszámmal
+= Dorofee és mtsai (1996).
 
-@ sec-auto-szintek
-E: Melyik Sheridan–Verplank-szinten működik egy navigációs alkalmazás, amely útvonalat javasol, és csak a felhasználó jóváhagyásával indul?
-+ az 5-ös szinten: végrehajtja a javaslatot, ha az ember jóváhagyja
-- az 1-es szinten
-- a 10-es szinten
-- a 3-as szinten
-= A vészfékasszisztens a 7-es szint körül működik, mert a reakcióidő nem teszi lehetővé az emberi jóváhagyást.
+T: Melyek a kockázatértékelés lépései az ISO 31000 szerint?
++ azonosítás
++ elemzés
++ minősítés
+- elhallgatás
+= Ezt követi a kezelés, a kommunikáció és a felülvizsgálat folyamatos kíséretében.
 
-T: Melyik négy információfeldolgozási szakasz mentén írja le az automatizálást Parasuraman, Sheridan és Wickens?
-+ információgyűjtés
-+ információelemzés
-+ döntés
-+ végrehajtás
-- kommunikáció
-= A négy szakaszban az automatizálás szintje eltérő lehet (automatizálási profil).
+@ sec-kock-matrix
+E: Egy kockázati mátrixban a valószínűségi kategóriák „ritka: évente egyszer” és „alkalmi: évente kétszer”. Mi a probléma?
++ a két kategória között csak kétszeres különbség van, így a besorolás a becslési bizonytalanságon belül esik; a szomszédos kategóriák nagyságrendben különbözzenek
+- túl nagy a különbség
+- a kategóriáknak betűjelük kell legyen
+- a mátrixban nem lehet évet használni
+= Cox (2008) szerint a mátrixok kis felbontásuk miatt könnyen félrevezetnek.
 
-@ sec-auto-buktatok
-E: Mi Bainbridge automatizálási iróniájának lényege?
-+ az embernek a ritka, váratlan, nehéz helyzetek kezelése marad, miközben az ehhez szükséges gyakorlata és helyzetismerete éppen az automatizálás miatt leépül
-- az automatizálás mindig drágább
-- a gépek gyorsabbak az embernél
-- az automatizálás csökkenti a hibákat
-= Csökkenthető rendszeres gyakorlással (szimuláció, kézi üzem), aktív feladatokkal és átlátható kijelzőkkel.
+T: Melyek a kockázati mátrix szerkesztésének szabályai?
++ a szomszédos valószínűségi kategóriák nagyságrendben különbözzenek
++ ne legyen túl sok cella és zóna
++ a zónák legyenek folytonosak
++ a határokat a vezetés hagyja jóvá, a mátrixot kalibrálni kell
+- minden cella kapjon más színt
+= A mátrix a kockázati sík izokockázati görbéit közelíti.
 
-P: Párosítsd Parasuraman és Riley kategóriáját a leírásával!
-~ helyes használat :: az ember akkor támaszkodik az automatikára, amikor kell
-~ túlzott támaszkodás (misuse) :: akkor is az automatikára hagyatkozik, amikor nem kellene
-~ mellőzés (disuse) :: nem használja az automatikát, például a sok téves riasztás miatt
-~ visszaélés (abuse) :: a következmények figyelmen kívül hagyásával automatizálnak
-= Parasuraman és Riley (1997).
+E: Mit jelent az ALARP-elv, és kit terhel a bizonyítás?
++ a tűrhető tartományban a kockázatot addig kell csökkenteni, amíg a csökkentés költsége nem válik aránytalanná; a bizonyítás a tervezőt és az üzemeltetőt terheli
+- a kockázatot nullára kell csökkenteni; a hatóság bizonyít
+- a kockázatot el kell fogadni; senki sem bizonyít
+- a kockázatot biztosítással kell fedezni; a biztosító bizonyít
+= As Low As Reasonably Practicable.
 
-E: Mi a cél a bizalom kezelésében Lee és See szerint?
-+ a kalibrált bizalom: a bizalom feleljen meg az automatika tényleges megbízhatóságának
-- a bizalom maximalizálása
-- a bizalom minimalizálása
-- a bizalom figyelmen kívül hagyása
-= A túlzott bizalom túlzott támaszkodáshoz, a hiányos bizalom mellőzéshez vezet.
+E: Mikor van szükség mennyiségi kockázatelemzésre a mátrix helyett?
++ ha változatok között kell dönteni, ha a kockázat a zónahatár közelében van, vagy ha a súlyosság katasztrofális
+- soha
+- csak ha a mátrix túl színes
+- csak a projekt végén
+= A mátrixban nagyon különböző kockázatok kerülhetnek egy cellába, és a sorrend is hibás lehet.
 
-E: Mi okozhatja egy riasztórendszer mellőzését?
-+ a sok téves riasztás: a kezelő megtanulja figyelmen kívül hagyni a jelzéseket
-- a riasztások túl ritkák
-- a riasztás túl hangos
-- a riasztás színe
-= Ezért a téves riasztások arányát is tervezni és mérni kell.
+@ sec-kock-pha
+E: Mi az előzetes veszélyelemzés (PHA) célja?
++ a koncepció ismeretében a veszélyek korai leltára, a célpontok és a lehetséges ellenintézkedések azonosítása
+- a kész rendszer tanúsítása
+- a karbantartási terv elkészítése
+- a gyártási költség becslése
+= A PHA a fejlesztés korai szakaszában készül.
 
-@ sec-auto-kobot
-P: Párosítsd az együttműködési módot a leírásával!
-~ biztonsági felügyelt megállás :: a robot megáll, ha az ember belép a közös munkaterületre
-~ kézi vezetés :: az ember közvetlenül, kézzel vezeti a robotot
-~ sebesség- és távolságfelügyelet :: a robot sebessége az ember távolságától függ, és megáll, mielőtt érintkeznének
-~ teljesítmény- és erőkorlátozás :: a tervezés és a vezérlés korlátozza az érintkezéskor fellépő erőket
-= Az ipari robotok biztonsági követelményeit az ISO 10218 szabványsorozat rögzíti.
+E: Mi Haddon energia–gát szemléletének lényege?
++ a sérülések nagy része nem kívánt energiaátadásból ered; ezt a forrásnál, a terjedési úton és a célpontnál elhelyezett gátak állítják meg
+- a kockázat a felhasznált energiával arányos
+- minden gépet le kell kapcsolni
+- az energia mindig veszélyes
+= Energiafajták: mozgási, helyzeti, hő-, villamos, kémiai, sugárzási.
 
-E: Miért nem elég a KoboCellánál a teljesítmény- és erőkorlátozás?
-+ mert a csavarozófej éles bitbetétje a kezelő keze közelében mozog, és korlátozott erő mellett is sérülést okozhat; ezért sebesség- és távolságfelügyelet kell
-- mert a kobot túl lassú
-- mert a szabvány tiltja
-- mert a kezelő nem engedi
-= A módok kiválasztása a kockázatértékelés eredménye, és egy cellán belül több mód is alkalmazható.
+P: Párosítsd a kenyérpirító energia–gát elemzésének elemeit!
+~ energiaforrás :: hálózati feszültség és izzó fűtőszálak
+~ célpont :: a felhasználó és a konyha
+~ gát a forrásnál :: hőbiztosíték és automatikus kikapcsolás időzítővel
+~ gát a célpontnál :: hőszigetelt ház és kettős szigetelés
+= A használati utasítás (fém eszközt ne dugjunk bele) a leggyengébb gát.
 
-@ sec-auto-dinamikus
-E: Mi a dinamikus (adaptív) funkciómegosztás legfontosabb gyakorlati formája?
-+ a leromlott üzemmód: ha egy automatikus funkció kiesik, a rendszer csökkentett képességgel, nagyobb emberi részvétellel tovább működik
-- a teljes automatizálás
-- a műszakok rotációja
-- a gépek cseréje
-= A leromlott üzemmódot a működési koncepcióban kell megtervezni.
+@ sec-kock-csokkentes
+E: Mi a kockázatcsökkentés rögzített sorrendje a gépbiztonsági alapszabvány szerint?
++ eredendően biztonságos tervezés → műszaki védőintézkedések → használati információ
+- használati információ → védőintézkedés → tervezés
+- biztosítás → képzés → tervezés
+- védőintézkedés → tervezés → használati információ
+= A használati információ hatása az ember tudásán és szabálykövetésén múlik, ezért az utolsó.
 
-E: Mi a módzavar, és mi az ellenszere?
-+ a kezelő nem tudja pontosan, melyik üzemmódban van a rendszer, és rosszul cselekszik; ellenszere az üzemmódváltások egyértelmű jelzése és az átmenetek végiggondolása a forgatókönyvekben
-- a gép két módot egyszerre használ; ellenszere egy mód törlése
-- a kezelő nem tudja a jelszót; ellenszere a jelszó felírása
-- a rendszer túl lassan vált; ellenszere a gyorsítás
-= A dinamikus megosztás kiszámíthatósága kisebb, mint a statikusé.
+I+: Minden kockázatcsökkentő intézkedés után újra kell értékelni a kockázatot, mert az intézkedés új veszélyt is behozhat.
+= A KoboCellában a lézerszkenner miatti lassulás a védelem kikerülésére csábíthat.
 
-I+: A statikus megosztás egyszerű, kiszámítható és könnyen betanítható, de nem alkalmazkodik a változó helyzetekhez.
-= A dinamikus megosztás nagy terhelésnél több feladatot ad az automatikának, kis terhelésnél az embernek.
+@ sec-kock-ridm
+P: Párosítsd a fogalmat a szerepével!
+~ kockázatinformált döntéshozatal (RIDM) :: a nagy tervezési döntések, a változatok bizonytalanságának figyelembevétele
+~ folyamatos kockázatkezelés (CRM) :: az egyes kockázatok követése a fejlesztés során
+~ kockázati nyilvántartás :: élő dokumentum az új, a csökkentett, a bekövetkezett és a lezárt kockázatokról
+= A bekövetkezett kockázatokból problémák lesznek, amelyeket külön kell kezelni.
+
+@ sec-fmea-cel
+P: Párosítsd az FMEA-típust a jellemzőjével!
+~ tervezési (termék-) FMEA :: a konstrukció hibáit vizsgálja, a tervezéssel párhuzamosan, a konstrukciós szervezet felelőssége
+~ folyamat-FMEA :: a gyártási, szerelési, ellenőrzési folyamat hibáit vizsgálja, a gyártás-előkészítés felelőssége
+~ FMECA :: mennyiségi kritikusságelemzéssel kiegészített FMEA
+= A szabványos leírást az IEC 60812, a védelmi szabvány és az AIAG–VDA kézikönyv adja.
+
+T: Mikor szükséges FMEA az autóipari kézikönyv szerint?
++ új termék, technológia vagy folyamat esetén
++ meglévő termék vagy folyamat módosításakor
++ ha egy meglévő termék vagy folyamat új környezetben vagy alkalmazásban működik
+- csak reklamáció után
+= Az FMEA helye a V bal ágán van, a koncepció és az architektúra kialakítása után.
+
+@ sec-fmea-lepesek
+E: Mi az FMEA hét lépésének helyes sorrendje az AIAG–VDA kézikönyv szerint?
++ tervezés → struktúraelemzés → funkcióelemzés → hibaelemzés → kockázatelemzés → optimalizálás → dokumentálás
+- hibaelemzés → struktúraelemzés → tervezés → optimalizálás → funkcióelemzés → kockázatelemzés → dokumentálás
+- kockázatelemzés → hibaelemzés → funkcióelemzés → struktúraelemzés → tervezés → dokumentálás → optimalizálás
+- dokumentálás → tervezés → optimalizálás → hibaelemzés → struktúraelemzés → funkcióelemzés → kockázatelemzés
+= AIAG és VDA (2019).
+
+E: Hogyan kapcsolódnak össze a hibaláncok a rendszer szintjei között?
++ egy szint hibamódja a fölötte lévő szint hibaoka, a hatása pedig a fölötte lévő szint hibamódja
+- a szintek függetlenek egymástól
+- csak a legfelső szinten vannak hibamódok
+- a hibaok mindig a legfelső szinten van
+= Kerékpárfék: a kopott betét (komponens) → elégtelen fékerő (alrendszer) → a kerékpár nem áll meg időben (rendszer).
+
+E: Miért kell a hibamódot fizikai fogalmakkal, és nem a vevő által tapasztalt tünettel leírni?
++ mert a tünet több hibamód következménye is lehet, így nem vezet el az okhoz és az intézkedéshez
+- mert a vevő nem érti a műszaki szavakat
+- mert a tünet mindig hamis
+- mert a szabvány tiltja a tüneteket
+= Például: „a csavar meglazul” egyértelműen azonosítja, mit kell megelőzni vagy észlelni.
+
+@ sec-fmea-sod
+P: Párosítsd a kockázati tényezőt a javításának módjával!
+~ súlyosság (S) :: csak konstrukciós változtatással
+~ előfordulás (O) :: megelőző intézkedéssel
+~ észlelhetőség (D) :: észlelő intézkedéssel (ellenőrzés, teszt, érzékelő)
+= Mindhárom tényezőt 1–10-es skálán értékeljük; a 10-es súlyosság a biztonságot vagy az egészséget érinti.
+
+I+: Az FMEA értékelési skálái relatívak, egy FMEA-n belül érvényesek, ezért a csapatnak előre meg kell egyeznie a kiértékelési szempontokban.
+= A következetes alkalmazás nélkül a rangsor értelmetlen.
+
+@ sec-fmea-rpn
+S: Egy hibamód súlyossága 9, előfordulása 2, észlelhetősége 3. Mekkora az RPN?
+> 54 ± 0
+= RPN = S · O · D = 9 · 2 · 3 = 54; egy S = 3, O = 6, D = 3 hibamódnak is 54, holott az első biztonsági hatású.
+
+S: Hány különböző RPN-érték állhat elő három 1 és 10 közötti egész szám szorzataként?
+> 120 ± 0
+= Az 1 és 1000 közötti egészek közül csak 120; a skála lyukas és egyenetlen.
+
+T: Melyek az RPN ismert korlátai?
++ sorrendi skálákat kezel arányskálaként
++ a skála lyukas: csak 120 érték fordulhat elő
++ azonos RPN mögött nagyon különböző kockázat állhat
++ az érzékenysége egyenetlen
+- túl sok tizedesjegyet tartalmaz
+= Az AIAG–VDA cselekvési prioritása (AP) ezért a súlyosságot helyezi előtérbe.
+
+I-: Az autóipari kézikönyvek szerint az intézkedés szükségességét egyetlen RPN-küszöb (például 100) dönti el.
+= Kifejezetten nem javasolják az egyetlen küszöböt; a cselekvési prioritás a súlyosság, az előfordulás és az észlelhetőség kombinációját értékeli.
+
+@ sec-fmea-fmeca
+S: Egy alkatrész meghibásodási rátája 50 hiba millió óránként, egy hibamód aránya α = 0,2, a súlyos hatás feltételes valószínűsége β = 0,4. Mekkora a hibamód kritikussági száma 2000 üzemórára?
+> 0,008 ± 0,0002
+= Cₘ = β · α · λₚ · t = 0,4 · 0,2 · 50 · 10⁻⁶ · 2000 = 0,008.
+
+S: A KoboCella csavarozó egységénél λₚ = 20 hiba millió óránként, α = 0,3, β = 0,5, évi 3450 üzemóra. Mekkora a kritikussági szám? (négy tizedesre)
+> 0,0104 ± 0,0002
+= Cₘ = 0,5 · 0,3 · 20 · 10⁻⁶ · 3450 ≈ 0,0104.
+
+@ sec-fmea-gyakorlat
+E: Miért nevezzük az FMEA-t élő dokumentumnak?
++ mert a tervezés korai szakaszában kezdődik, minden változáskor és új információ birtokában frissíteni kell, és értéke a végrehajtott intézkedésekben van
+- mert elektronikusan tároljuk
+- mert minden évben újra kell írni
+- mert a vevő folyamatosan módosíthatja
+= A tervezési FMEA-nak a gyártási dokumentáció kiadása előtt teljesen készen kell lennie.
+
+T: Melyek az FMEA bevált gyakorlatai?
++ a funkcióból induljunk, ne az alkatrészből
++ használjuk a korábbi tapasztalatokat (garancia, reklamáció, hasonló termékek)
++ az emberi hibamódok is hibamódok
++ a súlyosságot csak a konstrukció csökkenti
+- az FMEA kiváltja a hibafa-elemzést
+= Az egyidejű hibákat és a közös okú meghibásodásokat a hibafa (16. fejezet) vizsgálja.
+
+@ sec-megb-alap
+E: Mi a megbízhatóság?
++ annak valószínűsége, hogy a rendszer adott időtartamon át, adott feltételek mellett a követelményeknek megfelelően működik
+- a rendszer élettartama években
+- a meghibásodások száma
+- a rendszer javításának költsége
+= R(t) = P(T > t), ahol T a meghibásodásig eltelő idő.
+
+S: Egy alkatrész meghibásodási rátája állandó, λ = 2 · 10⁻⁴ 1/óra. Mennyi az MTTF?
+> 5000 ± 0 óra
+= MTTF = 1/λ = 5000 óra.
+
+S: Ugyanennél az alkatrésznél mekkora a valószínűsége, hogy 1000 órát hiba nélkül működik? (három tizedesre)
+> 0,819 ± 0,002
+= R(1000) = e^(−λt) = e^(−0,2) ≈ 0,819.
+
+P: Párosítsd a kádgörbe szakaszát a jellemzőjével!
+~ beüzemelési szakasz :: magas és csökkenő ráta, rejtett gyártási hibák
+~ hasznos élettartam :: közel állandó ráta, véletlen hibák
+~ elhasználódási szakasz :: növekvő ráta, kopás, kifáradás
+= A Weibull-eloszlás alakparamétere (β < 1, β = 1, β > 1) megmutatja, melyik szakaszban vagyunk.
+
+E: Mit jelent a Weibull-eloszlás β = 3 alakparamétere, és milyen karbantartási következménye van?
++ a meghibásodási ráta az idővel növekszik (elhasználódás); a megelőző csere egy alkalmas üzemidő után csökkenti a hibák számát
+- a ráta állandó; a megelőző csere nem segít
+- a ráta csökkenő; a beüzemelést kell javítani
+- a rendszer soha nem hibásodik meg
+= Állandó rátánál (β = 1) a megelőző csere nem csökkentené a hibák számát.
+
+@ sec-megb-rendelkezes
+S: Egy gép két meghibásodása között átlagosan 100 óra működik, a javítási ráta 0,05 1/óra. Mekkora a rendelkezésre állása? (három tizedesre)
+> 0,833 ± 0,002
+= MTTR = 1/0,05 = 20 óra; A = 100/(100 + 20) ≈ 0,833.
+
+P: Párosítsd a mutatót a jelentésével!
+~ MTTF :: egy javítás végétől a következő meghibásodásig eltelő átlagos idő
+~ MTTR :: a meghibásodástól a javítás végéig eltelő átlagos idő
+~ MTBF :: két meghibásodás között eltelő átlagos idő (MTTF + MTTR)
+= A gyártói adatlapok a betűszavakat nem egységesen használják, ezért az értéket a definíciójával együtt kell átvenni.
+
+S: Egy gép meghibásodásainak időpontjai (óra): 500, 1300, 2600, 4300, 6000. A javítási időt elhanyagolva mekkora az MTBF?
+> 1200 ± 0 óra
+= Az utolsó meghibásodás időpontja osztva a hibák számával: 6000/5 = 1200 óra.
+
+@ sec-megb-rbd
+S: Két 0,9 megbízhatóságú elem sorosan kapcsolva. Mekkora a rendszer megbízhatósága?
+> 0,81 ± 0,001
+= R = 0,9 · 0,9 = 0,81, kisebb a leggyengébb elemnél.
+
+S: Ugyanez a két elem párhuzamosan (redundánsan). Mekkora a rendszer megbízhatósága?
+> 0,99 ± 0,001
+= R = 1 − 0,1 · 0,1 = 0,99.
+
+S: Egy 2-ből-3 rendszer elemeinek megbízhatósága egyenként 0,9. Mekkora a rendszer megbízhatósága? (három tizedesre)
+> 0,972 ± 0,002
+= R = 3 · 0,9² · 0,1 + 0,9³ = 0,243 + 0,729 = 0,972.
+
+E: Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?
++ mert független meghibásodást feltételez, a valóságban viszont közös okok (közös táp, szoftver, környezet, karbantartási hiba) egyszerre több ágat is kiejthetnek
+- mert a képlet hibás
+- mert a párhuzamos elemek mindig drágábbak
+- mert a képlet csak soros rendszerekre igaz
+= A redundancia hasznát a közös okú hibák csökkentik.
+
+@ sec-megb-hibafa
+E: Mi a minimális vágathalmaz?
++ olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt, és egyik eleme sem hagyható el
+- a hibafa legnagyobb ága
+- az összes alapesemény halmaza
+- a csúcsesemény valószínűsége
+= Az egyelemű minimális vágathalmaz egypontos hiba: egyetlen esemény önmagában előidézi a csúcseseményt.
+
+P: Párosítsd a hibafa kapuját a kimenetével!
+~ ÉS-kapu :: a kimeneti esemény akkor következik be, ha minden bemeneti esemény bekövetkezik
+~ VAGY-kapu :: a kimeneti esemény akkor következik be, ha legalább egy bemeneti esemény bekövetkezik
+~ csúcsesemény :: a kiválasztott nem kívánt esemény, ahonnan a fa indul
+= Vesely és mtsai (1981); az FTA felülről lefelé halad.
+
+E: Miért nem szabad egy ismétlődő eseményt tartalmazó hibafát a kapuk szintjén, a független események képleteivel kiértékelni?
++ mert az ismétlődő eseményt tartalmazó ágak nem függetlenek; a kapuképletek a közös eseményt többször, függetlenként veszik figyelembe, és ÉS-kapuknál nagyságrendekkel alábecsülhetik a valószínűséget
+- mert a hibafa túl nagy lenne
+- mert az ismétlődő eseményeket törölni kell
+- mert az ÉS-kapu nem használható
+= A helyes számítás a minimális vágathalmazokból indul.
+
+@ sec-megb-esemenyfa
+E: Miben különbözik az eseményfa-elemzés a hibafa-elemzéstől?
++ az eseményfa egy kiinduló eseményből előre követi, hogyan alakul a folyamat a védelmi rétegek sikerétől vagy kudarcától függően; a hibafa a csúcseseményből visszafelé keresi az okokat
+- a kettő ugyanaz
+- az eseményfa csak szoftverre vonatkozik
+- a hibafa előre halad időben
+= A VárosiBringa akkumulátor-eseményfája a BMS-t, a hőmérséklet-riasztást és a fémházat vizsgálja.
+
+S: Egy kiinduló esemény évente 2-szer fordul elő; két egymást követő védelmi réteg egyenként 0,01 valószínűséggel mond csődöt (függetlenül). Hányszor várható évente, hogy mindkét réteg kudarcot vall?
+> 0,0002 ± 0,00001
+= 2 · 0,01 · 0,01 = 0,0002 évente; közös ok esetén ez jelentősen nagyobb lehet.
+
+@ sec-megb-atalakitas
+P: Párosítsd a kérdést a hozzá illő modellel!
+~ mekkora a rendszer megbízhatósága? :: blokkdiagram
+~ milyen kombinációk vezetnek egy nem kívánt eseményhez? :: hibafa
+~ mi következhet egy kiinduló eseményből? :: eseményfa
+~ milyen hibamódok vannak, és mi a hatásuk? :: FMEA
+= A modellek egymásba alakíthatók: a soros blokkokból VAGY-kapu, a párhuzamosakból ÉS-kapu lesz.
+
+@ sec-bizt-funkcionalis
+E: Mi a funkcionális biztonság az IEC 61508 szerint?
++ a teljes biztonságnak az a része, amely a biztonsággal kapcsolatos rendszerek helyes működésén múlik
+- a rendszer megbízhatósága
+- a munkavédelmi oktatás minősége
+- a rendszer teljes kockázatmentessége
+= A szabvány az elektromos, elektronikus és programozható elektronikus rendszerekre vonatkozik.
+
+E: Mi a különbség a megbízhatóság és a biztonság között?
++ a megbízhatóság a követelményeknek megfelelő működés valószínűsége, a biztonság az elfogadhatatlan kockázattól való mentesség; egy rendszer lehet megbízható, mégis veszélyes
+- a kettő ugyanaz
+- a biztonság a megbízhatóság egy fajtája
+- a megbízható rendszer mindig biztonságos
+= Példa: egy hibátlanul működő, védőburkolat nélküli szállítószalag behúzhatja a kezelő ruháját.
+
+P: Párosítsd a hibamodell elemét a liftajtó példájával!
+~ hibaok (fault) :: az ajtó fényérzékelőjének lencséje szennyezett
+~ hiba (error) :: a vezérlés úgy „látja”, hogy a nyílás szabad
+~ hibajelenség (failure) :: az ajtó záródik, miközben valaki a nyílásban áll
+= Egy alrendszer hibajelensége a befoglaló rendszer hibaoka lehet.
+
+E: Miért nem kezelhető a szoftverhiba redundanciával ugyanúgy, mint a hardverhiba?
++ mert szisztematikus: két azonos szoftverpéldány azonos bemenetre ugyanúgy hibázik, így a redundáns példányok egyszerre esnek ki
+- mert a szoftver nem hibásodik meg
+- mert a szoftver redundanciája túl drága
+- mert a szoftver mindig véletlenszerűen hibázik
+= Ellene a fejlesztési folyamat minősége vagy eltérő elvű (diverz) megoldás véd.
+
+P: Párosítsd a hibaok típusát a védekezési módjával!
+~ véletlen hibaok (hardveröregedés) :: redundancia, diagnosztika, rendszeres próba
+~ szisztematikus hibaok (tervezési, szoftverhiba) :: a fejlesztési folyamat minősége: felülvizsgálat, verifikáció, konfigurációkezelés
+~ közös okú hiba :: diverzitás és a rétegek valódi függetlensége
+= A véletlen hibaok valószínűséggel jellemezhető, a szisztematikus nem.
+
+@ sec-bizt-sil
+S: Egy biztonsági funkció átlagos hibavalószínűsége igénykor 0,004 (alacsony igényű üzem). Melyik SIL-szintet teljesíti?
+> 2 ± 0
+= A 0,004 a 10⁻³–10⁻² tartományba esik: SIL 2.
+
+S: Mekkora kockázatcsökkentést ad ez a biztonsági funkció?
+> 250 ± 0
+= 1/0,004 = 250-szeres.
+
+P: Párosítsd az integritási skálát a szabványával!
+~ SIL :: IEC 61508 (általános funkcionális biztonság)
+~ PL :: ISO 13849-1 (gépek biztonsággal kapcsolatos vezérlésrészei)
+~ ASIL :: ISO 26262 (közúti járművek)
+= A magasabb szint ritkább veszélyes hibát és szigorúbb fejlesztést jelent.
+
+I+: Az IEC 61508 jelenlegi kiadása szerint alacsony igényű üzemmódban a biztonsági funkciót legfeljebb évente egyszer kell működtetni.
+= Nagy igényű vagy folyamatos üzemben a veszélyes hiba óránkénti átlagos gyakoriságát kell vizsgálni.
+
+@ sec-bizt-retegek
+T: Mikor számít egy réteg független védelmi rétegnek?
++ ha önmagában hatékony, vagyis meg tudja akadályozni a következményt
++ ha független a kiinduló eseménytől és a többi rétegtől
++ ha működése ellenőrizhető
+- ha a többi réteggel közös érzékelőt használ
+= A függetlenség a leggyakoribb gyenge pont.
+
+E: Miért nem független két réteg, amely ugyanazt az érzékelőt használja?
++ mert az érzékelő egyetlen hibája mindkét réteget kiejti, tehát valójában egy rétegről van szó
+- mert két réteg mindig egy
+- mert az érzékelő túl drága
+- mert a szabvány csak egy réteget enged
+= A LOPA egyszerűsített eseményfaként számszerűsíti a független rétegek hatását.
+
+S: Egy kiinduló esemény gyakorisága évi 0,1; két független védelmi réteg hibavalószínűsége igénykor 0,1 és 0,01. Mekkora a következmény várható gyakorisága évente?
+> 0,0001 ± 0,00001
+= 0,1 · 0,1 · 0,01 = 10⁻⁴ évente.
+
+@ sec-bizt-stpa
+E: Mi az STPA alapgondolata Leveson szerint?
++ a biztonság irányítási probléma: a balesetek jelentős része a hibátlan elemek veszélyes kölcsönhatásából, nem alkatrészhibából fakad
+- minden baleset egy alkatrész meghibásodásából indul
+- a biztonság csak a hardvertől függ
+- a balesetek véletlenszerűek
+= Az STPA a szoftver, az ember és a szervezet hibáit ugyanabban a keretben vizsgálja, mint a hardverét.
+
+P: Párosítsd a nem biztonságos beavatkozás típusát a közlekedési lámpa példájával!
+~ nem adja ki :: nem vált pirosra, amikor a gyalogos átkelést kér, és jön egy autó
+~ kiadja, és veszélyes :: zöldet ad mindkét keresztező iránynak
+~ rossz időzítés vagy sorrend :: sárga nélkül vált pirosra, vagy túl későn vált
+~ túl rövid ideig tart :: a gyalogos zöld túl rövid az átkeléshez
+= Minden beavatkozásra ezt a négy kérdést tesszük fel.
+
+T: Melyek az STPA lépései?
++ a veszteségek és a rendszerszintű veszélyek meghatározása
++ az irányítási struktúra modellezése
++ a nem biztonságos beavatkozások azonosítása
++ a veszteséghez vezető forgatókönyvek azonosítása
+- a felelősök megnevezése
+= Az irányító folyamatmodellje (amit a folyamatról „hisz”) gyakran a forgatókönyvek kulcsa.
+
+@ sec-bizt-kobot
+E: Miért mondja a 2025-ös robotbiztonsági szabvány, hogy nem a robot, hanem az alkalmazás együttműködő?
++ mert a biztonság az alkalmazás egészén (szerszám, munkadarab, becsípődési helyek, feladatok) múlik, nem csak a roboton
+- mert a robotok nem tudnak együttműködni
+- mert a szabvány csak szoftvert vizsgál
+- mert az alkalmazás olcsóbb
+= Az ISO 10218 2025-ös kiadása beépítette a korábbi ISO/TS 15066 tartalmát.
+
+E: Miért nem elegendő a teljesítmény- és erőkorlátozás a KoboCella csavarozófejénél?
++ mert az éles bitbetét és a befogó becsípődési helyei miatt a biomechanikai határértékek kis erőnél is túlléphetők, és a kezelő keze rendszeresen a közös térben van
+- mert a robot túl gyenge
+- mert a kezelő nem visel kesztyűt
+- mert a szabvány tiltja a csavarozást
+= Sebesség- és távolságfelügyelet szükséges, amely az érintkezést megakadályozza.

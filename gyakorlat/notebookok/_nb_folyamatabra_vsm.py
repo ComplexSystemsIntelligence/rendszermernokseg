@@ -12,7 +12,7 @@ A notebook
 3. megrajzolja a jelenlegi és a jövőbeli állapot egyszerűsített értékáram-térképét lépcsős idővonallal;
 4. összeveti a két állapotot, és megmutatja, hol csökkent a várakozás.
 
-A beépített példa a ForgácsTech egy rendelésének értékárama (kézikönyv 19. fejezet; Rother és Shook, 1999).
+A beépített példa a ForgácsTech egy rendelésének értékárama (kézikönyv 14. fejezet; Rother és Shook, 1999).
 """, sablon="folyamatabra_vsm_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Folyamatábra és értékáram-térkép eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött folyamatabra_vsm_sablon.xlsx

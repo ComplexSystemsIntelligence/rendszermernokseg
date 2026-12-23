@@ -1,6 +1,6 @@
 """A ForgácsTech egy havi állásidő-naplója (közös adat a Pareto-sablonhoz és a notebookhoz).
 
-Determinisztikusan előállított, a kézikönyv 25. fejezetének összegeivel egyező minta:
+Determinisztikusan előállított, a kézikönyv 20. fejezetének összegeivel egyező minta:
 okonként a havi összes perc pontosan a fejezetben szereplő érték.
 """
 import random

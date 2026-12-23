@@ -163,6 +163,6 @@ plt.tight_layout(); plt.savefig("folyamatbanyaszat.png", bbox_inches="tight", dp
 - Az adatminőség rendben van; a napló a valós működést mutatja.
 - Az esetek kb. 17%-ában szerepel a modellben nem szereplő „rendelés átsorolása” lépés, néhány esetben pedig kimarad a mérés; a modelltől eltérő esetek aránya kb. 20%.
 - Az átsorolt rendelések mind határidőre teljesülnek, de a megelőzött rendelések átfutása lényegesen hosszabb, és több mint harmaduk késik: az átsorolás nem szünteti meg a késést, csak áthelyezi.
-- A következmény a modellre és a szabályokra vonatkozik: az átsorolás bekerült a modellbe, és csak akkor engedélyezett, ha a megelőzött rendelések határideje így is tartható (kézikönyv 20. fejezet).
+- A következmény a modellre és a szabályokra vonatkozik: az átsorolás bekerült a modellbe, és csak akkor engedélyezett, ha a megelőzött rendelések határideje így is tartható (kézikönyv 15. fejezet).
 """),
 ]

@@ -1,7 +1,12 @@
+---
+aliases:
+  - 18-robusztus.html
+---
+
 # Robusztus tervezés és tűrések {#sec-robusztus}
 
 ::: {.vterkep}
-![](../abrak/gen/vterkep-robusztus.svg){fig-alt="V-térkép: a fejezet helye a rendszerfejlesztés folyamatában" width=62%}
+![](../abrak/gen/vterkep-robusztus.svg){fig-alt="V-térkép: a fejezet helye a rendszerfejlesztés folyamatában" width=92%}
 :::
 
 ::: {.cel}
@@ -46,7 +51,7 @@ Minden gyártott méret ingadozik, ezért a rajzon a névleges érték mellett a
 Ha a feltevések nem teljesülnek (eltolt középérték, nem normális eloszlás, összefüggő tagok, nemlineáris lánc), a **Monte Carlo-szimuláció** ad megbízható eredményt: a tagokat a tényleges eloszlásukból mintázzuk, és az eredő méret eloszlását közvetlenül számoljuk [@chase1991].
 
 ::: {.eset eset="A" title="KoboCella: a fedéltömítés összenyomódása"}
-A fordított fedél hibamódja után ([-@sec-fmea]. fejezet) a csapat a helyesen felhelyezett fedél tömítését is megvizsgálta. A tömítés akkor zár megbízhatóan, ha összenyomódása 0,40 és 0,80 mm között van. Az összenyomódás négy méretből adódik: a tömítés vastagsága ($2{,}50 \pm 0{,}08$ mm, +), a fedél horonymélysége ($2{,}20 \pm 0{,}05$ mm, −), a motorház tömítőperemének magassága ($0{,}30 \pm 0{,}06$ mm, +) és a fedél síklapúsági eltérése ($0 \pm 0{,}05$ mm, −). A névleges összenyomódás 0,60 mm.
+A fordított fedél hibamódja után ([-@sec-fmea]. szakasz) a csapat a helyesen felhelyezett fedél tömítését is megvizsgálta. A tömítés akkor zár megbízhatóan, ha összenyomódása 0,40 és 0,80 mm között van. Az összenyomódás négy méretből adódik: a tömítés vastagsága ($2{,}50 \pm 0{,}08$ mm, +), a fedél horonymélysége ($2{,}20 \pm 0{,}05$ mm, −), a motorház tömítőperemének magassága ($0{,}30 \pm 0{,}06$ mm, +) és a fedél síklapúsági eltérése ($0 \pm 0{,}05$ mm, −). A névleges összenyomódás 0,60 mm.
 
 A legrosszabb eset szerint az eredő tűrés $\pm 0{,}24$ mm, így az összenyomódás 0,36 és 0,84 mm között lehet: a követelmény nem teljesül. Az RSS szerint az eredő tűrés $\pm 0{,}12$ mm (0,48–0,72 mm), és ha a tűrések $\pm 3\sigma$-nak felelnek meg, az összenyomódás szórása 0,041 mm, a folyamatképesség $C_p = 1{,}63$ ([-@fig-tureslanc]. ábra). A csapat a statisztikus méretezést fogadta el, mert napi mintegy 610 motornál a nagy darabszám indokolja, és a beszállítók folyamatképessége mérésekkel igazolható. Kikötötte viszont, hogy a tömítés vastagságát és a horonymélységet a beszállítók statisztikai folyamatszabályozással felügyeljék, mert a középérték eltolódása a statisztikus számítás legfontosabb feltevését rontaná. A Gyakorlati útmutató notebookja Monte Carlo-szimulációval azt is megmutatja, mekkora eltolódás fér bele a követelménybe.
 
@@ -84,7 +89,7 @@ Taguchi **paramétertervezése** a kísérletezést a robusztusság szolgálatá
 ::: {.eset eset="A" title="KoboCella: robusztus csavarozási stratégia"}
 A QFD-ből tudjuk ([-@sec-qfd]. fejezet), hogy a nyomaték pontosságát a bitbetét kopása erősen befolyásolja. A csapat $2^3$ teljes faktoros kísérletet végzett két ismétléssel (16 csavarozás véletlen sorrendben). Tényezők: A a végső fordulatszám (alacsony, magas), B a csavarozási stratégia (egylépcsős, kétlépcsős: gyors előhúzás, majd lassú meghúzás), C a bitbetét állapota (új, kopott). Az A és a B tervezési tényező, a C zajtényező: a kopás a gyártásban elkerülhetetlen.
 
-A főhatások: A $+0{,}086$ Nm, C $-0{,}092$ Nm, B elhanyagolható; a legnagyobb kölcsönhatás a B×C ($+0{,}065$ Nm). A kölcsönhatás a robusztusság kulcsa ([-@fig-doe-kolcsonhatas]. ábra): egylépcsős stratégiánál a kopott bitbetét $0{,}157$ Nm-rel csökkenti a nyomatékot, kétlépcsősnél csak $0{,}028$ Nm-rel. A kétlépcsős stratégia tehát a zajtényezőre majdnem érzéketlen. A csapat ezt választotta, a fordulatszámmal pedig a középértéket állította a célértékre. A bitcsere-tervet ([-@sec-fmea]. fejezet) megtartotta, de a cseréket ritkíthatta.
+A főhatások: A $+0{,}086$ Nm, C $-0{,}092$ Nm, B elhanyagolható; a legnagyobb kölcsönhatás a B×C ($+0{,}065$ Nm). A kölcsönhatás a robusztusság kulcsa ([-@fig-doe-kolcsonhatas]. ábra): egylépcsős stratégiánál a kopott bitbetét $0{,}157$ Nm-rel csökkenti a nyomatékot, kétlépcsősnél csak $0{,}028$ Nm-rel. A kétlépcsős stratégia tehát a zajtényezőre majdnem érzéketlen. A csapat ezt választotta, a fordulatszámmal pedig a középértéket állította a célértékre. A bitcsere-tervet ([-@sec-fmea]. szakasz) megtartotta, de a cseréket ritkíthatta.
 
 ![A bitbetét állapotának hatása a nyomatékra a két csavarozási stratégiánál (B×C kölcsönhatás).](../abrak/gen/doe-kolcsonhatas.svg){#fig-doe-kolcsonhatas width=80%}
 :::
@@ -106,7 +111,7 @@ A VárosiBringa dokkolójának reteszcsapja nyírószilárdságának várható �
 :::
 
 ::: {.kitekintes title="Bizonytalanság a teljes rendszerben"}
-A tűrés, a veszteségfüggvény, a kísérlettervezés és az interferencia ugyanannak a gondolatnak a változatai: a tervezési döntéseket a bizonytalanság ismeretében kell meghozni, nem a névleges értékek alapján. Ugyanez a gondolat jelent meg a döntéselemzés Monte Carlo-vizsgálataiban ([-@sec-dontes]. fejezet) és a megbízhatósági szimulációban ([-@sec-megbizhatosag]. fejezet). A modellalapú fejlesztésben ([-@sec-modellek]. fejezet) a rendszermodell paramétereihez eloszlás rendelhető, és a bizonytalanság a teljes modellen végigterjeszthető; a szimulációval kapott eloszlás mutatja meg, mekkora tartalékkal teljesülnek a követelmények.
+A tűrés, a veszteségfüggvény, a kísérlettervezés és az interferencia ugyanannak a gondolatnak a változatai: a tervezési döntéseket a bizonytalanság ismeretében kell meghozni, nem a névleges értékek alapján. Ugyanez a gondolat jelent meg a döntéselemzés Monte Carlo-vizsgálataiban ([-@sec-dontes]. fejezet) és a megbízhatósági szimulációban ([-@sec-megbizhatosag]. szakasz). A modellalapú fejlesztésben ([-@sec-modellek]. fejezet) a rendszermodell paramétereihez eloszlás rendelhető, és a bizonytalanság a teljes modellen végigterjeszthető; a szimulációval kapott eloszlás mutatja meg, mekkora tartalékkal teljesülnek a követelmények.
 :::
 
 ::: {.hiba title="Névleges értékre tervezni"}

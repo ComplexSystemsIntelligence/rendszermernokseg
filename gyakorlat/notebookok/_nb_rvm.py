@@ -12,7 +12,7 @@ A notebook
 3. a nem centrális *t*-eloszlással kiszámolja a próba erejét és a szükséges mintaelemszámot;
 4. sikeres futás próbával, illetve hibás próbák esetén binomiális számítással (Clopper–Pearson-határ) megadja, hány próba igazol egy megbízhatósági követelményt.
 
-A beépített példa a KoboCella verifikációja (kézikönyv 23. fejezet; ISO/IEC/IEEE 15288:2023, 6.4.9.; ECSS-E-ST-10-02C Rev.1, 2018; Montgomery, 2020; O'Connor és Kleyner, 2012; NASA SE Handbook, 5.3. szakasz és D függelék).
+A beépített példa a KoboCella verifikációja (kézikönyv 18. fejezet; ISO/IEC/IEEE 15288:2023, 6.4.9.; ECSS-E-ST-10-02C Rev.1, 2018; Montgomery, 2020; O'Connor és Kleyner, 2012; NASA SE Handbook, 5.3. szakasz és D függelék).
 """, sablon="rvm_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Követelmény-verifikációs mátrix eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött rvm_sablon.xlsx

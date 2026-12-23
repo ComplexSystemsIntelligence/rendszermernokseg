@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    l/.style={doboz=37mm, font=\footnotesize, minimum height=13mm},
+    sz/.style={circle, fill=peKiemel, text=white, font=\footnotesize\bfseries, inner sep=0pt, minimum size=5.5mm}]
+  \foreach \i/\x/\y/\t in {
+      1/0/2/{a csúcsesemény pontos megfogalmazása},
+      2/4.3/2/{a rendszerhatár, az üzemmód és a feltételezések rögzítése},
+      3/8.6/2/{a közvetlen okok keresése: \emph{mi kell ahhoz, hogy ez megtörténjen?}},
+      4/12.9/2/{kapu választása: együtt kellenek (ÉS) vagy bármelyik elég (VAGY)?},
+      5/12.9/0/{bontás az alapeseményekig, az ismétlődő események jelölése},
+      6/8.6/0/{a minimális vágathalmazok meghatározása},
+      7/4.3/0/{számszerűsítés: a csúcsesemény valószínűsége, fontossági mutatók},
+      8/0/0/{tervezési következtetés: hol a legtöbb haszon egy új gátból?}} {
+    \node[l] (n\i) at (\x,\y) {\t};
+    \node[sz] at ($(n\i.north west)+(-0.02,0.04)$) {\i};
+  }
+  \draw[nyil] (n1) -- (n2); \draw[nyil] (n2) -- (n3); \draw[nyil] (n3) -- (n4);
+  \draw[nyil] (n4) -- (n5); \draw[nyil] (n5) -- (n6); \draw[nyil] (n6) -- (n7); \draw[nyil] (n7) -- (n8);
+  \draw[nyil, draw=peKiemelSz, dash pattern=on 3pt off 2pt] (n5.east) -- (15.55,0) |- (8.6,3.25) node[felirat, pos=0.75, above, text=peKiemelSz] {ismételd minden köztes eseményre} -- (n3.north);
+\end{tikzpicture}
+\end{document}

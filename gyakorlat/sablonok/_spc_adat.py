@@ -1,4 +1,4 @@
-"""Közös adatok a kontrollkártya-sablonhoz és -notebookhoz (kézikönyv 25. fejezet)."""
+"""Közös adatok a kontrollkártya-sablonhoz és -notebookhoz (kézikönyv 20. fejezet)."""
 
 # KoboCella: óránként öt egymást követő kötés nyomatéka [Nm]; az első 20 részcsoport az I. szakasz
 KOBO = [[4.063, 4.011, 4.101, 3.991, 4.028], [4.049, 4.06, 3.969, 4.021, 3.93], [4.029, 3.939, 4.006, 3.972, 4.023],

@@ -1,0 +1,32 @@
+% hibafa-stilus.tikz -- hibafa-szimbólumok (kapuk, események) a kézikönyv ábráihoz
+% Használat: \input{hibafa-stilus.tikz}, majd \pic (g) at (x,y) {es-kapu}; -> g-ki (kimenet), g-be (bemenet)
+\tikzset{
+  fa/.style={line width=0.8pt, draw=peSotet},
+  esemeny/.style={draw=peKek, fill=peHalvany, rounded corners=1.5pt, line width=0.8pt,
+    align=center, inner sep=3pt, minimum height=10mm, text width=#1, font=\footnotesize},
+  esemeny/.default=34mm,
+  csucs/.style={draw=peSotet, fill=peKek, text=white, rounded corners=1.5pt, line width=0.9pt,
+    align=center, inner sep=3pt, minimum height=11mm, text width=#1, font=\footnotesize\bfseries},
+  csucs/.default=62mm,
+  alapesemeny/.style={circle, draw=peKek, fill=white, line width=0.9pt, minimum size=10mm,
+    font=\footnotesize\bfseries, inner sep=0pt},
+  ismetlodo/.style={alapesemeny, draw=peKiemelSz, fill=peKiemelH, line width=1.3pt},
+  reszletezetlen/.style={diamond, aspect=1.4, draw=peSzurke, fill=peSzurkeH, line width=0.8pt,
+    minimum height=9mm, minimum width=13mm, font=\footnotesize\bfseries, inner sep=0pt},
+  alapfelirat/.style={font=\footnotesize, text=peSzoveg, align=center, text width=#1},
+  alapfelirat/.default=27mm,
+  pics/es-kapu/.style={code={
+    \draw[draw=peSotet, fill=peHalvany, line width=0.9pt]
+      (-0.40,-0.34) -- (-0.40,0.0) arc[start angle=180, end angle=0, radius=0.40] -- (0.40,-0.34) -- cycle;
+    \node[font=\scriptsize\bfseries, text=peSotet] at (0,-0.12) {ÉS};
+    \coordinate (-ki) at (0,0.40); \coordinate (-be) at (0,-0.34);
+  }},
+  pics/vagy-kapu/.style={code={
+    \draw[draw=peSotet, fill=peHalvany, line width=0.9pt]
+      (-0.40,-0.34) .. controls (-0.40,0.06) and (-0.22,0.30) .. (0,0.46)
+      .. controls (0.22,0.30) and (0.40,0.06) .. (0.40,-0.34)
+      .. controls (0.16,-0.20) and (-0.16,-0.20) .. cycle;
+    \node[font=\tiny\bfseries, text=peSotet] at (0,-0.02) {VAGY};
+    \coordinate (-ki) at (0,0.46); \coordinate (-be) at (0,-0.25);
+  }},
+}

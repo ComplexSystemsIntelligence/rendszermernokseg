@@ -1,10 +1,12 @@
 % preamble.tex -- PDF-arculat a Rendszermérnökség könyvekhez
 \usepackage{xcolor}
+\usepackage{float}
 \definecolor{peKek}{HTML}{285780}
 \definecolor{peSotet}{HTML}{1B3A57}
 \definecolor{peKozep}{HTML}{4F7FAD}
 \definecolor{peHalvany}{HTML}{E6EEF6}
-\definecolor{peKiemel}{HTML}{E07B39}
+\definecolor{peKiemel}{HTML}{00B0B9}  % Pannon Egyetem türkiz
+\definecolor{peKiemelSz}{HTML}{00848B} % sötétebb türkiz szöveghez
 \definecolor{peZold}{HTML}{3E8E63}
 \definecolor{pePiros}{HTML}{B83A3A}
 \definecolor{peLila}{HTML}{7A5C99}
@@ -12,11 +14,11 @@
 \definecolor{peSzoveg}{HTML}{1F2933}
 
 % Betűk: címek Raleway (OFL), a többi IBM Plex a Quarto-beállításokból
-\newfontfamily\ralewayfekete{Raleway}[Path=../_shared/fonts/ttf/, Extension=.ttf, Ligatures=TeX,
+\newfontfamily\ralewayfekete{Raleway}[Extension=.ttf, Ligatures=TeX,
   UprightFont=*-Black, BoldFont=*-Black, ItalicFont=*-BlackItalic]
-\newfontfamily\ralewayextra{Raleway}[Path=../_shared/fonts/ttf/, Extension=.ttf, Ligatures=TeX,
+\newfontfamily\ralewayextra{Raleway}[Extension=.ttf, Ligatures=TeX,
   UprightFont=*-ExtraBold, BoldFont=*-Black, ItalicFont=*-ExtraBoldItalic]
-\newfontfamily\ralewaynormal{Raleway}[Path=../_shared/fonts/ttf/, Extension=.ttf, Ligatures=TeX,
+\newfontfamily\ralewaynormal{Raleway}[Extension=.ttf, Ligatures=TeX,
   UprightFont=*-SemiBold, BoldFont=*-Bold, ItalicFont=*-SemiBoldItalic]
 
 % KOMA-címsorok
@@ -24,11 +26,11 @@
 \setkomafont{disposition}{\ralewayextra\color{peSotet}}
 \setkomafont{chapter}{\ralewayfekete\huge}
 \setkomafont{part}{\ralewayfekete\Huge}
-\setkomafont{partnumber}{\ralewayextra\Large\color{peKiemel}}
+\setkomafont{partnumber}{\ralewayextra\Large\color{peKiemelSz}}
 \addtokomafont{section}{\color{peSotet}}
 \addtokomafont{subsection}{\color{peKek}}
 \addtokomafont{subsubsection}{\color{peKek}}
-\renewcommand*{\chapterformat}{\mbox{\color{peKiemel}\thechapter\autodot}\enskip}
+\renewcommand*{\chapterformat}{\mbox{\color{peKiemelSz}\thechapter\autodot}\enskip}
 \renewcommand*{\chaptermarkformat}{\thechapter.\enskip}
 \renewcommand*{\sectionmarkformat}{\thesection.\enskip}
 \renewcommand*{\partformat}{}
@@ -78,7 +80,10 @@
 \setlength{\emergencystretch}{3em}
 
 % Pannon Egyetem logók (hivatalos 2026-os készlet, _shared/logo/pdf)
-\newcommand*{\pelogo}[1]{../_shared/logo/pdf/#1.pdf}
+% (ha a ../_shared mappa nem látható, például elszigetelt TeX-futtatásnál, a TEXINPUTS-ból keresi)
+\newcommand*{\pelogodir}{../_shared/logo/pdf/}
+\IfFileExists{../_shared/logo/pdf/PE_betulogo_feher.pdf}{}{\renewcommand*{\pelogodir}{}}
+\newcommand*{\pelogo}[1]{\pelogodir#1.pdf}
 \newcommand*{\peValtozat}{0.3.0, 2026. november}
 \newcommand*{\peWeb}{https://complexsystemsintelligence.github.io/rendszermernokseg/}
 \newcommand*{\peTarolo}{https://github.com/ComplexSystemsIntelligence/rendszermernokseg}

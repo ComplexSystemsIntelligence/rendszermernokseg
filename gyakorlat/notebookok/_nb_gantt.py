@@ -12,7 +12,7 @@ A notebook
 3. két egymást követő gépen Johnson eljárásával ütemez, és a teljes kereséssel igazolja az optimumot;
 4. Gantt-diagramokat rajzol.
 
-A beépített példa a ForgácsTech megmunkáló központja és 3D mérőgépe (kézikönyv 21. fejezet; Lakatos: Termelési rendszerek, 6.3; Johnson, 1954; Pinedo, 2022).
+A beépített példa a ForgácsTech megmunkáló központja és 3D mérőgépe (kézikönyv 16. fejezet; Lakatos: Termelési rendszerek, 6.3; Johnson, 1954; Pinedo, 2022).
 """, sablon="gantt_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Gantt-diagram és ütemezés eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött gantt_sablon.xlsx

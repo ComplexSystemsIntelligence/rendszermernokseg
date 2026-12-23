@@ -16,13 +16,13 @@ NE, NB = 25, 8
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Megbízhatósági blokkdiagram – sablon", [
-        "■ Mire való? A rendszer megbízhatóságának és rendelkezésre állásának számítása az elemek adataiból, soros, párhuzamos és k-ból-n kapcsolással (kézikönyv 16. fejezet).",
+        "■ Mire való? A rendszer megbízhatóságának és rendelkezésre állásának számítása az elemek adataiból, soros, párhuzamos és k-ból-n kapcsolással (kézikönyv 12.3. szakasz).",
         "1. Az „Elemek” lapon soronként egy elem: azonosító, név, a blokk, amelybe tartozik, MTBF (átlagos működési idő két hiba között, óra) és MTTR (átlagos javítási idő, óra), az adat forrása. Állandó meghibásodási rátát (exponenciális eloszlást) feltételezünk.",
         "2. Add meg a küldetési időt (például egy műszak), amelyre a megbízhatóságot számoljuk.",
         "3. A „Blokkok” lapon add meg a blokkok kapcsolását: soros (minden elem kell), párhuzamos (legalább egy elem kell) vagy k-ból-n (legalább k elem kell; azonos elemeket feltételez, az elemek átlagos értékével számol).",
         "4. A „Rendszer” lapon válaszd ki, hogyan kapcsolódnak a blokkok: sorosan vagy párhuzamosan.",
         "5. Figyelem: a képletek független meghibásodást feltételeznek. Közös okú hibák (közös táp, szoftver, karbantartás) esetén a párhuzamos ág számított előnye túlzó.",
-        "■ Példa: a KoboCella termelési funkciója az UM-7 kézi tartalékkal (kézikönyv 16. fejezet).",
+        "■ Példa: a KoboCella termelési funkciója az UM-7 kézi tartalékkal (kézikönyv 12.3. szakasz).",
     ])
     e = wb.create_sheet("Elemek")
     cimsor(e, "Elemek")

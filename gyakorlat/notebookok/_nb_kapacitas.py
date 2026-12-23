@@ -13,7 +13,7 @@ A notebook
 4. több terméktípusnál a származtatott kihasználtsággal keresi a szűk keresztmetszetet;
 5. megmutatja, hogyan változik az áram a kereslettel, és mit érne egy-egy erőforrás bővítése.
 
-A beépített példa a VárosiBringa javítóműhelye (kézikönyv 19. fejezet; Cachon és Terwiesch, 2013, 3–4. fejezet).
+A beépített példa a VárosiBringa javítóműhelye (kézikönyv 14. fejezet; Cachon és Terwiesch, 2013, 3–4. fejezet).
 """, sablon="kapacitas_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Kapacitás és szűk keresztmetszet eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött kapacitas_sablon.xlsx
@@ -132,7 +132,7 @@ plt.tight_layout(); plt.savefig("kapacitas.png", bbox_inches="tight", dpi=150); 
 
 - Az alapállapotban a szűk keresztmetszet a hajtáslánc-javítás (6,7 kerékpár/óra, napi 50); a folyamat keresletkorlátos, a szűk keresztmetszet kihasználtsága 80%, a munkaerő-kihasználtság 56,3%.
 - A napi 55 kerékpáros csúcsot az alapállapot nem tudná kiszolgálni (kapacitáskorlátos lenne), egy második mosó semmit nem segítene. A lánctisztítás átcsoportosítása után a szűk keresztmetszet a mosás és a fékjavítás 8,6 kerékpár/órával, a csúcsigény kiszolgálható, a munkaerő-kihasználtság 77%-ra nő, az egységnyi munkaerőköltség csökken.
-- A 86%-os kihasználtság mellett azonban a változékonyság miatt a várakozás már jelentős lehet (kézikönyv 21. fejezet: sorbanállás).
+- A 86%-os kihasználtság mellett azonban a változékonyság miatt a várakozás már jelentős lehet (kézikönyv 16. fejezet: sorbanállás).
 - Több terméktípusnál a szűk keresztmetszet a termékösszetételtől függ: minél több az elektromos kerékpár, annál kisebb a legnagyobb napi kibocsátás.
 """),
 ]

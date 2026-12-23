@@ -1,0 +1,547 @@
+---
+aliases:
+  - 11-emberkozpontu.html
+  - 12-automatizalas.html
+  - 13-emberi-hiba.html
+---
+
+# Az ember a rendszerben {#sec-ember}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-ember.svg){fig-alt="V-térkép: a fejezet a teljes fejlesztést átívelő emberi szempontokkal foglalkozik" width=92%}
+:::
+
+::: {.cel}
+A fejezet feldolgozása után képes leszel:
+
+- megindokolni, miért az ember a rendszer egyik eleme, és mit jelent az emberi rendszerintegráció (HSI) a V-modell egyes lépéseiben;
+- alkalmazni az emberközpontú tervezés ciklusát (ISO 9241-210), és meghatározni a használhatóságot az ISO 9241-11 szerint;
+- figyelembe venni az ember képességeit és korlátait (észlelés, figyelem, helyzettudatosság, testméretek), hierarchikus feladatelemzést (HTA) készíteni, és megtervezni a használhatóság és a terhelés mérését (SUS, NASA-TLX);
+- eldönteni, mely funkciókat végezze az ember és melyeket a gép, és az automatizálás szintjét és típusát Sheridan és Verplank, valamint Parasuraman, Sheridan és Wickens skáláján meghatározni;
+- felismerni az automatizálás iróniáit, és statikus, dinamikus és leromlott üzemmódú funkciómegosztást tervezni, az ember–robot együttműködést is beleértve;
+- az emberi hibákat típusuk és a viselkedési szintek szerint besorolni, a teljesítményt befolyásoló tényezőket azonosítani, és egyszerű HEART-számítással tervezési változatokat összevetni;
+- hibabiztos megoldásokat tervezni, és az emberi hibák elemzését a kockázatelemzésbe és a szervezeti tanulásba beépíteni.
+:::
+
+Képzelj el egy tökéletesen megtervezett gyártócellát. A robot ezredmilliméter pontossággal dolgozik, a vezérlés minden hibát jelez, a ciklusidő a követelménynél is jobb. Aztán jön az éjszakai műszak, a kezelő fáradt, a riasztás századszor szól ugyanazért a semmiségért, és ő ösztönösen nyugtázza azt is, amelyik most valódi bajt jelez. A rendszer nem a robot miatt hibázott, hanem azért, mert a tervezők elfelejtették, hogy a cellában ember is dolgozik, és hogy az ember nem gép.
+
+Ez a fejezet az emberről szól, aki a legtöbb rendszerben kezelő, karbantartó, felhasználó vagy döntéshozó, és akinek a képességei, korlátai és hibái éppúgy meghatározzák a rendszer viselkedését, mint a gépé. Három nagy kérdés köré épül, amelyek egymásra épülnek. Az első szakasz azt mutatja meg, hogyan kerül az ember a tervezés középpontjába: mit tud és mit nem tud, hogyan elemezzük a feladatait, és hogyan mérjük, jól használható-e a rendszer. A második szakasz azt, hogyan osszuk meg a munkát ember és gép között, és miért nem igaz, hogy minél több az automatizálás, annál jobb. A harmadik szakasz az emberi hibával foglalkozik: miért hibázunk, hogyan becsülhető a hibázás valószínűsége, és hogyan tervezhetünk úgy, hogy a hibák ne vezessenek bajhoz. A három téma együtt adja az **emberi rendszerintegráció** (human systems integration, HSI) gyakorlatát, amely ma a rendszermérnökség egyik leggyorsabban fejlődő területe, és az ember- és társadalomközpontú Ipar 5.0 egyik alapja is [@incose2023seh; @breque2021].
+
+![Az ember a rendszerben: a fejezet három szakasza és kapcsolódásuk. Az emberközpontú tervezés adja az ember képességeinek és feladatainak ismeretét, a funkciómegosztás erre építve dönti el, mit végez az ember és mit a gép, az emberi hiba elemzése pedig a megosztás kockázatait tárja fel és csökkenti. Saját szerkesztés.](../abrak/gen/ember-attekintes.svg){#fig-ember-attekintes width=100%}
+
+## Emberközpontú tervezés és emberi rendszerintegráció (HSI) {#sec-emberkozpontu}
+
+Kezdjük egy kellemetlen tapasztalattal. A hagyományos rendszermérnöki folyamatban a működési követelményeket műszaki teljesítménymértékekben rögzítjük, és bár ezek közül sok az emberre is vonatkozik, az emberi szempontok gyakran alacsony prioritást kapnak. A következmény ismerős. A gép jól működik, de a kezelője nem tudja jól működtetni; a szoftver minden funkciót tud, de a felhasználó nem találja; a cella teljesíti a ciklusidőt, de a kezelő a műszak végére elfárad, és hibázik. Ez a szakasz arról szól, hogyan kerül az ember a rendszertervezés középpontjába; a következő két szakasz erre épül.
+
+A szakasz négy kérdésre keres választ:
+
+- Miért része az ember a rendszernek, és mit jelent ez a rendszermérnöki munkában?
+- Milyen folyamattal érhető el, hogy a rendszer a felhasználói számára is jól használható legyen?
+- Milyen emberi képességekkel és korlátokkal kell tervezni?
+- Hogyan elemezzük a feladatokat, és hogyan mérjük a használhatóságot és a terhelést?
+
+### Az ember mint rendszerelem {#sec-ek-ember}
+
+A rendszerszemléletet a rendszer minden elemére alkalmazni kell, az emberre is. Az ISO/IEC/IEEE 15288 szabvány rendszerdefiníciója ezt egyértelművé teszi: a rendszer elemei között a hardver, a szoftver, az adatok, a folyamatok, az eljárások és a létesítmények mellett az **ember** is szerepel [@iso15288_2023]. A rendszermérnöki megközelítésnek ezért a hardvert, a szoftvert és az embert egyenrangúan kell kezelnie és integrálnia: a rendszer a szükséges képességet a három elem együttműködésével hozza létre.
+
+Az emberre fordított figyelem gazdasági kérdés is. A [-@sec-eletciklus]. szakaszban láttuk, hogy a koncepció és a tervezés döntései az életciklusköltség nagy részét már elkötelezik [@incose2015seh]. Az üzemeltetés költségeinek jelentős része pedig emberi [@booher2003]: a kezelők, karbantartók, oktatók munkája, a betanítás, a hibák következményei. Ha a tervezés nem számol az emberrel, ezek a költségek az életciklus későbbi szakaszában, a legdrágább helyen jelentkeznek.
+
+Az Európai Bizottság Ipar 5.0-koncepciója az emberközpontúságot az ipari átalakulás egyik alappillérévé tette: a technológia az embert szolgálja, és nem fordítva [@breque2021]. A rendszermérnök számára ez nem csak érték, hanem tervezési feladat. Az ember képességeit, korlátait és igényeit ugyanolyan gondossággal kell modellezni, követelményekké fordítani és verifikálni, mint a gép jellemzőit.
+
+### Emberi rendszerintegráció (HSI) {#sec-ek-hsi}
+
+Az INCOSE meghatározása szerint az **emberi rendszerintegráció** (human systems integration, HSI) interdiszciplináris műszaki és vezetési folyamat, amely az emberi szempontokat a rendszer minden elemével és minden elemén át integrálja, és a rendszermérnöki gyakorlat nélkülözhetetlen része [@incose2023seh; @nasa2015hsi]. Booher összefoglalása szerint a HSI célja hármas [@booher2003]:
+
+- a rendszer emberi elemei jól illeszkedjenek a hardver- és szoftverelemekhez, és a rendszer egésze a lehető legjobb teljesítményt nyújtsa;
+- a fejlesztéshez és az üzemeltetéshez szükséges emberi erőforrás megjelenjen az életciklusköltség tervezésében, és a költség a lehető legkisebb legyen;
+- a rendszer illeszkedjen azoknak a felhasználóknak a jellemzőihez, akik üzemeltetik, karbantartják és támogatják.
+
+A HSI-t az emberrel kapcsolatos szakterületek (tartományok) összehangolásaként szokás leírni. A HSI kézikönyvei a tartományokat eltérő bontásban sorolják fel, de jellemzően ide tartozik a létszám, a szükséges szakképzettség, a képzés, az emberi tényezők mérnöki tervezése (ergonómia, kezelőfelületek), a munkabiztonság és egészségvédelem, valamint a munkakörnyezet [@booher2003]. Jó kiindulópont a korábbi, hasonló rendszerek tapasztalatainak összegyűjtése: azoknak az eseteknek a feltárása, amikor a létszám, a szakképzettség, a képzés, a kezelői idő, a karbantartás vagy a biztonsági kockázatok meghaladták a várakozásokat.
+
+#### A HSI-terv
+
+Nagyobb projektekben az emberi rendszerintegráció stratégiáját és tervezett megvalósítását külön HSI-tervben érdemes rögzíteni. A terv tartalmazza a HSI-tartományok közötti integráció szerepeit és felelősségeit, a HSI céljait és munkatermékeit életciklus-szakaszonként, a felülvizsgálatok belépési és kilépési feltételeit mérőszámokkal, a tervezett módszereket és eszközöket, a HSI-kockázatok azonosításának és kezelésének módját, valamint az összhangot a rendszermérnöki tervvel. A NASA rendszermérnöki kézikönyve egy egész függeléket szentel a HSI-terv felépítésének, amely jó kiindulópont saját tervünkhöz [@nasa2016seh, R függelék]. A HSI nagyrészt a rendszermérnökség meglévő eszközeire épül: a működési koncepcióra, a funkciók egyértelmű elosztására a hardver, a szoftver és az ember között, és az életciklus során követett teljesítménymérőszámokra. A terv célja tehát nem a többi terv megismétlése, hanem az, hogy az emberi elem ugyanakkora figyelmet kapjon, mint a hardver és a szoftver.
+
+#### A HSI a V-modellben
+
+Az emberi tényezők mérnöki tervezésének klasszikus folyamata, amelyet az amerikai védelmi szabványosítás is rögzített, hat lépésben foglalható össze ([-@fig-hse-folyamat]. ábra) [@milstd46855a]: küldetés- és forgatókönyv-elemzés, funkcióelemzés, funkciómegosztás, feladatelemzés, rendszertervezés, valamint teszt és értékelés. A lépések nem új, különálló folyamatot alkotnak, hanem a V-modell már ismert lépéseinek emberi nézőpontját adják. A forgatókönyvek a működési koncepcióból jönnek ([-@sec-pr-conops]. szakasz), a funkcióelemzés az architektúra része ([-@sec-arch-funkcioelemzes]. szakasz), a funkciómegosztás a [-@sec-automatizalas]. szakasz tárgya, a teszt és az értékelés pedig a verifikáció és a validáció része.
+
+![Az emberi tényezők mérnöki tervezésének egyszerűsített folyamata a MIL-STD-46855A [@milstd46855a] nyomán, a könyv fejezeteihez rendelve.](../abrak/gen/hse-folyamat.svg){#fig-hse-folyamat width=100%}
+
+Részletesebben is érdemes végiggondolni, milyen emberközpontú tevékenységek kísérik a fejlesztés egyes szakaszait. Az előzetes tervezésben a szükséglet- és feladatelemzés, a forgatókönyvek és a látványtervek (storyboard), a teljesítmény- és használhatósági követelmények, valamint a létszám- és költségtervezés. A részletes tervezésben a felhasználói felület tervei és prototípusai, a munkamenet-elemzés, a súgó és a dokumentáció. A megvalósítás és az integráció során a prototípusok használhatósági értékelése és a heurisztikus felülvizsgálat. Az átadáskor a képzés, a felhasználói támogatás és a helyszíni értékelés, amelynek tapasztalatai a következő változat koncepciójába táplálódnak vissza.
+
+### Az emberközpontú tervezés folyamata {#sec-ek-hcd}
+
+Az interaktív rendszerek emberközpontú tervezésének nemzetközi szabványa az ISO 9241-210 [@iso9241_210_2019]. A szabvány hat alapelvet fogalmaz meg:
+
+1. a tervezés a felhasználók, a feladatok és a környezet kifejezett megértésén alapul;
+2. a felhasználók a tervezés és a fejlesztés során végig részt vesznek;
+3. a tervezést felhasználóközpontú értékelés vezérli és finomítja;
+4. a folyamat iteratív;
+5. a tervezés a teljes felhasználói élményt figyelembe veszi;
+6. a tervezőcsapat multidiszciplináris készségeket és nézőpontokat egyesít.
+
+A szabvány négy, egymásra épülő tevékenységet ír elő ([-@fig-hcd-ciklus]. ábra): a használati környezet megértését és rögzítését, a felhasználói követelmények meghatározását, a tervezési megoldások előállítását és a terv értékelését. Ha az értékelés szerint a megoldás nem teljesíti a követelményeket, a ciklus megismétlődik: vissza kell lépni a környezet megértéséhez, a követelményekhez vagy a tervhez.
+
+![Az emberközpontú tervezés tevékenységei és iterációja az ISO 9241-210 alapján.](../abrak/gen/hcd-ciklus.svg){#fig-hcd-ciklus width=84%}
+
+A ciklus kulcsfogalma a **használati környezet** (context of use): kik a felhasználók, milyen céljaik és feladataik vannak, milyen erőforrásokkal, milyen fizikai, társadalmi és szervezeti környezetben dolgoznak. Ugyanaz a termék más környezetben másképp használható: egy kerékpárkölcsönző alkalmazás a lakásban, nyugodt körülmények között könnyen kezelhető, esőben, kesztyűben, egy forgalmas buszmegállóban viszont már egészen más feltételek között kell működnie.
+
+Az ISO 9241-11 szerint a **használhatóság** az a mérték, amennyire egy rendszert, terméket vagy szolgáltatást meghatározott felhasználók meghatározott céljaik elérésére eredményesen, hatékonyan és megelégedéssel használhatnak egy meghatározott használati környezetben [@iso9241_11_2018]. A definíció három mérhető összetevője:
+
+- **eredményesség:** a felhasználók elérik-e a céljukat, és milyen pontossággal, teljességgel (például a feladatok hány százalékát fejezik be hibátlanul);
+- **hatékonyság:** milyen ráfordítással (idő, lépésszám, erőfeszítés) érik el;
+- **megelégedettség:** hogyan élik meg a használatot (például kérdőívvel mérve).
+
+A definíció legfontosabb üzenete a „meghatározott” szó háromszori ismétlése. A használhatóság nem a termék önálló tulajdonsága, hanem a termék, a felhasználó, a cél és a környezet viszonya. Ezért egy használhatósági követelmény csak akkor verifikálható, ha mind a négyet rögzíti.
+
+::: {.eset eset="B" title="VárosiBringa: a használati környezet"}
+A VárosiBringa csapata a kölcsönzés használati esetét ([-@sec-pr-conops]. szakasz) eredetileg egyetlen felhasználói csoportra írta meg: okostelefont rutinosan használó egyetemistákra. A használatikörnyezet-elemzés négy további csoportot azonosított: az idősebb, ritkán kölcsönző lakókat, a városba látogató turistákat (más nyelv, nincs regisztráció), a gyengénlátó felhasználókat és a kesztyűt viselő téli használókat. A követelmények ennek megfelelően bővültek. Például: „a kölcsönzésnek egy korábban nem regisztrált felhasználó számára is legfeljebb 3 percen belül befejezhetőnek kell lennie, a felhasználók legalább 90%-ánál, segítség nélkül”. Ez a követelmény meghatározza a felhasználót (nem regisztrált), a célt (kölcsönzés), az eredményességet (90%), a hatékonyságot (3 perc) és a környezetet (segítség nélkül).
+:::
+
+### Emberi képességek és korlátok {#sec-ek-kepessegek}
+
+#### Észlelés, figyelem, emlékezet
+
+Az ember információfeldolgozó képessége korlátos. A rövid távú emlékezet kapacitásáról a [-@sec-arch-funkcioelemzes]. szakaszban már volt szó: a klasszikus „hét plusz-mínusz kettő” [@miller1956] helyett a mai kutatások inkább három-öt egységgel számolnak [@cowan2001]. Egy kezelőfelület tervezésénél ez azt jelenti, hogy a kezelőnek ne kelljen egyszerre sok információt fejben tartania: amit egy lépés elvégzéséhez tudnia kell, az legyen a képernyőn, és ne az emlékezetére hagyatkozzon.
+
+A figyelem szintén szűk erőforrás. Fitts klasszikus összevetése szerint [@fitts1951] az ember elsősorban egycsatornás információfeldolgozó, és teljesítményét a tanulás és a kifáradás is befolyásolja ([-@sec-automatizalas]. szakasz). Egy kezelő, akinek egyszerre kell figyelnie a gépre, a képernyőre és a kollégájára, könnyen elmulaszt egy jelzést.
+
+#### Helyzettudatosság
+
+Összetett, dinamikus rendszereknél (műhelyirányítás, forgalomirányítás, folyamatirányítás) a kezelő teljesítményének kulcsa a **helyzettudatosság** (situation awareness). Endsley meghatározása szerint ez a környezet elemeinek észlelése egy adott idő- és térbeli tartományban, jelentésük megértése és közeli jövőbeli állapotuk előrevetítése [@endsley1995]. A három szint egymásra épül:
+
+1. **észlelés:** a kezelő látja-e a releváns adatokat (például hogy egy gép leállt);
+2. **megértés:** érti-e, mit jelentenek (például hogy a leállás egy sürgős rendelést érint);
+3. **előrevetítés:** meg tudja-e becsülni, mi fog történni (például hogy a rendelés két nap késést szenved, ha nem sorolják át).
+
+A helyzettudatosság a kezelőfelületek tervezésének egyik legfontosabb mércéje. Egy jó műhelyirányítási felület nem csak adatokat mutat (első szint), hanem azok jelentését (második szint) és várható következményeit (harmadik szint) is.
+
+::: {.eset eset="C" title="ForgácsTech: a műszakvezető helyzettudatossága"}
+A ForgácsTech műszakvezetője a jelenlegi működésben a gépállapotot a műhelyben körbejárva, a rendelések állapotát egy táblázatból, a sürgős kéréseket telefonon kapta. Az információ három helyen volt, és mindhárom csak részben naprakész. A MES-koncepció felülettervét a csapat Endsley három szintje szerint értékelte. Az első változat a gépek állapotát mutatta (első szint). A második változat színnel jelölte azokat a gépeket, amelyek leállása határidős rendelést érint (második szint). A harmadik változat azt is kiírta, hány óra késést okoz a leállás a következő rendelésekben, ha nincs átsorolás (harmadik szint). A műszakvezetők a harmadik változatot választották, mert az „nem csak azt mondja, mi történt, hanem azt is, mit kell tennem”.
+:::
+
+#### Testméretek és testtartás
+
+A fizikai munkakörnyezet tervezésének alapja az **antropometria**: a felhasználói népesség testméreteinek ismerete. A szokásos tervezési gyakorlat szerint a munkahelyet úgy kell kialakítani, hogy a felhasználók nagy többségének (jellemzően az 5. és a 95. percentilis közé eső testméretűeknek) megfeleljen. Ahol ez egyetlen méretezéssel nem érhető el, ott állíthatóság kell: állítható magasságú munkaasztal, ülés, kijelző.
+
+A testtartás értékelésére szabványos módszerek állnak rendelkezésre. Az ISO 11226 a statikus munkatesttartások elfogadhatóságát a testszögek és a tartási idő alapján értékeli [@iso11226_2000]. A törzs előrehajlásánál a 0–20° tartomány elfogadható, a 20–60° tartomány elfogadhatósága a tartási időtől és a megtámasztástól függ, a 60° fölötti előrehajlás nem elfogadható ([-@fig-testtartas]. ábra). Gyors, megfigyelésen alapuló értékelésre a RULA (a felső végtag terhelésére) és a REBA (a teljes testre) módszer terjedt el [@mcatamney1993; @hignett2000].
+
+![A törzs előrehajlásának értékelési zónái és a KoboCella két koncepciójának becsült legnagyobb törzshajlítása.](../abrak/gen/testtartas.svg){#fig-testtartas width=92%}
+
+::: {.eset eset="A" title="KoboCella: honnan jön a 20°?"}
+A KoboCella R-05 követelménye szerint a munkaasztalon végzett minden műveletnek legfeljebb 20°-os törzshajlítással elvégezhetőnek kell lennie ([-@sec-kovetelmenyek]. fejezet). A 20° nem önkényes szám: az ISO 11226 elfogadható zónájának felső határa. A követelmény így ellenőrizhető és szakmailag megalapozott. A csapat a koncepciók értékelésénél ([-@sec-dont-pugh]. szakasz) videós mozgáselemzéssel becsülte meg a legnagyobb törzshajlítást: az együttműködő cellában 15°, a kézi plusz koncepcióban a csavarozás alsó pozícióinál 25° adódott. Ez utóbbi a feltételesen elfogadható zónába esik, de sérti a követelményt, ezért a koncepció kiesett. A verifikáció tervében ([-@sec-verifikacio]. fejezet) a csapat rögzítette, hogy az R-05-öt az 5. és a 95. percentilis testmagasságú operátorokkal kell ellenőrizni, mert az állítható asztal ellenére a legmagasabb és a legalacsonyabb kezelők testtartása eltérhet.
+:::
+
+### Feladatelemzés {#sec-ek-feladatelemzes}
+
+A funkcióelemzés azt írja le, mit kell a rendszernek tennie ([-@sec-arch-funkcioelemzes]. szakasz). A **feladatelemzés** azt, hogy az embernek mit kell tennie ahhoz, hogy a rá bízott funkciókat ellássa. A leggyakrabban használt módszer a **hierarchikus feladatelemzés** (hierarchical task analysis, HTA), amelyet Annett és Duncan dolgozott ki az 1960-as években, eredetileg a képzés tervezésére [@annett1967]. Stanton áttekintése szerint a HTA azóta az ergonómia egyik legszélesebb körben alkalmazott módszerévé vált, a képzéstől a kezelőfelület-tervezésen és a létszámtervezésen át az emberi hibák elemzéséig [@stanton2006].
+
+A HTA a feladatot célok és részcélok hierarchiájaként írja le. Minden szinthez tartozik egy **terv** (plan), amely megmondja, milyen sorrendben és milyen feltételek mellett kell a részcélokat végrehajtani: egymás után, választás szerint, ismételve, vagy egy feltétel teljesüléséig [@stanton2006]. A lebontás ott áll meg, ahol a további bontás már nem ad hasznos információt az elemzés céljához. Képzési célú elemzésnél például ott, ahol a művelet már biztosan nem okoz nehézséget a kezelőnek.
+
+![A KoboCella kezelői feladatainak HTA-ja. A tervek a végrehajtás sorrendjét és feltételeit adják meg.](../abrak/gen/hta-kobo.svg){#fig-hta-kobo width=100%}
+
+::: {.eset eset="A" title="KoboCella: a kezelő feladatai"}
+A KoboCella csapata a kezelő munkáját egy műszakra elemezte ([-@fig-hta-kobo]. ábra). A legfontosabb részcél a 2-es, egy motor szerelése, amely ciklusonként ismétlődik. Az öt művelet becsült ideje összesen 18 s, ami megegyezik a ciklusidő-költségvetés kezelői részével ([-@tbl-ciklusido-kv]. táblázat). Az elemzés három tervezési következtetéshez vezetett. Először: a 2.4-es lépés (kilépés a zónából) nélkül a kobot nem indulhat, ezért a biztonsági alrendszernek a zóna elhagyását kell érzékelnie, nem csak a nyugtázást. Másodszor: a 2.2-es és a 2.3-as lépés a hibás behelyezés legvalószínűbb helye, ezért ezekre hibabiztos kialakítás kell ([-@sec-emberi-hiba]. szakasz). Harmadszor: a 3-as részcél (hibakezelés) ritka, ezért a kezelő nem gyakorolja rendszeresen; a HMI-nek lépésről lépésre végig kell vezetnie rajta.
+:::
+
+### A használhatóság és a terhelés mérése {#sec-ek-meres}
+
+A használhatóság három összetevője közül az eredményességet és a hatékonyságot megfigyeléssel mérjük (befejezett feladatok aránya, hibák száma, feladatidő), a megelégedettséget kérdőívvel. A két legelterjedtebb szabványosított kérdőív a rendszer használhatósági skálája (SUS) és a NASA terhelési indexe (NASA-TLX).
+
+A **SUS** (System Usability Scale) Brooke tíz kérdésből álló, „gyors és egyszerű” használhatósági skálája. A páratlan kérdések pozitív, a párosak negatív állítások, mindegyik ötfokú skálán értékelve. Az eredmény egy 0 és 100 közötti pontszám [@brooke1996]. A pontszám nem százalék, ezért értelmezéséhez viszonyítási alap kell. Bangor, Kortum és Miller több mint kétezer kérdőív elemzése alapján a 70 fölötti pontszámot elfogadhatónak, az 50 alattit elfogadhatatlannak találták [@bangor2008]. Egy későbbi vizsgálatukban a SUS-pontszámokat melléknévi minősítésekhez kötötték: az „OK” minősítés átlagos pontszáma 50,9, a „jó” minősítésé 71,4, a „kiváló” minősítésé 85,5 volt [@bangor2009]. Sauro és Lewis nagy adatbázisa szerint az átlagos SUS-pontszám 68 [@sauro2016].
+
+A **NASA-TLX** (Task Load Index) Hart és Staveland módszere a szubjektív munkaterhelés mérésére [@hart1988]. Hat alskálán (szellemi igénybevétel, fizikai igénybevétel, időbeli nyomás, teljesítmény, erőfeszítés, frusztráció) a résztvevő 0 és 100 közötti értéket ad. Az eredeti eljárásban az alskálák súlyát 15 páros összehasonlítás adja; Hart húszéves áttekintése szerint a gyakorlatban széles körben elterjedt a súlyozás nélküli, egyszerű átlagolás is (nyers TLX) [@hart2006].
+
+Mindkét kérdőív egyszerű, gyors és jól összehasonlítható eredményt ad, de egyik sem helyettesíti a megfigyelést. A SUS azt méri, hogyan *élik meg* a felhasználók a használatot, nem azt, hogy *mennyire jól* használják. Előfordul, hogy egy felhasználó elégedett, közben hibázik, vagy fordítva. Ezért a használhatósági tesztben mindig mérni kell a feladatok eredményességét és hatékonyságát is ([-@sec-validacio]. fejezet).
+
+::: {.eset eset="B" title="VárosiBringa: két prototípus, két SUS-pontszám"}
+A VárosiBringa csapata a kölcsönző alkalmazás két prototípusát tesztelte tizenkét résztvevővel, akik között mind a négy felhasználói csoport képviselve volt. Az első prototípus átlagos SUS-pontszáma 64 lett, ami az átlag (68) alatt van. A megfigyelés szerint a nem regisztrált felhasználók fele elakadt a fizetési lépésnél, és a gyengénlátó résztvevők nem találták a térképen a dokkolók szabad helyeinek jelzését. A javított prototípusban a csapat egyszerűsítette a vendégfizetést, és a szabad helyek számát a térkép mellett szövegesen is megjelenítette. A második teszt átlagos SUS-pontszáma 79 lett, és a feladatok befejezési aránya 75%-ról 96%-ra nőtt. A részletes számítást a Gyakorlati útmutató NASA-TLX és SUS eszközlapja mutatja be.
+:::
+
+::: {.kitekintes title="Akadálymentesség"}
+Az emberközpontú tervezés a fogyatékossággal élő felhasználókat is magában foglalja. A digitális szolgáltatásoknál ezt az akadálymentességi irányelvek és jogszabályok követelményként is előírják. A rendszermérnöki gyakorlatban az akadálymentesség akkor valósul meg a legolcsóbban, ha már a használati környezet elemzésekor megjelenik, és nem a kész termék utólagos átalakításaként. Ugyanaz a megoldás gyakran mindenkinek segít: a szöveges kiírás a gyengénlátó felhasználón kívül annak is, aki tűző napon nézi a telefonját.
+:::
+
+::: {.hiba title="A felhasználó mint átlagember"}
+Gyakori hiba, hogy a csapat egyetlen „átlagos felhasználóra” tervez, aki legtöbbször maguk a tervezők. Átlagos felhasználó azonban nem létezik: egy munkaasztal, amely az átlagos testmagasságú kezelőnek kényelmes, a legmagasabbaknak és a legalacsonyabbaknak rossz lehet. A használati környezet elemzésében a felhasználói csoportokat és a szélső eseteket (méret, tapasztalat, nyelv, képességek) kifejezetten fel kell sorolni, és mindegyikre ellenőrizni kell a követelményeket.
+:::
+
+::: {.osszefoglalo}
+- A rendszer a hardver, a szoftver és az ember együttese; a rendszermérnöki megközelítésnek a hármat egyenrangúan kell kezelnie. A tervezés rögzíti az életciklus-költségek nagy részét, amelynek jelentős része emberi.
+- Az emberi rendszerintegráció (HSI) az emberi szempontokat a fejlesztés egészébe építi be. A HSI-terv rögzíti a felelősségeket, a célokat, a módszereket, a mérőszámokat és a kockázatkezelést.
+- Az ISO 9241-210 emberközpontú tervezési ciklusa négy tevékenységből áll: a használati környezet megértése, a felhasználói követelmények meghatározása, a tervezési megoldások előállítása és az értékelés, iteratívan.
+- Az ISO 9241-11 szerint a használhatóság eredményesség, hatékonyság és megelégedettség meghatározott felhasználók, célok és használati környezet mellett.
+- Az ember információfeldolgozó képessége korlátos. Dinamikus rendszereknél a helyzettudatosság (észlelés, megértés, előrevetítés) a kezelőfelületek kulcsmércéje. A fizikai munkahelyet antropometriai adatokra és szabványos testtartás-értékelésre (ISO 11226, RULA, REBA) kell tervezni.
+- A hierarchikus feladatelemzés célok, részcélok és tervek hierarchiájaként írja le, mit kell az embernek tennie. A használhatóság megelégedettségi összetevőjét a SUS, a szubjektív terhelést a NASA-TLX méri; a megfigyelést egyik sem helyettesíti.
+:::
+
+## Funkciómegosztás és automatizálás {#sec-automatizalas}
+
+Az architektúra kialakításakor a funkciókat a forma elemeihez rendeltük ([-@sec-arch-allokacio]. szakasz). Ezek között az elemek között ott van az ember is: a kezelő, a karbantartó, a felhasználó. Az emberi rendszerintegráció egyik alapeszköze éppen a funkciók egyértelmű elosztása a rendszer elemei, vagyis a hardver, a szoftver és az ember között ([-@sec-ek-hsi]. szakasz). Melyik funkciót végezze az ember, melyiket a gép, és melyiket együtt? Ez a kérdés minden automatizálási projekt középpontjában áll, a KoboCella kobotjától a ForgácsTech ütemezőjéig.
+
+A kérdésre csábító egyszerű választ adni: „amit lehet, automatizáljunk”. A tapasztalat azonban azt mutatja, hogy az automatizálás nem egyszerűen átveszi az ember feladatait, hanem meg is változtatja azokat. Új feladatokat (felügyelet, beavatkozás, hibaelhárítás) hoz létre, és ezek gyakran nehezebbek, mint a régiek voltak. Ez a szakasz a funkciómegosztás módszereit és az automatizálás emberi következményeit tárgyalja.
+
+A szakasz négy kérdésre keres választ:
+
+- Milyen elvek alapján osszuk meg a funkciókat ember és gép között?
+- Hogyan írható le az automatizálás szintje és típusa?
+- Milyen buktatói vannak az automatizálásnak?
+- Hogyan működhet együtt biztonságosan az ember és a robot?
+
+### A funkciómegosztás feladata {#sec-auto-feladat}
+
+A funkciómegosztásra nincs mechanikus eljárás, a tervezői ítéletnek itt különösen nagy a szerepe. A munka lépései:
+
+1. a funkciók azonosítása (a funkcióelemzésből, a használati esetekből, interjúkból és a vevői elvárásokból);
+2. annak azonosítása, ki a legmegfelelőbb az adott funkcióra: ember, automatika vagy a kettő együtt;
+3. annak eldöntése, hogy a megosztás statikus (a tervezéskor rögzített) vagy dinamikus, adaptív (a terheléstől és a helyzettől függően változó) legyen.
+
+A funkciómegosztás a funkciófára épül ([-@sec-arch-funkcioelemzes]. szakasz), és eredménye az allokációs táblázatban jelenik meg ([-@sec-arch-allokacio]. szakasz). A különbség az, hogy itt kifejezetten azt vizsgáljuk, mit jelent egy-egy döntés az emberre nézve: milyen feladatai maradnak, mennyire terhelt, érti-e, mit csinál a gép, és be tud-e avatkozni, ha kell.
+
+#### A Fitts-lista
+
+A funkciómegosztás klasszikus eszköze a **Fitts-lista**, amely Fitts 1951-es, a légiforgalmi irányítás emberi tényezőiről szóló jelentéséből származik [@fitts1951]. A lista összeveti, miben jobb az ember és miben a gép. A [-@tbl-fitts]. táblázat a lista szellemében, mai példákkal kiegészítve foglalja össze az összevetést.
+
+| Tulajdonság | Gép | Ember |
+|:--|:--|:--|
+| sebesség | kiváló | viszonylag lassú |
+| kimenő teljesítmény | kiváló, állandó | viszonylag gyenge |
+| következetesség | ideális, ismétlődő eseményeknél | megbízhatatlan; a tanulás és a kifáradás befolyásolja |
+| információs kapacitás | többcsatornás | elsősorban egycsatornás |
+| emlékezet | pontos, szó szerinti felidézés, korlátozott hozzáférés | elvek és stratégiák jobb felidézése, sokoldalú hozzáférés, innováció |
+| logikai számítás | deduktív, bonyolult program, gyors és alapos, gyenge hibajavítás | induktív, egyszerűbb program, lassú, pontos, jó hibajavítás |
+| érzékelés | jó mennyiségi értékelés, gyenge mintafelismerés | széles hatókör, sokoldalúság, ítélőképesség |
+| észlelés | a változatossággal nehezen birkózik, zajérzékeny | a változásokkal jobban megbirkózik, zajérzékeny |
+
+: Az ember és a gép erősségei a Fitts-lista [@fitts1951] szellemében, saját összeállítás. {#tbl-fitts tbl-colwidths="[20,38,42]"}
+
+A Fitts-listát sokan kritizálták. A leggyakoribb ellenvetés, hogy a lista az embert és a gépet egymás helyettesítőiként kezeli, holott a jó rendszerekben kiegészítik egymást, és hogy a gépek képességei azóta jelentősen változtak. De Winter és Dodou mégis amellett érvelnek, hogy a lista azért maradt fenn hét évtizeden át, mert lényegi megállapításai, például hogy a gép a gyorsaságban, a pontosságban és az ismétlődő feladatokban, az ember az ítéletalkotásban, az alkalmazkodásban és a váratlan helyzetek kezelésében erősebb, ma is többnyire érvényesek, és a lista jó kiindulópontot ad a tervezői gondolkodáshoz [@dewinter2014].
+
+#### Megosztási kritériumok
+
+Price az ember és a gép relatív képességei alapján hat esetet különít el [@price1985]:
+
+1. nincs különbség az emberi és a gépi képességek között;
+2. az ember teljesítménye jobb;
+3. a gép teljesítménye jobb;
+4. a gép teljesítménye olyan gyenge, hogy a funkciót az embernek kell kiosztani;
+5. az ember teljesítménye olyan gyenge, hogy a funkciót a gépnek kell kiosztani;
+6. sem az ember, sem a gép teljesítménye nem elfogadható.
+
+A 4. és az 5. eset egyértelmű. A 6. esetben a funkciót vagy a rendszert újra kell gondolni (a funkció megoldássemleges megfogalmazásától kezdve, [-@sec-arch-alapfogalmak]. szakasz). Az 1–3. esetben a döntés nem csak a képességeken múlik. Price ezért további megosztási szempontokat is megnevez [@price1985]: az **érték-egyensúlyt** (mi a jó az emberi munka minősége szempontjából), a **haszonelvű és költségalapú** megosztást (mi a gazdaságos), és az érzelmi vagy kognitív támogatást szolgáló megosztást (mit fogadnak el és mit értenek az érintettek). A gyakorlatban mindhárom számít: egy technikailag és gazdaságilag indokolt automatizálás is megbukhat, ha az érintettek nem fogadják el, vagy ha az ember számára értelmetlen, monoton maradékfeladatot hagy.
+
+::: {.eset eset="A" title="KoboCella: ki mit csinál?"}
+A KoboCella csapata a funkciófa tizenhárom részfunkcióján végigment a Fitts-lista és a megosztási kritériumok szerint. A csavar meghúzása és a nyomaték mérése egyértelműen gépi funkció lett (3. és 5. eset: következetesség, pontosság, naplózhatóság). A motorház befogása az emberé maradt: a különböző változatok kezelése, a sérült alkatrész felismerése ítélőképességet igényel, és a gépi megoldás aránytalanul drága lett volna (2. eset, költségalapú szempont). A hibás darab jelölése megosztott funkció lett: a gép jelzi a tűrésen kívüli nyomatékot, az ember dönt a további teendőről (javítás vagy selejt). A csapat külön megvizsgálta az érzelmi szempontot is: az operátorokkal folytatott interjúk szerint a kezelők attól tartottak, hogy „a robot mellett csak adogatók lesznek”. Ezért a cella kezelőjének feladatai közé bekerült a minőségi ellenőrzés és a változatváltás is, a HMI pedig minden ciklusban visszajelzést ad a kezelőnek a kötés minőségéről.
+:::
+
+### Az automatizálás szintjei és típusai {#sec-auto-szintek}
+
+Az automatizálás nem kétállású kapcsoló (ember vagy gép), hanem fokozatos. Sheridan és Verplank tízfokú skálája a döntés és a cselekvés kiválasztásának automatizálását írja le ([-@tbl-loa]. táblázat) [@sheridan1978].
+
+| Szint | Az automatika szerepe |
+|:-:|:--|
+| 1 | a számítógép nem ad segítséget: mindenről az ember dönt, és ő cselekszik |
+| 2 | a számítógép a döntési vagy cselekvési alternatívák teljes körét felkínálja, vagy |
+| 3 | leszűkíti a választékot néhány lehetőségre, vagy |
+| 4 | egy alternatívát javasol, és |
+| 5 | végrehajtja a javaslatot, ha az ember jóváhagyja, vagy |
+| 6 | korlátozott ideig lehetőséget ad az embernek a vétóra, mielőtt automatikusan végrehajtja, vagy |
+| 7 | automatikusan végrehajtja, majd szükségszerűen tájékoztatja az embert, és |
+| 8 | csak akkor tájékoztatja az embert, ha az kérdezi, vagy |
+| 9 | csak akkor tájékoztatja az embert, ha az automatika úgy dönt, |
+| 10 | a számítógép mindenről dönt, önállóan cselekszik, és figyelmen kívül hagyja az embert |
+
+: Az automatizálás tíz szintje Sheridan és Verplank alapján [@sheridan1978], saját fordítás. {#tbl-loa tbl-colwidths="[10,90]"}
+
+Parasuraman, Sheridan és Wickens ezt a gondolatot továbbfejlesztették. Szerintük az automatizálás nem egyetlen szinttel, hanem négy információfeldolgozási szakasz mentén írható le: az **információgyűjtés** (érzékelés, adatgyűjtés), az **információelemzés** (feldolgozás, következtetés, előrejelzés), a **döntés és választás**, valamint a **végrehajtás**. A négy szakaszban az automatizálás szintje egymástól függetlenül változhat [@parasuraman2000]. Egy rendszer így jellemezhető egy négyelemű **automatizálási profillal**. A szerzők azt is javasolják, hogy a megfelelő szintet szakaszonként az emberi teljesítményre gyakorolt hatás (terhelés, helyzettudatosság, beidegződés, készségek leépülése) és a megbízhatóság, valamint a döntési hibák költsége alapján válasszuk meg [@parasuraman2000].
+
+![A három futó eset egy-egy kulcsfunkciójának automatizálási profilja a négy információfeldolgozási szakaszban.](../abrak/gen/loa-profil.svg){#fig-loa-profil width=90%}
+
+A [-@fig-loa-profil]. ábra a három eset egy-egy funkciójának profilját mutatja. A KoboCella csavarozása mind a négy szakaszban magas szintű: a gép gyűjti az adatokat, értékeli a nyomatékot, dönt a megfelelőségről és végre is hajtja a műveletet (a kezelőt tájékoztatja). A ForgácsTech ütemezése az információgyűjtésben és -elemzésben magas, a döntésben viszont szándékosan alacsonyabb szintű (4: egy javaslatot ad), a végrehajtásban pedig a műszakvezetőé a szó. A VárosiBringa áthelyezése hasonló: az áthelyezés-tervező javaslatot tesz a következő útvonalra, de a fizikai végrehajtás teljes egészében emberi.
+
+::: {.eset eset="C" title="ForgácsTech: miért nem dönt az ütemező?"}
+A ForgácsTech MES-ütemezőmodulja technikailag képes lenne önállóan átsorolni a rendeléseket egy gépleállás után (7-es szint). A csapat mégis a 4-es szint mellett döntött: az ütemező egy átsorolási javaslatot ad a várható késésekkel, és a műszakvezető hagyja jóvá vagy módosítja. Az indoklás három pontból állt. Először: a műszakvezető olyan információkat is ismer, amelyek a rendszerben nincsenek meg (például hogy egy vevő elfogad-e részszállítást). Másodszor: a döntési hibák költsége magas, egy rossz átsorolás a két legnagyobb vevő egyikét is érintheti. Harmadszor: a névleges csoportos elemzés ([-@sec-kre-csoport]. szakasz) szerint a késések első számú oka a szóbeli előresorolás volt; ha az ütemező teljesen automatikusan dönt, a műszakvezetők a rendszert megkerülve folytatnák a régi gyakorlatot. A jóváhagyási lépés az átsorolást láthatóvá és naplózottá teszi. A csapat rögzítette, hogy egy év üzemi tapasztalat után a szint emelését újra megvizsgálja.
+:::
+
+### Az automatizálás iróniái és buktatói {#sec-auto-buktatok}
+
+Bainbridge nagy hatású tanulmánya az automatizálás **iróniáit** írta le [@bainbridge1983]. Az első irónia, hogy a tervezők, akik az embert megbízhatatlannak tartják, és ezért automatizálnak, maguk is emberek, és a tervezési hibáik az automatikában jelennek meg. A második, hogy az automatizálás után az embernek azok a feladatok maradnak, amelyeket a tervezők nem tudtak automatizálni: a ritka, váratlan, nehéz helyzetek kezelése. Ehhez azonban gyakorlat és naprakész helyzetismeret kellene, amelyet az ember éppen az automatizálás miatt veszít el. Aki csak felügyeli a gépet, annak kézi készségei leépülnek, és a beavatkozás pillanatában nem érti pontosan, mi történik.
+
+Parasuraman és Riley az automatizálás négy problémás használati módját különítették el [@parasuraman1997]:
+
+- **helyes használat** (use): az ember akkor támaszkodik az automatikára, amikor kell;
+- **túlzott támaszkodás** (misuse): az ember akkor is az automatikára hagyatkozik, amikor nem kellene, például nem veszi észre a hibáit (automatizálási torzítás, elkényelmesedés);
+- **mellőzés** (disuse): az ember nem használja az automatikát, például a túl gyakori téves riasztások miatt figyelmen kívül hagyja a jelzéseit;
+- **visszaélés** (abuse): a tervezők vagy a vezetők anélkül automatizálnak, hogy figyelembe vennék a következményeket az ember teljesítményére.
+
+A középpontban a **bizalom** áll. Lee és See áttekintése szerint a cél nem a bizalom maximalizálása, hanem a **kalibrált bizalom**: az ember bizalma igazodjon az automatika tényleges képességeihez. A túlzott bizalom túlzott támaszkodáshoz, a hiányos bizalom mellőzéshez vezet. A kalibrált bizalmat az segíti, ha az automatika átlátható: a kezelő látja, mit csinál, miért, és mennyire biztos benne [@lee2004].
+
+A buktatók elleni tervezési elvek:
+
+- **tartsd a hurokban az embert:** a felügyeleti feladat mellett maradjanak aktív feladatai, és a kijelzők a helyzettudatosság mindhárom szintjét támogassák ([-@sec-ek-kepessegek]. szakasz);
+- **tedd átláthatóvá az automatikát:** a kezelő lássa az automatika állapotát, szándékát és bizonytalanságát;
+- **kezeld a téves riasztásokat:** a túl sok téves riasztás mellőzéshez vezet; a riasztási küszöböket a téves és az elmulasztott riasztások költségének egyensúlya alapján kell beállítani;
+- **gyakoroltasd a kézi üzemet:** ha az automatika kieshet, az embernek gyakorlatban kell maradnia a kézi működtetésben.
+
+::: {.eset eset="A" title="KoboCella: a nyugtázás csapdája"}
+A KoboCella első HMI-tervében a kezelőnek minden tűrésen kívüli nyomaték után egy gombnyomással kellett nyugtáznia a hibajelzést. A próbaüzemben kiderült, hogy a kezelők a második-harmadik nap után rutinszerűen, a jelzés elolvasása nélkül nyomták meg a gombot: a nyugtázás a mozdulatsor része lett (túlzott támaszkodás, Parasuraman és Riley kategóriájában). A csapat két változtatást vezetett be. A hibás darab nem kerülhet a kiadóba, amíg a kezelő nem helyezte át a selejtdobozba, amit érzékelő ellenőriz (a nyugtázás helyett fizikai cselekvés). A HMI pedig a hiba helyét is megmutatja (melyik csavar), így a kezelő ténylegesen ellenőrizni tudja a darabot. A leromlott üzemmódra (UM-7) a csapat negyedéves kézi gyakorlást írt elő, hogy a kézi szerelési készség ne vesszen el.
+:::
+
+### Ember–robot együttműködés {#sec-auto-kobot}
+
+Az együttműködő robotok (kobotok) a funkciómegosztás egy különleges formáját teszik lehetővé: az ember és a robot közös munkaterületen, védőkerítés nélkül dolgozik. Az ipari robotok biztonsági követelményeit az ISO 10218 szabványsorozat rögzíti: az 1. rész a robotokra, a 2. rész a robotalkalmazásokra és robotcellákra vonatkozik [@iso10218_1_2025; @iso10218_2_2025]. A 2025-ös kiadás beépítette az együttműködő alkalmazások korábban külön műszaki specifikációban (ISO/TS 15066) rögzített biztonsági követelményeit is.
+
+Az együttműködő működésnek négy alapvető módja van:
+
+- **biztonsági felügyelt megállás:** a robot megáll, amikor az ember belép a közös munkaterületre, és csak akkor folytatja, amikor kilépett;
+- **kézi vezetés:** az ember közvetlenül, kézzel vezeti a robotot (például betanításkor);
+- **sebesség- és távolságfelügyelet:** a robot sebességét az ember távolságától függően csökkentik, és a robot megáll, mielőtt a távolság egy kritikus érték alá csökkenne;
+- **teljesítmény- és erőkorlátozás:** a robot tervezése és vezérlése korlátozza az érintkezéskor fellépő erőket és nyomásokat, így az érintkezés nem okoz sérülést.
+
+A módok kiválasztása a kockázatértékelés eredménye ([-@sec-biztonsag]. szakasz), és egy cellán belül többféle mód is alkalmazható.
+
+::: {.eset eset="A" title="KoboCella: a választott együttműködési mód"}
+A KoboCella koncepciójában a védőzónát lézerszkenner figyeli, sebességkorlátozással ([-@sec-kre-morfologia]. szakasz). Ez a sebesség- és távolságfelügyelet módja: amikor a kezelő belép a közös zónába, a kobot csökkentett sebességre vált (R-11: legfeljebb 250 mm/s), és ha a kezelő a kritikus távolságon belülre kerül, megáll. A csapat azért nem a teljesítmény- és erőkorlátozást választotta egyedüli védelemként, mert a csavarozó fej éles bitbetétje a kezelő keze közelében mozog, és ennél a szerszámnál az érintkezés még korlátozott erő mellett is sérülést okozhatna. A választást a kockázatértékelés indokolja, amelyet a [-@sec-biztonsag]. szakasz mutat be.
+:::
+
+### Statikus és dinamikus megosztás {#sec-auto-dinamikus}
+
+A **statikus megosztás** a tervezéskor rögzíti, ki mit csinál. Egyszerű, kiszámítható és könnyen betanítható, de nem alkalmazkodik a változó helyzetekhez. A **dinamikus** vagy **adaptív megosztás** a helyzettől függően változtatja a feladatok elosztását: nagy terhelésnél több feladatot vesz át az automatika, kis terhelésnél vagy az automatika meghibásodásakor több marad az emberé.
+
+A dinamikus megosztás legfontosabb gyakorlati formája a **leromlott üzemmód**: ha egy automatikus funkció kiesik, a rendszer csökkentett képességgel, nagyobb emberi részvétellel tovább működik. Ezt a működési koncepcióban kell megtervezni ([-@sec-pr-conops]. szakasz), mert minden leromlott üzemmód új követelményeket szül: az embernek képesnek kell lennie átvenni a funkciót, a kezelőfelületnek támogatnia kell az átvételt, és az átvételt gyakorolni kell.
+
+A dinamikus megosztás kockázata a **módzavar**: a kezelő nem tudja pontosan, melyik üzemmódban van a rendszer, és ennek megfelelően rosszul cselekszik. Ezért minden üzemmódváltásnak egyértelműen jelzettnek kell lennie, és az átmeneteket a forgatókönyvekben végig kell gondolni.
+
+::: {.eset eset="B" title="VárosiBringa: amikor az áthelyezés-tervező téved"}
+A VárosiBringa áthelyezés-tervezője a kölcsönzési adatokból előrejelzi, melyik állomás fog kiürülni vagy megtelni, és javaslatot tesz a furgonos áthelyezés útvonalára. A csapat a forgatókönyvek elemzésekor felismerte, hogy rendezvények, útlezárások vagy hirtelen időjárás-változás esetén az előrejelzés megbízhatatlan. Ezért két üzemmódot terveztek: normál üzemben a sofőr a javasolt útvonalat követi (5-ös szint: a rendszer javasol, az ember jóváhagyja), rendkívüli helyzetben pedig a diszpécser kézi üzemmódra válthat, amelyben a rendszer csak az állomások aktuális állapotát mutatja, és az útvonalat a diszpécser állítja össze (2–3-as szint). Az üzemmód a sofőr kijelzőjén mindig látható, és minden váltást naplóznak, hogy utólag elemezni lehessen, mikor és miért tért el az ember a javaslattól.
+:::
+
+::: {.kitekintes title="Mesterséges intelligencia a döntési szakaszban"}
+A gépi tanulási és nyelvi modelleken alapuló döntéstámogató rendszerek egyre gyakrabban az információelemzés és a döntés szakaszában jelennek meg: hibát diagnosztizálnak, ütemezést javasolnak, karbantartást ütemeznek. A Parasuraman–Sheridan–Wickens-modell erre is jól alkalmazható. Különösen fontos a kalibrált bizalom: a modellek hibái gyakran nem szembetűnők, és a felhasználó a meggyőzően megfogalmazott javaslatot hajlamos ellenőrzés nélkül elfogadni. A tervezési elvek ugyanazok: átláthatóság (miért ezt javasolja, mennyire biztos benne), a döntési jogkör egyértelmű kijelölése, és annak megtervezése, mi történik, ha a javaslat téves.
+:::
+
+::: {.hiba title="Automatizáljunk mindent, amit lehet"}
+A „technológiai imperatívusz” az a hozzáállás, hogy mindent automatizálni kell, ami technikailag automatizálható, és az embernek a maradék jut. Ez Bainbridge iróniájához vezet: az ember feladatai töredezettek, monotonok és ritkán gyakorolt vészhelyzeti beavatkozásokból állnak. A funkciómegosztást az ember szempontjából is meg kell tervezni: a megmaradó feladatoknak együtt értelmes, kezelhető és gyakorolható munkát kell alkotniuk.
+:::
+
+::: {.osszefoglalo}
+- A funkciómegosztás eldönti, mit végezzen az ember, mit a gép és mit együtt. Lépései a funkciók azonosítása, a legalkalmasabb végrehajtó kiválasztása és a statikus vagy dinamikus megosztás eldöntése.
+- A Fitts-lista az ember és a gép relatív erősségeit veti össze. Kritikusai szerint a kettőt helyettesítőként kezeli, mégis máig hasznos kiindulópont. A képességek mellett az érték-egyensúly, a költség és az elfogadottság is megosztási szempont.
+- Sheridan és Verplank tíz szintje a döntés és a cselekvés automatizálásának fokát írja le. Parasuraman, Sheridan és Wickens szerint az automatizálás négy szakaszban (információgyűjtés, -elemzés, döntés, végrehajtás) eltérő szintű lehet.
+- Az automatizálás iróniája, hogy az embernek a legnehezebb, legritkább feladatok maradnak, miközben készségei és helyzettudatossága leépül. A túlzott támaszkodás, a mellőzés és a visszaélés elkerülésének kulcsa a kalibrált bizalom és az átlátható automatika.
+- Az együttműködő robotok biztonságát az ISO 10218 szabványsorozat szabályozza; a négy együttműködési mód a felügyelt megállás, a kézi vezetés, a sebesség- és távolságfelügyelet, valamint a teljesítmény- és erőkorlátozás.
+- A dinamikus megosztás legfontosabb formája a leromlott üzemmód, amelyet a működési koncepcióban kell megtervezni. Az üzemmódokat egyértelműen jelezni kell a módzavar elkerülésére.
+:::
+
+## Emberi teljesítmény és emberi hiba {#sec-emberi-hiba}
+
+Az emberközpontú tervezés ([-@sec-emberkozpontu]. szakasz) és a funkciómegosztás ([-@sec-automatizalas]. szakasz) után is marad egy kérdés: mi történik, ha az ember hibázik? Az ember hibázni fog: ez nem jellemhiba, hanem az emberi működés természetes velejárója. A rendszermérnök feladata nem a hibátlan ember feltételezése, hanem olyan rendszer tervezése, amelyben a hibák ritkák, időben észrevehetők, és nem vezetnek súlyos következményhez.
+
+A szakasz négy kérdésre keres választ:
+
+- Hogyan gondolkodjunk az emberi hibáról: ok vagy tünet?
+- Milyen típusú hibákat követünk el, és miért?
+- Hogyan becsülhető az emberi hiba valószínűsége, és mire jó ez a becslés?
+- Hogyan tervezhetünk a hibák ellen?
+
+### Az emberi hiba két szemlélete {#sec-hiba-szemlelet}
+
+Reason két megközelítést különít el az emberi hiba kezelésében [@reason2000]. A **személyközpontú megközelítés** a hibát az egyén figyelmetlenségével, hanyagságával, motiválatlanságával magyarázza, és a válasza a figyelmeztetés, a fegyelmezés, az újabb utasítás. A **rendszerszemléletű megközelítés** abból indul ki, hogy az ember esendő, és a hibák a legjobb szervezetekben is előfordulnak. A hibák ezért inkább következmények, mint okok: a munkahely és a szervezet rejtett hiányosságaiból fakadnak. A válasz itt nem az ember megváltoztatása, hanem azoké a feltételeké, amelyek között dolgozik.
+
+Reason híres **svájcisajt-modellje** szerint a rendszer veszélyekkel szembeni védelme több rétegből áll (műszaki megoldások, eljárások, képzés, felügyelet), és minden rétegnek vannak „lyukai” ([-@fig-svajci-sajt]. ábra). A lyukak egy része **aktív hiba**: az első vonalban dolgozó ember tévedése, kihagyása. Más része **lappangó feltétel**: a tervezés, az eljárások, a szervezet hiányossága, amely hosszú ideig rejtve maradhat. Baj akkor lesz, ha a lyukak pillanatnyilag egy vonalba kerülnek [@reason2000].
+
+![A svájcisajt-modell a KoboCella egyik lehetséges hibalánca példáján.](../abrak/gen/svajci-sajt.svg){#fig-svajci-sajt width=92%}
+
+Dekker gyakorlati útmutatója ugyanezt a szemléletet képviseli: az „emberi hiba” nem magyarázat, hanem kiindulópont a vizsgálathoz. Azt kell megérteni, miért tűnt ésszerűnek az adott embernek abban a helyzetben azt tenni, amit tett [@dekker2014]. A rendszermérnök számára ez döntő különbség. Ha egy balesetvizsgálat „emberi hiba” megállapításánál megáll, a rendszer nem változik, és a következő ember ugyanabban a helyzetben ugyanazt a hibát fogja elkövetni.
+
+### A hibák típusai {#sec-hiba-tipusok}
+
+Reason osztályozása a nem biztonságos cselekvéseket aszerint csoportosítja, hogy szándékosak voltak-e, és hol csúszott el a folyamat [@reason1990] ([-@fig-hibatipusok]. ábra):
+
+- **megcsúszás** (slip): a szándék jó, de a végrehajtás téves, jellemzően figyelmi hiba miatt (például rossz gombot nyom meg, mert ugyanott van, mint a megszokott);
+- **kihagyás** (lapse): egy lépés kimarad vagy elfelejtődik, emlékezeti hiba miatt (például félbeszakítás után nem folytatja ott, ahol abbahagyta);
+- **tévedés** (mistake): maga a terv hibás. Szabályalapú tévedésnél egy jó szabályt rossz helyzetben, vagy egy rossz szabályt alkalmaz; tudásalapú tévedésnél új helyzetben hiányos tudás vagy rossz helyzetértékelés alapján dönt;
+- **szabályszegés** (violation): szándékos eltérés az előírt eljárástól, jellemzően nem ártó szándékkal, hanem mert az előírás betartása nehézkes, időigényes vagy a helyzethez nem illő. Lehet rutinszerű (mindenki így csinálja) vagy kivételes (egy rendkívüli helyzetben).
+
+![Reason osztályozása és kapcsolata Rasmussen viselkedési szintjeivel.](../abrak/gen/hibatipusok.svg){#fig-hibatipusok width=100%}
+
+Rasmussen modellje az emberi viselkedés három szintjét különíti el [@rasmussen1983]. A **készségalapú** viselkedés begyakorolt, tudatos figyelem nélkül zajló mozdulatsor (például egy alkatrész behelyezése). A **szabályalapú** viselkedés ismert helyzetben tárolt szabályokat alkalmaz („ha a jelzőfény piros, akkor…”). A **tudásalapú** viselkedés új, ismeretlen helyzetben tudatos elemzést és problémamegoldást igényel. A megcsúszások és a kihagyások a készségalapú szinten, a tévedések a szabály- és tudásalapú szinten jellemzők.
+
+A besorolásnak gyakorlati jelentősége van, mert a különböző típusú hibák ellen különböző eszközök hatásosak. A megcsúszások ellen a tervezés (egyértelmű elrendezés, egymástól megkülönböztethető kezelőszervek, hibabiztos kialakítás), a kihagyások ellen az emlékeztetők és az ellenőrzőlisták, a tévedések ellen a képzés, a jobb információ és a döntéstámogatás, a szabályszegések ellen az eljárások észszerűsítése és a szervezeti kultúra.
+
+### A teljesítményt befolyásoló tényezők {#sec-hiba-tenyezok}
+
+Az emberi teljesítményt a helyzet számos jellemzője befolyásolja: az időnyomás, a fáradtság, a zaj, a megvilágítás, a visszajelzés minősége, a feladat ismerőssége, a képzettség, az eljárások minősége, a munkahelyi légkör. Az emberi megbízhatóság-elemzés módszerei ezeket teljesítményt befolyásoló tényezőként vagy hibát előidéző feltételként veszik figyelembe.
+
+Ezek közül a tervező közvetlenül befolyásolja a legfontosabbakat. Norman a tervezés néhány alapelvével írja le, hogyan segíthet a környezet a helyes cselekvésben [@norman2013]:
+
+- **jelzések** (signifiers): a tárgy vagy felület mutassa meg, mit lehet vele tenni és hogyan;
+- **leképezés** (mapping): a kezelőszervek elrendezése feleljen meg a vezérelt dolgok elrendezésének;
+- **visszajelzés** (feedback): a cselekvés eredménye azonnal és érthetően látsszon;
+- **korlátok** (constraints): a fizikai, logikai vagy kulturális korlátok szűkítsék a lehetséges (és ezzel a hibás) cselekvéseket;
+- **kényszerítő funkciók** (forcing functions): a helytelen cselekvés fizikailag ne legyen végrehajtható.
+
+### Emberi megbízhatóság-elemzés {#sec-hiba-hra}
+
+Az **emberi megbízhatóság-elemzés** (human reliability analysis, HRA) célja az emberi hibák azonosítása, valószínűségük becslése és csökkentésük módjainak megtalálása. Kirwan gyakorlati kézikönyve szerint a HRA három fő lépésből áll: a lehetséges emberi hibák azonosításából, mennyiségi becsléséből és a csökkentésükre irányuló javaslatokból [@kirwan1994]. A mennyiségi eredmény bekerülhet a megbízhatósági és kockázatelemzésbe, például egy hibafa eseményeként ([-@sec-megbizhatosag]. szakasz).
+
+A legismertebb módszerek közül a THERP Swain és Guttmann nukleáris erőművi alkalmazásokra kidolgozott, részletes feladatlebontáson alapuló eljárása [@swain1983]. A **HEART** Williams egyszerűbb, gyorsan alkalmazható módszere [@williams1988]. A HEART három lépésben becsül:
+
+1. a feladatot besoroljuk egy **általános feladattípusba**, amelyhez névleges hibavalószínűség tartozik. Például egy teljesen ismerős, jól megtervezett, gyakorlott, óránként többször ismétlődő rutinfeladaté 0,0004; egy rendszer előírt eljárással, némi ellenőrzéssel végzett visszaállításáé 0,003;
+2. azonosítjuk a **hibát előidéző feltételeket**, mindegyikhez egy legnagyobb hatást jelentő szorzóval. Például az időhiány legfeljebb 11-szeresére, a gyenge, félreérthető vagy rosszul illeszkedő visszajelzés legfeljebb négyszeresére növelheti a hibavalószínűséget;
+3. minden feltételhez megbecsüljük, mekkora hányadában érvényesül a helyzetben (0–1), és a hibavalószínűséget így számoljuk:
+
+$$
+\mathrm{HEP} = \mathrm{GTT} \cdot \prod_{i} \left[ (\mathrm{EPC}_i - 1) \cdot \mathrm{APOA}_i + 1 \right] ,
+$$ {#eq-heart}
+
+ahol GTT a feladattípus névleges valószínűsége, $\mathrm{EPC}_i$ az $i$-edik feltétel szorzója, $\mathrm{APOA}_i$ pedig a becsült érvényesülési hányada.
+
+A HRA mennyiségi eredményeit óvatosan kell kezelni. A becslések nagymértékben az elemző ítéletén múlnak, és az abszolút értékek bizonytalansága egy nagyságrend is lehet. A módszer erőssége inkább az **összehasonlítás**: megmutatja, melyik tervezési változat vagy beavatkozás csökkenti leginkább a hibavalószínűséget, és melyik feltétel járul hozzá a legjobban [@kirwan1994].
+
+::: {.eset eset="A" title="KoboCella: a fordítva behelyezett fedél"}
+A KoboCella HTA-ja ([-@sec-ek-feladatelemzes]. szakasz) szerint a fedél ráhelyezése (2.3) a hibás behelyezés egyik legvalószínűbb helye. A fedél két irányban is ráhelyezhető, és fordított helyzetben a csavarok egy része meghúzható, de a tömítés nem zár. A csapat HEART-tal hasonlított össze három változatot.
+
+**Alapváltozat.** A feladat gyakorlott, óránként sokszor ismétlődő rutinfeladat (GTT = 0,0004). Két hibát előidéző feltétel érvényesül: az időnyomás (szorzó 11, a csapat becslése szerint 10%-ban érvényesül: $10 \cdot 0{,}1 + 1 = 2{,}0$) és a gyenge visszajelzés, mert a fordított fedél ránézésre alig különbözik a helyestől (szorzó 4, 50%-ban: $3 \cdot 0{,}5 + 1 = 2{,}5$). A becsült hibavalószínűség $0{,}0004 \cdot 2{,}0 \cdot 2{,}5 = 0{,}002$. Napi mintegy 610 motorral ez átlagosan 1,2 fordított fedelet jelent naponta.
+
+**Visszajelzéssel.** Egy optikai érzékelő ellenőrzi a fedél helyzetét, és a HMI azonnal jelez. A gyenge visszajelzés feltétele megszűnik: $0{,}0004 \cdot 2{,}0 = 0{,}0008$, napi 0,5 eset, de ezeket a kezelő még a csavarozás előtt kijavítja.
+
+**Hibabiztos kialakítás.** A befogóba aszimmetrikus illesztőcsapok kerülnek, így a fedél fordítva fizikailag nem helyezhető be. Ez a hibamód megszűnik.
+
+A csapat a hibabiztos kialakítás mellett döntött, mert ez a hibát nem csak észleli, hanem lehetetlenné teszi, és kevesebbe került, mint az érzékelő. A számítás abszolút értékei bizonytalanok, de a sorrend egyértelmű volt, és a döntéshez ennyi elég.
+:::
+
+### Tervezés a hibák ellen {#sec-hiba-megelozes}
+
+A hibák elleni védekezésnek több szintje van, és a hatékonyságuk eltérő:
+
+1. **a hiba lehetetlenné tétele:** kényszerítő funkciók és hibabiztos kialakítás. A helytelen cselekvés fizikailag nem hajtható végre;
+2. **a hiba azonnali észlelése:** visszajelzés, érzékelők, automatikus ellenőrzés, mielőtt a hiba következménye kialakulna;
+3. **a következmény korlátozása:** a hiba visszafordíthatósága (visszavonás, megerősítés), tűrőképes kialakítás;
+4. **az ember felkészítése:** képzés, eljárások, ellenőrzőlisták.
+
+A sorrend fontos: a lista elején álló megoldások a rendszerbe épülnek, és nem függenek attól, hogy az ember éppen figyel-e. A lista végén álló megoldások szükségesek, de egyedül nem elegendők.
+
+#### Hibabiztos kialakítás
+
+A **poka-yoke** (japánul nagyjából „a figyelmetlenségi hiba elkerülése”) Shingo nevéhez fűződik, aki a nulla hibás gyártás egyik alapeszközévé tette [@shingo1986]. A poka-yoke megoldások vagy megakadályozzák a hibát (például csak egy irányban illeszthető alkatrész), vagy azonnal jelzik (például ha a szerelés után egy alkatrész a tálcán marad, a művelet nem fejeződhet be). Shingo az ellenőrzés helyét is hangsúlyozta: a hibát a forrásánál, a keletkezése pillanatában kell észlelni, nem a végellenőrzésen [@shingo1986].
+
+Norman a **kényszerítő funkciók** három típusát írja le [@norman2013]:
+
+- **reteszelés** (interlock): a műveletek csak a helyes sorrendben hajthatók végre (például a mikrohullámú sütő nem indul nyitott ajtóval);
+- **benntartás** (lock-in): a rendszer nem engedi idő előtt befejezni a műveletet (például a szoftver mentés nélküli kilépéskor megerősítést kér);
+- **kizárás** (lockout): a rendszer megakadályozza a veszélyes helyre vagy állapotba jutást (például a karbantartás idejére lelakatolt energiaforrás).
+
+::: {.eset eset="C" title="ForgácsTech: kihagyások a műszakátadásban"}
+A ForgácsTech késési okainak elemzésében ([-@sec-kre-csoport]. szakasz) az ötödik helyre a hiányos műszakátadás került. A szóbeli átadásnál a sürgős tudnivalók egy része rendszeresen elveszett: tipikus kihagyási hiba, amelyet a műszakvégi fáradtság és a félbeszakítások erősítenek. A csapat nem újabb utasítást adott ki („figyelmesebben kell átadni”), hanem a MES-be beépített egy rövid, strukturált átadólapot. A lapon az ütemező automatikusan megjeleníti a nyitott eltéréseket és a következő műszak határidős rendeléseit, a leköszönő műszakvezetőnek pedig csak a megjegyzéseit kell hozzáírnia. A műszak lezárása az átadólap kitöltése nélkül nem lehetséges (benntartás), a következő műszakvezető pedig a lap elolvasását nyugtázza.
+:::
+
+::: {.eset eset="B" title="VárosiBringa: amikor a zár nem zárt"}
+A VárosiBringa első próbaüzemében a felhasználók egy része úgy hagyta ott a kerékpárt, hogy az nem rögzült a dokkolóban: a kerékpárt nem tolták be ütközésig. A kölcsönzés nyitva maradt, a felhasználó díjat fizetett, a kerékpár pedig őrizetlenül állt. Ez megcsúszás: a felhasználó szándéka helyes volt, a végrehajtás pontatlan, és a hiba oka a gyenge visszajelzés volt. A javítás a visszajelzés erősítése lett: a dokkoló a sikeres rögzítéskor zöld fénnyel és hangjelzéssel, a sikertelennél villogó sárga fénnyel jelez, az alkalmazás pedig értesítést küld, ha a kerékpár öt másodpercen belül nem rögzült. A probléma a következő hónapban a töredékére csökkent.
+:::
+
+### Az emberi hiba a kockázatelemzésben és a szervezetben {#sec-hiba-szervezet}
+
+Az emberi hibákat ugyanúgy be kell építeni a kockázatelemzésbe, mint a műszaki meghibásodásokat. Az FMEA-ban ([-@sec-fmea]. szakasz) a HTA műveletei a folyamatlépések, a hibamódok pedig a lehetséges emberi hibák (kihagyás, rossz sorrend, rossz végrehajtás, késés). A hibafákban ([-@sec-megbizhatosag]. szakasz) az emberi hibák alapeseményként szerepelhetnek. A rendszerelméleti biztonsági elemzés ([-@sec-biztonsag]. szakasz) pedig kifejezetten azt vizsgálja, milyen irányítási döntések vezethetnek veszélyes állapothoz, akár emberi, akár gépi az irányító.
+
+A szervezet tanulni tud a hibákból, ha a hibákról és a „majdnem bekövetkezett” eseményekről (near miss) értesül. Ehhez az kell, hogy a jelentés ne vonjon maga után automatikus büntetést. Reason szerint a rendszerszemléletű szervezetek egyik jellemzője az, hogy a jelentési kultúrát tudatosan építik, és megkülönböztetik a büntetendő, szándékos szabályszegést a büntetést nem érdemlő emberi hibától [@reason2000]. Ezt a megkülönböztetést szokás méltányos kultúrának (just culture) nevezni.
+
+::: {.kitekintes title="Az emberi teljesítmény mint erőforrás"}
+A biztonságtudomány újabb irányzatai arra is felhívják a figyelmet, hogy az ember nem csak hibaforrás, hanem a rendszer rugalmasságának forrása is. A legtöbb nap azért telik el baj nélkül, mert az emberek folyamatosan észlelik és korrigálják a rendszer apró hiányosságait, alkalmazkodnak a váratlan helyzetekhez. Ha egy fejlesztés csak az emberi hibák kiküszöbölésére törekszik, és közben elveszi az emberi beavatkozás lehetőségét, ezt a rugalmasságot is elveszítheti. A tervezési cél tehát kettős: a hibák elleni védelem, és annak megőrzése, ami az emberben a rendszer javára működik.
+:::
+
+::: {.hiba title="„Az operátor hibázott”"}
+A balesetvizsgálati jelentések egyik leggyakoribb, és legkevésbé hasznos megállapítása. Ha a vizsgálat itt megáll, és a válasz az operátor figyelmeztetése vagy egy újabb utasítás, a rendszer nem változik. A helyes kérdés: miért tűnt észszerűnek a cselekvés abban a helyzetben, és milyen lappangó feltételek (tervezés, eljárás, időnyomás, képzés) tették lehetővé, hogy a hiba következménnyel járjon?
+:::
+
+::: {.osszefoglalo}
+- A rendszerszemléletű megközelítés szerint az emberi hiba inkább következmény, mint ok: a munkahely és a szervezet rejtett hiányosságaiból fakad. A svájcisajt-modellben a baj akkor következik be, ha a védelmi rétegek lyukai egy vonalba kerülnek.
+- Reason osztályozása szerint a nem biztonságos cselekvés lehet megcsúszás, kihagyás, tévedés vagy szabályszegés. Rasmussen szerint a viselkedés készség-, szabály- vagy tudásalapú. Az eltérő típusok ellen eltérő eszközök hatásosak.
+- A teljesítményt az időnyomás, a visszajelzés, a fáradtság, a feladat ismerőssége és sok más tényező befolyásolja. Norman tervezési elvei (jelzések, leképezés, visszajelzés, korlátok, kényszerítő funkciók) a helyes cselekvést segítik.
+- Az emberi megbízhatóság-elemzés azonosítja, számszerűsíti és csökkenti az emberi hibákat. A HEART a feladattípus névleges valószínűségét a hibát előidéző feltételekkel módosítja. Az abszolút értékek bizonytalanok; a módszer a változatok összehasonlítására való.
+- A hibák elleni védekezés hatékonysági sorrendje: lehetetlenné tétel (poka-yoke, kényszerítő funkciók), azonnali észlelés, a következmény korlátozása, felkészítés. Az emberi hibák az FMEA, a hibafa és a biztonsági elemzés részei; a szervezeti tanuláshoz méltányos jelentési kultúra kell.
+:::
+
+::: {.onell}
+1. Miért kell a rendszermérnökségnek a hardvert, a szoftvert és az embert egyenrangúan kezelnie? Mi a gazdasági érv mellette?
+2. Sorold fel a HSI-terv legalább öt tartalmi elemét!
+3. Fogalmazz meg egy verifikálható használhatósági követelményt a ForgácsTech műszakvezetői felületére az ISO 9241-11 definíciójának minden elemével!
+4. Mi a különbség a helyzettudatosság második és harmadik szintje között? Adj példát a KoboCella kezelőfelületéről!
+5. Egy munkafolyamatban a törzs előrehajlása rövid ideig 35°. Hogyan értékelnéd az ISO 11226 zónái szerint, és mit tennél?
+6. Mi a HTA-ban a terv szerepe? Írd fel a „kávé főzése kávéfőzővel” feladat kétszintű HTA-ját tervekkel!
+7. Egy alkalmazás SUS-pontszáma 72. Mit mondhatunk róla, és mit nem?
+8. Miért mondják a funkciómegosztásra, hogy „inkább művészet, mint tudomány”?
+9. Hogyan osztanád meg a Fitts-lista alapján egy raktári komissiózás két funkcióját: (a) a megfelelő tétel kiválasztása egy polcról, (b) a kiszedett mennyiség ellenőrzése?
+10. Melyik Sheridan–Verplank-szinten működik egy navigációs alkalmazás, amely útvonalat javasol, és csak akkor indul, ha a felhasználó jóváhagyja? És egy autó vészfékasszisztense?
+11. Írd fel egy laboratóriumi mintaelemző automata automatizálási profilját a négy szakaszban!
+12. Mi Bainbridge második iróniája? Mivel csökkenthető a hatása?
+13. Mi a különbség a túlzott támaszkodás és a mellőzés között? Mi okozhatja az utóbbit egy riasztórendszernél?
+14. Miért nem elég a KoboCellánál a teljesítmény- és erőkorlátozás?
+15. Mi a különbség a személyközpontú és a rendszerszemléletű megközelítés között? Melyik vezet tartós javuláshoz, és miért?
+16. Sorold be a következő eseteket Reason kategóriái szerint: (a) a kezelő a szokott helyen nyomja meg a gombot, de az új felületen ott a „törlés” van; (b) egy telefonhívás után a karbantartó elfelejti visszaszerelni a védőburkolatot; (c) a műszakvezető egy szokatlan hibánál a megszokott újraindítást alkalmazza, de az itt nem segít; (d) a dolgozók rendszeresen kikerülik a lassú biztonsági ellenőrzést.
+17. Egy feladat névleges hibavalószínűsége 0,003. Két hibát előidéző feltétel érvényesül: 11-es szorzó 20%-ban és 3-as szorzó 50%-ban. Mennyi a becsült hibavalószínűség?
+18. Miért értékes a HEART akkor is, ha az abszolút értékei bizonytalanok?
+19. Adj példát a reteszelésre, a benntartásra és a kizárásra egy ipari környezetből!
+20. Miért jobb egy hibabiztos kialakítás, mint egy figyelmeztető felirat?
+21. Hogyan építenéd be a KoboCella HTA-jának lépéseit egy folyamat-FMEA-ba?
+
+::: {.megoldas}
+1. Mert a rendszer a szükséges képességet a három elem együttműködésével hozza létre; ha az ember kimarad, a rendszer nem fogja a kívánt képességet nyújtani. A gazdasági érv: a tervezés rögzíti az életciklus-költségek nagy részét (a [-@sec-eletciklus]. szakasz szerint a tervezés végére mintegy 85%-át), és az üzemeltetési költségek jelentős része emberi (létszám, képzés, hibák).
+2. Szerepek és felelősségek a HSI-tartományok integrálására; HSI-célok és munkatermékek életciklus-szakaszonként; felülvizsgálati belépési és kilépési feltételek mérőszámokkal; tervezett módszerek, eszközök, szabványok; a HSI-kockázatok azonosítása és kezelése; összhang a rendszermérnöki tervvel.
+3. Például: „A műszakvezetőknek (felhasználó) a felület bevezetése után egy hét gyakorlattal (környezet) egy gépleállás által érintett rendelések azonosítását (cél) a próbák legalább 95%-ában hibátlanul (eredményesség), legfeljebb 30 s alatt (hatékonyság) kell elvégezniük, és a felület SUS-pontszáma legalább 70 legyen (megelégedettség).”
+4. A második szint a helyzet megértése: például a felület jelzi, hogy a nyomatékhiba a 3. csavarnál ismétlődik. A harmadik szint az előrevetítés: például jelzi, hogy ha a hiba így folytatódik, a bitbetét 40 ciklus múlva cserére szorul, vagy a műszak végéig 12 selejt várható.
+5. A 35° a feltételesen elfogadható zónába esik; az elfogadhatóság a tartási időtől és a megtámasztástól függ. Rövid ideig, megtámasztással elfogadható lehet, de érdemes a munkahelyet úgy átalakítani (magasság, alkatrész-elhelyezés), hogy a hajlítás 20° alá kerüljön.
+6. A terv a részcélok végrehajtásának sorrendjét és feltételeit adja meg. Példa: 0 kávé főzése; 0. terv: 1 > 2 > 3 > 4. 1 víz betöltése; 2 kávé adagolása (2.1 szűrő behelyezése, 2.2 őrölt kávé a szűrőbe; 2. terv: 2.1 > 2.2); 3 bekapcsolás; 4 kiszolgálás, ha lefőtt (4. terv: vár, amíg a jelzőfény kialszik, majd tölt).
+7. A 72 az átlag (68) fölött van, és Bangor és szerzőtársai melléknévi skáláján a „jó” minősítés környékére esik. Azt nem mondja meg, hogy a felhasználók eredményesen és hatékonyan használják-e az alkalmazást, sem azt, hogy melyik funkcióval van gond: ehhez megfigyelés és feladatmérés kell.
+8. Mert a döntés sok, egymással nehezen összemérhető szemponton múlik: a képességeken, a költségen, az érintettek elfogadásán, a munka minőségén és a ritka helyzetek kezelésén, és ezekre nincs egyetlen, mechanikusan alkalmazható szabály.
+9. (a) A változatos tételek felismerése és megfogása mintafelismerést és ügyességet igényel; ez hagyományosan az ember erőssége (bár a gépi látás fejlődik). (b) A mennyiség ellenőrzése pontosságot és következetességet igényel; ez a gépé (mérleg vagy vonalkód-olvasás).
+10. A navigációs alkalmazás az 5-ös szinten működik (végrehajtja, ha az ember jóváhagyja). A vészfékasszisztens a 7-es szint körül (automatikusan végrehajtja, majd tájékoztat), mert a reakcióidő nem teszi lehetővé az emberi jóváhagyást.
+11. Például: információgyűjtés 9 (a minták automatikus azonosítása és mérése), elemzés 8 (az eredmények automatikus értékelése a referenciatartományokhoz), döntés 4 (a kóros eredményt a rendszer jelzi, a szakember dönt), végrehajtás 7 (a jóváhagyott eredmény automatikusan továbbítódik, a rendszer tájékoztat).
+12. Az automatizálás után az embernek a ritka, váratlan, nehéz helyzetek kezelése marad, miközben az ehhez szükséges gyakorlata és helyzetismerete éppen az automatizálás miatt leépül. Csökkenthető rendszeres gyakorlással (szimuláció, kézi üzem), aktív feladatokkal a felügyelet mellett és átlátható kijelzőkkel.
+13. Túlzott támaszkodásnál az ember akkor is az automatikára hagyatkozik, amikor nem kellene (nem veszi észre a hibáit); mellőzésnél nem használja, amikor kellene. Riasztórendszernél a mellőzés gyakori oka a sok téves riasztás: a kezelő megtanulja figyelmen kívül hagyni a jelzéseket.
+14. Mert a csavarozó fej éles bitbetétje a kezelő keze közelében mozog, és ennél a szerszámnál az érintkezés korlátozott erő mellett is sérülést okozhat. Ezért sebesség- és távolságfelügyelet kell, amely megakadályozza az érintkezést.
+15. A személyközpontú megközelítés az egyént hibáztatja, és az egyént próbálja megváltoztatni (figyelmeztetés, fegyelmezés); a rendszerszemléletű a hibát a feltételek következményének tekinti, és a feltételeket változtatja meg. Az utóbbi vezet tartós javuláshoz, mert a következő ember ugyanabban a helyzetben már nem kerül ugyanabba a csapdába.
+16. (a) megcsúszás (figyelmi, a megszokott mozdulat rossz helyen); (b) kihagyás (emlékezeti, félbeszakítás után); (c) szabályalapú tévedés (jó szabály rossz helyzetben); (d) rutinszerű szabályszegés.
+17. $(11 - 1) \cdot 0{,}2 + 1 = 3{,}0$; $(3 - 1) \cdot 0{,}5 + 1 = 2{,}0$; $\mathrm{HEP} = 0{,}003 \cdot 3{,}0 \cdot 2{,}0 = 0{,}018$.
+18. Mert a változatok összehasonlításához a relatív különbségek elegendők, és ezek kevésbé érzékenyek a becslési bizonytalanságra. A módszer azt is megmutatja, melyik feltétel járul hozzá leginkább a hibához, vagyis hol érdemes beavatkozni.
+19. Reteszelés: a présgép csak akkor indul, ha a védőajtó zárva van. Benntartás: a gépvezérlő nem engedi leállítani a szerszámcserét, amíg minden rögzítőcsavar nincs meghúzva. Kizárás: a karbantartás idejére lelakatolt villamos főkapcsoló.
+20. Mert a felirat az ember figyelmén múlik, amely fáradtság, időnyomás és rutin mellett kihagy; a hibabiztos kialakítás a helytelen cselekvést fizikailag lehetetlenné teszi, függetlenül attól, hogy az ember figyel-e.
+21. A HTA minden művelete (például 2.2, 2.3) egy folyamatlépés lesz. Minden lépéshez felsoroljuk a lehetséges emberi hibamódokat (kihagyás, rossz sorrend, rossz végrehajtás, például fordított fedél), azok hatását (tömítetlenség), okát (gyenge visszajelzés, időnyomás) és a meglévő ellenőrzést, majd értékeljük a súlyosságot, a gyakoriságot és az észlelhetőséget.
+:::
+:::
+
+::: {.projekt title="Projektlépés"}
+**Projektlépés: az ember a rendszerben**
+
+Saját fejlesztési feladatodhoz:
+
+1. sorold fel a felhasználói csoportokat (kezelők, karbantartók, végfelhasználók, szélső esetek), és írd le a használati környezetüket;
+2. fogalmazz meg legalább két verifikálható használhatósági vagy ergonómiai követelményt az ISO 9241-11 elemeivel;
+3. készíts HTA-t a legfontosabb kezelői vagy felhasználói feladatra tervekkel és időbecsléssel;
+4. tervezd meg, hogyan méred a használhatóságot (SUS, feladatmérés) és a terhelést (NASA-TLX) a validáció során.
+
+A HTA és a NASA-TLX/SUS sablonja és notebookja a Gyakorlati útmutatóban található.
+
+**Projektlépés: funkciómegosztás**
+
+Saját fejlesztési feladatodhoz:
+
+1. válaszd ki a funkciófa legalább hat funkcióját, és osszd meg őket ember, gép vagy együttes végrehajtás között a Fitts-lista és a megosztási kritériumok alapján, indoklással;
+2. a két legfontosabb automatizált funkcióhoz határozd meg az automatizálási profilt a négy szakaszban;
+3. írd le, milyen feladatai maradnak az embernek, és értelmes, gyakorolható munkát alkotnak-e;
+4. tervezz legalább egy leromlott üzemmódot, és írd le, milyen követelményeket szül.
+
+A funkciómegosztás sablonja és notebookja a Gyakorlati útmutatóban található.
+
+**Projektlépés: emberi hibák**
+
+Saját fejlesztési feladatodhoz:
+
+1. a HTA legalább öt műveletéhez sorold fel a lehetséges emberi hibákat Reason kategóriái szerint;
+2. a két legsúlyosabb következményűhöz azonosítsd a hibát előidéző feltételeket, és becsüld meg HEART-tal a hibavalószínűséget legalább két tervezési változatban;
+3. javasolj legalább egy hibabiztos (poka-yoke) megoldást vagy kényszerítő funkciót;
+4. vidd át az emberi hibamódokat a projekt FMEA-jába ([-@sec-fmea]. szakasz).
+
+:::
+

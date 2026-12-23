@@ -24,14 +24,14 @@ NK = 8   # kezelők
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Ütemidő és sorkiegyenlítés – sablon", [
-        "■ Mire való? Egy szerelősor vagy ütemezett folyamat ütemidejének kiszámítása, a műveletek állomásokhoz és kezelőkhöz rendelése, az állomásidők ellenőrzése az ütemidővel, a kiegyenlítés hatásfoka és a Yamazumi-diagram (kézikönyv 19. fejezet; Scholl és Becker, 2006).",
+        "■ Mire való? Egy szerelősor vagy ütemezett folyamat ütemidejének kiszámítása, a műveletek állomásokhoz és kezelőkhöz rendelése, az állomásidők ellenőrzése az ütemidővel, a kiegyenlítés hatásfoka és a Yamazumi-diagram (kézikönyv 14. fejezet; Scholl és Becker, 2006).",
         "1. A „Műveletek” lapon add meg a rendelkezésre álló időt és a keresletet ugyanarra az időszakra; a sablon kiszámítja az ütemidőt. Ha a berendezéshatékonyságra (OEE) tartalékot tervezel, add meg a tervezett OEE-t: a ciklusidő-korlát az ütemidő és az OEE szorzata.",
         "2. Soronként egy műveletelem: azonosító, megnevezés, idő másodpercben, típus (kézi vagy gépi), legfeljebb két közvetlen megelőző művelet azonosítója, a hozzárendelt állomás sorszáma és a kezelő azonosítója (gépi műveletnél üres).",
         "3. A „Sorrendi ellenőrzés” oszlop jelzi, ha egy művelet korábbi állomásra került, mint a megelőzője.",
         "4. Az „Állomások” lap állomásonként összesíti a kézi és a gépi időt, összeveti az ütemidővel és a korláttal, és kiszámítja az elméleti minimális állomásszámot, a kiegyenlítés hatásfokát és a sor kapacitását. A diagram a Yamazumi-diagram (halmozott oszlop: kézi és gépi idő; vonal: ütemidő és korlát).",
         "5. A „Kezelők” lap a kezelők kézi terhelését mutatja az ütemidőhöz képest. Gépi idő alatt a kezelő más műveletet is végezhet; az összevonás előtt az elrendezést és a terhelést (például NASA-TLX) is ellenőrizni kell.",
         "6. Próbálj ki más hozzárendelést: írd át az állomás- és kezelőoszlopot, és figyeld a mutatókat. Nagyobb feladatnál a sorkiegyenlites notebook heurisztikája javaslatot ad.",
-        "■ Példa: a KoboCella ötállomásos motorszerelő sora (kézikönyv 19. fejezet).",
+        "■ Példa: a KoboCella ötállomásos motorszerelő sora (kézikönyv 14. fejezet).",
     ])
     ws = wb.create_sheet("Műveletek")
     cimsor(ws, "Ütemidő és műveletelemek")

@@ -11,7 +11,7 @@ A notebook
 2. lefedettségi mátrixot készít: melyik beavatkozás melyik típusát vizsgálták, és hány nem biztonságos beavatkozás (UCA) született;
 3. ellenőrzi a nyomonkövethetőséget: veszteség ← veszély ← UCA ← forgatókönyv ← intézkedés, és jelzi a hiányokat.
 
-A beépített példa a KoboCella cellairányítása (kézikönyv 17. fejezet; Leveson és Thomas, 2018).
+A beépített példa a KoboCella cellairányítása (kézikönyv 12.4. szakasz; Leveson és Thomas, 2018).
 """, sablon="stpa_sablon.xlsx", eszkozlap="Gyakorlati útmutató, STPA eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött stpa_sablon.xlsx

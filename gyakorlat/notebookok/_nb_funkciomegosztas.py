@@ -11,7 +11,7 @@ A notebook
 2. hőtérképen mutatja az automatizálási szinteket (Sheridan–Verplank, 1–10) a négy információfeldolgozási szakaszban (Parasuraman–Sheridan–Wickens);
 3. kigyűjti azokat a funkciókat, amelyeket normál üzemben a gép végez, de leromlott üzemben az embernek kell átvennie, és megjelöli, ahol a magas döntési automatizálás miatt a készségek leépülésével kell számolni.
 
-A beépített példa a KoboCella tizenhárom részfunkciója (kézikönyv 12. fejezet).
+A beépített példa a KoboCella tizenhárom részfunkciója (kézikönyv 11.2. szakasz).
 """, sablon="funkciomegosztas_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Funkciómegosztás eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött funkciomegosztas_sablon.xlsx
@@ -105,6 +105,6 @@ atvetel[["cimke", "dontes", "loa3", "loa4", "kockazat"]]
 
 - A KoboCella tizenhárom funkciójából tíz gépi, kettő megosztott és egy emberi. Az egyetlen emberi funkció (a motorház befogása) az, ahol az ítélőképesség, a váratlan helyzetek és a költség az ember mellett szól.
 - A profil az információgyűjtésben a legmagasabb, a döntésben a legalacsonyabb. A két megosztott funkció (a hibás darab jelölése és a vészleállítás) döntési szintje 4, illetve 7: a gép jelez, de a következményekről az ember dönt, vagy a döntést a gép is meghozhatja, az ember pedig mindig beavatkozhat.
-- Hat funkciót leromlott üzemben (UM-7) az embernek kell átvennie. Ahol a döntési szint normál üzemben 7 vagy magasabb, ott Bainbridge „automatizálási iróniája” fenyeget: a kezelő éppen azt nem gyakorolja, amire a legnagyobb szükség lenne. Ezért írta elő a csapat a negyedéves kézi gyakorlást (kézikönyv 12. fejezet).
+- Hat funkciót leromlott üzemben (UM-7) az embernek kell átvennie. Ahol a döntési szint normál üzemben 7 vagy magasabb, ott Bainbridge „automatizálási iróniája” fenyeget: a kezelő éppen azt nem gyakorolja, amire a legnagyobb szükség lenne. Ezért írta elő a csapat a negyedéves kézi gyakorlást (kézikönyv 11.2. szakasz).
 """),
 ]

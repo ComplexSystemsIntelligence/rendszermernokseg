@@ -30,13 +30,13 @@ N = 30
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Kockázati mátrix és kockázati nyilvántartás – sablon", [
-        "■ Mire való? A kockázatok egységes minősítése valószínűség és súlyosság alapján, a kezelés tervezése és a kockázatok követése a projekt során (kézikönyv 14. fejezet).",
+        "■ Mire való? A kockázatok egységes minősítése valószínűség és súlyosság alapján, a kezelés tervezése és a kockázatok követése a projekt során (kézikönyv 12.1. szakasz).",
         "1. A „Skálák” lapon igazítsd a súlyossági és valószínűségi kategóriákat a projekthez. A szomszédos valószínűségi szintek nagyságrendben különbözzenek. Kalibráld a mátrixot egy mindenki által ismert forgatókönyvvel, és a zónahatárokat a vezetéssel hagyasd jóvá.",
         "2. A „Nyilvántartás” lapon minden kockázatot feltétel–következmény formában írj le: „Mivel [ma igaz feltétel], fennáll a lehetősége, hogy [esemény], ami [következmény]”.",
         "3. Add meg a kiinduló súlyosságot (S) és valószínűséget (P), a kezelés módját, az intézkedést, a várható maradó S-t és P-t, a beavatkozást kiváltó küszöböt és az állapotot. A zónát a lap számolja.",
         "4. A „Mátrix” lap a kockázatok számát mutatja a cellákban, a kezelés előtt és után.",
         "5. A „Követés” lapon havonta rögzítsd a kockázatok aktuális pontszámát (S × P), és vesd össze a tervezett csökkenéssel.",
-        "■ Példa: a ForgácsTech MES-bevezetésének projektkockázatai (kézikönyv 14. fejezet).",
+        "■ Példa: a ForgácsTech MES-bevezetésének projektkockázatai (kézikönyv 12.1. szakasz).",
     ])
     skala_lap(wb)
     ws = wb.create_sheet("Nyilvántartás")

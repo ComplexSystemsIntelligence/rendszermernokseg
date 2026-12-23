@@ -14,13 +14,13 @@ HATAS = ["A", "B", "C", "AB", "AC", "BC", "ABC"]
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Kísérlettervezés: 2³ teljes faktoros kísérlet – sablon", [
-        "■ Mire való? Három tényező főhatásának és kölcsönhatásainak becslése nyolc beállításban, legfeljebb három ismétléssel; a tervezési és a zajtényezők kölcsönhatásából robusztus beállítás választása (kézikönyv 18. fejezet).",
+        "■ Mire való? Három tényező főhatásának és kölcsönhatásainak becslése nyolc beállításban, legfeljebb három ismétléssel; a tervezési és a zajtényezők kölcsönhatásából robusztus beállítás választása (kézikönyv 13. fejezet).",
         "1. A „Tényezők” lapon add meg a három tényező nevét, alsó (−1) és felső (+1) szintjét és típusát (tervezési vagy zaj).",
         "2. A „Kísérlet” lapon a nyolc beállítás kódolt szintjei adottak. Futtasd a kísérleteket a „Sorrend” oszlopok szerinti véletlen sorrendben, és írd be a mért válaszokat (1–3 ismétlés).",
         "3. A „Hatások” lap a főhatásokat és a kölcsönhatásokat a beállítások átlagaiból számítja (hatás = átlag a +1 szinten − átlag a −1 szinten). Ismétlés esetén a kísérleti hiba szórásából a hatások standard hibáját és t-értékét is megadja.",
         "4. A „Kölcsönhatás” lap a két tényező szintjeinek kombinációira vett átlagokat mutatja; egy tervezési és egy zajtényező kölcsönhatása a robusztusság kulcsa.",
         "5. Részletesebb elemzés (Pareto-ábra, robusztus beállítás keresése): doe notebook.",
-        "■ Példa: a KoboCella csavarozási nyomatéka, két ismétléssel (kézikönyv 18. fejezet).",
+        "■ Példa: a KoboCella csavarozási nyomatéka, két ismétléssel (kézikönyv 13. fejezet).",
     ])
     t = wb.create_sheet("Tényezők")
     cimsor(t, "Tényezők és szintek")

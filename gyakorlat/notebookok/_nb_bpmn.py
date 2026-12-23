@@ -12,7 +12,7 @@ A notebook
 3. Monte Carlo-szimulációval kiszámítja a ciklusidő eloszlását (a kizáró átjárók valószínűségeivel, a párhuzamos ágak leghosszabbikával, az ismétlésekkel);
 4. eseménynaplót generál, és megmutatja a leggyakoribb folyamatváltozatokat (a folyamatbányászat bemenete).
 
-A beépített példa a ForgácsTech rendelésteljesítési folyamatának jövőbeli modellje (kézikönyv 20. fejezet; OMG, 2011; Dumas és mtsai, 2018).
+A beépített példa a ForgácsTech rendelésteljesítési folyamatának jövőbeli modellje (kézikönyv 15. fejezet; OMG, 2011; Dumas és mtsai, 2018).
 """, sablon="bpmn_sablon.xlsx", eszkozlap="Gyakorlati útmutató, BPMN-modellezés eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött bpmn_sablon.xlsx
@@ -362,7 +362,7 @@ plt.savefig("bpmn.png", bbox_inches="tight", dpi=150); plt.show()
 - A modell szerkezetileg helyes: egy indító és egy záró esemény, minden elem elérhető, minden elágazó átjárónak van összefutó párja, a kizáró átjárók ágainak valószínűsége 1-re összegződik.
 - A `folyamat.bpmn` fájl a bpmn.io szerkesztőjében megnyitható; az elrendezés az oszlopszámokból adódik, és a szerkesztőben finomítható.
 - A szimulált átlagos ciklusidő (mintegy 63 óra, azaz napi 15 munkaórával kb. 4,2 munkanap) megegyezik a folyamatáram-elemzés eredményével; az eloszlás azonban jobbra ferde: a határidő-egyeztetés és az utómunka miatt az esetek tizede jóval hosszabb ideig tart. A határidő vállalásakor ezért nem az átlaggal, hanem egy magasabb percentilissel érdemes számolni.
-- A szimuláció nem modellezi az erőforrások versengését (a gép előtti sort az átlagos várakozás tartalmazza); ehhez sorbanállási modell vagy diszkrét eseményű szimuláció kell (kézikönyv 21. fejezet).
+- A szimuláció nem modellezi az erőforrások versengését (a gép előtti sort az átlagos várakozás tartalmazza); ehhez sorbanállási modell vagy diszkrét eseményű szimuláció kell (kézikönyv 16. fejezet).
 - Az eseménynapló a folyamatbányászati eszközlap gyakorló adata: a leggyakoribb út mellett az egyeztetéses és az utómunkás változatok is megjelennek.
 """),
 ]

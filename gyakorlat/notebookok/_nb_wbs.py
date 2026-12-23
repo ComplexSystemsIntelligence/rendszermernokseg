@@ -17,7 +17,7 @@ A notebook
 3. a hárompontos becslésekből a klasszikus PERT-tel és Monte Carlo-szimulációval becsli a határidő teljesülésének valószínűségét, és kiszámolja a tevékenységek kritikussági indexét;
 4. a megszerzett érték módszerével értékeli a projekt állapotát, és előrejelzi a befejezéskori költséget.
 
-A beépített példa a KoboCella-projekt (kézikönyv 26. fejezet; MIL-STD-881F, 2022; Kelley és Walker, 1959; Malcolm és mtsai, 1959; Fleming és Koppelman, 2010; NASA SE Handbook, 6.1. szakasz).
+A beépített példa a KoboCella-projekt (kézikönyv 21. fejezet; MIL-STD-881F, 2022; Kelley és Walker, 1959; Malcolm és mtsai, 1959; Fleming és Koppelman, 2010; NASA SE Handbook, 6.1. szakasz).
 """, sablon="wbs_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Munkalebontási struktúra (WBS) eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött wbs_sablon.xlsx

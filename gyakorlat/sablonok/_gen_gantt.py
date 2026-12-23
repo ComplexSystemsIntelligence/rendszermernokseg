@@ -28,13 +28,13 @@ def racs(ws, sor, cim, idk, kezd, veg, lepes_cella, oszlop0=3):
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Gantt-diagram és ütemezés – sablon", [
-        "■ Mire való? Munkafeladatok sorrendjének meghatározása és összevetése egy gépen (FCFS, SPT, EDD, CR vagy kézi sorrend), illetve két egymást követő gépen (Johnson-eljárás), Gantt-diagrammal (kézikönyv 21. fejezet; Lakatos: Termelési rendszerek, 6.3; Johnson, 1954).",
+        "■ Mire való? Munkafeladatok sorrendjének meghatározása és összevetése egy gépen (FCFS, SPT, EDD, CR vagy kézi sorrend), illetve két egymást követő gépen (Johnson-eljárás), Gantt-diagrammal (kézikönyv 16. fejezet; Lakatos: Termelési rendszerek, 6.3; Johnson, 1954).",
         "1. Az „Egy gép” lapon soronként egy munkafeladat: azonosító, műveleti idő, határidő (ugyanabban az időegységben, a tervezés kezdetétől mérve), érkezési sorszám, és ha kézi sorrendet is vizsgálsz, a kézi sorszám.",
         "2. A lap mind az öt sorolásra kiszámítja a befejezési időket, a pontatlanságot és a késedelmet, és összesíti: átlagos átfutás, késő feladatok száma, legnagyobb és teljes késedelem. A legördülő listában választott sorolás ütemtervét táblázat és időrács (Gantt-diagram) mutatja.",
         "3. A sorolási elvek: FCFS – érkezési sorrend; SPT – legrövidebb műveleti idő először (egy gépen az átlagos átfutást minimalizálja); EDD – legkorábbi határidő először (a legnagyobb késedelmet minimalizálja); CR – a határidőig hátralévő idő és a műveleti idő hányadosa szerint.",
         "4. A „Két gép (Johnson)” lapon minden feladat előbb az első, majd a második gépen halad át. A sablon a Johnson-sorrendet és az érkezési sorrendet ütemezi, kiszámítja a teljes átfutást és az alsó korlátot, és időrácson ábrázolja.",
         "5. Az időrács lépésközét a lap tetején állíthatod; a rács 40 cellás.",
-        "■ Példa: a ForgácsTech megmunkáló központja és 3D mérőgépe (kézikönyv 21. fejezet).",
+        "■ Példa: a ForgácsTech megmunkáló központja és 3D mérőgépe (kézikönyv 16. fejezet).",
     ])
     ws = wb.create_sheet("Egy gép")
     cimsor(ws, "Egy gép: sorolási elvek összevetése")

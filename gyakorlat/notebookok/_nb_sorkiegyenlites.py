@@ -12,7 +12,7 @@ A notebook
 3. a rangsorolt pozíciós súly (RPW) heurisztikával új hozzárendelést javasol a korlátra és az ütemidőre; a gépi műveleteket a megelőző kézi művelettel együtt kezeli (ugyanazon a berendezésen futnak);
 4. összeveti a kezelők kézi terhelését a jelenlegi és egy összevont kezelői beosztásnál.
 
-A beépített példa a KoboCella ötállomásos motorszerelő sora (kézikönyv 19. fejezet). A heurisztikát Helgeson és Birnie (1961) javasolta; a sorkiegyenlítési módszerek áttekintése: Scholl és Becker (2006).
+A beépített példa a KoboCella ötállomásos motorszerelő sora (kézikönyv 14. fejezet). A heurisztikát Helgeson és Birnie (1961) javasolta; a sorkiegyenlítési módszerek áttekintése: Scholl és Becker (2006).
 """, sablon="sorkiegyenlites_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Ütemidő és sorkiegyenlítés eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött sorkiegyenlites_sablon.xlsx

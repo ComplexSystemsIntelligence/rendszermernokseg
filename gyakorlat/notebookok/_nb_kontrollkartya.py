@@ -16,7 +16,7 @@ A notebook
 2. a II. szakasz adatain alkalmazza a négy jelzési szabályt (Western Electric-szabályok; Montgomery, 2020; NASA RP-1358, 7.14), és megjelöli a különleges okra utaló pontokat;
 3. stabil folyamatra kiszámolja a Cp, Cpk, Pp, Ppk indexeket, és hisztogramon mutatja a folyamatot a tűrésmezőben.
 
-A beépített példák a KoboCella csavarozási nyomatéka és a ForgácsTech napi anyagra várása (kézikönyv 25. fejezet; Shewhart, 1931; Montgomery, 2020).
+A beépített példák a KoboCella csavarozási nyomatéka és a ForgácsTech napi anyagra várása (kézikönyv 20. fejezet; Shewhart, 1931; Montgomery, 2020).
 """, sablon="kontrollkartya_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Kontrollkártya eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött kontrollkartya_sablon.xlsx

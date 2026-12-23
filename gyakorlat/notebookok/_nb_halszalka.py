@@ -18,7 +18,7 @@ A notebook
 2. összesíti a csapat szavazatait okcsoportonként, és rangsorolja a lehetséges okokat;
 3. kiemeli, mely okokat igazolták adatokkal, és melyek vizsgálandók még.
 
-A beépített példa a ForgácsTech anyagra várási problémája (kézikönyv 25. fejezet; Ishikawa, 1982; NASA RP-1358, 7.2).
+A beépített példa a ForgácsTech anyagra várási problémája (kézikönyv 20. fejezet; Ishikawa, 1982; NASA RP-1358, 7.2).
 """, sablon="halszalka_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Ok-okozati diagram eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött halszalka_sablon.xlsx

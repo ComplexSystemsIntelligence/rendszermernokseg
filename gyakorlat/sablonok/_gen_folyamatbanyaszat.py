@@ -33,7 +33,7 @@ def keszit():
 
     # ---- Modell
     wm = wb.create_sheet("Modell")
-    cimsor(wm, "A modell szerint megengedett közvetlen követések", "A jövőbeli BPMN-modellből (kézikönyv 20. fejezet).")
+    cimsor(wm, "A modell szerint megengedett közvetlen követések", "A jövőbeli BPMN-modellből (kézikönyv 15. fejezet).")
     sorrend = {t: i for i, t in enumerate(TEV)}
     modell = sorted(MODELL_KOVETESEK, key=lambda p: (sorrend[p[0]], sorrend[p[1]]))
     m_ut = tablazat(wm, 4, ["Honnan", "Hová"], [26, 26], [list(p) for p in modell] + [["Kiszállítás", "(vége)"]],

@@ -12,7 +12,7 @@ A notebook
 3. megkeresi az azonos RPN-ű, de eltérő súlyosságú hibamódokat;
 4. a teljes 10 × 10 × 10-es térben megmutatja, miért problémás az RPN-skála (Bowles, 2003): hány különböző érték fordul elő, és ezek hogyan oszlanak el.
 
-A beépített példa a KoboCella folyamat- és cella-FMEA-jának részlete (kézikönyv 15. fejezet).
+A beépített példa a KoboCella folyamat- és cella-FMEA-jának részlete (kézikönyv 12.2. szakasz).
 """, sablon="fmea_sablon.xlsx", eszkozlap="Gyakorlati útmutató, FMEA eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött fmea_sablon.xlsx

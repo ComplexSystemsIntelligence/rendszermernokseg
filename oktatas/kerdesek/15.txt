@@ -1,92 +1,103 @@
-# 15. Hibamód- és hatáselemzés (FMEA)
+# 15. Folyamatmodellezés BPMN-nel
 
-@ sec-fmea-cel
-P: Párosítsd az FMEA-típust a jellemzőjével!
-~ tervezési (termék-) FMEA :: a konstrukció hibáit vizsgálja, a tervezéssel párhuzamosan, a konstrukciós szervezet felelőssége
-~ folyamat-FMEA :: a gyártási, szerelési, ellenőrzési folyamat hibáit vizsgálja, a gyártás-előkészítés felelőssége
-~ FMECA :: mennyiségi kritikusságelemzéssel kiegészített FMEA
-= A szabványos leírást az IEC 60812, a védelmi szabvány és az AIAG–VDA kézikönyv adja.
+@ sec-bpmn-eletciklus
+E: Mi a folyamatmenedzsment életciklusának helyes sorrendje Dumas és szerzőtársai szerint?
++ azonosítás → feltárás → elemzés → újratervezés → bevezetés → monitorozás és irányítás
+- feltárás → bevezetés → azonosítás → elemzés → monitorozás → újratervezés
+- elemzés → azonosítás → újratervezés → feltárás → bevezetés → monitorozás
+- bevezetés → monitorozás → azonosítás → feltárás → elemzés → újratervezés
+= A ciklus ismétlődő, és a V-modell lépéseivel összeilleszthető.
 
-T: Mikor szükséges FMEA az autóipari kézikönyv szerint?
-+ új termék, technológia vagy folyamat esetén
-+ meglévő termék vagy folyamat módosításakor
-+ ha egy meglévő termék vagy folyamat új környezetben vagy alkalmazásban működik
-- csak reklamáció után
-= Az FMEA helye a V bal ágán van, a koncepció és az architektúra kialakítása után.
+P: Párosítsd az életciklus-szakaszt a kimenetével!
+~ azonosítás :: folyamatarchitektúra
+~ feltárás :: a jelenlegi állapot modellje
+~ elemzés :: a gyengeségek és hatásuk
+~ újratervezés :: a jövőbeli állapot modellje
+= A monitorozás megfelelőségi és teljesítményadatokat ad.
 
-@ sec-fmea-lepesek
-E: Mi az FMEA hét lépésének helyes sorrendje az AIAG–VDA kézikönyv szerint?
-+ tervezés → struktúraelemzés → funkcióelemzés → hibaelemzés → kockázatelemzés → optimalizálás → dokumentálás
-- hibaelemzés → struktúraelemzés → tervezés → optimalizálás → funkcióelemzés → kockázatelemzés → dokumentálás
-- kockázatelemzés → hibaelemzés → funkcióelemzés → struktúraelemzés → tervezés → dokumentálás → optimalizálás
-- dokumentálás → tervezés → optimalizálás → hibaelemzés → struktúraelemzés → funkcióelemzés → kockázatelemzés
-= AIAG és VDA (2019).
+@ sec-bpmn-feltaras
+E: Miért kevés egyetlen feltárási módszer?
++ mert mindegyiknek más a gyengesége: a dokumentum elavult lehet, a megfigyelés kevés esetet lát, az interjú egy ember nézőpontját adja
+- mert a módszerek drágák
+- mert a szabvány többet ír elő
+- mert egy módszer mindig hamis eredményt ad
+= A gyakorlatban a módszereket kombináljuk, és a vázlatot workshopon hagyjuk jóvá.
 
-E: Hogyan kapcsolódnak össze a hibaláncok a rendszer szintjei között?
-+ egy szint hibamódja a fölötte lévő szint hibaoka, a hatása pedig a fölötte lévő szint hibamódja
-- a szintek függetlenek egymástól
-- csak a legfelső szinten vannak hibamódok
-- a hibaok mindig a legfelső szinten van
-= Kerékpárfék: a kopott betét (komponens) → elégtelen fékerő (alrendszer) → a kerékpár nem áll meg időben (rendszer).
+@ sec-bpmn-jeloles
+E: Mi a különbség a szekvenciafolyam és az üzenetfolyam között?
++ a szekvenciafolyam a végrehajtás sorrendjét mutatja egy résztvevőn belül, az üzenetfolyam két önálló résztvevő (medence) közötti kommunikációt
+- a kettő ugyanaz, csak más színű
+- az üzenetfolyam a sorrendet mutatja
+- a szekvenciafolyam két medencét köt össze
+= Két medence között csak üzenetfolyam lehet.
 
-E: Miért kell a hibamódot fizikai fogalmakkal, és nem a vevő által tapasztalt tünettel leírni?
-+ mert a tünet több hibamód következménye is lehet, így nem vezet el az okhoz és az intézkedéshez
-- mert a vevő nem érti a műszaki szavakat
-- mert a tünet mindig hamis
-- mert a szabvány tiltja a tüneteket
-= Például: „a csavar meglazul” egyértelműen azonosítja, mit kell megelőzni vagy észlelni.
+P: Párosítsd az átjárót a példájával!
+~ kizáró (XOR) :: a rendelést vagy jóváhagyják, vagy elutasítják
+~ párhuzamos (ÉS) :: a CAM-program és az anyag előkészítése egyszerre fut
+~ befogadó (VAGY) :: hőkezelés, felületkezelés vagy mindkettő kellhet
+= A BPMN 2.0 az OMG szabványa (2011), ISO/IEC-ként is elfogadták.
 
-@ sec-fmea-sod
-P: Párosítsd a kockázati tényezőt a javításának módjával!
-~ súlyosság (S) :: csak konstrukciós változtatással
-~ előfordulás (O) :: megelőző intézkedéssel
-~ észlelhetőség (D) :: észlelő intézkedéssel (ellenőrzés, teszt, érzékelő)
-= Mindhárom tényezőt 1–10-es skálán értékeljük; a 10-es súlyosság a biztonságot vagy az egészséget érinti.
+P: Párosítsd a BPMN-elemet a jelentésével!
+~ medence :: önálló résztvevő (szervezet, vevő, informatikai rendszer)
+~ sáv :: a medencén belüli szerep vagy szervezeti egység
+~ alfolyamat :: önálló modellben részletezett tevékenység
+~ köztes esemény :: a folyamat közben bekövetkező történés (például üzenet érkezése)
+= Az indító esemény elindítja, a záró esemény befejezi a folyamatot.
 
-I+: Az FMEA értékelési skálái relatívak, egy FMEA-n belül érvényesek, ezért a csapatnak előre meg kell egyeznie a kiértékelési szempontokban.
-= A következetes alkalmazás nélkül a rangsor értelmetlen.
+@ sec-bpmn-iranyelvek
+T: Melyek a 7PMG modellezési irányelvek közül?
++ a modell a lehető legkevesebb elemből álljon
++ egy indító és egy záró esemény legyen
++ minden elágazó átjárónak legyen azonos típusú összefutó párja
++ a tevékenységek neve „ige + tárgy” szerkezetű legyen
+- minél több befogadó (VAGY) átjárót használjunk
+= Mendling, Reijers és van der Aalst (2010); a befogadó átjárókat kerülni kell.
 
-@ sec-fmea-rpn
-S: Egy hibamód súlyossága 9, előfordulása 2, észlelhetősége 3. Mekkora az RPN?
-> 54 ± 0
-= RPN = S · O · D = 9 · 2 · 3 = 54; egy S = 3, O = 6, D = 3 hibamódnak is 54, holott az első biztonsági hatású.
+@ sec-bpmn-szimulacio
+S: Egy folyamat három soros lépésből áll (1, 2 és 1 óra). A második és harmadik közé 30% valószínűséggel egy 4 órás ellenőrzés ékelődik. Mennyi az átlagos ciklusidő?
+> 5,2 ± 0,01 óra
+= 1 + 2 + 0,3 · 4 + 1 = 5,2 óra: a kizáró ág idejét a valószínűségével súlyozzuk.
 
-S: Hány különböző RPN-érték állhat elő három 1 és 10 közötti egész szám szorzataként?
-> 120 ± 0
-= Az 1 és 1000 közötti egészek közül csak 120; a skála lyukas és egyenetlen.
+S: Egy 2 órás lépést 20% valószínűséggel meg kell ismételni. Mennyi a várható ideje?
+> 2,5 ± 0,01 óra
+= T/(1 − r) = 2/(1 − 0,2) = 2,5 óra.
 
-T: Melyek az RPN ismert korlátai?
-+ sorrendi skálákat kezel arányskálaként
-+ a skála lyukas: csak 120 érték fordulhat elő
-+ azonos RPN mögött nagyon különböző kockázat állhat
-+ az érzékenysége egyenetlen
-- túl sok tizedesjegyet tartalmaz
-= Az AIAG–VDA cselekvési prioritása (AP) ezért a súlyosságot helyezi előtérbe.
+S: Két párhuzamos ág 3 és 5 óráig tart. Mennyi idő alatt fut le a párhuzamos szakasz?
+> 5 ± 0 óra
+= ÉS-átjárónál a leghosszabb ág határoz: max(3; 5) = 5 óra.
 
-I-: Az autóipari kézikönyvek szerint az intézkedés szükségességét egyetlen RPN-küszöb (például 100) dönti el.
-= Kifejezetten nem javasolják az egyetlen küszöböt; a cselekvési prioritás a súlyosság, az előfordulás és az észlelhetőség kombinációját értékeli.
+S: ForgácsTech visszaigazolás: rögzítés 0,5 óra, kapacitásbecslés 16 óra, a rendelések 40%-ánál 24 órás határidő-egyeztetés, küldés 0,5 óra. Mennyi az átlagos ciklusidő?
+> 26,6 ± 0,05 óra
+= 0,5 + 16 + 0,4 · 24 + 0,5 = 26,6 óra.
 
-@ sec-fmea-fmeca
-S: Egy alkatrész meghibásodási rátája 50 hiba millió óránként, egy hibamód aránya α = 0,2, a súlyos hatás feltételes valószínűsége β = 0,4. Mekkora a hibamód kritikussági száma 2000 üzemórára?
-> 0,008 ± 0,0002
-= Cₘ = β · α · λₚ · t = 0,4 · 0,2 · 50 · 10⁻⁶ · 2000 = 0,008.
+E: Mikor van szükség szimulációra a folyamatáram-elemzés helyett?
++ ha az erőforrás-versengés és az ingadozás hatását is vizsgálni kell, mert az áramelemzés csak átlagos ciklusidőt ad várakozás nélkül
+- soha
+- csak ha a folyamat soros
+- csak ha nincs adat
+= A teljesítményt idő, költség, minőség és rugalmasság szerint mérjük.
 
-S: A KoboCella csavarozó egységénél λₚ = 20 hiba millió óránként, α = 0,3, β = 0,5, évi 3450 üzemóra. Mekkora a kritikussági szám? (négy tizedesre)
-> 0,0104 ± 0,0002
-= Cₘ = 0,5 · 0,3 · 20 · 10⁻⁶ · 3450 ≈ 0,0104.
+@ sec-bpmn-banyaszat
+P: Párosítsd a folyamatbányászati feladatot a leírásával!
+~ feltárás :: a naplóból modell készül, előzetes modell nélkül
+~ megfelelőség-ellenőrzés :: a meglévő modellt vetjük össze a naplóval
+~ bővítés :: a modellt a napló adataival (várakozási idők, szűk keresztmetszetek) gazdagítjuk
+= Az eseménynapló minden sora egy esemény: esetazonosító, tevékenység, időbélyeg.
 
-@ sec-fmea-gyakorlat
-E: Miért nevezzük az FMEA-t élő dokumentumnak?
-+ mert a tervezés korai szakaszában kezdődik, minden változáskor és új információ birtokában frissíteni kell, és értéke a végrehajtott intézkedésekben van
-- mert elektronikusan tároljuk
-- mert minden évben újra kell írni
-- mert a vevő folyamatosan módosíthatja
-= A tervezési FMEA-nak a gyártási dokumentáció kiadása előtt teljesen készen kell lennie.
+E: Melyik folyamatbányászati feladattal derítenéd ki, hogy a dolgozók megkerülik-e a jóváhagyási lépést?
++ megfelelőség-ellenőrzéssel: azokat az eseteket keressük, amelyekben a jóváhagyás hiányzik vagy a sorrend eltér
+- feltárással
+- bővítéssel
+- egyikkel sem
+= A ForgácsTech naplója a rendelések 17%-ánál egy, a modellben nem szereplő „átsorolás” lépést mutatott.
 
-T: Melyek az FMEA bevált gyakorlatai?
-+ a funkcióból induljunk, ne az alkatrészből
-+ használjuk a korábbi tapasztalatokat (garancia, reklamáció, hasonló termékek)
-+ az emberi hibamódok is hibamódok
-+ a súlyosságot csak a konstrukció csökkenti
-- az FMEA kiváltja a hibafa-elemzést
-= Az egyidejű hibákat és a közös okú meghibásodásokat a hibafa (16. fejezet) vizsgálja.
+@ sec-bpmn-llm
+E: Miért kell egy nyelvi modellel készített folyamatmodellt a folyamat résztvevőivel is jóváhagyatni?
++ mert a nyelvi modell csak a kapott leírásból és általános tudásából dolgozik: kitölthet hiányokat „szokásos” lépésekkel, és nem tudhatja, mi történik valójában
+- mert a nyelvi modell nem ismeri a BPMN-t
+- mert a résztvevők így kevesebbet dolgoznak
+- mert a szabvány előírja a mesterséges intelligencia tilalmát
+= Kétlépcsős munkamenet: előbb csak értelmezés, utána modell; majd ellenőrzés modellezőeszközben.
+
+I-: A jelenlegi folyamat feltárásakor a nyelvi modell nyugodtan optimalizálhatja és egészítheti ki a leírást a bevált gyakorlat szerint.
+= Kifejezetten kérni kell, hogy ne optimalizáljon és ne egészítsen ki: a jelenlegi állapotot a leírás szerint kell modellezni, különben a szabályzatot rajzolja le a valóság helyett.

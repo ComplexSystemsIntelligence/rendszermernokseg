@@ -18,7 +18,7 @@ A notebook
 4. összeveti a hatásjellemzőket (biztonság, interfész, képzés, specifikáció) a megjelölt elemekkel, és jelzi az ellentmondásokat;
 5. ábrán mutatja egy kérelem hatásterjedését és a kérelmek átfutását.
 
-A beépített példa a KoboCella konfigurációkezelése (kézikönyv 26. fejezet; ISO 10007:2017; MIL-HDBK-61B, 2020; NASA SE Handbook, 6.5. szakasz).
+A beépített példa a KoboCella konfigurációkezelése (kézikönyv 21. fejezet; ISO 10007:2017; MIL-HDBK-61B, 2020; NASA SE Handbook, 6.5. szakasz).
 """, sablon="konfiguracio_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Konfigurációkezelés és változáskérelem eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött konfiguracio_sablon.xlsx

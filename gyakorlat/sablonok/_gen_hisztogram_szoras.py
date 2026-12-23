@@ -18,7 +18,7 @@ def keszit():
         "■ Hisztogram: add meg az első osztály alsó határát és az osztályszélességet (legfeljebb 20 osztály). A tűrésmezőn kívüli osztályok "
         "pirosak. A rétegzett hisztogram a rétegeket egymásra halmozva mutatja.",
         "■ Szórásdiagram: X és Y kapcsolata, korrelációs együttható, a t-próba p-értéke és a regressziós egyenes, összesen és rétegenként.",
-        "A kitöltött példa a KoboCella két beérkező csavartételének csavarozási próbája (kézikönyv 25. fejezet).",
+        "A kitöltött példa a KoboCella két beérkező csavartételének csavarozási próbája (kézikönyv 20. fejezet).",
         "Források: Ishikawa (1982); Montgomery: Introduction to Statistical Quality Control (2020); NASA RP-1358 (1994), 5.1., 5.5. és 5.7. szakasz.",
     ])
 

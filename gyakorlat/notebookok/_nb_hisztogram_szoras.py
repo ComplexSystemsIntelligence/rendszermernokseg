@@ -18,7 +18,7 @@ A notebook
 2. rétegzi az adatokat, rétegenként számol leíró statisztikákat és képességindexeket (Pp, Ppk), és megvizsgálja, különböznek-e a rétegek;
 3. szórásdiagramon vizsgálja két változó kapcsolatát (korreláció, regresszió, konfidenciaintervallum) összesen és rétegenként.
 
-A beépített példa a KoboCella két beérkező csavartételének csavarozási próbája (kézikönyv 25. fejezet; Ishikawa, 1982; Montgomery, 2020; NASA RP-1358, 5.1, 5.5, 5.7).
+A beépített példa a KoboCella két beérkező csavartételének csavarozási próbája (kézikönyv 20. fejezet; Ishikawa, 1982; Montgomery, 2020; NASA RP-1358, 5.1, 5.5, 5.7).
 """, sablon="hisztogram_szoras_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Hisztogram, szórás- és rétegzett diagram eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött hisztogram_szoras_sablon.xlsx

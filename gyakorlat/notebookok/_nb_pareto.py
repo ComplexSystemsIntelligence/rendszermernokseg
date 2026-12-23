@@ -18,7 +18,7 @@ A notebook
 2. rétegzi az adatokat (gép × ok), és rétegenként is rangsorol;
 3. egy fejlesztés előtti és utáni időszakot összevet.
 
-A beépített példa a ForgácsTech egy havi állásidő-naplója a MES bevezetése után (kézikönyv 25. fejezet; Ishikawa, 1982; Montgomery, 2020; NASA RP-1358, 5.5–5.6).
+A beépített példa a ForgácsTech egy havi állásidő-naplója a MES bevezetése után (kézikönyv 20. fejezet; Ishikawa, 1982; Montgomery, 2020; NASA RP-1358, 5.5–5.6).
 """, sablon="pareto_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Pareto-diagram eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött pareto_sablon.xlsx
@@ -71,7 +71,7 @@ for ok in P_ido.index[:2]:
 '''),
     md("""## Előtte–utána
 
-A fejlesztés hatását ugyanazzal a mértékkel, azonos hosszúságú időszakra mérjük. A beépített példában a DMAIC-projekt után az anyagra várás havi 1120 percről 380 percre csökkent (kézikönyv 25. fejezet); a többi ok változatlan. A fejlesztés után a Pareto-sorrend megváltozik: a következő fejlesztés célpontja az új első ok."""),
+A fejlesztés hatását ugyanazzal a mértékkel, azonos hosszúságú időszakra mérjük. A beépített példában a DMAIC-projekt után az anyagra várás havi 1120 percről 380 percre csökkent (kézikönyv 20. fejezet); a többi ok változatlan. A fejlesztés után a Pareto-sorrend megváltozik: a következő fejlesztés célpontja az új első ok."""),
     code('''
 if SAJAT_SABLON:
     osszevet = None

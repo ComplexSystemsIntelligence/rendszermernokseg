@@ -34,7 +34,7 @@ def keszit():
         "■ Hatásmátrix: x = módosítandó elem, n = megvizsgálva, nem érinti. Az alsó blokk ? jellel jelöli azokat az elemeket, amelyekre "
         "egy módosítandó elem közvetlenül hat, de a hatáselemzés még nem vizsgálta őket. (A több lépésen át terjedő hatásokat a notebook számolja.)",
         "■ Összesítés: a kérelmek száma osztály és állapot szerint, átfutási idők, kiegészítendő hatáselemzések.",
-        "A kitöltött példa a KoboCella konfigurációkezelése (kézikönyv 26. fejezet).",
+        "A kitöltött példa a KoboCella konfigurációkezelése (kézikönyv 21. fejezet).",
         "Források: ISO 10007:2017; MIL-HDBK-61B (2020); NASA Systems Engineering Handbook (2016), 6.5. szakasz.",
     ])
 

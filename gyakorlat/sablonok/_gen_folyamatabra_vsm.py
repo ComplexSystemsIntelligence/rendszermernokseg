@@ -87,14 +87,14 @@ def ertekaram_lap(wb, nev, cim, adatok, napi_ora, keszlet, aram):
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Folyamatábra és értékáram-térkép – sablon", [
-        "■ Mire való? Egy termék vagy rendelés útjának feltérképezése a folyamaton át: a lépések, a lépések közötti várakozás és készlet, a műveleti és az átfutási idő, a folyamathatékonyság és a veszteségek (kézikönyv 19. fejezet; Rother és Shook, 1999).",
+        "■ Mire való? Egy termék vagy rendelés útjának feltérképezése a folyamaton át: a lépések, a lépések közötti várakozás és készlet, a műveleti és az átfutási idő, a folyamathatékonyság és a veszteségek (kézikönyv 14. fejezet; Rother és Shook, 1999).",
         "1. A „Jelenlegi” lapon add meg a napi munkaidőt, a folyamatban lévő egységek számát és a napi kibocsátást (ezekkel a Little-törvény ellenőrzi a térképet).",
         "2. Soronként egy folyamatlépés a folyamat sorrendjében: megnevezés, szimbólum (művelet, ellenőrzés, szállítás, tárolás, várakozás), erőforrás, egységnyi műveleti idő órában (ebből a beállítás), a lépés előtti átlagos várakozás napban, a lépés előtt várakozó egységek száma, és hogy a lépés a vevő szemében értékteremtő, szükséges (de nem értékteremtő) vagy veszteség.",
         "3. Az adatokat a helyszínen, a folyamatot végigjárva gyűjtsd: a várakozó egységeket számold meg, a műveleti időket mérd. A várakozási idő a várakozó egységek és a napi kibocsátás hányadosaként is becsülhető.",
         "4. Az összesítés: műveleti idő, átfutási idő (Rother és Shook szerint a várakozások összege), folyamathatékonyság, értékteremtő arány, a Little-törvény ellenőrzése és a leghosszabb várakozás helye. Ha a térkép és a Little-törvény nagyon eltér, valamelyik adat hibás vagy a rendszerhatár nem egyezik.",
         "5. A „Veszteségek” lapon gyűjtsd össze Ohno hét veszteségének megfigyelt példáit és a fejlesztési ötleteket.",
         "6. A „Jövőbeli” lapon tervezd meg a célállapotot, az „Összevetés” lap a két állapotot hasonlítja össze.",
-        "■ Példa: a ForgácsTech egy rendelésének értékárama (kézikönyv 19. fejezet).",
+        "■ Példa: a ForgácsTech egy rendelésének értékárama (kézikönyv 14. fejezet).",
     ])
     _, j0 = ertekaram_lap(wb, "Jelenlegi", "Jelenlegi állapot", JELENLEGI, 15, 60, 6)
     v = wb.create_sheet("Veszteségek")

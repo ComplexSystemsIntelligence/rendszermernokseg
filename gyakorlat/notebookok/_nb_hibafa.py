@@ -12,7 +12,7 @@ A notebook
 3. kiszámítja a Fussell–Vesely- és a Birnbaum-fontosságot: melyik alapesemény járul hozzá leginkább a kockázathoz, és melyik javítása csökkenti leginkább;
 4. kirajzolja a hibafát.
 
-A beépített példa a KoboCella biztonsági csúcseseménye; az E3 ismétlődő esemény (kézikönyv 16. fejezet).
+A beépített példa a KoboCella biztonsági csúcseseménye; az E3 ismétlődő esemény (kézikönyv 12.3. szakasz).
 """, sablon="hibafa_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Hibafa eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött hibafa_sablon.xlsx

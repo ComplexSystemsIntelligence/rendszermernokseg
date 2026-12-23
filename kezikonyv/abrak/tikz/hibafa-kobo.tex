@@ -1,34 +1,33 @@
 \documentclass[tikz,border=6pt]{standalone}
 \usepackage{peabra}
-\usetikzlibrary{shapes.gates.logic.US}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm, esem/.style={doboz=34mm, font=\footnotesize, minimum height=10mm},
-    kapu/.style={draw=peSotet, fill=peHalvany, line width=0.8pt, rotate=90, minimum height=9mm, minimum width=7mm, inner sep=0pt},
-    alap/.style={circle, draw=peKek, fill=white, line width=0.8pt, minimum size=9mm, font=\footnotesize\bfseries},
-    ism/.style={circle, draw=peKiemel, fill=peKiemelH, line width=1.1pt, minimum size=9mm, font=\footnotesize\bfseries},
-    v/.style={line width=0.8pt, draw=peSotet}]
-  \node[sotetdoboz=58mm, font=\footnotesize, minimum height=10mm] (top) at (0,6.2) {a kezelőt teljes sebességű kobotkar éri};
-  \node[and gate US, kapu, logic gate inputs=nnn] (g1) at (0,4.9) {};
-  \node[felirat] at (0.85,4.9) {ÉS};
-  \draw[v] (top.south) -- (g1.output);
-  \node[alap] (e1) at (-5.0,2.8) {E1};
-  \node[felirat, align=center, text width=30mm] at (-5.0,1.75) {a kezelő a közös térben van\\$p = 0{,}3$};
-  \node[esem] (i2) at (0,3.3) {nincs sebességcsökkentés};
-  \node[esem] (i3) at (5.0,3.3) {nincs erőhatárolás};
-  \draw[v] (g1.south) -- ++(0,-0.35) coordinate (el);
-  \draw[v] (el) -| (e1.north); \draw[v] (el) -- (i2.north); \draw[v] (el) -| (i3.north);
-  \node[or gate US, kapu, logic gate inputs=nn] (g2) at (0,2.2) {}; \node[felirat] at (0.85,2.2) {VAGY};
-  \node[or gate US, kapu, logic gate inputs=nn] (g3) at (5.0,2.2) {}; \node[felirat] at (5.85,2.2) {VAGY};
-  \draw[v] (i2.south) -- (g2.output); \draw[v] (i3.south) -- (g3.output);
-  \node[alap] (e2) at (-1.3,0.6) {E2}; \node[ism] (e3) at (1.3,0.6) {E3};
-  \node[ism] (e3b) at (3.7,0.6) {E3}; \node[alap] (e4) at (6.3,0.6) {E4};
+\input{hibafa-stilus.tikz}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[csucs] (top) at (0,7.4) {A kezelőt teljes sebességű kobotkar éri};
+  \pic (g1) at (0,6.05) {es-kapu};
+  \draw[fa] (top.south) -- (g1-ki);
+  \node[alapesemeny] (e1) at (-5.2,4.25) {E1};
+  \node[esemeny] (i2) at (0,4.25) {nincs sebességcsökkentés};
+  \node[esemeny] (i3) at (5.2,4.25) {nincs erőhatárolás};
+  \draw[fa] (g1-be) -- (0,5.35) coordinate (b1);
+  \draw[fa] (b1) -| (e1.north); \draw[fa] (b1) -- (i2.north); \draw[fa] (b1) -| (i3.north);
+  \node[alapfelirat=30mm, below=2mm of e1] {a kezelő a közös\\térben tartózkodik\\$p = 0{,}3$};
+  \pic (g2) at (0,2.65) {vagy-kapu};
+  \pic (g3) at (5.2,2.65) {vagy-kapu};
+  \draw[fa] (i2.south) -- (g2-ki); \draw[fa] (i3.south) -- (g3-ki);
+  \node[alapesemeny] (e2) at (-1.35,0.95) {E2};
+  \node[ismetlodo] (e3) at (1.35,0.95) {E3};
+  \node[ismetlodo] (e3b) at (3.85,0.95) {E3};
+  \node[alapesemeny] (e4) at (6.55,0.95) {E4};
   \foreach \g/\a/\b in {g2/e2/e3, g3/e3b/e4} {
-    \draw[v] (\g.south) -- ++(0,-0.3) coordinate (k);
-    \draw[v] (k) -| (\a.north); \draw[v] (k) -| (\b.north);
+    \draw[fa] (\g-be) -- ++(0,-0.55) coordinate (k);
+    \draw[fa] (k) -| (\a.north); \draw[fa] (k) -| (\b.north);
   }
-  \node[felirat, align=center, text width=26mm] at (-1.3,-0.75) {a szkenner nem érzékel\\$p = 0{,}01$};
-  \node[felirat, align=center, text width=26mm, text=peKiemel] at (2.5,-0.75) {a biztonsági vezérlés veszélyes hibája\\$p = 0{,}001$ (ismétlődő esemény)};
-  \node[felirat, align=center, text width=26mm] at (6.3,-0.75) {az erőhatárolás hibája\\$p = 0{,}005$};
-  \node[felirat, align=left, anchor=west, text width=60mm] at (3.4,5.6) {minimális vágathalmazok:\\$\{E1, E3\}$ és $\{E1, E2, E4\}$\\$P(\mathrm{csúcs}) \approx 0{,}3\,(0{,}001 + 0{,}01 \cdot 0{,}005) \approx 3{,}2 \cdot 10^{-4}$/év};
+  \node[alapfelirat, below=2mm of e2] {a szkenner nem\\érzékel\\$p = 0{,}01$};
+  \node[alapfelirat=44mm, text=peKiemelSz, align=center] at (2.6,-0.35) {a biztonsági vezérlés veszélyes hibája,\\ismétlődő esemény, $p = 0{,}001$};
+  \node[alapfelirat, below=2mm of e4] {az erőhatárolás\\hibája\\$p = 0{,}005$};
+  \node[szurkedoboz=150mm, align=center, font=\footnotesize, inner sep=5pt] at (0.65,-1.85)
+    {\textbf{Minimális vágathalmazok:} $\{E1, E3\}$ és $\{E1, E2, E4\}$\\[2pt]
+     \textbf{A csúcsesemény évi valószínűsége:} $P \approx 0{,}3 \cdot (0{,}001 + 0{,}01 \cdot 0{,}005) \approx 3{,}2 \cdot 10^{-4}$};
 \end{tikzpicture}
 \end{document}

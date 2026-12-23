@@ -1,101 +1,93 @@
-# 19. Folyamatelemzés és hatékonyság
+# 19. Validáció
 
-@ sec-fa-little
-S: Egy ügyfélszolgálaton átlagosan 45 nyitott ügy van, és naponta 15 ügyet zárnak le. Mennyi egy ügy átlagos átfutási ideje?
-> 3 ± 0 nap
-= Little-törvény: T = I/R = 45/15 = 3 nap.
+@ sec-val-cel
+E: Mi a validáció mércéje?
++ az érdekelt felek céljai, a működési koncepció és a hatékonyság mérőszámai (MOE-k)
+- a követelmények szövege
+- a gyártási rajzok
+- a beszállítói adatlapok
+= A validáció módszerei ugyanazok, mint a verifikációé, de a mérce más.
 
-E: Milyen feltételek mellett érvényes a Little-törvény (I = R · T)?
-+ stabil rendszerben, a hosszú távú átlagokra, ugyanarra a rendszerhatárra és időszakra mérve; az eloszlásoktól és a kiszolgálás sorrendjétől függetlenül
-- csak normális eloszlású érkezéseknél
-- csak egyetlen kiszolgálónál
-- csak érkezési sorrendű kiszolgálásnál
-= Little (1961).
+T: Mi a validáció két oldala az emberi rendszerintegráció szemléletében?
++ annak igazolása, hogy a termék a tervezett környezetben betölti a rendeltetését
++ annak igazolása, hogy az ember megfelelően integrálódott a rendszerbe (felület, készségek, utasítások, képzés)
+- annak igazolása, hogy a termék olcsó
+- annak igazolása, hogy minden követelmény szövege helyes
+= A validációt lehetőség szerint a várható kezelők és felhasználók végzik.
 
-P: Párosítsd a folyamatjellemzőt a jelentésével!
-~ áram (R) :: az egységnyi idő alatt áthaladó egységek száma
-~ folyamatidő (T) :: az az átlagos idő, amelyet egy egység a folyamatban tölt
-~ készlet (I) :: az adott időpontban a folyamatban lévő egységek száma
-= Cachon és Terwiesch (2013).
+E: Miben különbözik a validációs teszt a minősítő teszttől?
++ a validációs teszt a várható környezetre és működésre összpontosít, a minősítő a legrosszabb esetet jelentő terhelésekre és környezeti feltételekre
+- a kettő ugyanaz
+- a minősítő tesztet a felhasználók végzik
+- a validációs tesztet csak egyszer, a gyárban végzik
+= A minősítés a terv környezeti tűrőképességét igazolja.
 
-@ sec-fa-kapacitas
-S: Egy háromlépéses folyamat lépésein 1, 2 és 1 dolgozó dolgozik, a munkaigények 4, 10 és 3 perc/egység. Mekkora a folyamatkapacitás egység/órában?
-> 12 ± 0
-= Kapacitások: 60/4 = 15, 2 · 60/10 = 12, 60/3 = 20; a szűk keresztmetszet a második lépés, 12 egység/óra.
+E: Miért kezdődik a validáció már a tervezés korai szakaszában?
++ mert minél korábban derül ki, hogy a terv nem felel meg az elvárásoknak, annál olcsóbb a javítás; eszközei a forgatókönyvek végiggondolása, makett, prototípus, szimuláció
+- mert a szabvány előírja az első napra
+- mert a kész terméket nem lehet validálni
+- mert a felhasználók csak az elején érnek rá
+= A validációt korán és iteratívan kell végezni.
 
-S: Az előző folyamatban a kereslet 10 egység/óra. Hány százalék a szűk keresztmetszet kihasználtsága? (egészre)
-> 83 ± 1 százalék
-= u = R/K = 10/12 ≈ 83%; a folyamat keresletkorlátos.
+@ sec-val-terv
+T: Mit ad meg a validációs mátrix minden tevékenységhez?
++ a célt (mit kell az érdekelt félnek értékelnie)
++ a módszert és a helyszínt
++ az életciklus-fázist és a felelős szervezetet
++ az eredményt igazoló dokumentumot
+- a résztvevők személyi adatait
+= A VárosiBringa három célkitűzése (C1, C2, C3) a validáció mércéje.
 
-E: Mikor kapacitáskorlátos egy folyamat?
-+ ha a kereslet meghaladja a folyamatkapacitást; ekkor a szűk keresztmetszet kihasználtsága 100%
-- ha minden erőforrásnak van szabad kapacitása
-- ha a kereslet kisebb a kapacitásnál
-- ha nincs szűk keresztmetszet
-= Az áram R = min{D, min Kᵢ}.
+E: Melyik a VárosiBringa C3 célkitűzése?
++ a 65 év felettiek körében a sikeres első kölcsönzések aránya segítség nélkül legalább 85%
+- csúcsidőben az állomások legalább 90%-án legalább két kerékpár
+- a rövid autós utak aránya legalább 10%-kal csökkenjen
+- a dokkoló 2 s alatt oldja ki a zárat
+= A C1 az elérhetőségre, a C2 a hatásra vonatkozik; a 2 s-os zárkioldás követelmény, nem célkitűzés.
 
-@ sec-fa-munkaero
-S: Munkatartalom 17 perc, ciklusidő 6 perc, a létszám 4 fő. Mekkora az átlagos munkaerő-kihasználtság? (egy tizedesre)
-> 70,8 ± 0,1 százalék
-= ū = 17/(6 · 4) ≈ 70,8%; a kihasználatlan időt is ki kell fizetni.
+@ sec-val-hasznalhatosag
+P: Párosítsd a használhatósági összetevőt a mérőszámával!
+~ hatásosság :: a feladatok sikeres befejezésének aránya, a hibák száma és súlyossága
+~ hatékonyság :: a feladatra fordított idő és erőforrás
+~ elégedettség :: a felhasználók értékelése, például SUS-kérdőívvel
+= ISO 9241-11.
 
-@ sec-fa-utemido
-S: Egy szerelősor két műszakban, műszakonként 7 óra nettó idővel dolgozik, a napi igény 420 termék. Mekkora az ütemidő?
-> 120 ± 0 s
-= TT = 2 · 7 · 3600 / 420 = 120 s.
+P: Párosítsd a teszt típusát a céljával!
+~ formatív teszt :: a tervezés közben a problémák feltárása
+~ szummatív teszt :: a kész termék teljesítményének igazolása egy célértékhez képest
+~ üzem közbeni validáció :: az üzemelés során mérhető MOE-k igazolása
+= A problémák feltárásához kevés, a sikerarány igazolásához sok résztvevő kell.
 
-S: A munkatartalom 230 s, az ütemidő 120 s. Legalább hány állomás kell?
-> 2 ± 0
-= N_min = ⌈230/120⌉ = 2; a sorrendi kötöttségek miatt az elméleti minimum nem mindig érhető el.
+S: Egy probléma egy résztvevőnél 0,2 valószínűséggel jelentkezik. Hány százalékát tárja fel öt résztvevő az ilyen problémáknak? (egészre)
+> 67 ± 1 százalék
+= 1 − 0,8⁵ ≈ 0,67; tíz résztvevő 1 − 0,8¹⁰ ≈ 89%-ot tár fel.
 
-E: Mit mutat a Yamazumi-diagram, amit az állomásidők táblázata nem?
-+ az állomásidők összetételét (kézi munka, gépi idő, gyaloglás, várakozás) és az ütemidőhöz viszonyított tartalékot
-- a termékek színét
-- a dolgozók fizetését
-- a gépek árát
-= Ebből látszik, hol csoportosítható át a kézi munka a gépi idő változtatása nélkül.
+S: Egy próbán 20 résztvevőből 18 sikeres. Mekkora a módosított Wald-intervallum korrigált középpontja (p̃)? (három tizedesre)
+> 0,836 ± 0,002
+= p̃ = (18 + 1,92)/(20 + 3,84) ≈ 0,836; a félszélesség ≈ 0,149, az intervallum 69–98%.
 
-@ sec-fa-oee
-S: Egy gép tervezett üzemideje 480 perc, ebből 60 perc állás; az ideális ciklusidő 1 perc, a gép 380 darabot gyártott, ebből 361 jó. Mekkora az OEE? (három tizedesre)
-> 0,752 ± 0,002
-= A = 420/480 = 0,875; P = 380/420 ≈ 0,905; Q = 361/380 = 0,95; OEE ≈ 0,752 (ellenőrzés: 361/480).
+E: A 20-ból 18 sikeres próba igazolja-e a legalább 80%-os sikerarányt?
++ nem, mert a módosított Wald-intervallum alsó határa (69%) 80% alatt van, bár a mintaarány (90%) fölötte
+- igen, mert a mintaarány 90%
+- igen, mert 18 > 16
+- nem dönthető el semmilyen módszerrel
+= Kis mintánál a bizonytalanság nagy; több résztvevő vagy hosszabb próbaüzem kell.
 
-P: Párosítsd a hat nagy veszteség csoportját az OEE tényezőjével!
-~ meghibásodások, beállítás és átállás :: rendelkezésre állás (A)
-~ üresjárat, kisebb leállások, csökkentett sebesség :: teljesítmény (P)
-~ selejt, utómunka, indítási veszteségek :: minőség (Q)
-= Nakajima TPM-koncepciója szerint.
+@ sec-val-uzem
+I+: Sok MOE csak a rendszer üzemelése során mérhető, ezért a validáció az átadás után is folytatódik.
+= A validációs tervnek meg kell határoznia, milyen adatokból, mennyi ideig és ki értékel.
 
-E: Miért nem célszerű két különböző üzem OEE-értékét közvetlenül összehasonlítani?
-+ mert eltérhet a veszteségek osztályozása, az adatgyűjtés pontossága, az ideális ciklusidő meghatározása és a termékszerkezet
-- mert az OEE mindig 100%
-- mert az OEE pénzben mérendő
-- mert a szabvány tiltja
-= A mutató a saját fejlődés követésére alkalmas; az OLE ugyanezt a munkára alkalmazza.
+@ sec-val-kudarc
+T: Mely okok miatt lehet sikertelen egy validáció, pedig a terv megfelelő?
++ hiányzó vagy hibás segédeszközök, nem kalibrált eszközök
++ betanítatlan kezelők, be nem tartott eljárások
++ nem megfelelő környezet
+- túl jó termék
+= A harmadik okcsoport a verifikáció hiányossága; modelleknél a hibás kezdeti vagy peremfeltételek.
 
-@ sec-fa-ertekaram
-T: Melyek Ohno hét veszteségfajtájából?
-+ túltermelés és várakozás
-+ szállítás és felesleges feldolgozás
-+ készlet és felesleges mozgás
-+ hibás termék
-- értékteremtő megmunkálás
-= A Toyota termelési rendszerében minden tevékenység vagy értéket teremt a vevőnek, vagy veszteség.
-
-S: Egy rendelés átfutási ideje 10 nap (4800 munkapercben mérve), a műveleti idők összege 96 perc. Mekkora a folyamathatékonyság (PCE) százalékban?
-> 2 ± 0,05 százalék
-= PCE = 96/4800 = 0,02; az értékáram-térképen a folyamathatékonyság gyakran néhány százalék.
-
-@ sec-fa-smed
-P: Párosítsd a SMED-szakaszt a tartalmával!
-~ 1. szakasz :: a belső és a külső műveletek szétválasztása
-~ 2. szakasz :: a belső műveletek átalakítása külsővé (például előbeállítással)
-~ 3. szakasz :: minden művelet egyszerűsítése (gyorsrögzítők, párhuzamos munka)
-= Shingo (1985).
-
-E: Mi a különbség a belső és a külső beállítási művelet között?
-+ a belső csak álló gépen végezhető (például szerszám behelyezése), a külső a gép futása közben is elvégezhető (például a következő szerszám előkészítése)
-- a belsőt a gépkezelő, a külsőt a karbantartó végzi
-- a belső olcsóbb
-- a külső a gépen belül történik
-= Már a szétválasztás nagy megtakarítást ad, mert a külső műveletek a gép futása alatt végezhetők.
+E: Mit tanít a ForgácsTech esete, amikor a verifikált MES mellett a határidő-tartás csak 89% lett a 95%-os cél helyett?
++ a magától értetődőnek tartott, ki nem mondott tudás (például a kezelők jogosultsága) könnyen kimarad a követelményekből, és csak a valós használatban derül ki
+- a MES rossz szoftver
+- a verifikáció felesleges
+- a 95%-os cél irreális
+= A feltárásnál a munka megfigyelése és a forgatókönyvek közös végigjátszása segít; a kiinduló arány 62% volt.

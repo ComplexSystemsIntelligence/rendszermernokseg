@@ -45,14 +45,14 @@ def prioritas(s, o, rpn):
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "FMEA – hibamód- és hatáselemzés – sablon", [
-        "■ Mire való? A rendszer elemeinek vagy a folyamat lépéseinek lehetséges hibamódjai, hatásaik és okaik, a kockázat értékelése és az intézkedések követése (kézikönyv 15. fejezet; AIAG–VDA hét lépése).",
+        "■ Mire való? A rendszer elemeinek vagy a folyamat lépéseinek lehetséges hibamódjai, hatásaik és okaik, a kockázat értékelése és az intézkedések követése (kézikönyv 12.2. szakasz; AIAG–VDA hét lépése).",
         "1. A „Fejléc” lapon rögzítsd az FMEA azonosítóját, a vizsgált rendszert, a csapatot és a dátumokat.",
         "2. Az „FMEA” lapon soronként egy hibalánc: elem vagy folyamatlépés, funkció (mérhetően), hibamód (fizikai fogalommal), hibahatás (ahogy a vevő érzékeli), hibaok.",
         "3. Írd le a meglévő megelőző és észlelő intézkedéseket, majd értékeld a súlyosságot (S), az előfordulást (O) és az észlelhetőséget (D) a „Skálák” lap szerint. A skálákat a csapat előre egyeztesse; a 9–10-es súlyosság kritériumait ne módosítsd.",
         "4. A lap kiszámolja az RPN-t (S × O × D) és a prioritást egyszerűsített szabály szerint: ha S ≥ 9 és O ≥ 2, a prioritás mindig magas; egyébként az RPN küszöbei döntenek (lent állíthatók). Ez nem az AIAG–VDA cselekvési prioritás táblázata, hanem annak elvét követő egyszerűsítés.",
         "5. A magas és közepes prioritású sorokhoz írj intézkedést felelőssel és határidővel; a végrehajtás után add meg az új S, O, D értéket.",
         "6. A súlyosság csak konstrukciós változtatással csökken; ha nem változik, az új S oszlopba a régit írd.",
-        "■ Példa: a KoboCella folyamat- és cella-FMEA-jának részlete (kézikönyv 15. fejezet).",
+        "■ Példa: a KoboCella folyamat- és cella-FMEA-jának részlete (kézikönyv 12.2. szakasz).",
     ])
     ws0 = wb["Útmutató"]
     szoveg(ws0["A19"], "Prioritási küszöbök (RPN)", felkov=True)

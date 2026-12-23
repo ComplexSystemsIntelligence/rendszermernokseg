@@ -33,7 +33,7 @@ def keszit():
         "3. Minden művelethez gondold végig, milyen hiba fordulhat elő (Reason kategóriái: megcsúszás, kihagyás, tévedés, szabályszegés), mi a következménye, és mit javasolsz ellene.",
         "4. A lebontást ott állítsd meg, ahol a további bontás már nem ad hasznos információt az elemzés céljához.",
         "5. A HTA kirajzolását és a kezelő–gép idődiagramot a hta notebook készíti el.",
-        "■ Példa: a KoboCella kezelőjének feladatai egy műszakon át (kézikönyv 11. fejezet).",
+        "■ Példa: a KoboCella kezelőjének feladatai egy műszakon át (kézikönyv 11.1. szakasz).",
     ])
     ws = wb.create_sheet("HTA")
     cimsor(ws, "Hierarchikus feladatelemzés")

@@ -13,7 +13,7 @@ NV = 20
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Sorbanállási modellek – sablon", [
-        "■ Mire való? Egy kiszolgáló egység (gép, munkahely, ügyfélszolgálat) várakozási idejének és sorhosszának becslése az érkezési intenzitásból, a kiszolgálási időből, a kiszolgálók számából és a változékonyságból (kézikönyv 21. fejezet; Lakatos: Termelési rendszerek, 8.3; Kendall, 1953; Kingman, 1961; Hopp és Spearman, 2008).",
+        "■ Mire való? Egy kiszolgáló egység (gép, munkahely, ügyfélszolgálat) várakozási idejének és sorhosszának becslése az érkezési intenzitásból, a kiszolgálási időből, a kiszolgálók számából és a változékonyságból (kézikönyv 16. fejezet; Lakatos: Termelési rendszerek, 8.3; Kendall, 1953; Kingman, 1961; Hopp és Spearman, 2008).",
         "1. Az „M/M/c” lap pontos eredményt ad Poisson-érkezésre és exponenciális kiszolgálási időre: kihasználtság, a várakozás valószínűsége (Erlang C), a sorban és a rendszerben töltött idő, a sor- és a rendszerhossz, és annak valószínűsége, hogy a várakozás meghalad egy adott időt.",
         "2. A „Változatok” lapon soronként egy helyzet: érkezési intenzitás (darab/óra), átlagos kiszolgálási idő (perc), kiszolgálók száma, az érkezések közötti idő és a kiszolgálási idő relatív szórása (ca, cs). A lap a Hopp–Spearman-féle G/G/c közelítéssel számol: Wq ≈ (ca² + cs²)/2 · ρ^(√(2(c+1)) − 1) / (c(1 − ρ)) · ts; egy kiszolgálónál ez Kingman közelítése, exponenciális eloszlásoknál M/M/1-re pontos.",
         "3. A relatív szórás (CV) a szórás és az átlag hányadosa: véletlen (Poisson) érkezésnél ca = 1, időpontfoglalásnál kisebb; exponenciális kiszolgálásnál cs = 1, szabványos munkánál 0,3–0,5 körüli is lehet. Mérésből számold!",

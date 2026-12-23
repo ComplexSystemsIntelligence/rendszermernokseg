@@ -92,7 +92,7 @@ plt.tight_layout(); plt.savefig("nyomonkovetes.png", bbox_inches="tight"); plt.s
 ## Értelmezés
 
 - Az **árva** követelmény (itt R-40, a díszvilágítás) vagy hiányzó forrásra, vagy aranyozásra utal; az utóbbit törölni kell.
-- A **lebontatlan** követelmény (R-02, rendelkezésre állás) még nincs alrendszerekre allokálva. A megbízhatósági allokációval a kézikönyv 16. fejezete foglalkozik.
+- A **lebontatlan** követelmény (R-02, rendelkezésre állás) még nincs alrendszerekre allokálva. A megbízhatósági allokációval a kézikönyv 12.3. szakasza foglalkozik.
 - A **verifikációs lefedettség** a követelmény és leszármazottai között keres verifikációt. A példában az alrendszer-követelményeknek (CS-01, CS-04, RB-01) nincs saját verifikációja. A szülő követelmények ellenőrzése (V-01 ciklusidő-mérés, V-09 adatátadás) közvetve lefedheti őket, de ezt a csapatnak tudatosan kell eldöntenie és dokumentálnia; a beszállítói (alrendszer-szintű) verifikációt gyakran külön kell előírni.
 """),
 ]

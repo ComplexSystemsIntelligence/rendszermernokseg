@@ -49,13 +49,13 @@ OKOK = ["hibás folyamatmodell", "hiányzó vagy hibás visszacsatolás", "hibá
 def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "STPA – rendszerelméleti folyamatelemzés – sablon", [
-        "■ Mire való? A biztonság irányítási problémaként való elemzése: mely beavatkozások (control actions) lehetnek veszélyesek, és miért adhatja ki őket egy irányító (ember, szoftver, szervezet) – Leveson és Thomas STPA-kézikönyve szerint (kézikönyv 17. fejezet).",
+        "■ Mire való? A biztonság irányítási problémaként való elemzése: mely beavatkozások (control actions) lehetnek veszélyesek, és miért adhatja ki őket egy irányító (ember, szoftver, szervezet) – Leveson és Thomas STPA-kézikönyve szerint (kézikönyv 12.4. szakasz).",
         "1. A „Cél” lapon rögzítsd a veszteségeket (L), a rendszerszintű veszélyeket (H, a kapcsolódó veszteséggel) és a biztonsági korlátokat (SC, a kapcsolódó veszéllyel).",
         "2. Az „Irányítási struktúra” lapon sorold fel az elemeket (irányító, érzékelő, beavatkozó, szabályozott folyamat, szint) és a kapcsolatokat (beavatkozás lefelé, visszacsatolás felfelé).",
         "3. A „Beavatkozások” lapon add meg a vizsgált beavatkozásokat. Az „UCA” lapon mindegyiknél vizsgáld meg a négy típust: nem adja ki; kiadja; túl korán, túl későn vagy rossz sorrendben; túl sokáig tart vagy túl korán áll le. Ami veszélyes, az nem biztonságos beavatkozás (UCA), a kapcsolódó veszéllyel.",
         "4. A „Forgatókönyvek” lapon minden UCA-hoz keresd meg, miért adhatja ki az irányító (hibás folyamatmodell, hiányzó visszacsatolás, hibás eljárás stb.), és milyen követelmény vagy intézkedés zárja ki.",
         "5. Az „Összesítés” lap mutatja a lefedettséget: melyik beavatkozás melyik típusát vizsgáltad, mely veszélyhez nincs UCA, mely UCA-hoz nincs forgatókönyv.",
-        "■ Példa: a KoboCella cellairányítása (kézikönyv 17. fejezet).",
+        "■ Példa: a KoboCella cellairányítása (kézikönyv 12.4. szakasz).",
     ])
     c = wb.create_sheet("Cél")
     cimsor(c, "Veszteségek, veszélyek, biztonsági korlátok")
