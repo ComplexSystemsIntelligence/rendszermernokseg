@@ -1,0 +1,720 @@
+---
+aliases:
+  - 14-kockazat.html
+  - 15-fmea.html
+  - 16-megbizhatosag.html
+  - 17-biztonsag.html
+---
+
+# Risk, reliability and safety {#sec-kockazat-megb}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-kockazat.svg){fig-alt="V-map: the chapter covers the risk, reliability and safety analyses that run through the whole development" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain what risk management is, and use the concepts of hazard, risk, residual risk and safety precisely;
+- construct and calibrate a risk matrix, apply the ALARP principle, and carry out a preliminary hazard analysis (PHA);
+- take an FMEA through its seven steps, and interpret the severity, occurrence and detection ratings as well as the limitations of the risk priority number;
+- calculate with the reliability function and with the exponential and Weibull distributions, and determine availability from MTTF, MTBF and MTTR;
+- calculate the reliability of series, parallel, $k$-out-of-$n$ and mixed systems with block diagrams, and recognise the effect of common cause failures;
+- construct fault trees and event trees, find minimal cut sets, and calculate the probability of the top event;
+- interpret the concept of functional safety, the safety integrity levels and independent protection layers, and carry out a simple system-theoretic safety analysis (STPA);
+- choose the method that fits the question, and bring the results of the methods together in a risk register.
+:::
+
+We take a bicycle seriously because of its brakes, an aircraft because of the reliability of its engines, an infusion pump because we know what happens if it stops working. Behind every engineering system stands the same question: *what can go wrong, how likely is it, how severe is it, and what do we do about it?* **Risk management** is the methodical answer to these four questions, carried through the whole development life cycle. Its aim is not to eliminate uncertainty, which is impossible, but to uncover it, weigh it and handle it deliberately, so that decisions are backed by arguments and numbers.
+
+In this chapter we treat risk management as a single broad framework, because the methods that belong to it complement one another (Figure [-@fig-kockazat-modszerek]). The first section lays down the framework: what we call risk, how the process is structured, and how we decide whether a risk is acceptable. The second section is about failure mode and effects analysis (FMEA), the most widely used tool for thinking through what can go wrong with each element of a product or process. The third section presents the quantitative models of reliability and availability: the block diagram, the fault tree and the event tree. The fourth section deals with systems whose failure can injure people: safety-critical systems. By the end of the chapter you will see how these methods add up to an argument that convinces the customer, the authorities and you yourself that the system is safe enough and reliable enough.
+
+![The risk management process and the methods that belong to its steps. The methods in turquoise frames are covered in detail in the second, third and fourth sections of the chapter. Author's own figure, based on @iso31000_2018 and @ericson2015.](../abrak/gen/kockazat-modszerterkep.svg){#fig-kockazat-modszerek width=100%}
+
+## What is risk management? {#sec-kockazat}
+
+All development takes place under uncertainty. We do not know for certain whether the chosen concept will meet the requirements, whether the supplier will deliver on time, whether users will accept the new system, or whether the system might cause injury or damage in operation. Risk management does not eliminate uncertainty; it uncovers, assesses and handles it systematically and deliberately. ISO/IEC/IEEE 15288 places it among the cross-cutting processes of technical management: risk management accompanies decisions throughout the development life cycle [@iso15288_2023, section 6.3.4; @nasa2016seh, section 6.4]. This section answers four questions: what we call risk, and when a system is safe; how the risk management process is structured; how we assess and rank risks; and how we identify hazards and what we use to reduce risk.
+
+### Hazard, risk, safety {#sec-kock-fogalmak}
+
+According to the shared vocabulary of the safety standards, **harm** is injury or damage to the health of people, or damage to property or the environment; a **hazard** is a potential source of harm; a **hazardous event** is an event that can cause harm; and **risk** is the combination of the probability of occurrence of harm and the severity of that harm [@isoguide51_2014]. The typical hazardous situation in engineering systems is that a device, material or piece of equipment is at a higher energy level than its surroundings, and a deviation from the planned operating state occurs (Section [-@sec-kock-pha]).
+
+Risk is often expressed as a single product:
+
+$$
+R = P \cdot S,
+$$ {#eq-kockazat}
+
+where $P$ is the probability or frequency of the hazardous event for a given exposure time, and $S$ is the severity of the consequence. A probability always belongs to an exposure interval: a probability of “0.01 per year” and one of “0.01 over the lifetime” represent entirely different risks [@ericson2015].
+
+Project management uses a broader concept of risk: the possibility that the project will not meet its objectives for safety, technical performance, cost or schedule. In the classic definition of Kaplan and Garrick, risk is described by a set of triplets: the **scenario** leading to the undesired state, its **likelihood**, and the severity of its **consequence** [@kaplan1981]. The definition is useful because it forces us to ask of every risk: what can happen, how likely is it, and what would the consequence be? ISO 31000 is more general still: it regards risk as the effect of uncertainty on objectives, which may also be favourable [@iso31000_2018]. In this chapter, as is usual in engineering practice, we deal mainly with unfavourable outcomes, in two areas: the **safety risks** of operating the system, and the **technical, cost and schedule risks** of the development project.
+
+Risks can also be grouped by how they are handled. An **identified risk** has been uncovered by some form of analysis; an **unidentified** risk is one we do not know about. An identified risk may be **acceptable**, meaning that it can be taken without further reduction, or **unacceptable**, meaning that it must be reduced. **Residual risk** is the risk that remains after risk reduction. According to the standards, **safety** is freedom from unacceptable risk [@isoguide51_2014]. The distinction matters: safety is not the complete absence of risk, but a state in which the remaining risk lies within the limits accepted by society, the law and those affected.
+
+### The risk management process {#sec-kock-folyamat}
+
+According to ISO 31000, the risk management process begins by establishing the scope, the context and the risk criteria. The three steps of **risk assessment** (identification, analysis, evaluation) follow, and then **risk treatment**, in other words the selection and implementation of measures. The process is accompanied throughout by communication and consultation with stakeholders, by monitoring and review, and by recording and reporting [@iso31000_2018] (Figure [-@fig-kockazat-folyamat]).
+
+![The risk management process, following the structure of ISO 31000.](../abrak/gen/kockazat-folyamat.svg){#fig-kockazat-folyamat width=80%}
+
+The risk management process of ISO/IEC/IEEE 15288 consists of five activities: planning risk management, managing the risk profile, analysing risks, treating risks and monitoring risks [@iso15288_2023, section 6.3.4]. In practice two complementary approaches are intertwined. **Risk-informed decision making** (RIDM) supports the major design decisions that set the direction: the selection of alternatives in the light of risk and uncertainty information (Section [-@sec-kock-ridm]). **Continuous risk management** (CRM) then handles the individual risks during development and implementation. According to the guidebook of the Software Engineering Institute (SEI) at Carnegie Mellon University, the CRM cycle consists of identify, analyse, plan, track and control, each accompanied by communication [@dorofee1996].
+
+The risks of a project are recorded in a **risk register**. A good entry states the risk in condition–consequence form [@dorofee1996]: “given that [a condition that is true today], there is a possibility that [event], resulting in [consequence for the objectives]”. This wording separates the fact (the condition) from the uncertain event, and shows where we can intervene. The entry also includes the estimated probability and consequence, the owner, the treatment option, the threshold that triggers action, and the status. The status of risks should be reported regularly, more often for those approaching their threshold, and it is worth reviewing at every life cycle review (Section [-@sec-felulvizsgalatok]).
+
+### Evaluating risk: the risk matrix and ALARP {#sec-kock-matrix}
+
+According to Equation ([-@eq-kockazat]), points of equal risk lie on hyperbolas in the probability–severity plane, known as **iso-risk curves**. The curves divide the plane into regions of acceptable, conditionally acceptable and unacceptable risk (Figure [-@fig-kockazati-sik]). Since probability and severity are rarely known precisely, in practice we divide the plane into categories. This produces the **risk matrix**, whose cells approximate the continuous curves [@cox2008].
+
+![The risk plane with iso-risk curves, and the 5 × 5 risk matrix derived from it.](../abrak/gen/kockazati-sik.svg){#fig-kockazati-sik width=100%}
+
+According to Cox's analysis, risk matrices can easily mislead: because of their low resolution they may place genuinely different risks in the same cell, or even reverse their order [@cox2008]. Based on Cox's analysis and on system safety practice [@milstd882e; @goldberg1994toolbox, section 3.1], the practical rules for constructing the matrix are as follows:
+
+- adjacent probability categories should differ by an order of magnitude (a factor of ten);
+- there should not be too many cells, because a finer resolution of a subjective rating only causes confusion;
+- the zones should be continuous: one step in the matrix should cross at most one zone boundary;
+- there should be only as many zones as there are different ways of handling risk (for example unacceptable, acceptable with a waiver, routinely acceptable);
+- the matrix must be **calibrated** with a known scenario that everyone understands;
+- the zone boundaries are set and approved by management, not by the analyst.
+
+Risk must be assessed for the **worst credible** consequence, not the worst imaginable one [@ericson2015]. The categories used in matrices often come from the system safety practice of the US defence standard, which uses four severity categories (catastrophic, critical, marginal, negligible) and six probability levels (frequent, probable, occasional, remote, improbable, eliminated) [@milstd882e]. In the cases in this book we use a 5 × 5 version (Table [-@tbl-kockazati-skalak]).
+
+| Level | Severity (people) | Probability (per cell) |
+|:-:|:--|:--|
+| 5 | death or permanent damage to health | frequent: at least monthly (> 10/year) |
+| 4 | serious injury, hospital treatment, long-term incapacity for work | probable: a few times a year (1–10/year) |
+| 3 | injury requiring medical treatment | occasional: every few years (0.1–1/year) |
+| 2 | injury that can be treated with first aid | remote: may occur during the lifetime (0.01–0.1/year) |
+| 1 | event without injury | improbable: not expected (< 0.01/year) |
+
+: The severity and probability scales used in the cases in this book. The zones: $S + P \geq 8$ unacceptable, $6 \leq S + P \leq 7$ ALARP, $S + P \leq 5$ acceptable. {#tbl-kockazati-skalak tbl-colwidths="[8,46,46]"}
+
+The usual way of interpreting the conditionally acceptable region is the **ALARP principle** (as low as reasonably practicable) of the British Health and Safety Executive (Figure [-@fig-alarp]). In the upper, unacceptable region the risk cannot be taken, whatever the benefit. In the middle, tolerable region the risk must be reduced until the cost of further reduction becomes grossly disproportionate to the benefit gained. In the lower region the risk is broadly acceptable, but it must be kept at that level [@hse2001]. ALARP therefore does not mean “good enough”; it reverses the burden of proof: it is the designer who must demonstrate that further reduction is no longer reasonable.
+
+![The three regions of the ALARP principle.](../abrak/gen/alarp.svg){#fig-alarp width=80%}
+
+The risk matrix is simple and easy to grasp, but it has its limitations. According to Cox's mathematical analysis, matrices have poor resolution: they can unambiguously rank only a small fraction of randomly chosen pairs of risks, they may assign quantitatively very different risks to the same cell, and the smaller risk may even receive the higher rating [@cox2008]. The matrix is therefore a good tool for the **initial screening** of risks and for communication. If a decision has to be made between two measures or two design alternatives, and data are available, quantitative analysis (reliability model, fault tree, event tree, Section [-@sec-megbizhatosag]) is more dependable.
+
+### Hazard identification: PHA and energy–barrier analysis {#sec-kock-pha}
+
+A risk can be assessed only once the hazard has been identified. A **preliminary hazard analysis** (PHA) is prepared early in development, when the concept is known. Its purpose is to take an inventory of the hazards, to determine the targets (people, equipment, product, environment), to make a first assessment of the risk and to designate countermeasures. The strength of the PHA is that it provides an inventory of hazards and countermeasures as early as the concept stage; its limitation is that it does not deal with combinations of simultaneous failures, so the more detailed analyses (FMEA, fault tree) cannot be omitted [@ericson2015; @goldberg1994toolbox, section 3.2].
+
+An effective guiding thread for identifying hazards is **energy**. According to Haddon's classic observation, most injuries result from the transfer of energy: kinetic, potential, thermal, electrical, chemical or radiation energy reaches the target in an amount or at a rate that the target cannot withstand. Haddon described ten strategies for reducing harm, ranging from avoiding the creation of the hazard and reducing its amount, through separating the source and the target in space or time and using barriers, to making the target more resistant and mitigating the harm [@haddon1973]. **Energy–barrier analysis** follows this idea: it lists the system's energy sources, the targets and the barriers between them, and examines whether the barriers are sufficient [@ericson2015; @goldberg1994toolbox, section 3.3] (Figure [-@fig-energia-gat]). The limitation of the method is that it does not identify hazards in which the harm is not caused by a flow of energy (for example asphyxiation in an oxygen-deficient confined space).
+
+![The energy–barrier view: the unwanted flow of energy is stopped by barriers placed at the source, along the path and at the target.](../abrak/gen/energia-gat.svg){#fig-energia-gat width=100%}
+
+::: {.eset eset="A" title="CobotCell: preliminary hazard analysis"}
+The CobotCell team prepared a PHA after selecting the concept. The starting point was the list of energy sources (the moving arm of the cobot, the screwdriving spindle, the clamping force of the fixture, electrical energy, the potential energy of the motor housing, the control software) and the operator's HTA (Section [-@sec-emberkozpontu]). Table [-@tbl-pha-kobo] shows an extract from the PHA.
+
+| Hazard | Initial $S$/$P$ | Countermeasure | Residual $S$/$P$ |
+|:--|:-:|:--|:-:|
+| collision of the cobot arm with the operator | 3/4 (ALARP) | power and force limiting, speed and separation monitoring with a laser scanner, at most 250 mm/s in the shared space (R-11) | 2/3 (acceptable) |
+| hand trapped between the fixture and the cover | 4/3 (ALARP) | the fixture closes only after the operator has left the zone; limited clamping force | 3/2 (acceptable) |
+| rotating spindle, clothing or glove drawn in | 3/3 (ALARP) | guard; the spindle starts only after the operator has left the zone | 3/1 (acceptable) |
+| electric shock in the control cabinet during maintenance | 5/2 (ALARP) | protection against electric shock, lockout procedure, trained electricians only | 5/1 (ALARP, justified) |
+| repeated trunk inclination (ergonomics) | 3/5 (unacceptable) | working height adjustable to the operator, trunk inclination of at most 20° (R-05) | 2/3 (acceptable) |
+| unexpected start-up due to a software fault | 4/2 (ALARP) | zone monitoring runs on an independent safety controller | 4/1 (acceptable) |
+
+: Extract from the preliminary hazard analysis of the CobotCell. $S$: severity, $P$: probability, on the scales of Table [-@tbl-kockazati-skalak]. {#tbl-pha-kobo tbl-colwidths="[24,14,46,16]"}
+
+The analysis taught two important lessons. First, the greatest initial risk came not from the robot but from the ergonomic load of the present manual assembly; the cell reduces this. Second, the risk of electric shock remained in the ALARP region even after reduction, because its severity cannot be reduced. The team therefore justified in writing why further reduction is not reasonable (maintenance work is rare, the electricians are trained, the lockout procedure is well established), and management accepted the residual risk on this basis.
+:::
+
+### Risk reduction {#sec-kock-csokkentes}
+
+The basic standard on the safety of machinery prescribes three-step risk reduction in a fixed order. The first step is **inherently safe design**: eliminating or reducing the hazard through the design itself (lower energy, lower force, avoiding the hazard zone). The second is **safeguarding**: guards and protective devices (interlocks, light curtains, laser scanners). The third is **information for use**: warnings, signals, instructions, training [@iso12100_2010]. The order is no accident: an inherently safe solution works regardless of human attention and of whether the protective device is functioning, whereas information works only if people know it, remember it and act on it. The energy–barrier view follows the same logic: a barrier at the source is more effective than one at the target (Figure [-@fig-energia-gat]). So does the order of effectiveness of defences against human error (Section [-@sec-emberi-hiba]).
+
+ISO 31000 describes the risk treatment options more generally: avoiding the risk (by giving up the activity), removing the risk source, changing the likelihood or the consequence, sharing the risk (for example through contracts or insurance), and deliberately retaining the risk; where the outcome is favourable, even increasing the risk in order to pursue an opportunity [@iso31000_2018]. For project risks any of these options may be considered. For safety risks, sharing does not reduce the harm to people, so there the three-step order is the guide.
+
+After every risk reduction measure the risk must be reassessed (Figure [-@fig-kockazat-folyamat]), because the measure may itself introduce a new hazard. In the CobotCell, for example, the laser scanner means that the operator cannot start the cycle without leaving the zone; if this slows the work down, operators may bypass the protection. The team identified this possibility as a violation in the HTA, and looked for the solution in the design as well: full speed is enabled only after the operator has left the zone, so bypassing the protection does not speed up the work.
+
+::: {.eset eset="B" title="HillBike: the battery as an energy source"}
+At HillBike docking stations the batteries of electric bicycles are charged in public spaces, unattended. The most important energy source in the energy–barrier analysis turned out to be the chemical and electrical energy of the lithium-ion battery, with passers-by, the dock and the neighbouring bicycles as targets. The team arranged the barriers according to Haddon's strategies: limiting the charging current (at the source), temperature monitoring by the battery management system and stopping the charge if an anomaly occurs (preventing release), a metal battery housing and distance between the docking points (separation), and an automatic alert to the operating company (mitigating the harm). Severity cannot be reduced here by providing information, so the team concentrated the barriers close to the source.
+:::
+
+### Risk-informed decisions and continuous risk management {#sec-kock-ridm}
+
+Risk is not only a safety property of the finished system but also one of the considerations in development decisions. In risk-informed decision making we compare the design alternatives not only by their expected performance but also by the uncertainty of that performance and the probability of failure to meet the objectives [@parnell2013]. The Monte Carlo analyses in Chapter [-@sec-dontes] (the uncertainty of the weighted scoring and of the cost–benefit analysis) do exactly this: an alternative that is better on average but fails with significant probability may be less attractive than one that is slightly weaker but more certain.
+
+After the selection, continuous risk management takes over. The risk register is a living document: new risks are added, the scores of old ones fall as measures take effect, risks that have materialised become problems, and those that have ceased to exist are closed. Many projects follow the development of risks on a time-series chart: comparing the planned reduction steps with the actual status shows when a risk is not falling as planned.
+
+::: {.eset eset="C" title="TurnTech: the risks of introducing the MES"}
+The TurnTech team opened a risk register when it launched the first phase of the gradual introduction of the MES (M3, Chapter [-@sec-dontes]). Three entries:
+
+- “Given that some of the old machines have no digital interface, there is a possibility that machine data collection can only be achieved with additional hardware, resulting in a delay of 2–3 months in the first phase.” Probability 4, consequence 3; treatment: a survey of the machines before the contract is signed, and pricing in the additional hardware as a reserve.
+- “Given that urgent orders have so far been moved forward verbally, there is a possibility that the shift supervisors will bypass the scheduler, with the result that on-time delivery does not improve.” Probability 3, consequence 4; treatment: involving the shift supervisors in drawing up the scheduler's rules, and logging the reprioritisations (Section [-@sec-automatizalas]).
+- “Given that the platform is developed by a single supplier, there is a possibility that the price or timing of the later phases will depend on the supplier's situation.” Probability 2, consequence 4; treatment: open data export and fixing the price of the second phase in the framework contract (risk sharing).
+
+The team updated the register every month. In the first month of the trial run the second risk fell more slowly than expected: according to the logs, a third of the reprioritisations took place outside the system. When the action threshold was reached, the team therefore launched the planned contingency measure: a review of the previous day's reprioritisations was put on the agenda of the daily shift start meeting.
+:::
+
+::: {.kitekintes title="Risk and resilience"}
+Classical risk management starts from hazards and scenarios identified in advance. In complex systems with many actors, however, there will always be unforeseen situations. Risk management is therefore increasingly complemented by the idea of **resilience**: the ability of the system to detect unexpected disturbances, withstand them, adapt to them and recover. For the systems engineer this means design characteristics such as reserves, degraded modes (the CobotCell's mode UM-7), modular structure, and observability that supports rapid recovery. System-theoretic safety analysis (Section [-@sec-biztonsag]) takes this idea further.
+:::
+
+::: {.hiba title="The risk matrix as an automatic decision maker"}
+A common mistake is to let the colour of the matrix “decide”: we ignore whatever is green, and reduce whatever is red at any price. The categories of the matrix are coarse, the classification is subjective, and near the cell boundaries even a small difference in the estimate gives a different colour [@cox2008]. The purpose of the matrix is to direct attention to the important risks and to provide a common language for communication. The decision itself requires a justification based on the ALARP principle and, where possible, quantitative analysis.
+:::
+
+::: {.osszefoglalo}
+- A hazard is a potential source of harm; risk is the combination of the probability and the severity of harm. Safety is not the absence of risk but freedom from unacceptable risk; the residual risk must be accepted deliberately.
+- The risk management process: scope and criteria, identification, analysis, evaluation and treatment, accompanied throughout by communication and review. Risk-informed decision making (RIDM) serves the major design decisions, continuous risk management (CRM) the tracking of individual risks.
+- The risk matrix approximates the iso-risk curves of the risk plane. The rules for constructing it: probability steps of an order of magnitude, few cells and zones, continuous zone boundaries, calibration; the boundaries are approved by management. According to the ALARP principle, risk in the tolerable region must be reduced until the cost of reduction becomes disproportionate.
+- A PHA is an early inventory of hazards with countermeasures; energy–barrier analysis identifies hazards by examining the energy sources, the targets and the barriers.
+- The order of risk reduction: inherently safe design, safeguarding, information for use. The risk must be reassessed after every measure.
+:::
+
+## Failure mode and effects analysis (FMEA) {#sec-fmea}
+
+Risk management (Section [-@sec-kockazat]) starts from the hazards and from the uncertainties of the project, and works from the top down. Failure mode and effects analysis (FMEA) complements this from the bottom up: it takes the elements of the system one by one, and asks of each how it can fail, what the consequence will be, and what may cause it. FMEA is a method of preventive quality management: instead of correcting existing failures, it seeks to avoid potential ones, so for the purposes of the analysis it makes no difference whether a failure has already occurred or is only a possibility [@iec60812_2018].
+
+This section answers four questions:
+
+- What is FMEA for, and what types are there?
+- What steps does it consist of, and how do we write down the failure chains?
+- How do we rate and rank the failure modes?
+- How does an FMEA turn into action and a living document?
+
+### The purpose and types of FMEA {#sec-fmea-cel}
+
+The standard description of FMEA is given by the international standard [@iec60812_2018], the version extended with criticality analysis (FMECA) by the US defence standard [@milstd1629a], and automotive practice by the joint handbook of AIAG and VDA [@aiagvda2019]. FMEA is a thorough method for identifying single point failures and their consequences, and criticality analysis also assesses their risk. Its limitation is that it is labour-intensive and examines only one failure mode at a time, not combinations of failures; that is the task of fault tree analysis (Section [-@sec-megbizhatosag]) [@iec60812_2018; @goldberg1994toolbox, section 3.4].
+
+In practice two main types are distinguished [@aiagvda2019]:
+
+- A **design (product) FMEA** uncovers the design faults and weak points of the product. It runs in parallel with the design work, is completed by the time the design documentation is approved, and is the responsibility of the design organisation. Depending on its level, it may be a system, subsystem or component FMEA.
+- A **process FMEA** analyses the failures of the manufacturing, assembly, inspection and logistics process. It builds on the design FMEA, is completed by the time series production is approved, and is the responsibility of production engineering.
+
+According to the automotive handbook, an FMEA is needed in three situations: for a new product, technology or process (in full); when an existing product or process is modified (focusing on the modification and its effects); and when an existing product or process is transferred to a new environment, site or application [@aiagvda2019]. The method works best as a team effort: one person is responsible for leading it, but design, manufacturing, quality, maintenance and, where possible, the customer and the supplier also take part.
+
+In systems engineering development the place of FMEA is on the left-hand side of the V: once the concept and the architecture have been developed, the system-level and subsystem-level FMEA supports the design decisions, and in detailed design the component and process FMEA supports the design and manufacturing. In functional analysis it is worth describing the functions together with their failure modes and the consequences of the failures (Section [-@sec-arch-funkcioelemzes]), so that the functional analysis feeds directly into the FMEA.
+
+### The steps of FMEA {#sec-fmea-lepesek}
+
+The AIAG–VDA handbook divides FMEA into seven steps (Figure [-@fig-fmea-het-lepes]) [@aiagvda2019]:
+
+![The seven steps of FMEA in the structure of the AIAG–VDA handbook.](../abrak/gen/fmea-het-lepes.svg){#fig-fmea-het-lepes width=100%}
+
+1. **Planning and preparation:** defining the scope, the team, the schedule and the tools to be used; what we analyse and what we do not.
+2. **Structure analysis:** breaking the system under study down into elements (system, subsystem, component; or, for a process, process step and work element). The physical architecture and the HTA (Section [-@sec-emberkozpontu]) can be used here.
+3. **Function analysis:** assigning the functions and requirements of the elements to the structure, in measurable form, based on the functional hierarchy (Chapter [-@sec-architektura]).
+4. **Failure analysis:** writing down the failure modes for each function, together with their effects and causes, in other words the **failure chains**.
+5. **Risk analysis:** recording the existing prevention and detection controls, and rating severity, occurrence and detection.
+6. **Optimisation:** actions to reduce the risk, with a responsible person and a deadline, followed by the new rating.
+7. **Documentation** and communication of the results.
+
+The key concepts of failure analysis are the **failure mode**, the **failure effect** and the **failure cause**. The failure mode is the way in which the element under study fails to perform its function (for example “the torque is low”). The failure effect is the way in which the consequence appears at the level above and ultimately at the customer (who may also be an internal customer). The failure cause is the reason why the failure mode occurs. The failure mode must be described in physical, technical terms (crack, loosening, leakage, no torque transmission, intermittent signal), not by the symptom the customer experiences. The failure chains link up across the levels of the system: the failure mode at one level is the failure cause at the level above and the failure effect at the level below (Figure [-@fig-hibalanc]).
+
+![The failure chain across the levels of the CobotCell: in the FMEA of the screwdriving unit the failure mode is “the torque is low”, the failure effect is an unsealed motor reaching the customer, and the failure cause is the worn bit.](../abrak/gen/hibalanc.svg){#fig-hibalanc width=100%}
+
+### Severity, occurrence, detection {#sec-fmea-sod}
+
+Risk analysis rates three factors, each on a scale from 1 to 10:
+
+- **Severity** ($S$): the significance of the failure effect for the customer. A rating of 10 is for effects on safety or health and 9 for effects on regulatory compliance [@aiagvda2019]; 7–8 is for the loss or significant degradation of a function, 4–6 for disturbance of convenience functions, 2–3 for barely noticeable failures, and 1 for failures without any effect. Severity can be reduced only by changing the design.
+- **Occurrence** ($O$): the probability that the failure cause will occur during the life of the product (or in the process), given the existing prevention controls. The scale can also be calibrated to frequency data, for example to the number of failures per thousand units: 10 points means a very frequent failure cause (at least a hundred defective units per thousand), 1 point a failure cause practically ruled out by a prevention control. The AIAG–VDA handbook now bases the occurrence rating primarily on the effectiveness of the prevention controls [@aiagvda2019]. Occurrence can be reduced by preventive action (a change in the design or the process).
+- **Detection** ($D$): the chance that the existing detection controls will discover the failure (or its cause) before it reaches the customer. Here a high number is bad: 1 point if the failure is obvious or 100% automatic inspection is certain to catch it; 9–10 points if the failure is hidden or there is no inspection.
+
+Two practical rules are worth following. First, the scales are relative and valid within a single FMEA, so the team must agree on the rating criteria in advance and apply them consistently. Second, severity ratings 9 and 10 are tied to safety and regulations, so the team may not relax their criteria.
+
+::: {.eset eset="A" title="CobotCell: process FMEA from the operator tasks"}
+The CobotCell team built the structure of the process FMEA from the operator's HTA (Section [-@sec-emberkozpontu]) and from the machine steps of the cell. Table [-@tbl-fmea-kobo] shows six failure modes with the initial ratings and the planned actions.
+
+| Process step | Failure mode | Failure effect | $S$ | $O$ | $D$ | RPN | Action | $O'$ | $D'$ | RPN' |
+|:--|:--|:--|:-:|:-:|:-:|:-:|:--|:-:|:-:|:-:|
+| 2.3 placing the cover | cover reversed | unsealed motor | 8 | 5 | 7 | 280 | asymmetric locating pins | 1 | 1 | 8 |
+| 3.2 sorting out the defective part | the part goes to the output | defective motor at the customer | 8 | 3 | 8 | 192 | output interlocked until the reject bin signals | 3 | 2 | 48 |
+| 1.2 type program | wrong program remains | wrong torque on a whole batch | 7 | 3 | 5 | 105 | the HMI loads the program from the order | 1 | 5 | 35 |
+| screw feeding | missing screw | loose cover, leakage | 8 | 5 | 2 | 80 | fill-level sensor in the feeder | 3 | 2 | 48 |
+| screw tightening | low torque | loose joint at the customer | 8 | 4 | 2 | 64 | bit replacement based on the cycle count | 2 | 2 | 32 |
+| 2.2 inserting the motor housing | not fully seated | the cell does not start, lost time | 4 | 6 | 2 | 48 | – | – | – | 48 |
+
+: Extract from the process FMEA of the CobotCell. $O'$, $D'$, RPN': ratings after the planned action; the severity does not change in any of the cases. {#tbl-fmea-kobo tbl-colwidths="[15,12,14,4,4,4,6,21,5,5,6]"}
+
+The most important lesson of the analysis is the reversed cover: high occurrence and poor detection together gave the highest RPN. Here the team did not improve detection (with a sensor) but eliminated the occurrence through mistake-proof design, in line with the HEART comparison (Section [-@sec-emberi-hiba]). Since a reversed cover physically cannot be inserted, detection also received the best rating: the failure cannot arise. The last two rows of the table also illustrate the problem discussed in the next section: after the action, the RPN of the missing screw (48) equals that of inserting the motor housing (48), even though the former results in an unsealed motor at the customer and the latter only in lost time.
+:::
+
+### The risk priority number and its limitations {#sec-fmea-rpn}
+
+Traditional FMEA ranks by the product of the three factors, the **risk priority number**:
+
+$$
+\text{RPN} = S \cdot O \cdot D, \qquad 1 \leq \text{RPN} \leq 1000.
+$$ {#eq-rpn}
+
+Many organisations also use indicative RPN limits (for example, action is required above 100), but the automotive handbooks explicitly advise against letting a single RPN threshold decide whether action is needed [@aiagvda2019]. The RPN is simple and widespread, but its methodological flaws are well documented. According to Bowles's analysis [@bowles2003]:
+
+- the RPN treats **ordinal scales** as ratio scales: a severity of 8 is not “twice as severe” as one of 4, so the product has no quantitative meaning;
+- the scale **has holes**: of the integers between 1 and 1000 only 120 can be formed as the product of three numbers between 1 and 10, and most of the possible values are crowded into the lower part of the scale;
+- **very different risks can lie behind the same RPN**: $10 \cdot 2 \cdot 4 = 80$ (safety-critical, rare, easily detected) and $4 \cdot 5 \cdot 4 = 80$ (convenience, more frequent) give the same number;
+- the **sensitivity of the RPN is uneven**: a change of one point in one factor causes a small or a large change depending on the values of the other factors.
+
+Liu and co-authors reviewed 75 studies that attempt to overcome the shortcomings of the RPN with various methods (fuzzy logic, multi-criteria decision methods, weighting) [@liu2013fmea]. The AIAG–VDA handbook chose a simpler route for practice: in place of the RPN it introduced the **action priority** (AP), which assigns a high, medium or low priority to every combination of the three factors by means of a table, and places the emphasis first on severity, then on occurrence and finally on detection [@aiagvda2019]. The principle is what matters: failure modes with severe effects receive attention even if their occurrence or detection is favourable. The templates that accompany this book therefore apply a simplified rule alongside the RPN: for failure modes with a severity of 9 or 10, action must always be considered, regardless of the RPN.
+
+### FMECA and criticality analysis {#sec-fmea-fmeca}
+
+FMECA (failure modes, effects and criticality analysis) extends FMEA with a quantitative criticality analysis. According to the US defence standard, the criticality number of a failure mode is [@milstd1629a]:
+
+$$
+C_m = \beta \cdot \alpha \cdot \lambda_p \cdot t,
+$$ {#eq-fmeca}
+
+where $\lambda_p$ is the failure rate of the part, $\alpha$ is the failure mode ratio (the fraction of the part's failures that are of this mode), $\beta$ is the conditional probability that the failure mode causes the effect of the severity under study, and $t$ is the operating time. The criticality number of the part is the sum of those of its failure modes. The failure modes are arranged by severity category and criticality in a **criticality matrix**, which is the quantitative version of the risk matrix (Section [-@sec-kockazat]).
+
+Suppose, for example, that the failure rate of the CobotCell's screwdriving unit is $\lambda_p = 20$ failures per million operating hours, that 30% of the failures are of the low torque mode ($\alpha = 0.3$), and that half of these lead to an unsealed motor at the customer ($\beta = 0.5$). With 3450 operating hours a year, $C_m = 0.5 \cdot 0.3 \cdot 20 \cdot 10^{-6} \cdot 3450 \approx 0.01$, so on average 0.01 such events are expected per year. FMECA thus gives not a score but a frequency derived from reliability data; for this, failure rates are needed (Section [-@sec-megbizhatosag]).
+
+### FMEA in practice {#sec-fmea-gyakorlat}
+
+A design FMEA is a **living document** [@aiagvda2019]: work on it must begin at the time of the design concept, it must be kept up to date with every change and all new information, and it must be fully complete before the manufacturing documentation is released for tooling. The value of an FMEA is not the completed table but the actions carried out: every high-priority failure mode has a responsible person, a deadline and a new rating after the action.
+
+Some proven practices:
+
+- **Start from the function, not from the part.** The question “how does it fail to perform its function?” gives a more complete list of failure modes than “what can go wrong with it?”.
+- **Use past experience.** Warranty data, complaints, FMEAs of similar products and maintenance logs are the best sources of failure modes; brainstorming complements them.
+- **Human failure modes are failure modes too.** In a process FMEA, omission, wrong order and incorrect execution must be examined for every step of the HTA (Section [-@sec-emberi-hiba]).
+- **Only the design reduces severity.** If the team only improves detection for a safety-critical failure mode, the severity remains unchanged, and the failure mode will resurface at the next change.
+- **FMEA does not replace the analysis of combinations.** Simultaneous failures and common cause failures are examined by the fault tree (Section [-@sec-megbizhatosag]), control interactions by system-theoretic analysis (Section [-@sec-biztonsag]).
+
+::: {.eset eset="B" title="HillBike: the design FMEA of the dock lock"}
+In the design FMEA of the dock, the HillBike team started from the function “secure the bicycle”. For the failure mode “does not lock” it found three causes: the bicycle has not been pushed in all the way (a slip by the user, Section [-@sec-emberi-hiba]), wear of the locking pin, and a software fault in the lock controller. The failure effect is the same in all three cases: the bicycle stands unsecured, and the rental is not closed. The occurrence of the first cause was by far the highest, so the team acted in two directions. It reduced occurrence by modifying the shape of the dock's lead-in (the bicycle “snaps” into its end position), and it improved detection with the lock sensor, the light and sound signals and a notification in the app. For wear of the locking pin, the maintenance plan was given an inspection point, and for the software fault the verification plan was given a test case.
+:::
+
+::: {.kitekintes title="FMEA and digital models"}
+In model-based systems engineering (Chapter [-@sec-modellek]) the failure modes can be linked to the elements of the system model, so that the structure and function analysis of the FMEA can be generated automatically from the model, and when the model changes it can flag which rows need to be reviewed. Operating data (machine logs, maintenance systems) in turn make the estimate of occurrence more factual. The essential part of the analysis, however, thinking through the failure chains and choosing the actions, remains the work of a team of experts.
+:::
+
+::: {.hiba title="FMEA as paperwork"}
+The FMEA is often prepared for the audit, after the design has been finished, by one person working from the existing documentation. Such an FMEA justifies the decisions already made instead of shaping them. The signs: the failure modes follow the parts list, there are no failure chains between the levels, every RPN is below 100, and the action column is empty or says “training”. An FMEA is useful when it is prepared by a team in parallel with the design, and when the high-priority rows lead to design changes.
+:::
+
+::: {.osszefoglalo}
+- FMEA examines the potential failure modes, their effects and their causes from the bottom up, element by element. Its main types are the design (product) FMEA and the process FMEA; the version extended with criticality analysis is FMECA.
+- The seven steps of the AIAG–VDA handbook: planning, structure analysis, function analysis, failure analysis, risk analysis, optimisation, documentation. The failure chains link up across the levels: the failure mode at one level is the failure cause at the level above.
+- Risk is rated on 1–10 scales of severity, occurrence and detection. Severity can be improved only by a design change, occurrence by preventive action, and detection by detection controls.
+- The RPN multiplies ordinal scales, can take only 120 different values, and very different risks may lie behind the same value. The AIAG–VDA action priority puts severity first.
+- FMECA calculates the criticality of failure modes from failure rates. FMEA is a living document: its value lies in the actions carried out.
+:::
+
+## Reliability and availability {#sec-megbizhatosag}
+
+Risk analysis (Section [-@sec-kockazat]) and FMEA (Section [-@sec-fmea]) identify what can go wrong. Reliability analysis asks *with what probability* and *how often*. The requirements need this too: a requirement such as “the availability of the cell shall be at least 98%” or “the probability of a dangerous failure of the safety function shall be at most $10^{-4}$ per year” can be designed for and verified only if we can model the system from the reliability of its elements.
+
+This section answers four questions:
+
+- How do we describe the reliability of an element over time?
+- What does availability mean, and how do we calculate it?
+- How does the reliability of the system follow from that of its elements?
+- How do we model combinations of failures and chains of consequences?
+
+### The basic functions of reliability {#sec-megb-alap}
+
+**Reliability** is the probability that a system operates according to its requirements for a given period under given conditions. If $T$ is the (random) time to failure, the reliability function and the probability of failure are:
+
+$$
+R(t) = P(T > t), \qquad F(t) = P(T \leq t) = 1 - R(t).
+$$ {#eq-megbizhatosag}
+
+The **failure rate** $\lambda(t)$ is the probability per unit time that a system which has operated without failure up to time $t$ fails in the next instant. It can be derived from the definition of conditional probability [@oconnor2012]:
+
+$$
+\lambda(t) = \frac{f(t)}{R(t)}, \qquad R(t) = \exp\!\left(-\int_0^t \lambda(u)\,\mathrm{d}u\right),
+$$ {#eq-hibarata}
+
+where $f(t) = \mathrm{d}F/\mathrm{d}t$ is the probability density function of the time to failure [@oconnor2012].
+
+The failure rate of many engineering systems follows the **bathtub curve** (Figure [-@fig-kadgorbe]): in the burn-in phase the rate is high and decreasing because of hidden manufacturing defects, in the useful life phase it is nearly constant (random failures), and in the wear-out phase it increases because of irreversible physical and chemical processes (wear, fatigue, corrosion).
+
+![The bathtub curve, and the failure rate of the Weibull distribution for three shape parameters.](../abrak/gen/kadgorbe.svg){#fig-kadgorbe width=100%}
+
+If the failure rate is constant, the time to failure is **exponentially distributed**. For electronic systems this is typically a good approximation during the useful life [@oconnor2012]:
+
+$$
+R(t) = e^{-\lambda t}, \qquad \text{MTTF} = \frac{1}{\lambda}, \qquad t_{50\%} = \frac{\ln 2}{\lambda}.
+$$ {#eq-exponencialis}
+
+If, for example, the mean operating time of a machine to failure is $\text{MTTF} = 1000$ hours, the probability that it runs for more than 500 hours is $R(500) = e^{-0.5} = 0.607$, and the probability that it fails before then is $F(500) = 0.393$. The exponential distribution is “memoryless”: a machine that has already been running for 400 hours survives the next 500 hours with the same probability as a new one. For ageing parts this is obviously not true.
+
+The **Weibull distribution** describes all three phases [@weibull1951]:
+
+$$
+R(t) = \exp\!\left[-\left(\frac{t}{\eta}\right)^{\beta}\right], \qquad \lambda(t) = \frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta - 1},
+$$ {#eq-weibull}
+
+where $\eta$ is the scale parameter (characteristic life) and $\beta$ is the shape parameter. If $\beta < 1$, the rate is decreasing (early failures); if $\beta = 1$, it is constant (the exponential case); if $\beta > 1$, it is increasing (wear-out). In practice the Weibull distribution is fitted to failure data, and the value of $\beta$ is itself diagnostic information: it shows whether the failures are caused by manufacturing, random or wear processes, and therefore also whether preventive replacement helps [@oconnor2012].
+
+### Repairable systems: MTTF, MTBF, MTTR, availability {#sec-megb-rendelkezes}
+
+Most industrial systems are repaired after a failure. For repairable systems the following mean times are usually distinguished [@oconnor2012]:
+
+- **MTTFF** (mean time to first failure): the mean time from first commissioning to the first failure;
+- **MTTF** (mean time to failure): the mean time from the end of a repair to the next failure;
+- **MTTR** (mean time to repair): the mean time from the failure to the end of the repair, when the system returns to operation;
+- **MTBF** (mean time between failures): the mean time between two failures, $\text{MTBF} = \text{MTTF} + \text{MTTR}$.
+
+The literature and manufacturers' data sheets do not use these acronyms consistently: in many places MTBF means the mean *operating* time between two failures. A value from a data sheet should therefore always be taken together with its definition.
+
+If both failure and repair are exponentially distributed (with constant failure rate $\lambda$ and repair rate $\mu$), then in the long run the system is operable for a definite fraction of the time. This is the **inherent availability**:
+
+$$
+A = \frac{\mu}{\lambda + \mu} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}.
+$$ {#eq-rendelkezesre-allas}
+
+If a machine fails every 100 hours on average, and the repair rate is $\mu = 0.05$ 1/hour ($\text{MTTR} = 20$ hours), then $A = 100/120 = 0.833$. Inherent availability takes only the actual repair time into account; operational availability, the figure seen in practice, also includes logistic and administrative delays (waiting for parts or for a technician) and is therefore lower. In manufacturing, availability is also one of the factors of OEE (Chapter [-@sec-folyamatelemzes]).
+
+### Systems from elements: series, parallel and $k$-out-of-$n$ structures {#sec-megb-rbd}
+
+A system is rarely a single part. If we know how reliable its elements are, how do we obtain the reliability of the whole? The answer depends on how the elements must work together for the system to do its job. This logic is drawn as a **reliability block diagram** (RBD): the system works if there is a path from the input to the output through working elements [@iec61078_2016]. The block diagram is therefore not a wiring diagram but a logical model of success. Two parts that physically stand side by side are drawn in series in the block diagram if both are needed, and two units far apart are drawn in parallel if either of them can do the job. There are three basic structures (Figure [-@fig-rbd-alap]), and more complex ones are built from these. All three formulas assume independent elements; we return to this at the end of the section.
+
+![The three basic structures of the reliability block diagram. A series system needs all of its elements, a parallel system needs only one, and a $k$-out-of-$n$ system needs at least $k$ elements. Author's own figure.](../abrak/gen/rbd-alapkapcsolasok.svg){#fig-rbd-alap width=100%}
+
+#### Series structure: the chain is weaker than its weakest link
+
+Do you remember the old strings of Christmas tree lights? If a single bulb burned out, the whole string went dark, and the hunt for the fault began. This is a **series system**: it works only if *every* element works. For independent elements, the reliability of the system is the product of the reliabilities of the elements:
+
+$$
+R_{\text{series}} = \prod_{i=1}^{n} R_i .
+$$ {#eq-soros}
+
+Since every factor is less than 1, the reliability of a series system is lower than that of its weakest element. More important still, the product shrinks quickly as the number of elements grows. If an element works for a given period with probability 0.99, five such elements in series work with probability 0.951, twenty with 0.818, and fifty with only 0.605. This is the price of complexity: every additional indispensable part, connection and software module is one more factor in the product. If the failure rates of the elements are constant, the failure rate of the system is the sum of the rates of the elements, $\lambda_{\text{system}} = \sum_i \lambda_i$, and the resulting mean life is the reciprocal of this [@oconnor2012].
+
+#### Parallel structure: the power of a backup
+
+Your bicycle has two brakes, and if one of them snaps you can still stop with the other. This is a **parallel** (redundant) **system**: it works if *at least one* of its elements works, so it fails only if all of its elements have failed. For independent elements it is the failure probabilities that multiply:
+
+$$
+R_{\text{parallel}} = 1 - \prod_{i=1}^{n} (1 - R_i).
+$$ {#eq-parhuzamos}
+
+Two elements of 0.90 in parallel give a reliability of 0.99, three give 0.999 and four 0.9999: each additional backup reduces the probability of failure by an order of magnitude, but the added value becomes smaller and smaller, while the cost, the mass and the maintenance burden keep growing. The formula applies to **active** (hot) **redundancy**, in which all elements operate continuously. A **cold standby** starts only when the main element fails; it therefore wears less, but it needs a switch whose reliability is itself part of the system, and the standby may also fail to start [@oconnor2012].
+
+#### $k$-out-of-$n$ structure: voting and over-provision
+
+Many systems lie somewhere between the two extremes. A four-engine aircraft still flies safely on three engines; a bicycle station with ten docks still does its job with eight working docks; a safety controller acts when two of its three sensors agree. A **$k$-out-of-$n$ system** works if at least $k$ of its $n$ elements work. For identical, independent elements it can be calculated with the binomial distribution:
+
+$$
+R_{k/n} = \sum_{j=k}^{n} \binom{n}{j} R^{j} (1 - R)^{n - j}.
+$$ {#eq-k-n}
+
+The series and the parallel system are the two extreme cases of this: series is $n$-out-of-$n$, parallel is 1-out-of-$n$. In safety engineering abbreviations are common: 1oo2 (one out of two), 2oo3 (two out of three) and so on. The 2-out-of-3 structure ($R = 3R^2 - 2R^3$ for identical elements) is popular because it protects against two kinds of failure at once: a false alarm from a single sensor does not yet stop the process, and a silent failure of a single sensor does not yet prevent the protection from acting. Figure [-@fig-rbd-gorbek] compares the four basic cases. With elements of 0.90, the 2-out-of-3 structure gives a reliability of 0.972, two elements in series 0.81, and two in parallel 0.99. The figure also shows a less obvious lesson: if the reliability of the elements is below 0.5, the voting system is worse than a single element. Redundancy builds a better system only from good elements.
+
+![The reliability of the system as a function of the reliability of its elements for four structures. A series connection always makes things worse, a parallel connection always improves them, and 2-out-of-3 voting does so only if the reliability of an element is above 0.5. Author's own figure.](../abrak/gen/rbd-gorbek.svg){#fig-rbd-gorbek width=88%}
+
+::: {.eset eset="B" title="HillBike: how many docks does a station need?"}
+A HillBike station consists of ten docking points, and the team judged that the station fulfils its function if at least eight docks are working. The availability of one dock is 0.98. According to Equation ([-@eq-k-n]), the station works with probability 0.999; if all ten docks were needed, the probability would be only 0.82. The $k$-out-of-$n$ view thus also influences the wording of the requirement: “every dock shall be working” cannot be met in practice, whereas “at least eight docks shall be working” is easy to measure and matches the needs of the users.
+:::
+
+#### Mixed systems: step-by-step simplification
+
+The block diagram of a real system consists of series and parallel parts nested in one another. In such cases we proceed from the inside outwards: we calculate a purely series or purely parallel part, replace it with a single equivalent block, and continue until only one block remains.
+
+::: {.pelda title="Working from home for one day"}
+**Problem.** What is the chance that you can work a full day from home if this requires your laptop (0.98), your router (0.99), the power supply (0.999) and the internet to work, and you can reach the internet by two independent routes: a wired connection (0.97) and, as a backup, mobile internet (0.95)?
+
+**Solution.** The two internet connections form a parallel part: $1 - 0.03 \cdot 0.05 = 0.9985$. If we replace this with a single block, the system is purely series: $0.98 \cdot 0.99 \cdot 0.9985 \cdot 0.999 \approx 0.968$ (Figure [-@fig-rbd-vegyes]). Without mobile internet, with the wired connection alone, it would be $0.940$.
+
+**Lesson.** The backup internet saves the working day on about 3% of days. After that, the greatest risk is the laptop, which has no backup: if you want to improve further, that is the place to do it.
+:::
+
+![Simplifying a mixed system: we replace the parallel part with an equivalent block, then calculate the series chain. Author's own figure.](../abrak/gen/rbd-vegyes.svg){#fig-rbd-vegyes width=100%}
+
+The same formulas apply to availability, provided that the elements fail and can be repaired independently of one another.
+
+::: {.eset eset="A" title="CobotCell: the availability of the cell"}
+The production function of the CobotCell requires five elements to work in series. According to the suppliers' data sheets and the team's estimates, the MTBF and MTTR values are: cobot 8000 and 4 hours, screwdriving unit 2000 and 1 hour, screw feeder 1500 and 0.5 hours, laser scanner 20,000 and 2 hours, cell controller 30,000 and 3 hours. The availability of the series branch is 0.99847, which at 3450 operating hours a year means about 5 hours of technical downtime (Figure [-@fig-rbd-kobo]). The resulting failure rate of the cell is the sum of the rates of the elements, $\lambda = 1.375 \cdot 10^{-3}$ 1/hour, so the cell stops because of a technical failure every 727 hours on average, or about 4.7 times a year; it completes a 7.5-hour shift without failure with probability 0.99.
+
+![Reliability block diagram of the CobotCell's production function, with the manual backup of the degraded mode (UM-7).](../abrak/gen/rbd-kobo.svg){#fig-rbd-kobo width=100%}
+
+The degraded mode (UM-7) acts as a parallel branch: if the cell is down, manual assembly can continue. This raises the availability of the production function to 0.99997, but the manual backup works at a lower capacity, so in degraded operation it does not meet the cycle time requirement (R-01). The block diagram thus shows the availability of the function, not its performance. The largest contributions to downtime come from the cobot and the screwdriving unit; the team ordered a spare spindle for the screwdriving unit, which shortens the MTTR.
+:::
+
+In reality the calculated advantage of parallel redundancy is often smaller, and the system reliability calculated with a block diagram may be unrealistically high [@oconnor2012; @goldberg1994toolbox, section 3.5]. The most frequent reason is **common cause failure**: if the two redundant elements are affected by the same power supply, the same software or the same maintenance error, they are not independent, and the formula $1 - (1 - R)^2$ overestimates. The functional safety standard handles this with a simple model, the **$\beta$-factor**: a fraction $\beta$ of the failures of the elements have a common cause and knock out all the redundant branches at once [@iec61508_2010]. Two elements of 0.90 in parallel give 0.99 if independence is assumed; if a tenth of the failures have a common cause ($\beta = 0.1$), they give only 0.982. The probability of failure thus nearly doubles, and further backups improve it hardly at all, because the common cause hits all of them at the same time. Redundant branches should therefore be built from physically separated solutions based on different principles (diversity), which is one of the basic principles in the design of safety systems (Section [-@sec-biztonsag]).
+
+### Fault tree analysis {#sec-megb-hibafa}
+
+The block diagram looks for the paths to success. Often, however, we are interested in one particular, very bad outcome: *What does it take for the robot arm to hit the operator? How can the brake system fail?* **Fault tree analysis** (FTA) answers this question. It starts from a selected undesired event, the **top event**, and works from the top down, using logic gates to break it down into the combinations of events that can bring it about [@vesely1981; @iec61025_2006]. The method was born in the missile technology of the Cold War: it was developed at Bell Laboratories in 1961–62 to find the combinations of failures that could lead to an accidental launch in the launch control of the Minuteman missiles, and from there it spread to aviation, nuclear power, the chemical industry and then the automotive industry [@ericson2015].
+
+The language of the fault tree consists of a few symbols (Figure [-@fig-hibafa-jelek]). The output of an **AND gate** occurs if all of its inputs occur; this is the language of redundancy, of several successive protections. The output of an **OR gate** occurs if at least one of its inputs occurs; this is the language of the series chain, of several possible causes. The **basic events** at the lowest level are component failures, human errors and external events, to which we assign probabilities. If a basic event appears in more than one branch, we speak of a **repeated event** and mark it separately, because it changes the calculation.
+
+![The most important symbols of the fault tree. The AND gate is the logic of “all are needed”, the OR gate the logic of “one is enough”. Author's own figure, based on the notation of @vesely1981 and @iec61025_2006.](../abrak/gen/hibafa-szimbolumok.svg){#fig-hibafa-jelek width=100%}
+
+Building a fault tree is a disciplined, repetitive line of reasoning (Figure [-@fig-hibafa-lepesek]). At every intermediate event we ask the same question: *what is directly needed for this to happen?* If any one of the listed causes is enough, we draw an OR gate; if all of them must be present at the same time, an AND gate. We continue the breakdown until we reach events whose probability we can give from data or expert judgement. The most common mistake is that the tree “jumps” too early from the top event to the component failures, leaving out the intermediate logical steps: a breakdown that proceeds step by step, in small jumps, ensures that nothing is lost [@vesely1981].
+
+![The steps of fault tree analysis: from defining the top event to the design conclusion. Steps 3–5 are repeated for every intermediate event. Author's own figure, based on @vesely1981 and @ericson2015.](../abrak/gen/hibafa-lepesek.svg){#fig-hibafa-lepesek width=100%}
+
+The qualitative result of the fault tree is the list of **minimal cut sets**. A cut set is a combination of basic events that together bring about the top event; it is minimal if none of its elements can be omitted. The cut sets immediately show the weak point of the system: the minimal cut sets with a single element are the **single point failures**, which lead to the top event on their own; those with two elements require two independent failures, and so on. The designer therefore looks first for the single point failures and, where possible, turns them into two-element sets by adding a further barrier.
+
+The quantitative evaluation is based on the cut sets. For independent basic events, the probability of a cut set is the product of the probabilities of its elements, and for small probabilities the probability of the top event is, to a good approximation, the sum of the probabilities of the cut sets (the rare event approximation). It is also possible to calculate at the level of the gates (AND gate: the product of the inputs; OR gate: $1 - \prod (1 - p_i)$), but only if there is no repeated event; otherwise the calculation is wrong, and always in the over-optimistic direction. The main strength of the fault tree is that it can also assess the probability of simultaneous failures; its limitation is that it examines a single top event named in advance, and complete trees can be very large [@vesely1981; @ericson2015; @goldberg1994toolbox, section 3.6]. At the end of the analysis it is also worth looking at how much weight each basic event carries. Among the **importance measures**, the Birnbaum measure shows how much the probability of the top event changes between the case where the basic event is certain to occur and the case where it is certain not to; the Fussell–Vesely measure shows what share of the probability of the top event comes from the cut sets that contain the event [@vesely1981].
+
+::: {.eset eset="A" title="CobotCell: a fault tree for a safety top event"}
+According to the PHA (Section [-@sec-kock-pha]), the most important safety hazard of the CobotCell is a collision of the cobot arm with the operator. The team constructed a fault tree for the top event that the operator is hit by a cobot arm moving at full speed (Figure [-@fig-hibafa-kobo]). Three conditions must be met together for this: the operator is in the shared space (E1), the speed reduction does not take place (the scanner does not detect, E2, or the safety controller is faulty, E3), and force limiting does not work (E4, or the same E3).
+
+![The fault tree of the CobotCell. Event E3 appears in two branches: this determines the behaviour of the tree.](../abrak/gen/hibafa-kobo.svg){#fig-hibafa-kobo width=100%}
+
+The minimal cut sets are $\{E1, E3\}$ and $\{E1, E2, E4\}$. The annual probability (with estimates for the dangerous undetected failures of the scanner and of force limiting) is $P \approx 0.3 \cdot (0.001 + 0.01 \cdot 0.005) \approx 3.2 \cdot 10^{-4}$, and 95% of this comes from the first cut set. If someone calculated the tree at gate level, with the formulas for independent events, the result would be $2.0 \cdot 10^{-5}$, sixteen times less: E3 is a repeated event, so the outputs of the two OR gates are not independent. The lesson is also one for the design: the safety controller is a common point in the two layers of protection, so the team designed speed monitoring and force limiting on independent channels (Section [-@sec-biztonsag]). E3 also stands out in the importance measures: 95% of the probability of the top event comes from a cut set that contains it.
+:::
+
+### Event tree analysis {#sec-megb-esemenyfa}
+
+**Event tree analysis** (ETA) proceeds in the opposite direction to the fault tree: it starts from an **initiating event** and follows forwards how the process develops depending on whether the successive layers of protection (barriers, safety functions, human interventions) work [@iec62502_2010]. Every layer is a branching into success and failure, the end points are the possible outcomes, and their frequency is the product of the frequency of the initiating event and the probabilities of the branches. The event tree works in the domains of success and failure at the same time, and the final outcomes need not be known in advance; its limitation is that it examines a single initiating event and has difficulty distinguishing partial success [@ericson2015].
+
+::: {.eset eset="B" title="HillBike: event tree for battery overheating"}
+For the battery hazard identified in the risk analysis (Section [-@sec-kockazat]), the HillBike team prepared an event tree (Figure [-@fig-esemenyfa-bringa]). The initiating event is the abnormal heating of a battery during charging; for the whole fleet, two such events a year were assumed. Three layers of protection follow one another: the battery management system (BMS) stops the charging, the temperature alarm reaches the operating company, and the metal housing contains the fire.
+
+![The event tree for battery overheating at HillBike.](../abrak/gen/esemenyfa-bringa.svg){#fig-esemenyfa-bringa width=100%}
+
+The most severe outcome, the fire spreading to the neighbouring bicycles, has a frequency of $2 \cdot 0.01 \cdot 0.05 \cdot 0.1 = 10^{-4}$ per year. The event tree also showed where intervention is most effective: the BMS, with its success probability of 0.99, is the strongest layer, but the alarm and the metal housing together provide a further two-hundredfold reduction. The team estimated the failure probability of each layer with separate fault trees, so the two methods complemented each other.
+:::
+
+### How the models are related {#sec-megb-atalakitas}
+
+The block diagram, the fault tree and the event tree are different views of the same system, and they can be converted into one another [@vesely1981; @iec61078_2016; @goldberg1994toolbox, section 3.9]. The block diagram models success, the fault tree models failure: blocks in series become an OR gate between the failures, blocks in parallel an AND gate (Figure [-@fig-rbd-hibafa]). The failure probability of each branch of an event tree can be calculated with a fault tree, and a basic event of a fault tree from a block diagram. The conversion provides no new information, but it helps us to offset the weakness of one method with the strength of another.
+
+![The equivalents of the series and the parallel block diagram in the fault tree.](../abrak/gen/rbd-hibafa.svg){#fig-rbd-hibafa width=80%}
+
+In choosing the method, the question is what decides (Table [-@tbl-megb-modszerek]).
+
+| Question | Method | Direction |
+|:--|:--|:--|
+| What is the reliability or availability of the system? | block diagram | from success, bottom-up |
+| What combinations lead to an undesired event, and with what probability? | fault tree | from the top event, top-down |
+| What can follow from an initiating event, depending on the layers of protection? | event tree | from the initiating event, forwards |
+| What failure modes are there, and what is the effect of each one? | FMEA (Section [-@sec-fmea]) | from the elements, bottom-up |
+
+: The areas of application of the reliability and safety models. {#tbl-megb-modszerek tbl-colwidths="[50,22,28]"}
+
+::: {.kitekintes title="Data and condition-dependent reliability"}
+Classical reliability calculations work with rates from component databases and manufacturers' data sheets (for example from the failure rate models developed for military electronic components). For systems in operation, more and more actual operating data are available today: based on machine logs, maintenance systems and sensors, the Weibull parameters can be updated continuously, and reliability can be linked to the actual condition of the part. This leads to condition-based and predictive maintenance (Chapter [-@sec-uzemeltetes]), in which replacement is governed not by the calendar but by the degree of deterioration.
+:::
+
+::: {.hiba title="Independence where there is none"}
+The series and parallel formulas, the gate formulas of the fault tree and the products of the event tree all assume independence. If an event appears in more than one branch (repeated event), or the redundant elements have a common cause (power supply, software, maintenance technician), a gate-level calculation can be wrong by orders of magnitude, and always in the over-optimistic direction. The solution is to calculate from the minimal cut sets and to examine common cause failures separately.
+:::
+
+::: {.osszefoglalo}
+- Reliability is the probability that the system works properly for a given time. The failure rate over time has the shape of the bathtub curve: early failures, random failures, wear-out.
+- With a constant rate, the life is exponentially distributed ($R = e^{-\lambda t}$, $\text{MTTF} = 1/\lambda$). The shape parameter of the Weibull distribution shows which phase we are in.
+- Repairable systems are characterised by MTTF, MTTR and MTBF; the inherent availability is $A = \text{MTTF}/(\text{MTTF} + \text{MTTR})$.
+- In a block diagram, the reliabilities of series elements multiply, and the failure probabilities of parallel elements multiply; a $k$-out-of-$n$ system can be calculated binomially. Common cause failures reduce the benefit of redundancy.
+- The fault tree searches downwards from the top event for combinations of failures; its results are the list of minimal cut sets and the probability of the top event. The event tree follows the success and failure of the layers of protection forwards from the initiating event. The models can be converted into one another.
+:::
+
+## Safety-critical systems {#sec-biztonsag}
+
+Reliability analysis (Section [-@sec-megbizhatosag]) asks whether the system works. Safety analysis asks whether it causes harm when it does not work, or when it does work but in the wrong situation. The two questions are not the same. A reliable system can be dangerous if it faithfully carries out the wrong command; and a less reliable system can be safe if it enters a safe state after every failure. Safety is an emergent property (Chapter [-@sec-rendszerek]): it arises from the interaction of the elements, so it is not enough to examine the elements one by one.
+
+According to Knight's definition, a system is safety-critical if its failure could endanger human life or health, or cause significant property or environmental damage [@knight2002]. We therefore set strict requirements for certain characteristics of such a system, because failing to meet them leads to a hazardous situation.
+
+This section answers four questions:
+
+- How does a fault lead to a dangerous failure, and how do we defend against it?
+- How reliable does a safety function have to be?
+- How is layered protection built up, and when is a layer independent?
+- How do we analyse safety when the trouble stems not from component failure but from inadequate control?
+
+This section reviews the concepts and methods of safety-critical systems that matter most from a systems engineering point of view. If you would like to dig deeper (into accident models, the safety life cycle, HAZOP and FMEDA, Markov models and the calculation of PFD, PFH and SIL, safety cases, and the questions of machine learning, SOTIF and cybersecurity), I recommend a separate textbook in this same series: our [*Safety-Critical Systems*](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/) continues with the same approach from the point where this section stops.
+
+### Functional safety and the fault model {#sec-bizt-funkcionalis}
+
+According to IEC 61508, the basic standard for the safety of electrical, electronic and programmable electronic systems, **functional safety** is the part of overall safety that depends on the correct functioning of the safety-related systems [@iec61508_2010]. A **safety function** achieves or maintains a safe state with respect to a specific hazardous event: for example, slowing the robot down when a person steps into the shared space. Three ideas sum up the approach of the standard: a state of zero risk can never be reached; safety must be pursued from the very beginning of the design; and intolerable risk must be reduced [@iec61508_2010]. According to the standard, the basic control system of the equipment under control (EUC) must be separated from the safety (protection) system; today data may also be transmitted over a shared network, but separating the sensors and controllers of the two systems remains a requirement.
+
+The propagation of faults is described by a three-level model (Figure [-@fig-hibaok-lanc]). A **fault** is the hypothesised cause of an error: a misadjusted sensor, a design mistake, a worn part. When activated, it causes an **error**, an incorrect internal state. If the error propagates to the service delivered by the system, a **failure** occurs: the service deviates from what is expected. The failure of a subsystem is a fault for the system that contains it, so the chain continues from level to level [@avizienis2004]. This is the same structure as the failure chain of the FMEA (Section [-@sec-fmea]).
+
+![The chain of fault, error and failure in a possible safety event of the CobotCell.](../abrak/gen/hibaok-lanc.svg){#fig-hibaok-lanc width=100%}
+
+The two main groups of faults call for different defences. **Random faults** (hardware ageing, component failure) can be characterised by probability and handled with a reliability model (Section [-@sec-megbizhatosag]): by redundancy, diagnostics and regular testing. **Systematic faults** (specification, design or software faults) always reappear under the same conditions, so we handle them not with probability but with the quality of the development process: by review, verification and strict configuration management. In the taxonomy of Avižienis and co-authors, the four groups of means for achieving a dependable system are fault prevention, fault tolerance, fault removal and fault forecasting [@avizienis2004]. The same can be broken down by development and operation: avoiding faults (during development), removing them (testing before commissioning), detecting errors (during operation) and handling them (intervening so that their effect is mitigated as soon as possible).
+
+### Safety integrity levels {#sec-bizt-sil}
+
+There is no such thing as complete functional safety: no safety system rules out random or systematic failures entirely. **Safety integrity** is the probability that a safety system satisfactorily performs the specified safety functions under defined conditions within a given period. IEC 61508 classifies this into four **safety integrity levels** (SIL); the level determines the permitted probability of failure and the rigour of the design, development and operating methods to be applied [@iec61508_2010] (Table [-@tbl-sil]). In the process industry, IEC 61511 applies the same scheme [@iec61511_2016].
+
+| SIL | Low demand mode: average probability of failure on demand (PFD) | High demand or continuous mode: probability of dangerous failure per hour (PFH) | Risk reduction (low demand) |
+|:-:|:-:|:-:|:-:|
+| 4 | $10^{-5}$–$10^{-4}$ | $10^{-9}$–$10^{-8}$ | $10{,}000$–$100{,}000$ |
+| 3 | $10^{-4}$–$10^{-3}$ | $10^{-8}$–$10^{-7}$ | $1000$–$10{,}000$ |
+| 2 | $10^{-3}$–$10^{-2}$ | $10^{-7}$–$10^{-6}$ | $100$–$1000$ |
+| 1 | $10^{-2}$–$10^{-1}$ | $10^{-6}$–$10^{-5}$ | $10$–$100$ |
+
+: Safety integrity levels according to IEC 61508. {#tbl-sil tbl-colwidths="[8,32,34,26]"}
+
+In **low demand mode** the safety function rarely has to operate: according to the current edition of the standard, the demand arises at most once a year (the first edition of 1998 also stipulated that the demand should not be more frequent than twice the frequency of the proof tests). Here the question is whether the function works when it is needed; this is ensured by **proof tests**, carried out to reveal hidden failures, which restore the system to an as-new condition or to the safest condition that is practically achievable. In **high demand or continuous mode** the function operates frequently or all the time, so the measure is the frequency of dangerous failures per hour.
+
+Other sectors express the same idea on scales of their own. For the safety-related parts of machine control systems, ISO 13849-1 defines five **performance levels** (PL a–e); the required level is given by a risk graph based on the severity of the injury, the frequency of exposure to the hazard and the possibility of avoiding the hazard [@iso13849_2023]. For road vehicles, ISO 26262 uses four **automotive safety integrity levels** (ASIL A–D); the level is given by the combination of severity (S), exposure (E) and controllability (C), with D being the strictest, while the cases with the lowest risk belong to ordinary quality management (QM) [@iso26262_2018]. The ordering principle of the three schemes is the same: a higher level means rarer dangerous failures and a more rigorous development process.
+
+### Layers of protection {#sec-bizt-retegek}
+
+Safety is rarely provided by a single measure. The idea of layered protection is familiar from risk analysis in the process industry (Figure [-@fig-vedelmi-retegek]): the inherently safe design of the process is surrounded by the basic control system, the alarms and operator intervention, the independent safety function, physical protection and finally emergency response. **Layer of protection analysis** (LOPA) multiplies the frequency of an initiating event by the failure probabilities of the independent protection layers and compares the result with the tolerable frequency [@ccps2001]. This is a simplified, standardised version of the event tree (Section [-@sec-megbizhatosag]).
+
+![The layers of protection according to process industry practice.](../abrak/gen/vedelmi-retegek.svg){#fig-vedelmi-retegek width=80%}
+
+A layer counts as an **independent protection layer** only if it is effective (able to prevent the consequence by itself), independent of the initiating event and of the other layers, and auditable [@ccps2001]. Independence is the most common weak point. According to Reason's Swiss cheese model, the holes in the layers “move around” [@reason2000]: an interaction missed in the design, an operator who ignores the alarm and a protective element under maintenance may all occur at the same time (Section [-@sec-emberi-hiba]). The fault tree of the CobotCell (Section [-@sec-megbizhatosag]) showed the same thing quantitatively: as long as speed monitoring and force limiting ran on the same safety controller, the two layers were not independent, and 95% of the risk came from this common point.
+
+### System-theoretic safety analysis (STPA) {#sec-bizt-stpa}
+
+The methods so far (FMEA, fault tree, event tree) interpret accidents as chains of failures: an element fails, and the failure propagates. According to Leveson, in today's software-controlled systems with many actors a significant share of accidents stems not from component failure but from control that does not enforce the safety constraints: every element works according to its specification, yet their interaction creates a hazardous state [@leveson2011]. In this view safety is a control problem. This is the basis of **system-theoretic process analysis** (STPA), which has four steps [@leveson2018]:
+
+1. **Defining the purpose of the analysis:** the losses (what we cannot allow to happen), the system-level hazards (states of the system that lead to a loss under certain conditions) and the system-level safety constraints.
+2. **Modelling the control structure:** the controllers (human, software, organisation), the control actions and the feedback.
+3. **Identifying the unsafe control actions:** four questions for every control action: is it hazardous if it is *not provided*; if it is *provided*; if it is provided *too early, too late or in the wrong order*; if it is *applied too long or stopped too soon*?
+4. **Identifying the loss scenarios:** why might the controller provide the unsafe control action (incorrect process model, missing feedback, flawed algorithm), and why might a correct control action not be executed properly?
+
+The strength of STPA is that it examines the failures of software, people and organisations in the same framework as those of hardware. The controller's **process model** (what it “believes” about the controlled process) is a central concept: most unsafe control actions arise because the controller's model differs from reality. This is also true of people; situation awareness (Section [-@sec-emberkozpontu]) is the human side of the same thing.
+
+::: {.eset eset="A" title="CobotCell: STPA for the control of the cell"}
+The CobotCell team carried out an STPA for the two hazards from the PHA that depend on control (collision, unexpected start-up). The losses: L1 the operator is injured; L2 a defective motor reaches the customer; L3 production is lost. The system-level hazards: H1 the cobot moves near the operator with a speed or force above the safe limit (L1); H2 a motor with a faulty joint leaves the cell (L2); H3 the cell is idle without reason or remains in degraded operation without justification (L3). The control structure is shown in Figure [-@fig-stpa-kobo].
+
+![The control structure of the CobotCell in the second step of STPA.](../abrak/gen/stpa-kobo.svg){#fig-stpa-kobo width=100%}
+
+The four questions for the control action “enable full speed” (safety controller → cobot):
+
+| Type | Unsafe control action | Hazard |
+|:--|:--|:-:|
+| not provided | – (the cell works slowly, which is not dangerous) | H3 |
+| provided | enables full speed while the operator is in the shared space | H1 |
+| too early | enables full speed before the operator has completely left the zone | H1 |
+| too long | maintains full speed even after the operator has entered | H1 |
+
+: Unsafe control actions for the control action “enable full speed”. {#tbl-uca-kobo tbl-colwidths="[16,70,14]"}
+
+Three of the scenarios led to design changes. First, the protective field of the scanner is reset incorrectly after maintenance, so according to the process model of the safety controller the zone is empty when it is not; the response was to check the field configuration and to introduce a daily start-up test (row F7 of the FMEA, Section [-@sec-fmea]). Second, the operator can also enter from a direction in which the tray rack hides them from the scanner; the layout was modified. Third, the operator's “acknowledge” control action is hazardous if the defective part is not yet in the reject bin (H2). The team actually observed this scenario during the trial run (Section [-@sec-automatizalas]), and tied the acknowledgement to a physical action. STPA thus also uncovered causes that cannot be described by the failure of any single component.
+:::
+
+### The safety of human–robot collaboration {#sec-bizt-kobot}
+
+The safety requirements for industrial robots are set out in the two parts of ISO 10218: Part 1 covers the robot, Part 2 the robot application and the robot cell. The 2025 edition also incorporated the requirements for collaborative applications that had previously been in the technical specification ISO/TS 15066, and instead of “cobot” it uses the concept of the **collaborative application** [@iso10218_1_2025; @iso10218_2_2025]. The change of wording is important: it is not the robot that is collaborative but the application, and safety is founded on the risk assessment of the given application. The tool, the workpiece, the layout and the operator's tasks count at least as much as the robot itself.
+
+The four basic modes of collaboration (safety-rated monitored stop, hand guiding, speed and separation monitoring, power and force limiting) were introduced in Section [-@sec-automatizalas]. Two of them require particular attention in the safety analysis:
+
+- In **speed and separation monitoring** the robot must stop before the person reaches it. The necessary protective separation distance depends on the person's approach speed, the reaction time of the safety controller, the stopping distance of the robot and the measurement uncertainties; the scanner, the controller and the braking of the robot therefore form the safety function together, and must be verified together.
+- In **power and force limiting** contact is permitted, but the force and the pressure must not exceed the biomechanical limits, which differ by body region and were first published in ISO/TS 15066 [@isots15066_2016]. Sharp or pointed tools and trapping points may rule this mode out, because there even a small force causes injury.
+
+The performance level (PL) required for the safety functions must be determined from the risk assessment, and its implementation must be verified (Chapter [-@sec-verifikacio]).
+
+::: {.eset eset="A" title="CobotCell: why is force limiting not enough?"}
+As described in Section [-@sec-automatizalas], the CobotCell team chose speed and separation monitoring as the primary protection. The risk assessment supported this with three arguments. The bit of the screwdriving head is sharp and pointed, so if the hand touches the head the biomechanical limit can be exceeded even at a small force. Between the fixture and the cover there is a trapping point, where the force can pin the hand. According to the shift observations, the operator is in the shared space for about 30% of the cycle time (18 s out of 58.6 s according to the HTA), so contact would be a regular event, not an exceptional one. Power and force limiting was therefore kept as a second layer and, following the lesson of the fault tree (Section [-@sec-megbizhatosag]), the team implemented the two functions on independent channels. The team determined the required performance level of the safety functions with the risk graph of ISO 13849-1 (possibility of serious injury, frequent exposure, a hazard that can be avoided to a limited extent thanks to the reduced speed), and added the measurement of the collision force and of the reaction time to the verification plan.
+:::
+
+::: {.kitekintes title="Safety and cybersecurity"}
+In networked machines the safety functions can also be endangered by deliberate attack: a manipulated configuration or software update can give the safety controller a false process model just as an accidental fault can. The 2025 robot safety standards therefore already include cybersecurity considerations, and the system-theoretic approach can examine deliberate threats within the control structure as well, as false feedback or unauthorised control actions. The cyberattack risk in TurnTech's risk register (Section [-@sec-kockazat]) is the project-level appearance of the same question.
+:::
+
+::: {.hiba title="Safety as an afterthought"}
+Often the system is first designed for its production functions, and the safety functions are added at the end, “bolted on” to the existing control system. In such cases the safety function inherits common points with the basic control system (shared sensor, shared software), independence is not achieved, and verification is cumbersome. According to the basic principle of IEC 61508, safety must be pursued from the very beginning of the design: the hazard analysis starts together with the concept, and the safety requirements are part of the system requirements.
+:::
+
+::: {.osszefoglalo}
+- Functional safety is the part of safety that depends on the correct functioning of the safety systems. A fault, when activated, causes an error, and an error, when it propagates, causes a failure; the failure of a subsystem is a fault of the system that contains it.
+- Random faults can be handled with probability (redundancy, diagnostics, testing), systematic faults with the quality of the development process (review, verification, configuration management).
+- SIL (IEC 61508), PL (ISO 13849-1) and ASIL (ISO 26262) specify the permitted failure probability of the safety functions and the rigour of development; a higher level means rarer dangerous failures.
+- Layers of protection reduce risk if they are effective, independent and auditable; LOPA quantifies this as a simplified event tree.
+- STPA treats safety as a control problem: losses, hazards, control structure, the four types of unsafe control action, loss scenarios. It also uncovers hazardous interactions between elements that have not failed.
+- The safety of a collaborative robot application is founded on the risk assessment of the application as a whole; the tool, the trapping points and the operator's tasks decide which mode of collaboration is acceptable.
+:::
+
+::: {.onell}
+1. What is the difference between a hazard and a risk? Give an example of each from your own surroundings.
+2. Why must an exposure time be assigned to a probability?
+3. In a risk matrix the probability categories are “remote: once a year” and “occasional: twice a year”. What is the problem with this scale?
+4. What does the ALARP principle mean, and who bears the burden of proof?
+5. Why is the resolution of a risk matrix limited? When is quantitative analysis needed?
+6. Carry out a short energy–barrier analysis for a household toaster.
+7. Why does information for use come last in the order of risk reduction?
+8. Write a risk statement in condition–consequence form for one of the risks of your own development project.
+9. What is the difference between a design FMEA and a process FMEA? Who is responsible for each?
+10. Write down the failure chain of a bicycle brake at the levels of the system (bicycle), the subsystem (brake) and the component (brake pad).
+11. Why must the failure mode be described in physical terms and not by the symptom the customer experiences?
+12. Which factor can be reduced by preventive action, and which by detection controls? Which one only by a design change?
+13. Two failure modes: $S = 9$, $O = 2$, $D = 3$ and $S = 3$, $O = 6$, $D = 3$. Calculate the RPN. What does the result show?
+14. How many different RPN values exist? Why is this a problem?
+15. The failure rate of a part is 50 failures per million hours, the ratio of a failure mode is 0.2, and the conditional probability of the severe effect is 0.4. What is the criticality number of the failure mode for 2000 operating hours?
+16. Why do we call the FMEA a living document?
+17. The failure rate of a part is constant, $\lambda = 2 \cdot 10^{-4}$ 1/hour. What is the MTTF, and what is the probability that it operates for 1000 hours without failure?
+18. The failure times of three machines (hours): machine 1: 500, 1300, 2600, 4300, 6000; machine 2: 800, 1500, 3300, 5000, 7100; machine 3: 400, 1200, 2500, 4000, 5500. Neglecting the repair time, what is the MTBF of each machine?
+19. On average 100 hours pass between the failures of a machine, and the repair rate is 0.05 1/hour. What is its availability?
+20. Two elements with a reliability of 0.9: what is the reliability of the system in series and in parallel?
+21. What does a Weibull shape parameter of $\beta = 3$ mean, and what does it imply for maintenance?
+22. Why can the formula for parallel redundancy give an over-optimistic result?
+23. What is a minimal cut set? What does it mean if a minimal cut set has a single element?
+24. Why should a fault tree containing a repeated event not be evaluated at gate level with the formulas for independent events?
+25. What is the difference between reliability and safety? Give an example of a system that is reliable but dangerous.
+26. Write down the fault–error–failure chain for the door sensor of a lift.
+27. Why can a software fault not be handled by redundancy in the same way as a hardware fault?
+28. The average probability of failure on demand of a safety function is 0.004. Which SIL does it meet in low demand mode, and how much risk reduction does it provide?
+29. What makes a layer of protection independent? Why are two layers that use the same sensor not independent?
+30. List the four types of unsafe control action, and give an example of each for the controller of a traffic light.
+31. Why does the 2025 robot safety standard say that it is not the robot but the application that is collaborative?
+32. Why is power and force limiting not sufficient for the screwdriving head of the CobotCell?
+
+::: {.megoldas}
+1. A hazard is a potential source of harm (for example a rotating grinding wheel); risk is the combination of the probability and the severity of harm (for example the chance that a splinter from the wheel causes an eye injury in a given year, and the severity of that injury).
+2. Because the same event occurs with very different probabilities in an hour, in a year or over the whole lifetime; without an exposure time, probabilities cannot be compared and the risk cannot be interpreted.
+3. There is only a factor of two between the two categories, so the classification falls within the uncertainty of the estimate; adjacent categories should differ by an order of magnitude.
+4. In the tolerable region the risk must be reduced until the cost of further reduction (money, time, effort) becomes grossly disproportionate to the benefit of the risk reduction. The burden of proof lies with the designer and operator of the system: they must demonstrate that further reduction is not reasonable.
+5. Because it has few categories and the classification is subjective, quantitatively very different risks may end up in the same cell, and the ranking may also be wrong. Quantitative analysis is needed when a choice has to be made between alternatives, when the risk is close to a zone boundary, or when the severity is catastrophic.
+6. Energy sources: electrical (mains voltage), heat (glowing heating elements). Targets: the user (electric shock, burns), the kitchen (fire). Barriers: double insulation and earthing (electrical), thermally insulated housing, automatic switch-off with a timer and a thermal fuse, crumb tray (fire), instructions for use (do not insert metal objects).
+7. Because its effect depends on people's knowledge, memory and compliance with rules, which are unreliable under fatigue, time pressure and routine; design and engineering measures work independently of these.
+8. For example: “Given that two members of the team are on an internship during the examination period, there is a possibility that the validation test will not take place, resulting in a final report prepared without user feedback.”
+9. A design FMEA examines the design faults of the product, runs in parallel with the design, and is the responsibility of the design organisation; a process FMEA examines the failures of the manufacturing, assembly and inspection process, builds on the design FMEA, and is the responsibility of production engineering.
+10. Component: the brake pad is worn (failure mode), caused by lack of maintenance. Subsystem: the braking force is insufficient (failure mode), caused by the worn pad. System: the bicycle does not stop in time (effect), and the user may have an accident.
+11. Because a symptom may be the consequence of several failure modes, so it does not lead to the cause and the action; a physical failure mode (for example “the screw works loose”) clearly identifies what must be prevented or detected.
+12. Occurrence can be improved by preventive action (for example a change in the design or the process), detection by detection controls (inspection, test, sensor); severity only by changing the design.
+13. $9 \cdot 2 \cdot 3 = 54$ and $3 \cdot 6 \cdot 3 = 54$. The RPN is the same, although the first is a rare failure mode with a safety effect and the second a mild, more frequent one; the RPN does not distinguish between them, so severity must also be watched separately.
+14. 120. It is a problem because the scale has holes and is uneven: the differences between the numbers are not proportional to the differences between the risks, and around the threshold values (for example 100) a small change can cause a large jump.
+15. $C_m = 0.4 \cdot 0.2 \cdot 50 \cdot 10^{-6} \cdot 2000 = 0.008$.
+16. Because it begins at an early stage of the design, must be updated with every change and whenever new information (test, complaint, operating data) becomes available, and its value lies in the actions carried out and the reassessment that follows them, not in filling it in once.
+17. $\text{MTTF} = 1/\lambda = 5000$ hours; $R(1000) = e^{-0.2} = 0.819$.
+18. The time of the last failure divided by the number of failures: machine 1: $6000/5 = 1200$ hours, machine 2: $7100/5 = 1420$ hours, machine 3: $5500/5 = 1100$ hours.
+19. $\text{MTTR} = 1/0.05 = 20$ hours, $A = 100/(100 + 20) = 0.833$.
+20. In series $0.9 \cdot 0.9 = 0.81$, in parallel $1 - 0.1 \cdot 0.1 = 0.99$.
+21. The failure rate increases with time (wear-out, wear, fatigue). In this case preventive replacement after a suitable operating time reduces the number of failures; with a constant rate ($\beta = 1$) preventive replacement would not help.
+22. Because the formula assumes that the redundant elements fail independently, whereas in reality common causes (shared power supply, software, environment, maintenance error) can knock out several branches at once.
+23. A combination of basic events that together bring about the top event, and none of whose elements can be omitted. A minimal cut set with a single element is a single point failure: one event brings about the top event on its own.
+24. Because the branches containing the repeated event are not independent; the gate-level formulas count the common event several times, as if the occurrences were independent of one another, and can therefore (at AND gates) underestimate the probability by orders of magnitude. The correct calculation starts from the minimal cut sets.
+25. Reliability is the probability of operation in accordance with the requirements; safety is freedom from unacceptable risk. Reliable but dangerous: a conveyor belt that runs accurately and without failure but, having no guard, can catch the operator's clothing.
+26. Fault: the lens of the door's light sensor is dirty. Error: the controller “sees” the doorway as clear. Failure: the door closes while someone is standing in the doorway.
+27. Because a software fault is systematic: two identical copies of the software fail in the same way on the same input, so the redundant copies fail at the same time. The protection against it is the quality of the development process (review, testing) or a solution based on a different principle (diversity).
+28. The value 0.004 falls in the range $10^{-3}$–$10^{-2}$: SIL 2; the risk reduction is a factor of $1/0.004 = 250$.
+29. It is independent if it does not depend on the initiating event or on the other layers (no shared sensor, power supply, software or operator), is effective by itself, and its operation can be verified. With a shared sensor, a single failure of the sensor knocks out both layers, so in reality there is only one layer.
+30. Not provided: it does not change to red when a pedestrian requests to cross and a car is coming. Provided: it gives green to both crossing directions. Too early or too late: it does not show amber before changing to red, or changes too late. Applied too long or stopped too soon: the pedestrian green is too short for crossing.
+31. Because safety does not depend on the robot alone: the same robot can collaborate safely with a soft workpiece and a blunt tool, but not with a sharp tool or where there are trapping points. The risk must be assessed for the application as a whole.
+32. Because, with the pointed, sharp bit and the trapping points of the fixture, the biomechanical limits can be exceeded even at a small force, and the operator's hand is in the shared space for a significant part of the cycle, so contact would be a regular event.
+:::
+:::
+
+::: {.projekt title="Project step"}
+**Project step: risks**
+
+For your own development task:
+
+1. prepare a risk matrix with severity and probability scales adapted to the nature of the project, and calibrate it with a known scenario;
+2. carry out a preliminary hazard analysis based on the energy sources and the user tasks, with at least six hazards, countermeasures and residual risk;
+3. open a risk register with at least five project risks, in condition–consequence form, with a responsible person and an action threshold;
+4. for the methods, use the risk matrix and PHA tool pages, templates and notebooks of the Practical guide.
+
+**Project step: FMEA**
+
+For your own development task:
+
+1. choose the riskiest subsystem or process (based on the PHA and the risk register);
+2. prepare an FMEA with at least eight failure modes, each with its failure effect, failure cause, and existing prevention and detection controls;
+3. rate severity, occurrence and detection, calculate the RPN, and mark the rows with a severity of 9–10 separately;
+4. propose action for the rows with the highest priority, and give the expected new rating;
+5. use the FMEA tool page, template and notebook of the Practical guide.
+
+**Project step: reliability**
+
+For your own development task:
+
+1. prepare a reliability block diagram for the main function, and estimate the availability from data sheets or estimates (state the source of the data);
+2. identify the single point failures, and examine where it is worth designing in redundancy or a degraded mode;
+3. construct a fault tree for the most severe hazard in the PHA, determine the minimal cut sets, and assess the probability of the top event;
+4. construct an event tree for one initiating event with the layers of protection;
+5. use the block diagram, fault tree and event tree tool pages of the Practical guide.
+
+**Project step: safety**
+
+For your own development task:
+
+1. identify the safety functions of the system (if there are any), and determine which hazardous event they protect against;
+2. list the layers of protection for one initiating event, and check that they are independent;
+3. carry out an STPA for one control loop of the system: losses, hazards, control structure, the unsafe versions of at least two control actions according to the four types, and at least three scenarios;
+4. use the STPA tool page, template and notebook of the Practical guide.
+
+:::

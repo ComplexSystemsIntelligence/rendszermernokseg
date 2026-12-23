@@ -1,0 +1,112 @@
+# Cause-and-effect (fishbone) diagram {#sec-halszalka}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Collecting the possible causes of a problem (the effect) as a team and arranging them by cause group; selecting the probable causes and confirming them with data; finding the deeper causes with a 5 whys analysis.
+- **Learning outcome:** after working through this tool page you will be able to prepare a cause-and-effect diagram in a team, and to use data to select the real causes from the possible ones.
+- **V step:** 9. Operation and continuous improvement; it can also be used to find the causes of discrepancies in verification and validation, and for risk analysis in the design phase.
+- **Input:** a problem stated in measurable form, a team that knows the process, data (log, Pareto analysis, measurements).
+- **Output:** a cause-and-effect diagram, a list of possible causes with votes and confirmation status, the root cause and the action.
+- **Time needed:** a team session of 60–90 minutes for the diagram; days to weeks to confirm the causes.
+- **Handbook:** [Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html), Section 20.3.
+- **Source:** [@goldberg1994toolbox, sec. 7.2].
+:::
+
+## When to use it
+
+- **When a problem has many possible causes**, and the members of the team suspect different ones [@ishikawa1982].
+- **After a Pareto analysis**: to look for the deeper causes of the leading cause selected (Tool page [-@sec-pareto-diagram]).
+- **In the analysis step of 8D and DMAIC**, to find the root cause (Tool page [-@sec-pdca-8d-dmaic]).
+- **When the team has to form a shared picture** of the problem: the diagram makes knowledge visible and puts it in order [@ishikawa1982].
+- **Less suitable** for analysing complex system failures with many interactions; these need a fault tree (Tool page [-@sec-hibafa]) or system-theoretic analysis (Tool page [-@sec-stpa]).
+
+## Steps
+
+![The steps of cause-and-effect analysis.](../abrak/gen/lepesek-halszalka.svg){#fig-lepesek-halszalka width=100%}
+
+1. **State the problem in measurable terms**: what, where, when, to what extent (for example “waiting for material at the machining centres, 1,120 minutes a month”).
+2. **Choose the cause groups.** In manufacturing these are often: people, machine, method, material, measurement, environment; in services, for example: customer, staff, procedure, system, environment.
+3. **Collect the possible causes with the team**, without judging them; put every cause into the appropriate group.
+4. **Ask about the deeper causes** (“why?”): causes often become manageable one level further down.
+5. **Select the probable causes**, for example by voting; this is the opinion of the team, not evidence.
+6. **Confirm or reject the causes with data**: log, stratification, measurement, experiment [@ishikawa1982].
+7. **Carry out a 5 whys analysis on the confirmed cause**, until you reach a cause for which an action can be planned.
+8. **Plan the action, and monitor its effect**; if the problem does not go away, the causes still to be examined are the next candidates.
+
+## Sample task and sample solution: waiting for material at TurnTech
+
+**Sample task.** The largest cause of downtime at TurnTech is waiting for material. Collect the possible causes as a team on a fishbone diagram, check them with data, and trace the strongest of the confirmed causes back to its root cause with the 5 whys method.
+
+**Sample solution.** According to the Pareto analysis, waiting for material was the largest cause of downtime (Tool page [-@sec-pareto-diagram]). The team (the production manager, two shift supervisors, the storekeeper, the logistics manager and an operator) collected 12 possible causes in six groups (Figure [-@fig-halszalka]). After the vote the causes were checked with data: five were confirmed, four were rejected, and three were marked for further examination.
+
+![Cause-and-effect diagram of TurnTech's problem of waiting for material; green: cause confirmed with data, grey: rejected. Drawn with the notebook.](../abrak/gen/nb-halszalka.svg){#fig-halszalka width=100%}
+
+The strongest of the confirmed causes was in the method group: according to the MES log, waiting occurred after 11 of the 17 resequencings in March, and 64% of the waiting came after a resequencing. The 5 whys analysis (Table [-@tbl-5miert]) traced the root cause back to a missing link between the processes.
+
+| Step | Question | Answer | Evidence |
+|--:|:--|:--|:--|
+| 1 | Why is the machine waiting for material? | The material for the resequenced order has not been set out. | MES log |
+| 2 | Why has it not been set out? | Material is issued only at the start of the shift, in the sequence valid at that time. | issue log |
+| 3 | Why only at the start of the shift? | The storekeeper receives the list at the start of the shift and gets no notification afterwards. | interview |
+| 4 | Why is there no notification? | The MES scheduler does not send a material request when orders are resequenced. | MES settings |
+| 5 | Why does it not send one? | Issuing material was not part of the process that was introduced. | the to-be BPMN model |
+
+: The 5 whys analysis. {#tbl-5miert tbl-colwidths="[8,26,44,22]"}
+
+**Lessons:**
+
+- **Votes are not evidence.** “Cutting to size is the bottleneck” received three votes, but the utilisation of the saw was 52%, so the cause was rejected.
+- **The deeper cause often lies on the boundary between processes.** Neither the store nor production did anything wrong by its own rules; what was missing was the link between the two processes, which did not appear in the BPMN model either (Tool page [-@sec-bpmn]).
+- **Keep the causes that remain to be examined.** If waiting does not fall enough after the action, “too little intermediate storage space” and “the operator does not give advance notice” are the next candidates.
+
+## Template and notebook
+
+- [halszalka_sablon.xlsx](../sablonok/halszalka_sablon.xlsx): “Groups” (up to 8 cause groups), “Causes” (the problem and up to 40 possible causes with deeper cause, votes, confirmation status and evidence), “Summary” (by cause group, with a chart), “Diagram” (automatic fishbone layout, with confirmed causes in green) and “5 Whys” sheet. Filled in with the TurnTech example.
+- [halszalka.ipynb](../notebookok/halszalka.ipynb) · [Open in Google Colab]({{< var colab >}}halszalka.ipynb): automatic drawing of the cause-and-effect diagram from the table, totals of the votes and ranking of the causes (this is how Figure [-@fig-halszalka] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple; makes the knowledge of the team visible in an orderly form [@ishikawa1982] | The list of possible causes depends on what the team knows; what nobody thinks of is left out |
+| The cause groups help to ensure that no area is forgotten | It does not show interactions or the joint effect of several causes [@ishikawa1982] |
+| With the 5 whys analysis it leads to deeper causes that can be dealt with | The 5 whys follow a single chain; with several parallel causes they may mislead |
+| A powerful tool together with Pareto analysis and data | Without confirmation by data it is only a collection of opinions |
+
+: Strengths and limitations of the cause-and-effect diagram. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A vague problem.** “Quality is poor” cannot be analysed; the problem should be measurable and refer to one effect.
+- **Solutions in place of causes.** “There are not enough storekeepers” is a proposed solution; the cause is “issues from the store pile up at the start of the shift”.
+- **The cause with the most votes as the root cause.** The root cause has to be confirmed with data.
+- **Blaming.** The “people” group is not there to find a culprit; behind human error there are usually causes in the working environment and the process (Tool page [-@sec-hta]; Handbook, [Section 11.3](../../kezikonyv/fejezetek/11-ember.html#sec-emberi-hiba)).
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: adding possible causes"}
+```text
+Problem: [MEASURABLE PROBLEM STATEMENT]. The team's causes so far, by
+group: [TABLE]. Short description of the process: [DESCRIPTION].
+Task: suggest up to three further possible causes per group that are
+missing from the list, and for each one describe the data with which it
+could be confirmed or rejected. Mark any suggested cause that is really
+an idea for a solution. Do not claim that any of the causes is the
+root cause.
+```
+:::
+
+::: {.prompt title="Sample prompt: checking the 5 whys"}
+```text
+The 5 whys chain: [QUESTIONS AND ANSWERS, WITH EVIDENCE].
+Task: examine the chain. Is there a step where the answer does not
+follow from the previous one, or where several causes are possible?
+Which answer lacks evidence? Where does the chain branch? Suggest a
+control question for every weak step.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: cause-and-effect analysis"}
+Choose a problem from your project (for example the leading cause from the Pareto analysis, or a discrepancy found in verification). Prepare a cause-and-effect diagram with at least five cause groups and twelve possible causes, mark the votes of the team, and describe how you would confirm or reject the three most probable causes. Carry out a 5 whys analysis on the strongest cause.
+:::

@@ -1,0 +1,114 @@
+# Tolerance stack-up analysis {#sec-turesek}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Calculating the resultant tolerance and standard deviation of a functionally important dimension (gap, overlap, compression, position) from the tolerances of the part dimensions; distributing the tolerances sensibly between function and cost.
+- **Learning outcome:** after working through this tool page you will be able to calculate a tolerance chain for the worst case and statistically, and to decide which part's tolerance is worth changing.
+- **V step:** 5. Detailed design (drawings, tolerancing), 6. Implementation (requirements for suppliers), 7. Integration (analysing fit problems).
+- **Input:** the limits of the functional requirement, the members of the dimension chain with nominal value, tolerance and direction, the capability of the manufacturing processes (distribution, mean).
+- **Output:** worst-case and statistical resultant tolerance, proportion outside the limits, $C_p$ and $C_{pk}$, the members' contributions to the variance, a proposal for redistributing the tolerances.
+- **Time needed:** 1–2 hours for a chain of four to six members.
+- **Handbook:** [Chapter 13](../../kezikonyv/fejezetek/13-robusztus.html), Section 13.2.
+- **Source:** [@goldberg1994toolbox, sections 4.2–4.3].
+:::
+
+## When to use it
+
+- **When the working of an assembly** depends on a gap, a fit or a compression that results from the dimensions of several parts.
+- **When tolerances have to be specified or tightened**: a tighter tolerance is more expensive, so it is worth tightening only where the chain is sensitive to it.
+- **When a fit problem arises** in production or integration, and you have to find which part is the main cause.
+- Tolerance stack-up analysis is a tool for checking dimensions and tolerances; standardised dimensioning and tolerancing is its prerequisite [@chase1991; @asmey145_2018].
+
+## Steps
+
+![The steps of tolerance stack-up analysis.](../abrak/gen/lepesek-turesek.svg){#fig-lepesek-turesek width=100%}
+
+1. **Define the functional dimension and the requirement** (lower and upper limit).
+2. **Write down the chain**: the dimensions that add up or subtract to give the functional dimension, together with their direction (sensitivity). For a non-linear chain the sensitivity is the partial derivative.
+3. **Specify the tolerances and the distributions**: for a normally distributed member, how many standard deviations the tolerance corresponds to; also the expected shift of the mean.
+4. **Calculate the worst case**: $T_Z = \sum |a_i| T_i$ [@chase1991].
+5. **Calculate statistically (RSS)**: $\sigma_Z = \sqrt{\sum a_i^2 \sigma_i^2}$; from this, $C_p$, $C_{pk}$ and the proportion outside the limits [@chase1991].
+6. **Check with a Monte Carlo simulation**, especially with a shifted mean, non-normal members or few members; examine the effect of a mean shift.
+7. **Determine the contributions to the variance**: which member is responsible for the largest part of the resultant spread.
+8. **Redistribute the tolerances**: tighten where the contribution is large and tightening is cheap; where the contribution is small, you can loosen.
+
+## Sample task and sample solution: compression of the CobotCell's cover gasket
+
+**Sample task.** The gasket of the motor cover in the CobotCell seals reliably if its compression is between 0.40 and 0.80 mm. Calculate the tolerance chain for the worst case, statistically (RSS) and with a Monte Carlo simulation, and decide whether the requirement can be met.
+
+**Sample solution.** The gasket seals reliably if its compression is between 0.40 and 0.80 mm (Handbook, [Chapter 13](../../kezikonyv/fejezetek/13-robusztus.html)).
+
+| Member | Nominal [mm] | Tolerance [mm] | Direction | Contribution to the variance |
+|:--|--:|--:|:-:|--:|
+| gasket thickness | 2.50 | ±0.08 | + | 43% |
+| groove depth of the cover | 2.20 | ±0.05 | − | 17% |
+| height of the sealing rim on the motor housing | 0.30 | ±0.06 | + | 24% |
+| flatness deviation of the cover | 0.00 | ±0.05 | − | 17% |
+| **compression** | **0.60** | WC ±0.24; RSS ±0.12 | | |
+
+: The tolerance chain of the gasket compression. The tolerances correspond to ±3σ. {#tbl-tureslanc tbl-colwidths="[36,16,22,8,18]"}
+
+The worst case (0.36–0.84 mm) does not meet the requirement; according to the statistical calculation the standard deviation of the compression is 0.041 mm, $C_p = C_{pk} = 1.63$, and the proportion outside the limits is about 1 ppm. The Monte Carlo simulation confirms this (Figure [-@fig-turesek]).
+
+![The Monte Carlo distribution of the gasket compression, the contributions of the members to the variance, and the sensitivity of the reject rate to a shift in the mean gasket thickness. Drawn with the notebook.](../abrak/gen/nb-turesek.svg){#fig-turesek width=100%}
+
+**Lessons learned:**
+
+- **The worst case and the statistical calculation lead to different decisions.** For the worst case every tolerance would have to be tightened to 0.83 times its present value; according to the statistical calculation the present tolerances are sufficient if the assumptions hold.
+- **The assumptions have to be maintained.** With a mean shift of 0.04 mm in the gasket thickness the reject rate is still about 44 ppm, but at 0.05 mm it is already 119 ppm. The team therefore stipulated statistical process control at the supplier (Tool page [-@sec-kontrollkartya]).
+- **The largest contributor is the gasket.** If the requirement became stricter, tightening the tolerance of the gasket would be worth the most.
+- **The choice of distribution matters too.** If the flatness deviation is uniformly distributed within the tolerance zone, the resultant standard deviation rises to 0.047 mm and the reject rate to about 8 ppm.
+
+## Template and notebook
+
+- [turesek_sablon.xlsx](../sablonok/turesek_sablon.xlsx): up to 15 members with nominal value, tolerance, sensitivity, distribution (normal or uniform) and mean shift; results: worst case, RSS, resultant standard deviation and mean, $C_p$, $C_{pk}$, proportion outside the limits, the tightening of tolerances needed for the worst case. Filled in with the CobotCell example.
+- [turesek.ipynb](../notebookok/turesek.ipynb) · [Open in Google Colab]({{< var colab >}}turesek.ipynb): worst case, RSS, a Monte Carlo simulation with one million samples, contributions to the variance, the effect of a mean shift, and the effect of the choice of distribution (this is how Figure [-@fig-turesek] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| The worst case is a guaranteed, simple calculation | With many members the worst case is too strict and demands expensive tolerances |
+| RSS gives a more realistic picture for large quantities [@chase1991] | RSS assumes independence, normal distribution and a centred process |
+| Monte Carlo handles any distribution and non-linear chains | The simulation is only as good as the input distributions |
+| The contribution to the variance shows where tightening is worthwhile | Fitting geometrical tolerances (form, position) into the chain takes expertise |
+
+: Strengths and limitations of the methods of tolerance stack-up analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Wrong direction.** Getting the sign of one member wrong spoils both the nominal value and the contributions; draw a vector chain.
+- **RSS for small quantities.** When only a few pieces are made, the statistical argument is not valid; calculate with the worst case there.
+- **A forgotten geometrical tolerance.** Flatness, perpendicularity or positional tolerance is often a significant member of the chain.
+- **RSS without checking the supplier's process capability.** The conditions of statistical tolerancing must be secured both in the contract and by measurement.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: writing down the dimension chain"}
+```text
+Description of the assembly: [DESCRIPTION, parts, mating surfaces].
+The functional dimension: [DIMENSION, requirement].
+Task: help to write down the dimension chain: which part dimensions
+(including geometrical tolerances such as flatness and position)
+affect the functional dimension, and with what sign. Mark if the
+chain is non-linear, or if a dimension appears in several places.
+Do not give numerical tolerances.
+```
+:::
+
+::: {.prompt title="Sample prompt: redistributing the tolerances"}
+```text
+The members of our tolerance chain with their tolerance, their
+contribution to the variance and the estimated cost of tightening
+the tolerance: [TABLE].
+The requirement: [LIMITS], the present result: [RESULT].
+Task: suggest a redistribution of the tolerances that meets the
+requirement with the smallest increase in cost, and justify it.
+We will check the new values with the template.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (optional): tolerance chain"}
+If your project contains a functionally important dimension chain, calculate it for the worst case, by RSS and with a Monte Carlo simulation, determine the contributions to the variance, and propose a redistribution of the tolerances. If there is no dimension chain, apply the same method to a time chain (for example the components of the cycle time) or to an energy balance.
+:::

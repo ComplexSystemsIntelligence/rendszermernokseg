@@ -1,0 +1,129 @@
+# BPMN modelling {#sec-bpmn}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Describing the steps, decision points, parallel branches and message exchanges of a process with several participants in a standard notation (BPMN 2.0); checking the structure of the model, calculating its average cycle time and simulating it.
+- **Learning outcome:** after working through this tool page you will be able to represent a process with several participants in a correct BPMN diagram, and to check the model against the quality guidelines.
+- **V step:** 6. Implementation (designing the realisation process); 1. Problem and concept of operations (exploring the current process); 3. Requirements (the source of the requirements for IT support); 9. Operation (process mining, improvement).
+- **Input:** the purpose and viewpoint of the model, the findings of process discovery (interviews, observation, documents, event log), the participants and roles, the durations of the activities and the probabilities of the decision branches.
+- **Output:** as-is and to-be BPMN models, a structural check, the average cycle time and its distribution, a BPMN 2.0 XML file, a practice event log.
+- **Time needed:** 2–4 hours for a model of 10–20 activities once the process has been explored; one workshop for approval.
+- **Handbook:** [Chapter 15](../../kezikonyv/fejezetek/15-bpmn.html).
+:::
+
+## When to use it
+
+- **When several organisational units or external partners take part in the process**, and the trouble lies in the handovers, the messages and the decision points.
+- **When IT support is being developed for the process**: the model shows which steps the system has to support and what data are created [@dumas2018, chap. 3].
+- **When the current and the future way of working have to be compared**, and the change has to be approved by the people concerned.
+- **When the lead time of the process has to be estimated from a model**: both flow analysis and simulation build on the model [@dumas2018, chap. 7].
+- **Less suitable** for presenting the timeline and inventories of a single material flow; a value stream map is better for that (Tool page [-@sec-folyamatabra-vsm]).
+
+## Steps
+
+![The steps of BPMN modelling.](../abrak/gen/lepesek-bpmn.svg){#fig-lepesek-bpmn width=100%}
+
+1. **Define the purpose, viewpoint and boundary of the model**: who it is for, what it has to show, what starts the process and what ends it.
+2. **Explore the process** with at least two methods: document analysis, observation, event log, interview, workshop [@dumas2018, chap. 5].
+3. **Identify the participants and the lanes**: an independent organisation or external partner gets a separate pool; roles within an organisation are lanes.
+4. **Add the events and the activities**: one start event and one end event, and activities named “verb + object” [@mendling2010].
+5. **Connect the elements**: sequence flow within a participant, message flow between pools; an exclusive gateway for decisions, a parallel gateway for branches that run at the same time, and for every split a join of the same type [@omg2011bpmn].
+6. **Check the model** against the seven process modelling guidelines: few elements, few routing paths per element, one start and one end event, a structured model, no OR gateways, verb + object labels, subprocesses above 50 elements [@mendling2010].
+7. **Assign times and probabilities**, and calculate the average cycle time: a sum for sequential steps, a weighted average for exclusive branches, the maximum for parallel branches, and $T/(1-r)$ for repetition [@dumas2018, chap. 7]. If the distribution or competition for resources also matters, simulate.
+8. **Have the participants approve the model**, and correct it according to their feedback.
+
+## Sample task and sample solution: order fulfilment at TurnTech
+
+**Sample task.** Enter the to-be BPMN model of TurnTech's order fulfilment into the element and flow tables of the template, check its structure, and use flow analysis and simulation to calculate the average cycle time and its distribution.
+
+**Sample solution.** The to-be model contains 12 activities, 4 lanes and the customer as an external participant (Handbook, [Chapter 15](../../kezikonyv/fejezetek/15-bpmn.html)). The “Elements” and “Flows” sheets of the template record the 21 elements and 26 flows of the model; the structural check finds no errors. Table [-@tbl-bpmn-blokkok] shows the blocks of the flow analysis.
+
+| Block | Type | Time [hours] |
+|:--|:--|--:|
+| order entry, capacity check | sequence | 2.5 |
+| due date negotiation (20%: 24 hours) | XOR | 4.8 |
+| order confirmation | sequence | 0.5 |
+| CAM program (6 hours) ∥ material (4 hours) | AND | 6.0 |
+| release (waiting for the machine), machining, deburring | sequence | 33.0 |
+| quality inspection (8.1 hours), 2 hours of rework in 5% of cases | repetition | 8.6 |
+| packing, delivery | sequence | 7.9 |
+| **total** | | **63.3** |
+
+: Flow analysis of the to-be process (the times include waiting). {#tbl-bpmn-blokkok tbl-colwidths="[60,18,22]"}
+
+The average cycle time is 63.3 hours, which at 15 working hours a day is 4.2 working days, in line with the future state of the value stream map (Tool page [-@sec-folyamatabra-vsm]). The section up to order confirmation shrinks from the present 26.6 hours to 7.8 hours. The simulation shows that the distribution matters as well as the average: the 90th percentile is 82 hours, because due date negotiation and rework delay some orders considerably (Figure [-@fig-bpmn]). The notebook exports the model to a BPMN 2.0 XML file, which can be opened in the bpmn.io editor.
+
+![TurnTech's to-be process drawn from the table, the distribution of the simulated cycle time, and the most frequent process variants. Drawn with the notebook.](../abrak/gen/nb-bpmn.svg){#fig-bpmn width=100%}
+
+**Lessons:**
+
+- **Working in parallel pays off immediately.** Starting the CAM program and the preparation of material at the same time saves 4 hours per order.
+- **The average is not enough for promising a due date.** Promises have to be based on the upper part of the cycle time distribution.
+- **The model can also be maintained in a table.** Structural errors in the lists of elements and flows can be caught with formulas, and the model can be exported to a standard file.
+- **The simulation does not model the queues here.** It includes the waiting time in front of the machine as an average value; the dynamics of queues require a queueing model (Tool page [-@sec-sorbanallas]).
+
+## Template and notebook
+
+- [bpmn_sablon.xlsx](../sablonok/bpmn_sablon.xlsx): “Lanes”; “Elements” (up to 60 elements with type, lane, column, time, task type, the number of incoming and outgoing flows, and a structural check); “Flows” (up to 90 flows, with a check of the rule on flows between pools); “Check” (the 7PMG criteria and a minimal formal check); “Flow analysis” (block-by-block cycle time calculation with task, XOR, AND and repetition blocks; as-is and to-be versions). Filled in with the TurnTech example.
+- [bpmn.ipynb](../notebookok/bpmn.ipynb) · [Open in Google Colab]({{< var colab >}}bpmn.ipynb): structural check of the model as a graph, BPMN 2.0 XML export with diagram data (`folyamat.bpmn`), Monte Carlo simulation of the cycle time, generation of an event log (`esemenynaplo.csv`, the input for Tool page [-@sec-folyamatbanyaszat]) and the frequency of the process variants (this is how Figure [-@fig-bpmn] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A standard, widely known notation that can be exchanged between tools [@omg2011bpmn; @iso19510_2013] | The rich set of elements makes it easy to overcomplicate the model; the modeller needs discipline [@mendling2010] |
+| Participants and handovers are clearly visible | The model shows the logic of the process; time and inventory only with additional data |
+| Cycle time can be calculated from the model and a simulation can be built on it [@dumas2018, chap. 7] | An as-is model is only as good as the exploration behind it; a model based on the rulebook is misleading |
+| As an executable model it can also run in a workflow engine [@omg2011bpmn] | An executable model needs far more detail than one made for understanding |
+
+: Strengths and limitations of BPMN modelling. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Sequence flow between two pools.** The connection between pools is always a message flow; a sequence flow may only run within one participant.
+- **Unpaired gateways.** Parallel branches have to be joined with an AND gateway; if they are closed with an exclusive one, the model says that the process continues several times.
+- **Decision without a gateway.** If two flows leave a task without conditions, this means parallel execution, not a decision.
+- **Labels without a verb.** Names such as “invoice” or “inspection” do not say what happens; “record invoice” and “check dimensions” do.
+- **One huge model.** Above 50 elements a model is impossible to take in; it has to be broken down into subprocesses.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: from process description to BPMN model in two steps"}
+```text
+Role: you are an experienced process analyst and BPMN 2.0 modeller.
+Goal: a BPMN 2.0 model of the CURRENT (as-is) state of the process
+described below, without optimisation or additions.
+Description: [PROCESS DESCRIPTION]
+
+Step 1 (now): do NOT create a model yet. Summarise how you interpret
+the structure of the description, and list: participants (pools,
+lanes), start and end event(s), activities (“verb + object”),
+decision points (XOR, AND), messages between participants, documents.
+Ask a clarifying question about every ambiguous or incomplete point,
+and ask for my approval.
+Step 2 (after approval): create the model as tables
+(elements: ID, type, name, lane; flows: from, to, type, condition)
+or, on request, as valid BPMN 2.0 XML with unique IDs and correct
+sourceRef/targetRef references.
+```
+:::
+
+::: {.prompt title="Sample prompt: comparing a model with an event log"}
+```text
+Role: you are an expert in process mining.
+Inputs: (1) the list of elements and flows of the documented process
+model: [MODEL]; (2) an extract from the event log (case, activity,
+timestamp, resource): [LOG].
+Task: (1) match the activities in the log with the elements of the
+model; (2) list the activities that are not in the model, the steps
+that are skipped and the sequences that differ from the model, with
+the number of cases; (3) suggest changes to the model, and mark which
+conclusions have to be checked by counting frequencies in the full log.
+Do not assume a cause for which the log provides no evidence.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (part five): BPMN model"}
+Create a BPMN 2.0 model of the realisation process of your project with at least three participants (pools or lanes) and at least ten activities, in a BPMN editor (for example the bpmn.io web editor) or with the template and the notebook. Check it against 7PMG, assign times to the activities, and calculate the average cycle time. If you use a language model, follow the two-step procedure, and document what you corrected in the generated model.
+:::

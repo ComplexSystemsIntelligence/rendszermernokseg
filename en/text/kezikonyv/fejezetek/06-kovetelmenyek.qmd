@@ -1,0 +1,295 @@
+# Defining requirements {#sec-kovetelmenyek}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-kovetelmenyek.svg){fig-alt="V-map: this chapter covers the third step on the left-hand side of the V, the system requirements" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- distinguish an expectation, a requirement, a goal and a constraint, and express a requirement as a measure and a value;
+- classify requirements by type (functional, performance, interface, environmental, human factors and quality characteristics);
+- write and check individual requirements and sets of requirements against the characteristics of a good requirement;
+- write unambiguous requirements using structured sentence patterns (EARS);
+- derive and track measures of effectiveness, measures of performance and technical performance measures (MOE, MOP, TPM);
+- decompose and allocate requirements, trace them in both directions, and assign a verification method to them;
+- manage requirements changes in a controlled way.
+:::
+
+“The system should be fast.” This sentence is heard at the start of almost every development project, and almost everyone understands something different by it. To the user it means not having to wait, to the developer that the server responds within a second, to the manager that the project is finished on time. If the sentence is left as it is, everyone will be happy until acceptance, and everyone disappointed afterwards. What makes a requirement good is that it can be understood in only one way, and that it can be verified.
+
+After defining the problem (Chapter [-@sec-problema]) and eliciting the stakeholders' expectations (Chapter [-@sec-erdekelt-felek]), we have reached what is perhaps the most frequently mentioned step on the left-hand side of the V-model: requirements. Requirements mediate between the problem space and the solution space. They translate expectations from the language of the stakeholders into the language of engineers, and at the same time they are the yardsticks of the right-hand side of the V: verification examines whether the finished system fulfils them.
+
+According to the cost curves of Chapter [-@sec-v-modell], a mistake made in the requirements is the most expensive kind, because every later step of development builds on it. This is why stakeholders have to be persuaded to think their expectations through thoroughly before design begins, and why requirements have to be reviewed regularly in the early phase of development. Only in this way can misunderstandings and contradictions be filtered out in time, and only in this way can cost and schedule be estimated reliably. This chapter provides the tools.
+
+The chapter seeks answers to four questions:
+
+- What is a requirement, and what kinds are there?
+- What makes a requirement good, and how do we phrase it?
+- How do we measure the success of the system and the progress of development?
+- How do we decompose, trace and manage requirements during development?
+
+## What is a requirement? {#sec-kov-fogalom}
+
+According to the international standard on requirements engineering, a requirement is a statement that translates or expresses a need together with its associated constraints and conditions [@iso29148_2018]. Following Gilb, it is useful to split quantitative requirements into two parts: *what* we measure, and the level that has to be reached [@gilb2005]. This gives a simple formula that works well in practice:
+
+$$
+\text{requirement} = \text{measure} + \text{value}.
+$$ {#eq-kovetelmeny}
+
+The **measure** is what we measure (cycle time, availability, mass, response time). The **value** is what the measure has to satisfy (at most 75 s, at least 95%). It is often accompanied by a **target value**, which marks the desirable but not mandatory level. The measure can be continuous (time, mass), discrete or logical (is there an emergency stop?), and even qualitative (operability on a given scale), but it must always be measurable and verifiable. The form of the measure can be relative (“the scrap rate shall fall by at least 50%”), absolute (“at most 75 s”) or probabilistic (“at most 2 minutes with a probability of 90%”).
+
+Requirements also differ from other statements in their wording. ISO/IEC/IEEE 29148 distinguishes four auxiliary verbs [@iso29148_2018]:
+
+- **“shall”** marks a binding requirement that has to be verified;
+- **“should”** marks a desirable but non-binding goal or preference;
+- **“may”** marks a suggestion or an allowance;
+- **“will”** marks a fact, a future state or an intention, not a requirement.
+
+In this book we accordingly write requirements with “shall”, mark goals with “target value” or “should”, and state facts in the plain indicative.
+
+::: {.fogalom title="Expectation, requirement, goal, constraint"}
+- **Expectation:** the stakeholder's idea of what the system should provide; it may be imprecise and qualitative (“no more bending down all the time”).
+- **Requirement:** an unambiguous, verifiable statement about the system (“every operation performed at the workbench shall be possible with a trunk inclination of at most 20°”).
+- **Goal:** a desirable but non-binding level (“target value: 15°”).
+- **Constraint:** a condition that narrows the solution and cannot be changed by the designers (“the cell shall fit into the present area of 6 × 4 metres”).
+:::
+
+## Types of requirement {#sec-kov-tipusok}
+
+Technical requirements come from many sources. The outline of the system requirements specification in ISO/IEC/IEEE 29148 has separate items for, among others, functional, usability, performance, interface, modes and states, physical, environmental, security, regulatory and life cycle sustainment requirements [@iso29148_2018]. If any of the types is left out, the set of requirements will be incomplete. The most common types are the following:
+
+- **Functional requirements:** what the system has to do (“the cell shall record the tightening torque of every screw”).
+- **Performance requirements:** how well the function has to be performed (“…with an accuracy of ±2%”). A functional requirement is seldom sufficient on its own, so functional and performance requirements usually go in pairs.
+- **Interface requirements:** how the system has to connect to other systems (they come from the interface list of the context diagram, Section [-@sec-mod-kontextus]).
+- **Environmental requirements:** under what environmental conditions the system has to operate and what it has to withstand (temperature, dust, vibration, electromagnetic interference), including transport, storage and installation.
+- **Human factors requirements:** requirements on operability, ergonomics, workload and error tolerance (Section [-@sec-emberkozpontu]).
+- **Reliability, maintainability and safety requirements:** these concern the continuity and the freedom from danger of the system's operation (Sections [-@sec-megbizhatosag] and [-@sec-biztonsag]).
+- **Constraints:** cost, deadline, legislation, standards, fit with existing systems.
+
+For software-intensive systems, the product quality model of ISO/IEC 25010:2023 is a useful framework. It defines nine quality characteristics, each of which can be the source of a group of requirements (Table [-@tbl-iso25010]) [@iso25010_2023]. Compared with earlier versions, the 2023 edition added safety as a characteristic in its own right, and broadened usability into interaction capability and portability into flexibility.
+
+| Quality characteristic | Question | Example from the HillBike app |
+|:--|:--|:--|
+| functional suitability | Are the necessary functions present, and do they work correctly? | the fee is calculated correctly for every tariff |
+| performance efficiency | Is it fast enough, does it have enough capacity? | hire approved within 2 s |
+| compatibility | Does it work together with other systems? | data exchange with the bus season ticket database |
+| interaction capability | Can users use it effectively and with satisfaction? | older users can also hire a bike without assistance |
+| reliability | Does it work when it is needed? | monthly availability of at least 99.5% |
+| security | Does it protect data and access? | payment data are stored only by the payment provider |
+| maintainability | Is it easy to modify and repair? | a new tariff can be introduced without changing the code |
+| flexibility | Does it adapt to new environments and needs? | can be deployed in another city |
+| safety | Does it avoid hazardous situations? | shows no distracting notifications while riding |
+
+: The nine product quality characteristics of ISO/IEC 25010:2023, illustrated with HillBike. {#tbl-iso25010 tbl-colwidths="[24,38,38]"}
+
+## The good requirement {#sec-kov-jo}
+
+We can speak of requirement quality at two levels: that of individual requirements and that of the set of requirements. According to ISO/IEC/IEEE 29148:2018 and INCOSE's guide to writing requirements, an **individual requirement** is well formed if it is [@iso29148_2018; @incose2023gtwr]:
+
+- **necessary:** leaving it out would cause a deficiency that no other requirement makes good;
+- **appropriate:** its level of detail suits the level (system, subsystem, component) to which it applies;
+- **unambiguous:** it can be interpreted in only one way;
+- **complete:** it needs no further information to be understood;
+- **singular:** it states a single capability, characteristic, constraint or quality factor;
+- **feasible:** it can be achieved within the constraints (cost, time, technology, physics);
+- **verifiable:** it can be demonstrated objectively that the system fulfils it;
+- **correct:** it accurately reflects the need or higher-level requirement from which it derives;
+- **conforming:** it follows the pattern and style adopted in the project.
+
+The **set of requirements** as a whole has to be complete, consistent (free of contradictions), feasible, comprehensible and able to be validated [@iso29148_2018]. Figure [-@fig-kov-anatomia] sums up the parts of a well-formed requirement and the characteristics of a good requirement in a single picture. INCOSE's guide adds that the set should not be redundant: every requirement should appear once and only once, and terms and units of measurement should be used consistently [@incose2023gtwr].
+
+![The anatomy of a well-formed requirement and the characteristics of a good requirement. The condition says when the requirement applies, the subject which system it refers to, “shall” expresses the binding force, the action and the object the capability, and the measure and the value how well it has to be fulfilled; the latter is what makes it verifiable. Author's own figure based on @iso29148_2018 and @incose2023gtwr.](../abrak/gen/kovetelmeny-anatomia.svg){#fig-kov-anatomia width=100%}
+
+### Writing rules in practice
+
+INCOSE's guide to writing requirements breaks the good characteristics down into specific, checkable writing rules [@incose2023gtwr; @nasa2016seh, Appendix C]. The most important ones are:
+
+- **Active voice:** “The [product] shall …”, not a passive construction.
+- **One requirement, one statement:** one subject and one predicate; a single “shall” per sentence.
+- **With tolerances:** quantitative values should come with a tolerance or a limit (at least, at most, ± value).
+- **Implementation-free:** what has to be achieved, not how. If a requirement prescribes a solution, let us ask why it is needed.
+- **Appropriate subject:** the subject of the requirement should be the system or element to which it applies. Sentences of the type “The operator shall …” are almost always operational statements that belong in the ConOps.
+- **Positive wording:** instead of “shall not”, we should describe, wherever possible, what has to be fulfilled.
+- **With a rationale:** every requirement should have an understandable rationale, including its assumptions.
+- **TBR instead of TBD:** rather than leaving values “to be determined” (TBD), we should give a best estimate marked “to be resolved” (TBR). We should record who will resolve it and by when.
+- **No ambiguous expressions:** avoid “as required”, “etc.”, “and/or” and “among others”.
+
+The following expressions are typical sources of ambiguity in requirements: *adequate, fast, flexible, user-friendly, easily, if possible, optimal, maximise, minimise, sufficiently, generally, as required, etc., and/or*. The requirements template of the Practical guide flags these automatically.
+
+| Poor wording | What is the problem? | Better wording |
+|:--|:--|:--|
+| The cell shall be fast. | no measure and value; not verifiable | The cell shall assemble one motor in at most 75 s. |
+| The system should be user-friendly. | ambiguous; not verifiable | At least 90% of first-time users shall be able to hire a bike within 3 minutes without assistance. |
+| The cell shall place the cover and tighten the screws with a robot. | prescribes a solution; two requirements in one | The cell shall tighten the eight screws to a torque of 4.0 ± 0.2 Nm. (Placing the cover is a separate requirement; the solution remains open.) |
+| The operator shall check the finished motor. | describes operation, does not refer to the system | The cell shall record the torque data of every finished motor, linked to the identifier of the motor. |
+| The app shall display etc. data. | incomplete, “etc.” | The app shall display the charge level of the selected bike and the estimated fee before the hire is approved. |
+| The docking station should not be loud. | negative, no measure | The sound pressure level of the docking station in operation shall not exceed 60 dB(A) at 1 m. |
+
+: Poor and better wordings of requirements. {#tbl-rossz-jo tbl-colwidths="[31,26,43]"}
+
+### Structured sentence patterns: EARS
+
+One of the greatest weaknesses of natural-language requirements is ambiguity. While analysing airworthiness regulations for aircraft engine control systems at Rolls-Royce, Mavin and his co-authors noticed that well-written requirements follow a few recurring patterns. From these they developed the EARS (Easy Approach to Requirements Syntax) sentence patterns [@mavin2009]. The patterns constrain the structure of the sentence with a few keywords, but the requirements remain in natural language. Table [-@tbl-ears] shows the patterns.
+
+| Pattern | Structure | Example |
+|:--|:--|:--|
+| ubiquitous (always valid) | The ‹system› shall ‹response›. | The cell shall record the tightening torque of every screw. |
+| event-driven | When ‹trigger›, the ‹system› shall ‹response›. | When the user approves the hire, the docking station shall release the lock within 2 s. |
+| state-driven | While ‹state›, the ‹system› shall ‹response›. | While a person is present in the protective zone, the cobot shall limit its speed to at most 250 mm/s. |
+| unwanted behaviour | If ‹unwanted condition›, then the ‹system› shall ‹response›. | If the tightening torque of a screw is out of tolerance, then the cell shall mark the motor as defective. |
+| optional feature | Where ‹feature is included›, the ‹system› shall ‹response›. | Where the station has solar charging, the docking station shall report the charge level to the back-end system every hour. |
+
+: The EARS sentence patterns. The patterns can also be combined (for example state and event together). {#tbl-ears tbl-colwidths="[20,30,50]"}
+
+### Requirement attributes
+
+A requirement is more than a sentence. In the register every requirement has attributes that make it manageable and traceable. INCOSE's guide regards the rationale as the most important attribute: it tells anyone who later wants to modify the requirement why it was created [@incose2023gtwr]. It is also worth marking the **key driving requirements** (KDR) separately. Regardless of their priority, fulfilling these has a strong influence on the design, the cost or the schedule. A related concept is the **key performance parameter** (KPP): a characteristic so important that, if the system does not reach its threshold value, the concept or even the whole project has to be reassessed [@roedler2005]. The most common attributes are:
+
+- **identifier** (unique and unchanging, for example R-05);
+- **text** and **rationale** (why it is needed, what assumptions it is based on);
+- **source** (the expectation, standard or higher-level requirement from which it derives);
+- **type** and **priority** (for example mandatory, important, desirable);
+- **verification method** (inspection, analysis, demonstration, test) and **verification level**;
+- **owner** (the person responsible for the requirement);
+- **status** (proposed, approved, baselined, verified, deleted) and **KDR flag**.
+
+::: {.eset eset="A" title="CobotCell: the full description of a requirement"}
+| Attribute | Value |
+|:--|:--|
+| Identifier | R-01 |
+| Text | The cell shall assemble one motor in at most 75 s. |
+| Rationale | In two-shift operation (7.5 hours of net working time per shift, 230 working days a year), 3,450 hours a year are available, so for 140,000 motors a year the customer takt time is 3450 × 3600 / 140,000 ≈ 88.7 s. With the planned overall equipment effectiveness of 85%, the cycle time can be at most 88.7 × 0.85 ≈ 75 s. |
+| Source | EF-01 (plant manager): 140,000 motors a year; MOE-1 |
+| Type, priority | performance; mandatory; KDR |
+| Verification method and level | test (trial run of 3 × 8 hours), system level; preceded by analysis (timing diagram, simulation) |
+| Owner | systems engineer; the robot integrator for the robot subsystem |
+| Status | baselined (after the SRR) |
+:::
+
+## Measuring success: MOE, MOP, TPM {#sec-kov-mertekek}
+
+Some of the requirements measure the success of the system. It is customary to distinguish them at three levels (Figure [-@fig-moe-mop-tpm]). According to the definitions of Kossiakoff and his co-authors [@kossiakoff2011, Chapter 6]:
+
+- **A measure of effectiveness** (MOE) is a qualitative or quantitative measure of the performance of the system as a whole, showing the degree to which the system achieves its objectives under specified conditions. An MOE always refers to the system as a whole.
+- **A measure of performance** (MOP) is a quantitative measure of a characteristic of the system or of the performance of a subsystem. It typically measures physical performance at a level below the whole system.
+
+INCOSE's technical measurement guide also distinguishes the two concepts by viewpoint [@roedler2005]. MOEs are formulated from the viewpoint of the acquirer and the user: they measure whether the system is successful in its intended operational environment. MOPs derive from the MOEs but describe the physical or functional characteristics of the system in more technical language, from the supplier's viewpoint. Fulfilling an MOE typically takes several quantitative, measurable MOPs, even when the MOE itself is qualitative.
+
+- **Technical performance measures** (TPM) are physical or functional characteristics associated with or derived from the MOPs that we consider critical to success. During implementation we regularly compare their currently achieved value or best estimate with the value planned for that point in time. In this way they confirm progress and give early warning of shortfalls that endanger the fulfilment of a critical requirement or pose a cost or schedule risk [@roedler2005; @nasa2016seh, Section 4.2].
+
+![The relationship between MOE, MOP and TPM, illustrated with the CobotCell. From top to bottom the measures grow in number and become increasingly technical.](../abrak/gen/moe-mop-tpm.svg){#fig-moe-mop-tpm width=100%}
+
+According to Kossiakoff and his co-authors, an MOE or MOP has three parts: the measure itself, the unit of measurement, and the conditions or environment in which the measure is valid [@kossiakoff2011, Chapter 6]. “Cycle time” is not a complete measure on its own. Its complete form is: “cycle time (seconds), for the reference motor type, with a trained operator, in continuous operation”.
+
+### Tracking TPMs
+
+During development we estimate or measure the TPMs regularly, for example at every review, and compare them with a planned profile and a tolerance band (Figure [-@fig-tpm-kovetes]). The planned profile shows how we expect the characteristic to evolve as the design matures. Early estimates are usually less favourable and improve with optimisation. If the estimated value leaves the tolerance band, intervention is needed, even if the final requirement could still be fulfilled in principle.
+
+![TPM tracking of the CobotCell's cycle time. The value measured at the factory acceptance test (FAT) left the planned tolerance band; the team intervened before the site acceptance test (SAT) took place.](../abrak/gen/tpm-kovetes.svg){#fig-tpm-kovetes width=100%}
+
+::: {.eset eset="A" title="CobotCell: what did the TPM signal?"}
+At the factory acceptance test the cycle time of the cell was 77.4 s. This exceeded the requirement by only 2.4 s, but it had already crossed the planned tolerance band (at most 76.5 s). The team did not wait for installation on site. Analysis of the timing diagram showed that after screwdriving the cobot unnecessarily returned to its home position before removing the finished motor. Rewriting the path gained 2.8 s, and at site acceptance the cycle time was 74.1 s. Had the team watched only the final requirement (“we'll get to 75 s once we're on site”), the problem would have come to light during commissioning, at a higher cost and with a missed deadline.
+:::
+
+## Decomposition, allocation, traceability {#sec-kov-lebontas}
+
+System-level requirements have to be decomposed to the level of subsystems and components (Figure [-@fig-kovetelmeny-hierarchia]). The result is a requirements hierarchy: at the top level we describe *what* we want to achieve (without specifying how), and at the lower levels we decompose the requirements to every element of the chosen architecture, hardware and software alike.
+
+![Part of the CobotCell's requirements hierarchy. The requirements are decomposed from the stakeholders' expectations to system, subsystem and component level.](../abrak/gen/kovetelmeny-hierarchia.svg){#fig-kovetelmeny-hierarchia width=100%}
+
+Two important concepts of decomposition:
+
+- **Allocation:** distributing the fulfilment of a system-level requirement among the subsystems. For performance characteristics this often takes the form of a **budget**: the total cycle time, mass, energy consumption or failure probability is the sum of the subsystems' shares. The budget must always leave a **margin** for uncertainties.
+- **Derived requirement:** a requirement that does not come directly from a stakeholder's expectation but from a design decision or an analysis. Examples are the consequences of the chosen architecture and of design decisions, and internal rules accepted as good practice in the organisation. A derived requirement has a source too: the decision or analysis that gave rise to it, and this must be recorded in the register.
+
+| Cycle time component | Performed by | Allocated time [s] |
+|:--|:--|--:|
+| placing the motor housing and the cover in the fixture | operator | 18.0 |
+| positioning and holding the cover | cobot | 9.0 |
+| tightening 8 screws (8 × 3.2 s) | screwdriving unit | 25.6 |
+| removing the finished motor to the output station | cobot | 6.0 |
+| **serial total** | | **58.6** |
+| **requirement (R-01)** | | **75.0** |
+| **margin** | | **16.4 (≈ 22%)** |
+
+: The CobotCell's cycle time budget at the concept stage. Visual inspection and preparation of the next part take place in parallel with screwdriving, so they are not included in the serial total. {#tbl-ciklusido-kv tbl-colwidths="[50,25,25]"}
+
+In the concept-level budget of Table [-@tbl-ciklusido-kv] the margin is 22%. This is justified at the concept stage, because the times are still estimates. The 77.4 s measured at the FAT showed that in reality the margin had been eaten up by unplanned movements and waiting. This is why the budget has to be tracked together with the TPMs.
+
+### Bidirectional traceability
+
+The essence of requirements management is managing changes and maintaining **bidirectional traceability** between stakeholder needs, system, subsystem and component requirements, design documents and verification [@iso29148_2018; @iso15288_2023, Clause 6.4.3; @nasa2016seh, Section 6.2]. Bidirectional means that the chain can be followed in both directions (Figure [-@fig-nyomonkovetes-lanc]):
+
+- **forwards (downwards):** does every expectation and higher-level requirement have a lower-level requirement, a design element and a verification? This is the question of **coverage**.
+- **backwards (upwards):** does every requirement and design element have a source? If a requirement has no parent and is not a documented derived requirement either, then either the tracing is wrong, or the requirement is unnecessary **gold plating** that should be deleted.
+
+![The chain of bidirectional traceability for one ergonomic expectation of the CobotCell. Forwards we check coverage, backwards the source.](../abrak/gen/nyomonkovetes-lanc.svg){#fig-nyomonkovetes-lanc width=100%}
+
+In practice, traceability is recorded in a **requirements traceability matrix** (RTM) or in a requirements management tool. The matrix makes it possible to filter out automatically the orphan requirements (those without a source), the higher-level requirements that have not been decomposed, and the requirements without verification. The traceability template and notebook of the Practical guide perform these checks.
+
+### Assigning the verification method
+
+Already when phrasing a requirement we have to decide how we are going to demonstrate its fulfilment. If we cannot answer this question, the requirement is not verifiable and must be reworded. The standards and the literature distinguish four basic verification methods [@iso29148_2018; @incose2023seh; @nasa2016seh, Section 5.3]:
+
+- **inspection:** visual examination or document check (is there an emergency stop, are the labels in place?);
+- **analysis:** calculation, model or simulation (reliability analysis, cycle time simulation);
+- **demonstration:** observing the function in operation with little or no measurement (can the operator carry out the changeover?);
+- **test:** measurement under controlled conditions (measuring cycle time in a trial run, measuring torque).
+
+Verification methods and the requirements verification matrix are covered in detail in Chapter [-@sec-verifikacio].
+
+## Managing requirements changes {#sec-kov-valtozas}
+
+Requirements change. New stakeholders come forward, the market shifts, or it turns out during design that a requirement cannot be fulfilled or that another one is more important. The aim is not to prevent change but to manage it in a **controlled** way. Every change request has to be evaluated before approval: how does it affect the technical solution, the costs and the schedule [@iso10007_2017]? For requirements, this means specifically examining the impact on the architecture, the design, the interfaces and the ConOps, as well as on higher- and lower-level requirements.
+
+After the system requirements review (SRR), the requirements are placed under formal configuration management. From then on every change is approved by the configuration control board (CCB) or a similar body. According to the cost curve of Section [-@sec-eletciklus], the later a requirement changes, the greater the additional cost and delay it causes, so late changes have to be evaluated with particular care. Impact analysis is easier if the list of performance margins is up to date, if we know which experts have to be involved, and if we keep a risk register. Configuration management is covered in Chapter [-@sec-menedzsment].
+
+::: {.hiba title="Requirements creep"}
+Requirements creep is the gradual, uncontrolled growth of requirements: “while we're at it, let's include that too”. Each addition seems small on its own, but together they upset the budget and the schedule. The antidote is an approved baseline, impact analysis of change requests, and asking for a source and a rationale for every new requirement. Anything that cannot be traced back to a stakeholder's expectation is gold plating.
+:::
+
+::: {.kitekintes title="Automated requirements checking"}
+A considerable part of the rules for writing requirements can be formalised: ambiguous expressions, more than one “shall” in a sentence, passive constructions, a missing unit or tolerance, and the TBD mark can all be recognised with rules. Several research projects and tools have turned the rules of INCOSE's guide into automated checks, and large language models offer a further possibility for spotting wording errors and suggesting corrections. Automated checking, however, examines only the quality of the *wording*. Whether a requirement is *correct*, that is, whether it expresses the real need, can be decided only together with the stakeholders. The requirements checker notebook of the Practical guide demonstrates rule-based checking.
+:::
+
+::: {.osszefoglalo}
+- A requirement is a verifiable statement that expresses a need and its associated conditions: a measure and a value, often with a target value. A requirement (“shall”) must be distinguished from a goal (“should”), from a statement of fact and from a constraint.
+- The types of requirement are: functional, performance, interface, environmental, human factors, reliability and safety requirements, and constraints. For software-intensive systems, the nine quality characteristics of ISO/IEC 25010 make a good checklist.
+- An individual requirement should be necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct and conforming. The set should be complete, consistent, feasible, comprehensible and able to be validated.
+- The EARS patterns (ubiquitous, event-driven, state-driven, unwanted behaviour, optional feature) make natural-language requirements less ambiguous. Every requirement has attributes: identifier, rationale, source, priority, verification method, owner, status.
+- The MOE measures success from the stakeholder's viewpoint, the MOP measures performance from the supplier's viewpoint, and the TPM tracks the critical characteristics during development. A TPM leaving its tolerance band is an early warning.
+- We decompose the requirements, allocate them (with a margin), trace them in both directions, and assign a verification method to them. A requirement without a source is gold plating.
+- After the SRR, requirements changes are controlled by configuration management. Late changes are particularly expensive.
+:::
+
+::: {.onell}
+1. Split into measure and value: “The HillBike app shall approve the hire within 2 seconds in 99% of cases.” What form does the measure take?
+2. Correct the following requirements: (a) “The docking station shall be of an adequate size.” (b) “The app should display the map and the fees, and allow payment.” (c) “The maintainer shall check the brakes of the bikes every week.”
+3. Phrase with an EARS pattern: the cobot has to stop if it detects the operator's hand in the screwdriving zone.
+4. What is the difference between an MOE and an MOP? Give an example of each from the TurnTech case.
+5. The planned cycle time budget of a cell is 61 s, the requirement is 70 s. How large is the margin in seconds and as a percentage? What would you do if the estimate at the CDR were 68 s?
+6. What does the systems engineer do with a requirement that has no parent in the traceability matrix?
+7. Why is a requirements change more expensive after detailed design than at the concept stage?
+
+::: {.megoldas}
+1. Measure: the time taken to approve the hire; value: at most 2 s in at least 99% of cases. The measure is probabilistic in form.
+2. (a) For example: “The extent of the docking station perpendicular to the pavement shall be at most 0.8 m.” (b) Three separate requirements: displaying the map, displaying the fees, and allowing payment, each with its own performance characteristic. (c) This describes operation. A version that refers to the system could be: “The weekly check of the bike's braking system shall take at most 5 minutes per bike, without tools.” The maintenance schedule is part of the ConOps or the maintenance plan.
+3. “If the presence of a human hand is detected in the screwdriving zone, then the cobot shall stop within at most 100 ms.” (unwanted behaviour pattern; the value of the reaction time is determined by the risk assessment)
+4. The MOE measures success from the stakeholder's viewpoint and refers to the system as a whole (for example: “at least 95% of orders are completed on time”). The MOP is a technical characteristic that contributes to achieving the MOE (for example: “machine status data appear with a delay of at most 1 minute”, “the average set-up time is at most 35 minutes”).
+5. 9 s, which is ≈ 12.9% of the requirement. If the estimate at the CDR is 68 s, the margin has shrunk to 2 s (≈ 3%). This is an early warning: we have to examine which components have grown, optimise, and track the TPM more frequently.
+6. They examine whether it is an acceptable self-derived requirement (the consequence of a design decision or of good practice). If so, they document it and have it approved. If not, either the tracing is wrong and has to be completed, or the requirement is gold plating and has to be deleted.
+7. Because after detailed design a requirements change affects finished designs, purchased parts, written software and interfaces, all of which have to be redesigned, verified and documented again. The commitment of life cycle costs (Chapter [-@sec-v-modell]) is already high by then.
+:::
+:::
+
+::: {.projekt title="Project step: requirements specification"}
+For your own development project:
+
+1. derive at least 15 system requirements from the stakeholders' expectations and the ConOps scenarios, including at least three of types other than functional and performance requirements;
+2. give the attributes of every requirement (identifier, rationale, source, priority, verification method);
+3. phrase at least five requirements with an EARS pattern;
+4. define two MOEs, at least two MOPs for each, and choose one TPM that you would track during the project;
+5. decompose one system requirement to subsystem level, and prepare a budget with a margin for it;
+6. run the requirements check with the template or the notebook, and correct the errors it flags.
+:::

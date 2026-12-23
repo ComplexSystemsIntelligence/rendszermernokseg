@@ -1,0 +1,110 @@
+# AHP: pairwise comparison {#sec-ahp}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Determining the weights of criteria and the priorities of alternatives from pairwise verbal comparisons (Saaty's analytic hierarchy process), with a check on the consistency of the judgements.
+- **Learning outcome:** after working through this tool page you will be able to set up a pairwise comparison matrix on the Saaty scale, calculate the weights and the consistency ratio, and correct inconsistent judgements.
+- **V step:** 4. Architecture (concept selection); any multi-criteria decision where the criteria are hard to quantify.
+- **Input:** the decision hierarchy (goal, criteria, alternatives), the pairwise judgements of the decision makers on the Saaty scale.
+- **Output:** criteria weights, local and global priorities, consistency ratio (CR), sensitivity curve.
+- **Time needed:** $n(n-1)/2$ comparisons for a level with $n$ elements; with four criteria and three alternatives, 18 judgements in total, about 1 hour.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Section 10.5.
+- **Source:** [@goldberg1994toolbox, section 2.1].
+:::
+
+## When to use it
+
+- **When the importance of the criteria is hard to express as a number**, but it is easy to say, pair by pair, which is more important and by how much. The AHP is useful when verbal judgements (equal, moderately more important, strongly more important) are easier to produce than numerical ratings [@saaty1990].
+- **To determine weights** for a weighted evaluation (Tool page [-@sec-trade-study]), even if you already evaluate the alternatives with quantitative data.
+- **When there are few elements:** at most 7–9 per level, otherwise the number of comparisons becomes unmanageable.
+
+## Steps
+
+![The steps of the AHP.](../abrak/gen/lepesek-ahp.svg){#fig-lepesek-ahp width=100%}
+
+1. **Build the hierarchy:** the goal at the top, the criteria below it (with sub-criteria if necessary), and the alternatives at the bottom [@saaty1990].
+2. **Compare the criteria pairwise** with respect to the goal, on Saaty's scale: 1 equal, 3 moderately, 5 strongly, 7 very strongly, 9 extremely more important; 2, 4, 6 and 8 are intermediate values. If the element in the row is the less important one, the reciprocal goes into the cell.
+3. **Calculate the weights and the consistency.** The weights are the elements of the normalised eigenvector belonging to the largest eigenvalue; the template uses a good approximation of this, the geometric mean of the rows. The consistency index is $\mathrm{CI} = (\lambda_{\max} - n)/(n-1)$, the consistency ratio $\mathrm{CR} = \mathrm{CI}/\mathrm{RI}_n$; a value below 0.10 is acceptable [@saaty1980; @saaty1990].
+4. **Compare the alternatives pairwise** with respect to each criterion. Watch the direction: for cost and risk the smaller value is the better one.
+5. **Calculate the local priorities** and the CR for each matrix.
+6. **Calculate the global priority:** the sum of the local priorities weighted by the criteria weights.
+7. **Carry out a sensitivity analysis** for the weight of the most important criterion, and watch out for rank reversal: adding a new alternative similar to one of the existing ones can reverse the earlier order [@belton1983].
+8. **If the result is close, supplement it** with another method (for example a cost–benefit analysis, Tool page [-@sec-koltseg-haszon]).
+
+## Sample task and sample solution: TurnTech's MES concept
+
+**Sample task.** Compare TurnTech's three MES concepts with the AHP on four criteria: determine the criteria weights from the pairwise comparison, check the consistency ratio, and calculate the global priorities of the alternatives.
+
+**Sample solution.** TurnTech's management compared the three MES concepts (M1 full MES from a single supplier, M2 data collection by the machine manufacturers plus an MES, M3 phased introduction) on four criteria. The pairwise comparison of the criteria:
+
+| | K1 on-time delivery | K2 cost | K3 risk | K4 expandability | Weight |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| K1 improvement in on-time delivery | 1 | 3 | 3 | 5 | 0.522 |
+| K2 investment cost | 1/3 | 1 | 1 | 3 | 0.200 |
+| K3 implementation risk | 1/3 | 1 | 1 | 3 | 0.200 |
+| K4 expandability | 1/5 | 1/3 | 1/3 | 1 | 0.078 |
+
+: Pairwise comparison and eigenvector weights of TurnTech's criteria. {tbl-colwidths="[32,13,13,13,15,14]"}
+
+The largest eigenvalue is 4.043, so $\mathrm{CI} = 0.014$ and $\mathrm{CR} = 0.016$. The geometric mean method of the template gives practically the same result (0.520, 0.201, 0.201, 0.078). The CR values of the alternatives' matrices are between 0.008 and 0.016. The global priorities are M1 0.417, M2 0.182 and M3 0.401 (Figure [-@fig-ahp-prioritas]).
+
+![The global priorities with the contribution of each criterion, and the sensitivity to the weight of on-time delivery. Drawn with the notebook.](../abrak/gen/nb-ahp-prioritas.svg){#fig-ahp-prioritas width=100%}
+
+**Lessons learned:**
+
+- **The AHP clearly eliminated M2**, but it did not decide between M1 and M3: the difference is 4%, and if the weight of on-time delivery fell from 0.522 to below 0.48, the order would already be reversed.
+- **The contributions show the reason for the difference.** M1 earns its points on on-time delivery and expandability, M3 on cost and risk.
+- **Even in the most inconsistent triad** (K1–K2–K4 according to the notebook) the judgements differ by a factor of only 1.8, which agrees with the low value of the CR. If the CR were high, the review should start with this triad.
+- **The decision was carried forward by the cost–benefit analysis**, which preferred M3 (Handbook, Section 10.7).
+
+## Template and notebook
+
+- [ahp_sablon.xlsx](../sablonok/ahp_sablon.xlsx): a criteria matrix for up to 6 criteria (the upper triangle is the input, the reciprocals and the diagonal are automatic), weights based on the geometric mean, an estimate of $\lambda_{\max}$, CI, RI, CR and a status flag; matrices of the alternatives for each criterion, for up to 5 alternatives; a results sheet with global priorities, ranks and a chart. Filled in with the TurnTech example.
+- [ahp.ipynb](../notebookok/ahp.ipynb) · [Open in Google Colab]({{< var colab >}}ahp.ipynb): eigenvector and geometric mean weights, CR, the most inconsistent triad, global priorities with contributions, and a sensitivity curve (this is how Figure [-@fig-ahp-prioritas] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Derives weights even from verbal judgements | The number of comparisons grows with the square of the number of elements |
+| Measures the consistency of the judgements | Rank reversal may occur when a new alternative is added [@belton1983] |
+| The hierarchy makes the structure of the decision transparent | The numerical values of the Saaty scale (1–9) are arbitrary; its interpretation as a ratio scale is disputed |
+| In group decisions the individual judgements can be aggregated by their geometric mean | Does not settle a close result; a complementary method is needed |
+
+: Strengths and limitations of the AHP. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Wrong direction.** For cost and risk the smaller value is the better one: with respect to cost, the cheaper alternative is the “more important” one.
+- **Ignoring the CR.** A CR above 0.10 indicates that the judgements contradict one another; the weights are then unreliable.
+- **Too many elements on one level.** Nine elements already require 36 comparisons per level; split them into sub-criteria.
+- **Adding alternatives afterwards.** Because of rank reversal, the list of alternatives has to be finalised before the analysis.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: AHP hierarchy and questions"}
+```text
+Our decision situation: [DESCRIPTION]. Our alternatives: [LIST].
+Task: suggest an AHP hierarchy (goal, 3–6 criteria, sub-criteria
+if necessary), and write the questions for the pairwise comparison
+of the criteria for the decision makers, in plain language
+(“Which of the two criteria is more important for the goal, and
+by how much?”). Do not give any judgements or weights.
+```
+:::
+
+::: {.prompt title="Sample prompt: uncovering inconsistency"}
+```text
+Our pairwise comparison matrix (Saaty scale): [MATRIX].
+The value of the CR: [VALUE].
+Task: find the triads (i, j, k) for which the product
+a_ij · a_jk differs most from a_ik, and formulate questions for
+the decision maker that help to review these judgements. Do not
+correct the matrix arbitrarily.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part four, optional): AHP"}
+In your own project, determine the weights of the criteria with the AHP from the judgements of at least two team members or stakeholders (aggregate the individual judgements with the geometric mean). Check the CR, and compare the AHP weights with those obtained by direct point allocation.
+:::

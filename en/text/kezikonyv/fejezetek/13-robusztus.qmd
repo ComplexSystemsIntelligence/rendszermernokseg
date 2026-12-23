@@ -1,0 +1,161 @@
+---
+aliases:
+  - 18-robusztus.html
+---
+
+# Robust design and tolerances {#sec-robusztus}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-robusztus.svg){fig-alt="V-map: the place of the chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- use sensitivity analysis to identify the parameters that most influence the performance of the system;
+- calculate a tolerance stack-up by the worst-case method, root sum square (RSS) and Monte Carlo simulation, and judge the assumptions of the methods;
+- explain Taguchi's quality loss function, and calculate the expected loss;
+- plan and evaluate a full factorial experiment, and interpret main effects and interactions;
+- distinguish between design factors and noise factors, and choose a robust setting by exploiting the interaction between them;
+- estimate reliability from stress–strength interference, and compare it with the safety factor approach.
+:::
+
+Two friends of yours bake a cake from the same recipe. One gets a perfect cake, the other a burnt one, because that oven runs ten degrees hotter than the dial says. A good recipe is not the one that works in the oven of the cookbook's author, but the one that turns out well in most kitchens. Robust design asks the same of engineering systems: they should work not only at the nominal values, but also under the inevitable variation of manufacturing, environment and use.
+
+The earlier chapters dealt with failure: what can go wrong, with what probability, and with what consequence. Most quality problems, however, stem not from failure but from **variation**: the dimensions of parts, the material properties, the environmental conditions and the manner of use all fluctuate, and the performance of the system fluctuates with them. The aim of **robust design** is a system whose performance is as insensitive as possible to these fluctuations. This chapter presents the most important tools of robust design: sensitivity analysis, dimensioning and the tolerance stack-up, the quality loss function, the design of experiments and probabilistic design [@phadke1989; @taguchi2005; @goldberg1994toolbox, chapter 4].
+
+The chapter is built on four questions:
+
+- Which parameter really matters?
+- How do the tolerances of the parts accumulate in the assembly?
+- What does deviation from the target cost, and how can the sensitivity to variation be reduced?
+- How can the probability of failure be estimated in place of a safety factor?
+
+## Sensitivity analysis {#sec-rob-erzekenyseg}
+
+**Sensitivity analysis** (parametric analysis) examines how a characteristic of the system changes when a design parameter changes [@saltelli2008]. Its simplest form is one-at-a-time variation: we keep the other parameters at their nominal values, vary one, and watch the output. To compare the parameters, the **relative sensitivity** (elasticity) is useful:
+
+$$
+E_x = \frac{\partial y}{\partial x} \cdot \frac{x}{y},
+$$ {#eq-rugalmassag}
+
+which shows by what percentage a 1% change in the parameter changes the output. The serial cycle time of the CobotCell ($T = 58.6$ s, Chapter [-@sec-kovetelmenyek]), for example, depends on the tightening time of the eight screws with an elasticity of $25.6/58.6 = 0.44$, and on the operator's time with an elasticity of $18/58.6 = 0.31$: making the screwdriving 10% faster shortens the cycle by 4.4%, whereas the operator working 10% faster shortens it by only 3.1%. Sensitivity analysis thus shows where it is worth concentrating development resources; in decision analysis we examined the sensitivity of the weights in the same way (Chapter [-@sec-dontes]).
+
+One-at-a-time analysis does not reveal the interaction of the parameters: the effect of changing two parameters together may differ from the sum of their individual effects. This is uncovered by the design of experiments and by Monte Carlo simulation (see below).
+
+## Dimensioning and tolerance stack-up {#sec-rob-turesek}
+
+Every manufactured dimension varies, so the drawing must give the permitted deviation, the **tolerance**, as well as the nominal value. The rules of dimensioning and tolerancing (including the geometric tolerances: form, position, orientation) are laid down in a standard [@asmey145_2018]. In an assembly the tolerances of the parts form a **tolerance stack-up**: a functionally important dimension (gap, overlap, compression) arises as the sum or difference of the dimensions of several parts. There are two classic ways of calculating a stack-up [@chase1991]:
+
+- **Worst case:** the resulting tolerance is the sum of the tolerances of the members, $T_Z = \sum |a_i| T_i$, where $a_i$ is the sensitivity of the member ($\pm 1$ for a linear stack-up). It guarantees that every assembly stays within the limits, but with many members it demands very tight, expensive part tolerances.
+- **Statistical (root sum square) method (RSS):** $T_Z = \sqrt{\sum a_i^2 T_i^2}$. It assumes that the members are independent of one another, are normally distributed and centred in the tolerance zone, and that the tolerance corresponds to, say, $\pm 3\sigma$. It is then very unlikely that extreme values will occur together, and looser part tolerances are sufficient.
+
+If the assumptions do not hold (shifted mean, non-normal distribution, dependent members, nonlinear stack-up), **Monte Carlo simulation** gives a reliable result: we sample the members from their actual distributions and calculate the distribution of the resulting dimension directly [@chase1991].
+
+::: {.eset eset="A" title="CobotCell: the compression of the cover gasket"}
+After the failure mode of the reversed cover (Section [-@sec-fmea]), the team also examined the gasket of a correctly placed cover. The gasket seals reliably if its compression is between 0.40 and 0.80 mm. The compression results from four dimensions: the thickness of the gasket ($2.50 \pm 0.08$ mm, +), the groove depth of the cover ($2.20 \pm 0.05$ mm, −), the height of the sealing rim of the motor housing ($0.30 \pm 0.06$ mm, +) and the flatness deviation of the cover ($0 \pm 0.05$ mm, −). The nominal compression is 0.60 mm.
+
+In the worst case the resulting tolerance is $\pm 0.24$ mm, so the compression can be between 0.36 and 0.84 mm: the requirement is not met. According to the RSS method the resulting tolerance is $\pm 0.12$ mm (0.48–0.72 mm), and if the tolerances correspond to $\pm 3\sigma$, the standard deviation of the compression is 0.041 mm and the process capability is $C_p = 1.63$ (Figure [-@fig-tureslanc]). The team accepted the statistical dimensioning, because the large volume of about 610 motors a day justifies it and the process capability of the suppliers can be demonstrated by measurement. It stipulated, however, that the suppliers must monitor the gasket thickness and the groove depth with statistical process control, because a shift in the mean would undermine the most important assumption of the statistical calculation. The notebook of the Practical guide also uses Monte Carlo simulation to show how large a shift the requirement can accommodate.
+
+![The distribution of the gasket compression under the RSS assumptions, with the worst case, the RSS range and the limits of the requirement.](../abrak/gen/tureslanc.svg){#fig-tureslanc width=85%}
+:::
+
+## The quality loss function {#sec-rob-taguchi}
+
+According to the traditional view of quality, a product within the tolerance zone is good and one outside it is bad (the “goalpost” view). According to Taguchi, however, every deviation from the target causes a loss to society, that is, to the customer, the manufacturer and the environment, and this loss grows quadratically with the distance from the target [@taguchi2005] (Figure [-@fig-taguchi-veszteseg]):
+
+$$
+L(y) = k\,(y - m)^2, \qquad k = \frac{A_0}{\Delta_0^2},
+$$ {#eq-veszteseg}
+
+where $m$ is the target value, $\Delta_0$ is the functional deviation at which the product no longer performs its function, and $A_0$ is the loss that then arises (repair, replacement, complaint). The expected loss per piece of a process with mean $\mu$ and standard deviation $\sigma$ is:
+
+$$
+\mathrm{E}[L] = k\left[\sigma^2 + (\mu - m)^2\right].
+$$ {#eq-varhato-veszteseg}
+
+The formula shows the two directions of robust design: the mean must be set to the target, and the variation must be reduced. Both can be expressed in money, so the cost of the measures can be compared with the reduction in loss.
+
+![The tolerance zone view and Taguchi's quadratic loss function for the torque of the screw joint.](../abrak/gen/taguchi-veszteseg.svg){#fig-taguchi-veszteseg width=100%}
+
+If, for example, the torque of the CobotCell's screw joint is $4.0 \pm 0.2$ Nm, and repairing one motor at the tolerance limit costs HUF 1000, then $k = 1000/0.2^2 = 25{,}000$ HUF/Nm². The expected loss of a process with mean $\mu = 4.02$ Nm and standard deviation $\sigma = 0.05$ Nm is $25{,}000 \cdot (0.0025 + 0.0004) = 72.5$ HUF per piece, or about HUF 10 million for 140,000 motors a year. If the standard deviation falls to 0.03 Nm and the mean is moved to the target, the loss falls to HUF 22.5 per piece, or HUF 3.2 million a year, even though in the tolerance zone view both processes make “flawless” products.
+
+## Design of experiments {#sec-rob-doe}
+
+The purpose of the design of experiments (DoE) is to find out, with as few experiments as possible, which factors and which of their interactions influence the characteristic under study [@montgomery2017]. In contrast to the “one factor at a time” method, a factorial experiment varies all the factors at once, so it gives more information from fewer experiments and also uncovers the interactions.
+
+In a **$2^k$ full factorial experiment** we examine each of $k$ factors at two levels (coded as $-1$ and $+1$), in every combination. The **main effect** of a factor is the mean of the response at the high level minus the mean at the low level; the **interaction** of two factors shows how far the effect of one depends on the level of the other. Montgomery emphasises three basic principles of experimentation: **randomisation** (so that disturbing effects that change over time do not distort the result), **replication** (to estimate the experimental error) and **blocking** (to filter out the known disturbing factors) [@montgomery2017]. With many factors, **fractional factorial** designs work with a well-chosen subset of the combinations, at the price of confounding the higher-order interactions.
+
+Taguchi's **parameter design** puts experimentation at the service of robustness. It distinguishes between **design factors**, which the designer can set freely, and **noise factors**, which vary in manufacturing or in use and cannot be controlled, or only at great expense (ambient temperature, material variation, wear). The aim is a design setting at which the effect of the noise factors is smallest, and to achieve this it exploits precisely the interaction between the design factors and the noise factors [@phadke1989; @taguchi2005]. Taguchi measures robustness with a signal-to-noise ratio; according to Montgomery, the same goal can usually be reached more efficiently by modelling the response as a function of the design and noise factors and choosing the robust setting from the model [@montgomery2017].
+
+::: {.eset eset="A" title="CobotCell: a robust screwdriving strategy"}
+We know from the QFD (Chapter [-@sec-qfd]) that the accuracy of the torque is strongly influenced by the wear of the bit. The team carried out a $2^3$ full factorial experiment with two replicates (16 screwdriving operations in random order). The factors: A is the final rotational speed (low, high), B the screwdriving strategy (one-stage, or two-stage: fast run-down followed by slow tightening), C the condition of the bit (new, worn). A and B are design factors, C is a noise factor: wear is unavoidable in production.
+
+The main effects: A $+0.086$ Nm, C $-0.092$ Nm, B negligible; the largest interaction is B×C ($+0.065$ Nm). The interaction is the key to robustness (Figure [-@fig-doe-kolcsonhatas]): with the one-stage strategy a worn bit reduces the torque by $0.157$ Nm, with the two-stage strategy by only $0.028$ Nm. The two-stage strategy is therefore almost insensitive to the noise factor. The team chose this strategy, and used the rotational speed to set the mean to the target. It kept the bit replacement plan (Section [-@sec-fmea]) but was able to make the replacements less frequent.
+
+![The effect of the condition of the bit on the torque for the two screwdriving strategies (B×C interaction).](../abrak/gen/doe-kolcsonhatas.svg){#fig-doe-kolcsonhatas width=80%}
+:::
+
+## Probabilistic design {#sec-rob-valoszinusegi}
+
+Traditional dimensioning works with a **safety factor**: the strength of the part should be a certain multiple of the expected load. The safety factor, however, does not tell us the probability of failure, because it takes into account neither the variation of the load nor that of the strength. **Probabilistic design** treats both as random variables, and calculates the probability of failure from the overlap of their distributions (**stress–strength interference**) [@oconnor2012; @goldberg1994toolbox, section 3.14]. For normally distributed, independent load ($L$) and strength ($S$):
+
+$$
+R = P(S > L) = \Phi\!\left(\frac{\mu_S - \mu_L}{\sqrt{\sigma_S^2 + \sigma_L^2}}\right),
+$$ {#eq-interferencia}
+
+where $\Phi$ is the standard normal distribution function. The method is a practical alternative to safety factors, but it requires considerable statistical experience. Its result depends strongly on the tails of the distributions, so it is reliable only if the data used are valid for the population being designed [@oconnor2012].
+
+::: {.eset eset="B" title="HillBike: is the locking pin strong enough?"}
+The shear strength of the locking pin in the HillBike dock has an expected value of 12 kN and a standard deviation of 0.8 kN. From the pulling and vandalism data of the trial run, the team estimated the force in high-load events to have an expected value of 6 kN and a standard deviation of 1.5 kN. The safety factor is 2, which looks ample at first glance. According to the interference calculation (Figure [-@fig-terheles-szilardsag]), such an event lies $3.53$ standard deviations away, and the probability of failure is $2.1 \cdot 10^{-4}$ per event. If each of the 300 docking points is exposed to 20 such events a year, this means an average of 1.25 broken locking pins a year. Instead of strengthening the material of the pin, the team reduced the variation of the load: the lead-in arc of the dock supports the bicycle when it is pulled, so the peaks of the force on the pin became smaller.
+
+![The distributions of load and strength; the overlap shows the possibility of failure.](../abrak/gen/terheles-szilardsag.svg){#fig-terheles-szilardsag width=85%}
+:::
+
+::: {.kitekintes title="Uncertainty in the whole system"}
+The tolerance, the loss function, the design of experiments and interference are all variations on the same idea: design decisions must be made in the knowledge of the uncertainty, not on the basis of the nominal values. The same idea appeared in the Monte Carlo studies of decision analysis (Chapter [-@sec-dontes]) and in reliability simulation (Section [-@sec-megbizhatosag]). In model-based development (Chapter [-@sec-modellek]) distributions can be assigned to the parameters of the system model, and the uncertainty can be propagated through the whole model; the distribution obtained by simulation shows with what margin the requirements are met.
+:::
+
+::: {.hiba title="Designing for the nominal value"}
+A common mistake is to design with the nominal dimensions and material properties, and to add the tolerances at the end, when the drawings are made, using customary values. As a result, some of the assemblies do not work, or the tolerances are unnecessarily tight and expensive. The functionally important dimension chains must be identified at the very beginning of detailed design, and the tolerances must be allocated on the basis of the stack-up analysis.
+:::
+
+::: {.osszefoglalo}
+- Sensitivity analysis shows which parameters most influence performance; relative sensitivity (elasticity) is suitable for comparing the parameters.
+- A tolerance stack-up calculated for the worst case is always safe but expensive; the RSS calculation assumes independence, normal distributions and centred processes. If the assumptions are violated, Monte Carlo simulation is needed.
+- According to Taguchi's loss function, every deviation from the target is a loss; the expected loss is proportional to the sum of the squares of the standard deviation and of the deviation of the mean.
+- A factorial experiment varies the factors together, so it uncovers the interactions as well as the main effects; its basic principles are randomisation, replication and blocking.
+- Robust design exploits the interaction of the design and noise factors: it looks for the setting at which the effect of the noise is smallest.
+- Probabilistic design calculates the probability of failure from the variation of load and strength; even with the same safety factor the risk can be very different.
+:::
+
+::: {.onell}
+1. The output of a system is $y = x_1 x_2^2$. What is the relative sensitivity with respect to $x_1$ and $x_2$?
+2. The tolerances of a linear stack-up with three members are $\pm 0.1$, $\pm 0.2$ and $\pm 0.2$ mm. What is the resulting tolerance in the worst case and according to RSS?
+3. On what assumptions is the RSS calculation based? What happens if the mean of one member shifts to the edge of the tolerance zone?
+4. The target value of a characteristic is 10, the functional limit is $\pm 1$, and the loss at the limit is HUF 500. What is the expected loss per piece if $\mu = 10.2$ and $\sigma = 0.3$?
+5. What is the difference between a main effect and an interaction? Why does an experiment that varies one factor at a time fail to uncover the interaction?
+6. What are design factors and noise factors? Give an example of each for a household appliance.
+7. The strength of a part has $\mu_S = 100$, $\sigma_S = 5$, and the load has $\mu_L = 70$, $\sigma_L = 10$ (in the same unit). What is the safety factor, and what is the probability of failure?
+8. Why can we say that the safety factor alone does not characterise the risk?
+
+::: {.megoldas}
+1. $E_{x_1} = 1$, $E_{x_2} = 2$: a 1% change in $x_2$ causes a relative change twice as large.
+2. Worst case: $0.1 + 0.2 + 0.2 = \pm 0.5$ mm; RSS: $\sqrt{0.01 + 0.04 + 0.04} = \pm 0.3$ mm.
+3. The members are independent, normally distributed and centred in the tolerance zone, and the tolerance corresponds to a known multiple of the standard deviation (for example $3\sigma$). If the mean of one member shifts, the mean of the resulting dimension shifts too, and the proportion of assemblies outside the limits may increase significantly; in this case Monte Carlo simulation or a calculation that takes the shift into account is needed.
+4. $k = 500/1^2 = 500$; $\mathrm{E}[L] = 500 \cdot (0.09 + 0.04) = 65$ HUF/piece.
+5. A main effect is the average effect of a factor; an interaction shows that the effect of one factor depends on the level of another. An experiment that varies one factor at a time keeps the other factors at a fixed level, so it does not see how the effect would change at other levels.
+6. A design factor is set by the designer (for example the drum speed or the programme time of a washing machine); a noise factor varies and cannot be controlled (for example the hardness of the water, the amount and material of the laundry, the mains voltage).
+7. The safety factor is $100/70 = 1.43$; $z = 30/\sqrt{25 + 100} = 2.68$; the probability of failure is $\Phi(-2.68) \approx 0.0037$.
+8. Because the same safety factor can mean a negligible probability of failure when the variation is small and a significant one when it is large; the risk is determined by the difference between the means and the standard deviations together.
+:::
+:::
+
+::: {.projekt title="Project step: robustness"}
+For your own development task:
+
+1. carry out a sensitivity analysis for the most important performance characteristic (MOP or TPM), and rank the parameters by their relative sensitivity;
+2. if the system contains a functionally important dimension chain (gap, fit, compression), calculate it for the worst case, by RSS and by Monte Carlo simulation;
+3. plan a factorial experiment with at least three factors (factors, levels, response, replicates, order), and mark the design factors and the noise factors;
+4. use the tolerance stack-up and design of experiments tool pages of the Practical guide.
+:::

@@ -1,0 +1,117 @@
+# OEE calculation {#sec-oee}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Calculating the overall equipment effectiveness (OEE) of a machine as the product of availability, performance and quality; quantifying the six big losses, drawing the OEE waterfall and estimating the effect of setup time reduction (SMED); and its counterpart for labour, OLE (overall labour effectiveness).
+- **Learning outcome:** after working through this tool page you will be able to calculate the OEE and the loss components of a machine, and to set improvement priorities on the basis of the losses.
+- **V step:** 6. Implementation (checking the performance requirements of the production system); 8. Validation (accepting the equipment under operating conditions); 9. Operation (continuous improvement, maintenance).
+- **Input:** for each shift, the planned production time, the time lost to changeovers and breakdowns, the time lost to minor stoppages, the number of parts produced, good parts and parts scrapped at start-up, and the ideal cycle time.
+- **Output:** A, P, Q and OEE per shift and for the whole period, the six big losses in minutes, the OEE waterfall, SMED scenarios, OLE.
+- **Time needed:** data collection takes one to four weeks; the evaluation takes 1 hour.
+- **Handbook:** [Chapter 14](../../kezikonyv/fejezetek/14-folyamatelemzes.html), Sections 14.5 and 14.7; for the reliability background of availability, see [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag).
+:::
+
+## When to use it
+
+- **When the performance of a machine has to be monitored** and improved: OEE is the measure used in total productive maintenance (TPM), and it directs attention to reducing the six big losses [@nakajima1988].
+- **When a requirement prescribes a margin for effectiveness** (for example, the planned OEE of 85% for CobotCell) and you have to check whether it is met.
+- **When you have to decide which loss to tackle first**: changeover, breakdown, speed or scrap.
+- **When you want to uncover the losses in the organisation of work**: OLE applies the same logic to labour [@braglia2021ole].
+- **Less suitable** for comparing machines, plants or companies, or for characterising a whole process divided up by buffers: the measure refers to a single machine, it is less useful in small-batch, one-off production, and it has to be reinterpreted for processes with buffers [@muchiri2008].
+
+## Steps
+
+![The steps of the OEE calculation.](../abrak/gen/lepesek-oee.svg){#fig-lepesek-oee width=100%}
+
+1. **Select the machine and define the time frames**: planned production time is the shift time less planned breaks and planned downtime. Determine the ideal cycle time (the nameplate cycle time of the machine or the best one it has demonstrably achieved).
+2. **Fix the loss categories** according to Nakajima's six big losses: breakdowns; setup and changeover; idling and minor stoppages; reduced speed; scrap and rework; start-up losses [@nakajima1988]. Decide how long a stop may last and still count as a minor stoppage.
+3. **Collect data for each shift**, automatically from the machine if possible: minor stoppages recorded by hand are often missed, and the value of OEE depends on the accuracy of the data [@muchiri2008].
+4. **Calculate the factors**: $A$ = operating time / planned production time; $P$ = ideal cycle time × parts produced / operating time; $Q$ = good parts / parts produced.
+5. **Calculate the OEE and draw the waterfall**: $\text{OEE} = A \cdot P \cdot Q$ = ideal time for the good parts / planned production time. Calculate the value for the period from the totals, not from the average of the ratios for each shift.
+6. **Rank the six big losses** in minutes, and examine which factor causes the variation between shifts.
+7. **Choose an improvement action** for the largest loss: SMED for changeovers, preventive maintenance for breakdowns, root cause analysis for speed losses and minor stoppages, process control for scrap. Estimate its effect.
+8. **Monitor the result** on a trend chart, comparing the machine with its own earlier values.
+
+## Sample task and sample solution: the TurnTech machining centre
+
+**Sample task.** Automatically collected machine data are available for 20 shifts of the TurnTech machining centre. Calculate availability, performance, quality and OEE, break down the losses, and find out what causes the larger part of the differences between shifts.
+
+**Sample solution.** TurnTech introduced automatic machine data collection in the first phase of its MES project. The template contains the data for 20 shifts of the machining centre; the planned production time is 450 minutes per shift, and the ideal cycle time is 4 minutes. Table [-@tbl-oee-forgacs] shows the losses per shift.
+
+| Loss | Group | Minutes / shift | Share |
+|:--|:--|--:|--:|
+| 1. breakdowns | downtime | 20 | 4.4% |
+| 2. setup, changeover | downtime | 96 | 21.3% |
+| 3. idling, minor stoppages | speed | 22 | 4.9% |
+| 4. reduced speed | speed | 32 | 7.1% |
+| 5. scrap and rework | quality | 10 | 2.2% |
+| 6. start-up losses | quality | 6 | 1.3% |
+| valuable time | | 264 | 58.7% |
+
+: Losses of the machining centre, averaged over 20 shifts. {#tbl-oee-forgacs tbl-colwidths="[38,20,20,22]"}
+
+For the period, $A = 0.742$, $P = 0.838$ and $Q = 0.943$, giving an OEE of $0.587$. The OEE of the individual shifts varies between 0.44 and 0.72, and the larger part of this variation (87% of the variance of the logarithm of OEE) comes from availability: the shifts with three changeovers and those with breakdowns are the weakest (Figure [-@fig-oee]). After SMED, with changeovers of 8 minutes and unchanged batch sizes, the OEE would be 0.727. With four changeovers (batches half the size) it would be 0.699, while the inventory and the waiting time in front of the machine would fall by half. TurnTech chose the second option because its goal is to meet its due dates.
+
+![The OEE waterfall, A, P, Q and OEE for each shift, the six big losses, and OEE as a function of changeover time and the number of changeovers. Drawn with the notebook.](../abrak/gen/nb-oee.svg){#fig-oee width=100%}
+
+For the three mechanics in the HillBike repair workshop, the OLE is 0.72, 0.83 and 0.63; the overall value is 0.72. The third mechanic has both more waiting time (60 minutes) and more rework: the cause should be sought in the supply of parts and in training, not in the mechanic.
+
+**Lessons:**
+
+- **The largest loss is not always the most visible one.** Everybody notices a breakdown, but here changeovers take five times as much time.
+- **Calculate from the totals.** The average of the shift ratios can differ from the value for the period if the shifts differ in planned time or in the number of parts.
+- **The time saved by SMED can be used in two ways.** It can buy capacity (higher OEE) or flexibility (smaller batches, shorter lead times); the decision depends on the goal.
+- **OEE measures your own progress.** TurnTech compares the machine with its own earlier values, not with industry averages.
+
+## Template and notebook
+
+- [oee_sablon.xlsx](../sablonok/oee_sablon.xlsx): “Data” sheet for up to 40 shifts, with A, P, Q and OEE per shift and for the period, data checks and a trend chart; “Losses” sheet with the six big losses and the OEE waterfall; “SMED” sheet with changeover scenarios (OEE, batch size, inventory in front of the machine); “OLE” sheet with labour effectiveness. Filled in with the TurnTech and HillBike examples.
+- [oee.ipynb](../notebookok/oee.ipynb) · [Open in Google Colab]({{< var colab >}}oee.ipynb): calculation per shift and for the period, the six big losses, decomposition of the variance into the three factors, a grid of SMED scenarios, OLE (this is how Figure [-@fig-oee] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A single, easily understood measure that can be broken down into three groups of losses [@nakajima1988] | It refers to one machine and does not show how machines affect one another [@muchiri2008] |
+| The waterfall and the six big losses also point to the improvement priority | It gives the three factors equal weight [@muchiri2008] |
+| With automatic data collection it can be monitored continuously | The result depends on the accuracy of data collection and on how losses are classified [@muchiri2008] |
+| It can be extended to labour (OLE) and to other resources [@braglia2021ole] | It is not suitable for comparing plants: no reference value is valid everywhere [@muchiri2008] |
+
+: Strengths and limitations of the OEE calculation. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Optimistic ideal cycle time.** If the ideal cycle time is slower than what can actually be achieved, the factor P is artificially high and the speed loss stays hidden.
+- **Manipulating the planned production time.** If changeovers are classified as “planned downtime”, they disappear from the measure, although they are exactly what SMED would reduce.
+- **Averaging ratios.** The OEE for a period has to be calculated from the totals.
+- **OEE as a league table.** Ranking workers or shifts leads to distortion of the measure; the aim is to uncover losses.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: defining loss categories"}
+```text
+Our equipment: [MACHINE, products, shift pattern]. The downtime reasons
+we record at present: [LIST].
+Task: assign the recorded reasons to the categories of Nakajima's six
+big losses, mark any reason that cannot be classified unambiguously,
+and suggest a limit for minor stoppages. Suggest a simple method of
+data collection (machine signal or operator entry) for each category.
+```
+:::
+
+::: {.prompt title="Sample prompt: an improvement action for the largest loss"}
+```text
+Results of our OEE analysis: A = [A], P = [P], Q = [Q]; the six big
+losses in minutes per shift: [TABLE]. Our goal: [GOAL, for example
+shorter lead time or more capacity].
+Task: suggest an improvement action for each of the two largest losses,
+explain which one fits the goal better, and name the data needed to
+check the effect. We will calculate the effect with the SMED sheet of
+the template or with the notebook.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (part four): OEE or an effectiveness measure"}
+Calculate the OEE of one critical machine in the realisation process of your project (with measured or realistically estimated data), draw the waterfall, rank the six big losses, and estimate the effect of one improvement action. If there is no machine in the process, calculate the effectiveness of labour (OLE) or an analogous breakdown of time (for example, in a service, the ratio of time that really adds value to paid time).
+:::

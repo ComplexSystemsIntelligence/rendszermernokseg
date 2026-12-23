@@ -1,0 +1,108 @@
+# Fault tree analysis {#sec-hibafa}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Breaking down the causes of a selected undesired event (the top event) logically with AND and OR gates; finding the combinations of causes (minimal cut sets) and estimating the probability of the top event.
+- **Learning outcome:** after working through this tool page you will be able to construct a fault tree for a top event, determine the minimal cut sets, and calculate the probability of the top event.
+- **V step:** 4–5. Architecture and detailed design (designing safety functions and redundancy), 8. Verification (demonstrating that the safety target is met); also retrospectively, in accident investigation.
+- **Input:** the most severe event of the PHA or the FMEA, the structure and operation of the system, the probabilities of the basic events (reliability data, human error probability).
+- **Output:** fault tree, minimal cut sets, single point failures, probability of the top event, importance measures, measures to be taken.
+- **Time needed:** 3–6 hours for one top event; days for a large system, with software support.
+- **Handbook:** [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag), Section 12.3.4.
+- **Source:** [@goldberg1994toolbox, section 3.6].
+:::
+
+## When to use it
+
+- **When the causes of a single, well-defined, severe event** have to be uncovered systematically, simultaneous failures included. The fault tree is suited precisely to assessing the probability of simultaneous failures, and it can also reveal elements that were built in unnecessarily [@vesely1981].
+- **When a safety target** (for example “at most $10^{-4}$ per year”) has to be demonstrated.
+- **When the failure modes examined one by one in the FMEA** may also be dangerous in combination (Tool page [-@sec-fmea]).
+- **Limitation**: it examines only the top event named in advance, and complete trees can become very large [@vesely1981].
+
+## Steps
+
+![The steps of fault tree analysis.](../abrak/gen/lepesek-hibafa.svg){#fig-lepesek-hibafa width=100%}
+
+1. **Define the top event** precisely: what, where, in which operating mode (“the operator is hit by a cobot arm at full speed in normal operation”), and the period to which the probability refers.
+2. **Fix the system boundary and the assumptions**: which elements, interfaces and human actions belong to the analysis [@vesely1981].
+3. **Break down the top event with gates**: what immediate causes (AND: all are needed; OR: any one is enough) lead to it? Continue until you reach basic events (component failure, human error, external event) [@iec61025_2006].
+4. **Assign probabilities to the basic events**, all for the same period. Mark the repeated events (those that appear in several branches).
+5. **Determine the minimal cut sets** (for example with the MOCUS algorithm, as the notebook does). Cut sets with a single element are single point failures.
+6. **Calculate the probability of the top event** from the cut sets or exactly. With repeated events the gate-level formulas, which assume independence, are wrong.
+7. **Calculate importance measures**: the Fussell–Vesely measure shows what fraction of the risk an event contributes to, the Birnbaum measure how much improving it reduces the probability of the top event.
+8. **Propose measures** for the most important events and the single point failures, and recalculate.
+
+## Sample task and sample solution: the safety top event of the CobotCell
+
+**Sample task.** Construct a fault tree for the most severe hazard of the CobotCell, with the top event “the operator is hit by a cobot arm at full speed”. Determine the minimal cut sets, calculate the probability of the top event, and rank the basic events by importance.
+
+**Sample solution.** For the most severe hazard of the PHA (collision of the cobot arm with the operator), the CobotCell team analysed the top event “the operator is hit by a cobot arm at full speed”. The tree consists of an AND gate (the operator is in the shared space, there is no speed reduction, there is no force limiting) and two OR gates; the failure of the safety controller (E3) appears in both OR gates (Handbook, [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag)).
+
+| Method of calculation | $P(\text{top event})$ [1/year] |
+|:--|--:|
+| exact (enumerating every state of the basic events) | $3.15 \cdot 10^{-4}$ |
+| from the minimal cut sets, with the rare event approximation | $3.15 \cdot 10^{-4}$ |
+| gate by gate, with formulas assuming independence | $1.98 \cdot 10^{-5}$ |
+
+: The probability of the top event calculated in three ways. {#tbl-hibafa-kobo tbl-colwidths="[70,30]"}
+
+![The fault tree of the CobotCell and the importance of the basic events. Drawn with the notebook.](../abrak/gen/nb-hibafa-elemzes.svg){#fig-hibafa-elemzes width=100%}
+
+**Lessons learned:**
+
+- **There are two minimal cut sets:** $\{E1, E3\}$ and $\{E1, E2, E4\}$. The first accounts for 95% of the risk: with the operator present, a single technical failure, that of the safety controller, is enough for the top event.
+- **The gate-level calculation underestimates by a factor of sixteen**, because E3 appears in two branches, so the outputs of the two OR gates are not independent. The gate-level sheet of the template would make the same mistake; this is why there is a separate sheet for the cut sets.
+- **The importance measures show where to intervene.** E3 stands out in both Fussell–Vesely and Birnbaum importance; the team therefore designed speed monitoring and force limiting on independent channels, which removed the common point of the two branches.
+
+## Template and notebook
+
+- [hibafa_sablon.xlsx](../sablonok/hibafa_sablon.xlsx): up to 30 basic events with probability and source; up to 20 gates (AND, OR) with five inputs, gate-level probability for independent events; a sheet of minimal cut sets with the rare event approximation of the top event, its upper bound, and a comparison with the gate-level value. Filled in with the CobotCell example.
+- [hibafa.ipynb](../notebookok/hibafa.ipynb) · [Open in Google Colab]({{< var colab >}}hibafa.ipynb): minimal cut sets with the MOCUS algorithm, flagging of repeated events, exact, cut-set-based and gate-level probability, Fussell–Vesely and Birnbaum importance, and a drawing of the tree (this is how Figure [-@fig-hibafa-elemzes] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Also assesses combinations of simultaneous failures [@vesely1981] | Examines only the top event named in advance |
+| The minimal cut sets show the single point failures | For a large system the tree is very large; software is needed |
+| Gives a quantitative result for demonstrating that safety targets are met | The probabilities of the basic events are often uncertain |
+| Importance measures show where to intervene | The assumption of independence (common causes, repeated events) is a trap |
+
+: Strengths and limitations of fault tree analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A vague top event.** “The cell fails” cannot be analysed; the top event has to be specific and unambiguous.
+- **Gate-level calculation with a repeated event.** The formulas that assume independence can then be wrong by orders of magnitude, and always in the optimistic direction.
+- **Probabilities that refer to different periods.** A probability per hour and a probability per year cannot be multiplied together.
+- **Leaving out human errors and common cause failures.** The tree often contains only component failures, although the operator, the maintenance technician and a common power supply can also be causes.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: the first two levels of the fault tree"}
+```text
+Top event: [PRECISE WORDING, operating mode].
+The structure and protective functions of our system: [DESCRIPTION].
+Task: suggest the first two levels of the fault tree: the immediate
+causes of the top event with AND and OR gates, with justification.
+Mark any cause that may appear in several branches (repeated
+event), and any possible common cause failure. Do not give
+probabilities.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the cut sets"}
+```text
+The minimal cut sets of our fault tree and their probabilities: [LIST].
+Task: interpret the result for the designers: where are there
+single point failures, which cut set dominates, and which design
+changes (independent channel, diversity, checking) would eliminate
+or weaken the dominant cut set. Do not recalculate: the numbers
+come from the notebook.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (optional): fault tree"}
+In your own project, construct a fault tree for the most severe event of the PHA or the FMEA, on at least two levels and with at least four basic events. Determine the minimal cut sets and the probability of the top event, mark the single point failures and the repeated events, and propose a measure for the dominant cut set.
+:::

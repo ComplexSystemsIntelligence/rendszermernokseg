@@ -1,0 +1,283 @@
+# The system development life cycle and the V-model {#sec-v-modell}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-v-modell.svg){fig-alt="V map: this chapter gives an overview of the whole V-model" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- name the life cycle stages of a technical system, and explain why early decisions determine most of the costs;
+- compare the waterfall, V, spiral and incremental/agile life cycle models, and make a reasoned choice between them for a given project;
+- explain the tasks of the left-hand side, the bottom and the right-hand side of the V-model, and the horizontal correspondences between the two sides;
+- distinguish verification from validation, and give your own example of each;
+- describe how the V-model is applied recursively at the levels of the system hierarchy, and what role reviews and baselines play;
+- draw up the V plan of your own development project.
+:::
+
+Imagine that you are at the handover of a new assembly line. The machines are running, every measurement is within tolerance, and the supplier is proudly showing the test reports. Then, after the first shift, it turns out that the operators cannot comfortably reach the parts bin, that changing over to another product takes twice as long as hoped, and that the maintenance technician cannot get at the drive without removing half the casing. Nobody made a mistake in their own task. The mistake was made where, at the start of the development, someone should have decided what we are building and for whom, and how we will find out along the way whether we are on the right track.
+
+This chapter is the backbone of the book: it shows the path along which the methods of the later chapters (stakeholder analysis, QFD, FMEA or process modelling) are placed. First we survey the entire life of a system and see why the fate of a project is decided so early. Then we compare the most important life cycle models. In the middle of the chapter we walk through the V-model in detail, since it also gives the book its structure, and clarify the difference between verification and validation. Finally we show how the V repeats itself at the different levels of the system, what reviews and baselines mean, and what the V looks like in the three running cases (Appendix [-@sec-esettanulmanyok]).
+
+## The life of a system from concept to retirement {#sec-eletciklus}
+
+A new system does not begin when its first part is manufactured, nor does it end when the customer accepts it. One of the basic ideas of systems engineering is that we design a system for its entire life cycle. This includes how it is manufactured, how it is used, how it is maintained and how it is taken out of service. The international standard on life cycle management and the INCOSE systems engineering handbook distinguish six generic life cycle stages: concept, development, production, utilisation, support and retirement (Figure [-@fig-eletciklus]) [@iso24748_1_2024; @incose2023seh, sec. 2.1.2].
+
+![The generic life cycle stages of technical systems, and the key questions of each stage. Utilisation and support (maintenance, repair, logistics) run in parallel. Author’s own figure, based on the INCOSE handbook [@incose2023seh].](../abrak/gen/eletciklus-szakaszok.svg){#fig-eletciklus width=100%}
+
+In brief, the stages cover the following.
+
+- In the **concept stage** we come to understand the problem and the needs of the stakeholders. We sketch possible solution ideas and decide whether it is worth going ahead at all.
+- In the **development stage** the selected concept is turned into requirements, an architecture and a detailed design. Prototypes are also built and checked in this stage.
+- The **production stage** means producing the system or, in series production, ramping up the manufacturing process.
+- During **utilisation** the system does what it was intended to do. **Support** ensures that it can go on doing so in the long term.
+- **Retirement** covers the safe shutdown and dismantling of the system, and the recovery or disposal of its materials.
+
+The number and names of the stages vary between industries and organisations. In space and defence, phases marked with letters or numbers have become common, while a manufacturing company will often name the steps of its own product development process. The standard therefore gives only a general framework, which every organisation adapts to its own practice [@iso24748_1_2024]. The essence is the same everywhere: decisions must be made with the consequences for the entire life of the system in mind.
+
+### Why is the fate of a project decided so early?
+
+Figure [-@fig-koltseg] shows what is perhaps the most frequently quoted relationship in systems engineering. According to studies by the US Defense Acquisition University (DAU), also published in the INCOSE handbook, by the end of the concept stage, when about 8% of the work has been done, the decisions already taken commit about 70% of the life cycle cost, and by the end of design about 85% [@incose2015seh]. The amount actually spent by then is still only a fraction of this. The reason is that design decides how much it will cost to test, manufacture, integrate, operate and maintain the system.
+
+![Committed and actually incurred life cycle cost, and the relative cost of design changes, as the life cycle progresses. The figures are illustrative and vary from project to project, but the shape of the curves is general. Author’s own figure, based on the DAU figure published in the INCOSE handbook [@incose2015seh].](../abrak/gen/koltseg-elkotelezodes.svg){#fig-koltseg width=100%}
+
+The other message of the figure is the steep rise in the cost of design changes. A problem that costs three to six times as much to fix during design as it would have at the concept stage is orders of magnitude more expensive by the time of production and testing. The price of a defect discovered in operation may be as much as a thousand times higher. The reason is simple: the later we make a change, the more finished work has to be thrown away and checked again.
+
+From this follows one of the most important practical lessons of systems engineering. **Careful work invested in the early stages (exploring the needs, clarifying the requirements, comparing the concepts) is the investment with the best return in the entire project.**
+
+::: {.eset eset="A" title="CobotCell: the long shadow of an early decision"}
+In the concept stage the team at Kobold Drive Systems decides whether the cobot and the operator will work in the same workspace at the same time, or separated in time, one after the other. On this single decision depends:
+
+- what safety solutions are needed (speed and force limiting, or a separating guard);
+- how much space the cell takes up, and what room the operator will have to move;
+- what cycle time can be achieved;
+- what risk assessment and what certification must be carried out.
+
+If the team were to reconsider this only at commissioning, the cell layout, the control system, the safety system and the documentation would all have to be redesigned.
+:::
+
+Cost, however, is only one consideration. If a solution is already well balanced, in other words if none of its characteristics can be improved without making another one worse (in the terms of Chapter [-@sec-dontes], if it lies on the Pareto front), then performance, cost and risk cannot all be improved at once. This is the systems engineer’s dilemma:
+
+- at a given level of risk, cost can be reduced only at the expense of performance;
+- at a given cost, reducing risk also takes its toll on performance;
+- at a given level of performance, reducing cost means accepting greater risk;
+- at a given level of performance, reducing risk means additional cost.
+
+In this relationship time behaves much like cost. The systems engineer’s task is to handle these trade-offs deliberately and transparently. The decision support methods of Chapter [-@sec-dontes] help with this.
+
+## Life cycle models: how do we move through the stages? {#sec-eletciklus-modellek}
+
+The life cycle stages describe *what* happens to the system. The **life cycle model** describes *in what order, with what feedback and with what repetitions* we go through the activities in the course of development. The literature offers a wide variety of models; the freely available Guide to the Systems Engineering Body of Knowledge (SEBoK) discusses them in separate chapters, with practical examples [@sebok2025]. Here we compare the four most important ones (Figure [-@fig-modellek], Table [-@tbl-modellek]).
+
+![Sketch of the four basic life cycle models: (a) waterfall, (b) V-model, (c) spiral model, (d) incremental and agile development. Author’s own figure.](../abrak/gen/eletciklus-modellek.svg){#fig-modellek width=100%}
+
+**The waterfall model** arranges the activities in consecutive stages. Each stage ends with a well-defined document, and the next one starts only when that is complete. The origin of the model is usually traced back to Winston Royce’s 1970 paper [@royce1970]. Interestingly, it was precisely the risks of this purely one-way process that Royce was warning about. He recommended feedback between the stages and the building of a preliminary trial version, in the spirit of “do it twice”. The advantages of the waterfall are transparency and ease of planning. Its disadvantages are that errors typically come to light only at the end, during integration and testing, and that it copes badly with requirements that change along the way.
+
+**The V-model** bends the steps of the waterfall into the shape of a V. On the left-hand side we move downwards as we decompose and define the system; on the right-hand side we move upwards as we assemble and check it. The strength of the model lies in the horizontal links between the two sides: every level of definition has a corresponding level of checking, and the plan for the checking is drawn up at the same time as the definition. The software development version of the V-shaped diagram was described by Paul Rook in 1986 [@rook1986]. The systems engineering “Vee” model was presented by Kevin Forsberg and Harold Mooz in 1991 [@forsberg1991]. In their version the technical process starts in the top left corner with the user needs and ends in the top right corner with the system validated by the user. Independently of this, the V-Modell became the mandatory procedure for federal IT projects in Germany. Its present version is the V-Modell XT, in force since 2005 [@friedrich2009vmodellxt].
+
+**The spiral model** was described by Barry Boehm [@boehm1988]. Development proceeds in successive cycles. Each cycle begins by clarifying the objectives and constraints; this is followed by risk analysis, then by a development and testing step (often a prototype) that serves to reduce the greatest uncertainty, and finally by the planning of the next cycle. The essence of the spiral model is that risks drive the process. We should analyse and prototype where the uncertainty is greatest, and only as much as it calls for. A later development of the model is the Incremental Commitment Spiral Model, built on gradually increasing commitment [@boehm2014icsm].
+
+**Incremental and agile development** proceeds in short cycles, delivering working partial results. The Agile Manifesto of 2001 [@beck2001agile] put continuous collaboration, a working product and rapid response to change to the fore. In software development this is now widespread practice. In larger systems that also contain hardware, however, it is typically a hybrid solution that works. System-level requirements, the architecture and the safety case are managed according to the V-model, while agile cycles are used within the individual subsystems, especially in software. The INCOSE handbook now treats agile systems engineering as an approach in its own right [@incose2023seh].
+
+| Model | When is it a good choice? | Strengths | Risks |
+|:-------|:--------------------|:----------|:-----------|
+| Waterfall | Stable, well-known requirements; familiar technology; low uncertainty | Simple, easy to plan, well documented | Errors are found late; change is expensive |
+| V-model | Safety-critical or regulated products; many subsystems; strict demands on evidence | Early planning of verification and validation; traceability | Rigid if interpreted literally as a one-way process |
+| Spiral | New technology, high technical or market uncertainty | Targeted risk reduction, prototypes | Needs more management; harder to schedule |
+| Incremental/agile | Rapidly changing needs; software-intensive systems; early user feedback required | Fast learning, usable results early on | Architecture and system-level evidence may be neglected |
+
+: Comparison of life cycle models. Author’s own compilation based on @royce1970, @forsberg1991, @boehm1988 and @incose2023seh. {#tbl-modellek tbl-colwidths="[14,30,28,28]"}
+
+::: {.hiba title="The V-model is not a timeline"}
+It is a common misunderstanding that the V-model prescribes a strict order in time: first every requirement must be finalised, then every design, and only at the very end may we test. In reality the V-model shows **logical relationships**: what follows from what, and what we check against what. In practice we go through the V many times (with a prototype, with simulation, with partial integration), and activities on the right-hand side, such as early testing of a critical component, may start in parallel with the work on the left-hand side. The V and iteration, then, do not exclude each other (see Section [-@sec-rekurzio]).
+:::
+
+## A walk through the V-model {#sec-v-bejaras}
+
+The rest of the book follows the V-model shown in Figure [-@fig-v]. The figure shows five levels of definition on the left-hand side, implementation at the bottom, and five steps of checking and commissioning on the right-hand side. The dashed horizontal lines indicate which work product on the left serves as the basis for which check on the right.
+
+![The V-model of system development as used in this book. The left-hand side is decomposition and definition, the right-hand side is integration and checking. The horizontal lines indicate that every level of definition is also the plan for the corresponding check. Author’s own figure, based on @forsberg1991 and @incose2023seh.](../abrak/gen/v-modell.svg){#fig-v width=100%}
+
+### Two questions, two loops {#sec-ket-hurok}
+
+Before we go through the steps of the V, let us clarify a distinction on which every chapter of the book builds. On the right-hand side of the V we ask two kinds of question, and they are not the same.
+
+::: {.fogalom title="Verification and validation"}
+The ISO/IEC/IEEE 15288 standard separates the two concepts as follows [@iso15288_2023]:
+
+- **Verification:** confirmation, supported by objective evidence, that the product fulfils the specified requirements. The evidence comes from inspection, analysis, demonstration or test, or a combination of these. In Boehm’s short question: *are we building the product right?* [@boehm1984]
+- **Validation:** confirmation, supported by objective evidence, that the product is suitable for its intended use in its intended environment, that is, that it fulfils its purpose and meets the expectations of the customer and the other stakeholders. In Boehm’s question: *are we building the right product?*
+
+Verification refers to the approved requirements, validation to the concept of operations and the expectations of the stakeholders. Validation can and should be done not only at the end: in the early stages too, we can use models, mock-ups and simulation to ask whether we are building the right product for our users [@incose2023seh].
+:::
+
+The two questions close two different feedback loops (Figure [-@fig-vv-kapcsolat]). The **verification loop** is short and closes many times: at every level of the V, between the definition on the left and the check on the right. We measure the component against its component-level requirements, the integrated subsystem against the subsystem requirements, and the system against the system requirements. If something is wrong, the error is usually at the same level or one level below, and can be corrected relatively cheaply.
+
+The **validation loop** is long: it closes between the two top corners of the V, the real needs of the stakeholders and the real use of the system. If we close it only at the very end of development, the errors that come to light are the most expensive ones, because they point back to the very first decisions on the left-hand side: we misunderstood the problem, or failed to translate somebody’s need into a requirement. Good practice is therefore to close the validation loop early and more than once: with mock-ups, prototypes, simulation and the involvement of users, long before the finished system is ready.
+
+![The two loops of verification and validation. Verification measures the implemented element against the requirements at every level of the V (“did we build it right?”); validation, between the two top corners of the V, measures it against the real needs of the stakeholders and the intended use (“did we build the right product?”). The green label is a reminder of early validation: with a model, a mock-up or a prototype the long loop can be closed well before the end of development. Author’s own figure.](../abrak/gen/vv-kapcsolat.svg){#fig-vv-kapcsolat width=100%}
+
+::: {.eset eset="B" title="HillBike: verification or validation?"}
+One of the system requirements reads: *“Starting a bike rental in the app shall take no more than 5 seconds from scanning the QR code to the opening of the lock, in at least 95% of rentals.”* Checking this is **verification**: it can be demonstrated in a test environment, with measured times.
+
+Validation asks a different question: *are residents over 65 able to rent a bike in the rain, wearing gloves, without help?* The 5-second requirement may well be met and the users may still get stuck, because the QR code is at the bottom of the dock, at an awkward angle. In that case the system passes verification but fails validation. The source of the error is to be found on the upper levels of the left-hand side: we did not discover the expectation of one of the stakeholders, or did not translate it into a requirement.
+:::
+
+The difference between the two loops also shows in the structure of the book: verification is discussed in detail in Chapter [-@sec-verifikacio] and validation in Chapter [-@sec-validacio], as two separate steps of the V-model.
+
+### The left-hand side: from the problem to the detailed design
+
+On the left-hand side every step answers a question and produces a work product (a document, a model or a decision), which becomes the input of the next step.
+
+1. **Problem, goal and concept of operations.** *What problem are we solving, and why is it worth it?* The work product is the system of needs, goals and objectives, together with the concept of operations (ConOps). The ConOps describes from the user’s point of view how the system will be used, including off-nominal and degraded modes (Chapter [-@sec-problema]).
+2. **Stakeholder needs and expectations.** *Whom does the system affect, and what do they expect of it?* The result is the stakeholder register and the list of validated expectations, with the measures of effectiveness (Chapter [-@sec-erdekelt-felek]).
+3. **System requirements.** *What must the system measurably achieve?* The expectations are turned into unambiguous, verifiable requirements that do not prescribe the solution, each with an assigned verification method (Chapters [-@sec-kovetelmenyek] and [-@sec-qfd]).
+4. **Architecture and concept.** *What elements is the system built from, and with what relationships?* We allocate functions to elements of form, generate alternative concepts and choose among them, and break the requirements down to the subsystems (Chapters [-@sec-architektura], [-@sec-kreativitas] and [-@sec-dontes]).
+5. **Detailed design.** *Exactly how do we implement the individual elements?* This includes manufacturing drawings, circuit diagrams, software designs and tolerances. Reliability, safety and human–machine considerations also come to the fore at this level (Chapters [-@sec-ember]–[-@sec-robusztus]).
+
+### The bottom of the V: implementation
+
+At the bottom of the V the plans become reality. We manufacture, procure or code the elements. Since this book is also written for engineering managers and mechatronics engineers, we include here the design of manufacturing and service processes: process analysis, capacity planning, process modelling and scheduling (Chapters [-@sec-folyamatelemzes]–[-@sec-utemezes]). If the subject of the development is itself a manufacturing cell or a service, these methods form the core of implementation.
+
+### The right-hand side: from integration to operation
+
+On the right-hand side we move upwards as we assemble and check the system.
+
+1. **Component verification.** For every finished element we show that it meets the requirements of the detailed design.
+2. **Integration and subsystem verification.** We assemble the elements step by step. This is the point at which interface errors typically surface (Chapter [-@sec-integracio]).
+3. **System verification.** We show for the complete system that it fulfils every system requirement (Chapter [-@sec-verifikacio]).
+4. **Validation.** In a real or realistic environment, with real users, we show that the system really does provide what the stakeholders expected (Chapter [-@sec-validacio]).
+5. **Transition, operation and maintenance.** We hand over, commission and operate the system, and measure whether the expected benefits are actually realised. Operating experience becomes the input to continuous improvement and to the next development cycle (Chapter [-@sec-uzemeltetes]).
+
+### Horizontal correspondences: an early test plan
+
+The most important practical message of the V-model lies in the horizontal lines. **When we define something on the left-hand side, we must decide at the same time how we are going to prove it on the right-hand side.** If, at the moment of writing a requirement, we cannot say how we will check it, then that requirement is probably not precise enough. The early test plan is thus not extra bureaucracy but a trial of the quality of the work on the left-hand side.
+
+### The V-model and the standard processes
+
+The steps of the V-model are not the invention of one book: they correspond to the processes of international standards. ISO/IEC/IEEE 15288:2023 defines thirty processes in four groups: agreement, organisational project-enabling, technical management and technical processes [@iso15288_2023]. The fourteen technical processes follow the V step by step from business or mission analysis to disposal, while the eight technical management processes span the whole V. The INCOSE handbook elaborates the same set of processes with practical advice [@incose2023seh, sec. 2.3]. Table [-@tbl-v-folyamatok] shows which standard process belongs to which step of the V, and which chapter of the book deals with it.
+
+| Step of the V-model | ISO/IEC/IEEE 15288:2023 process | Clause | Chapter |
+|:--|:--|:-:|:--|
+| Problem, goal, concept of operations | Business or mission analysis | 6.4.1 | [-@sec-problema] |
+| Stakeholder needs | Stakeholder needs and requirements definition | 6.4.2 | [-@sec-erdekelt-felek] |
+| System requirements | System requirements definition | 6.4.3 | [-@sec-kovetelmenyek]–[-@sec-qfd] |
+| Architecture and concept | System architecture definition; system analysis | 6.4.4; 6.4.6 | [-@sec-architektura]–[-@sec-dontes] |
+| Detailed design | Design definition; system analysis | 6.4.5; 6.4.6 | [-@sec-ember]–[-@sec-robusztus] |
+| Implementation | Implementation | 6.4.7 | [-@sec-folyamatelemzes]–[-@sec-utemezes] |
+| Integration | Integration | 6.4.8 | [-@sec-integracio] |
+| Verification (at component and system level) | Verification | 6.4.9 | [-@sec-verifikacio] |
+| Validation | Validation | 6.4.11 | [-@sec-validacio] |
+| Transition, operation, maintenance | Transition; operation; maintenance; disposal | 6.4.10; 6.4.12–6.4.14 | [-@sec-uzemeltetes] |
+| Cross-cutting activities | Technical management processes (project planning, decision management, risk management, configuration management etc.) | 6.3.1–6.3.8 | [-@sec-dontes], [-@sec-kockazat], [-@sec-menedzsment] |
+
+: Correspondence between the V-model of the book and the processes of ISO/IEC/IEEE 15288:2023 [@iso15288_2023]. The process names are those of the standard; the correspondence is approximate, because the processes of the standard may also run in parallel and repeatedly. {#tbl-v-folyamatok tbl-colwidths="[24,40,14,22]"}
+
+## Vs within the V: recursion and iteration {#sec-rekurzio}
+
+We do not apply the V-model just once, to the whole system. It is played out again at every level of the system hierarchy (Figure [-@fig-rekurzio]). The system-level architecture gives rise to the subsystems, and each of them receives the requirements broken down and allocated to it. For the developer of a subsystem these allocated requirements are the top left corner of their own V. The subsystem developer works out an architecture, components and a detailed design, verifies the components, integrates them, and finally returns the finished, proven subsystem to system-level integration.
+
+![The recursive application of the V-model. The decisions of system-level design become the requirements of the subsystems, and the finished, proven subsystems are the inputs to system integration. Author’s own figure.](../abrak/gen/v-rekurzio.svg){#fig-rekurzio width=100%}
+
+ISO/IEC/IEEE 15288 distinguishes two kinds of repetition in the application of the processes [@iso15288_2023, sec. 5.8.2; @nasa2016seh, sec. 2.3]. **Recursion** means that we apply the same processes again at successively lower levels of the product structure. **Iteration** means that within one level we go through the processes several times, until the requirements, the concept and the design are consistent with each other. Development thus proceeds by successive refinement: the sketchy cycle of the concept stage is followed by ever more detailed cycles, and each of them yields a more mature, more precise result.
+
+::: {.eset eset="A" title="CobotCell: the product structure of the cell"}
+The architecture step of the CobotCell’s system-level V identifies five subsystems:
+
+1. the cobot with the gripper;
+2. the screwdriving unit with torque control;
+3. the safety system (sensors, safety controller);
+4. the workplace and its ergonomic design;
+5. the cell controller with the MES connection.
+
+The screwdriving unit is developed by the supplier. For them the starting point is a set of allocated requirements such as “tighten 8 screws to a torque of 4.0 ± 0.2 Nm, with a cycle time of 2 seconds per screw, logging the torque curve of every tightening”. The supplier goes through a V of its own, and the cell team receives the verification report of the finished unit before integrating it.
+:::
+
+## Milestones, reviews and baselines {#sec-felulvizsgalatok}
+
+How do we know that the result of a stage is mature enough for us to move on to the next one? This is the purpose of **technical reviews**. They are assessments planned in advance and based on documented evidence, at which stakeholders and independent experts decide together whether the work may proceed to the next stage (Figure [-@fig-felulvizsgalatok]) [@ieee15288_2_2014]. A review is not a formality: it is the point at which the project can still correct its course cheaply.
+
+![Typical technical reviews and baselines in the course of development. Based on the practice of the IEEE 15288.2 standard [@ieee15288_2_2014] and the DAU [@dau2001], simplified.](../abrak/gen/felulvizsgalatok.svg){#fig-felulvizsgalatok width=100%}
+
+| Review | Key question | Typical evidence | Standard name |
+|:--|:--|:--|:--|
+| Concept review | Do we understand the problem, and is there a feasible, worthwhile concept? | Needs and goals, concept of operations, alternative concepts, preliminary cost and risk estimate | Alternative Systems Review (ASR) |
+| Requirements review | Are the system requirements complete, unambiguous and verifiable? | System requirements specification, traceability to the expectations, verification methods | System Requirements Review (SRR) |
+| Preliminary design review | Can the chosen architecture meet all the requirements at acceptable risk? | Architecture, allocated requirements, interfaces, trade-off analyses, preliminary safety and reliability analyses | Preliminary Design Review (PDR) |
+| Critical design review | Is the design ready for manufacturing, coding and procurement? | Detailed designs, tolerances, FMEA, test plans | Critical Design Review (CDR) |
+| Test readiness review | Are we ready for formal testing? | Test procedures, calibrated equipment, the configuration of the test article | Test Readiness Review (TRR) |
+| Operational readiness review | Can the system be handed over for operation? | Verification and validation results, operating instructions, training, maintenance plan | System Verification Review (SVR), Operational Readiness Review (ORR) |
+
+: Overview of technical reviews. Names vary between organisations; large projects also use further reviews, such as functional and physical configuration audits [@ieee15288_2_2014; @dau2001; @nasa2016seh, ch. 3]. {#tbl-felulvizsgalatok tbl-colwidths="[18,26,36,20]"}
+
+One of the most important outputs of the reviews is the **baseline**. This is the approved state of the system description, which from then on can be modified only through formal change control. US defence practice distinguishes three baselines, in line with the levels of development [@dau2001]:
+
+- the **functional baseline** is the system-level description, expressed in terms of performance;
+- the **allocated baseline** is the performance description of the subsystems and components;
+- the **product baseline** is the detailed description needed for manufacturing.
+
+The benefit of a baseline is simple: everyone is talking about the same version. The impact of a proposed change (cost, schedule, consequences for other elements) can be assessed relative to the baseline. Configuration management is discussed in detail in Chapter [-@sec-menedzsment].
+
+::: {.hiba title="The review as a performance"}
+It is a common mistake for the review to turn into a showcase for the team, where everyone emphasises what went well. A review achieves its purpose if it **has entry and exit criteria fixed in advance** (which documents and results must be available), if the reviewers receive the documents beforehand, and if open issues are recorded in the minutes with an owner and a deadline.
+:::
+
+The number and formality of the reviews can be adapted to the size of the project. In a smaller development project carried out individually or in a team, or in a development at a small company, three checkpoints may be enough: approval of the concept and the requirements, approval of the design, and finally a check before handover. The standards and the literature devote special attention to tailoring the processes to the project [@iso15288_2023; @incose2023seh, ch. 4; @nasa2016seh, sec. 3.11]. The principle is simple: the process serves the project, not the other way round.
+
+## The three running cases in the V-model {#sec-v-esetek}
+
+What does all this look like in practice? Table [-@tbl-v-esetek] assigns some typical work products of the three running cases to the steps of the V-model. It is worth noting that in Case C, TurnTech’s digital transition, the “system” is primarily an organisation and its processes. The logic of the V-model works in just the same way here: the problem gives rise to requirements, the requirements to a design and the design to an implementation, and the implementation has to be verified and validated.
+
+| Step of the V | A: CobotCell | B: HillBike | C: TurnTech |
+|:--|:--|:--|:--|
+| Problem, concept of operations | Growing demand, ergonomic complaints, rework; the operational scenarios of a shift | Replacing short car trips in a hilly town; scenarios of renting and returning | Missed deadlines, opaque machine status; the path of an order through the plant |
+| Stakeholders | Operators, health and safety, customer, integrator | Residents, municipality, operator, transport company | Owner, machine operators, customers, MES supplier |
+| System requirements | Cycle time, first-pass yield, ergonomic load, torque logging | Availability, rental time, rebalancing cost, accessibility | Lead time, data collection coverage, accuracy of OEE measurement |
+| Architecture | Cobot, screwdriver, safety system, workplace, controller | Bike, dock, app, back-end system, service | Machine connections, MES, scheduling module, terminals |
+| Detailed design | Gripper, protective zones, user interface | Dock lock, charging, user interface | Data model, screens, work instructions |
+| Implementation | Building the cell, programming | Manufacturing, installation, development | Introduction by machine group |
+| Verification | Torque and cycle time measurement, testing of the safety functions | Measuring rental time, load test | Checking data accuracy against the machine log |
+| Validation | Trial operation in a real shift, operator feedback | Pilot in one part of town, user tests | Trial operation on one machine group, experience of the machine operators |
+| Operation | OEE tracking, maintenance | Utilisation, rebalancing, repair | Continuous improvement, OEE and lead time trends |
+
+: Typical work products at the steps of the V-model in the three running cases. {#tbl-v-esetek tbl-colwidths="[16,28,28,28]"}
+
+::: {.kitekintes title="Where is the V-model heading?"}
+The logic of the V-model (define, decompose, implement, integrate, prove) is timeless. The way it is put into practice, however, is changing fast. According to the vision published by INCOSE in 2022, the future of systems engineering is model-based [@incose2022vision]. Instead of documents, a single coherent system model carries the requirements, the architecture and the results of the checks, so the horizontal links of the V can be traced automatically. Related to this is the digital twin, which feeds operating data back into design and thereby “closes” the V. Continuous integration and deployment, which automates some of the checks on the right-hand side and runs them daily, belongs here as well. Large language models open up new possibilities for checking the quality of requirements and for uncovering traceability between documents. Their results, however, must be verified just like any other engineering work product. The model-based approach is discussed in Chapter [-@sec-modellek].
+:::
+
+::: {.osszefoglalo}
+- We design a system for its entire life cycle, from concept to retirement. Early decisions fix most of the life cycle cost, and the cost of change rises by orders of magnitude as the project progresses.
+- The life cycle model describes in what order and with what feedback we proceed. The waterfall is simple but rigid. The V-model is built on planning the checks early. The spiral model puts risks at the centre. Agile development works in short cycles that each deliver a working result. In practice hybrid solutions are common.
+- The left-hand side of the V-model runs from the problem to the detailed design, its bottom is implementation, and its right-hand side runs from component verification to operation. Every level on the left has a corresponding check on the right, planned at the time of definition.
+- Verification proves that we have built the product right, validation that we have built the right product.
+- The V is recursive: it is played out again at every level of the system. It is also iterative: within one level we go through it several times. Reviews and baselines make progress verifiable and changes manageable.
+:::
+
+::: {.onell}
+1. What does it mean that design “commits” most of the costs but spends only a small part of them? Give an example of your own.
+2. Which project characteristics speak for the spiral model rather than the V-model?
+3. One requirement for a smart home thermostat is: “It shall maintain the set temperature to within ±0.5 °C.” Write one verification question and one validation question for this product.
+4. Why do we call the horizontal links of the V-model an early test plan? What is the benefit of fixing the verification method when the requirement is written?
+5. What is the difference between recursion and iteration in the systems engineering process?
+6. What is a baseline, and why do we need one?
+
+::: {.megoldas}
+1. Design decisions (choice of material, architecture, manufacturing technology) determine the later costs of production, operation and maintenance, although they are relatively cheap in themselves. Example: if we design the housing of a bike dock in cast aluminium, the casting tool, the unit price and the way it can be repaired are all decided before a single unit has been made.
+2. New, untried technology; high technical or market uncertainty; risks that can be reduced only with a prototype or an experiment; needs that change or are hard to pin down.
+3. Verification: in a climate chamber, under a given heat load, does the thermostat keep to the set value within ±0.5 °C? Validation: over a winter month, do the residents find the home comfortable, and can they set the programme without help?
+4. Because how we will prove something on the right-hand side is decided at the same time as it is defined on the left-hand side. If the verification method cannot be fixed, the requirement is typically not precise enough or not measurable. Fixing it early therefore also improves the quality of the requirements, and gives timely warning of the test equipment needed.
+5. Recursion: we apply the same processes again at successively lower levels of the product structure (system, subsystem, component). Iteration: within one level we go through the processes several times, until the requirements and the design are consistent.
+6. The approved state of the system description, which can be modified only through formal change control. Thanks to it, everyone is talking about the same version, and the impact of changes can be measured against the baseline.
+:::
+:::
+
+::: {.projekt title="Project step: the V plan of the project"}
+Choose a development task from the project suggestions in the [Practical guide](https://complexsystemsintelligence.github.io/rendszermernokseg/gyakorlat/), or bring your own. Draw up the V plan of the project:
+
+- draw the V for your own system;
+- for every step, write down the expected work product;
+- next to every step on the left-hand side, write down how you will check it on the right-hand side.
+
+Mark at least three review points with entry criteria. The detailed instructions and the template can be found on the *Project V plan* tool page of the Practical guide.
+:::

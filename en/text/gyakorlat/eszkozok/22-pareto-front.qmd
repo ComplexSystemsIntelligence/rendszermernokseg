@@ -1,0 +1,111 @@
+# Dominance and the Pareto front {#sec-pareto-front}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Narrowing down design variants without weights: screening out the dominated variants, identifying the non-dominated ones (the approximate Pareto front), and making the trade-off ratios along the front (the price of a unit of improvement) visible.
+- **Learning outcome:** after working through this tool page you will be able to screen out dominated design variants with a dominance matrix, plot the approximate Pareto front, and interpret the trade-offs along the front.
+- **V step:** 4. Architecture (concept selection, preliminary design).
+- **Input:** the values of the design variants on two or more quantitative objectives (from a model, a simulation or an estimate), the direction of the objectives, any constraints.
+- **Output:** dominance matrix, non-dominated variants, plot of the front, trade-off ratios, the best variant within the constraint.
+- **Time needed:** the calculation takes minutes; the time goes into producing the values of the variants.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Section 10.6.
+:::
+
+## When to use it
+
+- **When there are many design variants** (combinations of parameters, sizing options), and you have to trade off two or three quantitative objectives.
+- **When there is no agreement on the weights:** dominance analysis narrows the field without them, and only the genuine trade-offs reach the decision makers.
+- **Before a weighted evaluation:** there is no point in evaluating the dominated variants in detail.
+
+## Steps
+
+![The steps of dominance analysis and the Pareto front.](../abrak/gen/lepesek-pareto-front.svg){#fig-lepesek-pareto-front width=100%}
+
+1. **Fix the objectives and their direction** (to be minimised or maximised).
+2. **Produce the values of the variants** under identical conditions (the same model, the same time horizon).
+3. **Examine dominance pair by pair.** One variant dominates another if it is at least as good on every objective and better on at least one.
+4. **Exclude the dominated variants.** The column sum of the dominance matrix shows how many variants dominate a given variant; the column sum of the non-dominated variants is 0.
+5. **Plot the approximate front.** An important subtlety: every Pareto-optimal point is non-dominated, but not every non-dominated point is Pareto-optimal. Among a handful of variants examined, the non-dominated ones only approximate the true front.
+6. **Calculate the trade-off ratios** along the front: what a unit of improvement in one objective costs in the other. The point where the ratio suddenly increases is the “knee” of the front.
+7. **Make a value judgement on the front**, for example on the basis of a constraint (budget, minimum performance) or the knee point. This is the task of the decision makers.
+8. **Look for new variants near the front.** Multi-objective evolutionary algorithms (NSGA-II, for example) are suitable for approximating the front of the entire design space [@deb2002].
+
+## Sample task and sample solution: the design variants of HillBike
+
+**Sample task.** The twelve design variants of HillBike differ in the number of bicycles, docking stations and rebalancing vans. Carry out a dominance analysis on annual cost and availability, determine the non-dominated variants, and calculate the trade-off ratios along the front.
+
+**Sample solution.** The HillBike team examined twelve variants (250, 300 or 350 bicycles; 25, 30 or 35 docking stations; 1 or 2 rebalancing vans). There are two objectives: the total annual cost (to be minimised) and availability, that is, the percentage of requests for which there is a bicycle within 300 metres (to be maximised). The result is shown in Figure [-@fig-pareto-front].
+
+![The design variants of HillBike and the approximate Pareto front, with the cost limit of HUF 80 million/year. Drawn with the notebook.](../abrak/gen/nb-pareto-front.svg){#fig-pareto-front width=90%}
+
+The dominance analysis screened out five variants: V3 and V12 are dominated by V2, V6 by V10, V9 by V4, V6 and V10, and V11 by as many as five variants. The front consists of seven variants (V1, V2, V4, V10, V5, V7, V8). The trade-off ratios:
+
+| Step along the front | Additional cost [million HUF/year] | Improvement in availability [percentage points] | Price of one percentage point [million HUF/year] |
+|:--|--:|--:|--:|
+| V1 → V2 | 4 | 3.0 | 1.3 |
+| V2 → V4 | 6 | 3.0 | 2.0 |
+| V4 → V10 | 4 | 2.0 | 2.0 |
+| V10 → V5 | 5 | 0.5 | 10.0 |
+| V5 → V7 | 2 | 0.5 | 4.0 |
+| V7 → V8 | 9 | 2.0 | 4.5 |
+
+: Trade-off ratios along the approximate Pareto front of HillBike. {tbl-colwidths="[22,26,28,24]"}
+
+**Lessons learned:**
+
+- **V10 is the knee of the front.** Up to that point one percentage point of availability costs HUF 1.3–2 million a year, beyond it HUF 4–10 million a year. Within the limit of HUF 80 million a year, too, V10 gives the best availability (94%).
+- **The lesson of the dominated V6:** more docking stations are a more efficient route than more bicycles (V10 is cheaper and better than V6).
+- **Choosing on the front is a value judgement.** The original design (V4) is also on the front; V10 gives 2 percentage points for HUF 4 million a year. It is the city's decision makers who have to decide on this.
+
+## Template and notebook
+
+- [pareto_front_sablon.xlsx](../sablonok/pareto_front_sablon.xlsx): two objectives with a direction and an optional constraint; up to 20 variants; a dominance matrix with the row and column sums; automatic “dominated / non-dominated” marking, selection of the best variant that satisfies the constraint, and a scatter chart. Filled in with the HillBike example.
+- [pareto_front.ipynb](../notebookok/pareto_front.ipynb) · [Open in Google Colab]({{< var colab >}}pareto_front.ipynb): dominance analysis for any number of objectives, a plot of the front (this is how Figure [-@fig-pareto-front] was made), handling of the constraint, and the trade-off ratios.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Narrows the field without weights; a value judgement is needed only within the front | With many objectives almost every variant will be non-dominated |
+| Makes the trade-offs and the trade-off ratios visible | Works only with quantitative objectives |
+| Simple and transparent, even with few variants | Chooses only among the variants examined; it approximates the true front |
+| Combines well with optimisation and simulation | The uncertainty of the objective values can blur dominance |
+
+: Strengths and limitations of dominance analysis and the Pareto front. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Wrong direction.** If you enter an objective to be minimised as one to be maximised, the front will show the worst variants.
+- **Objective values calculated under different conditions.** Dominance is meaningful only if the variants were evaluated with the same model and under the same conditions.
+- **Too many objectives.** Above four or five objectives dominance hardly narrows the field; in such cases merge some objectives or turn them into constraints.
+- **The “automatic” point of the front.** The front does not provide a single solution; the choice is a value judgement.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: planning the design variants"}
+```text
+The main design parameters of our system and their ranges: [LIST].
+Our two main objectives and their directions: [OBJECTIVE 1, OBJECTIVE 2].
+Task: suggest 10–15 design variants that cover different parts of
+the parameter space (not only the extremes). For each variant
+describe in qualitative terms what we expect of it on the two
+objectives, and with what model or measurement the objective
+values could be estimated. Do not give numerical objective values.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the front for decision makers"}
+```text
+Our non-dominated variants and their objective values: [TABLE].
+Trade-off ratios along the front: [TABLE]. Our constraint: [CONSTRAINT].
+Task: write a one-page summary for decision makers: what the front
+means, where its knee is, and what we gain and lose if we move
+along the front. Do not choose a variant; the choice is made by
+the decision makers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part five, optional): Pareto front"}
+If your project has at least two quantitative objectives, produce at least six design variants, determine the non-dominated ones, plot the approximate front, and calculate the trade-off ratios. Describe where the knee of the front is, and which variant you would recommend under a constraint of your own choice.
+:::

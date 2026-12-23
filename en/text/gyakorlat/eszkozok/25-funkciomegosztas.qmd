@@ -1,0 +1,116 @@
+# Function allocation and level of automation {#sec-funkciomegosztas}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Deciding and justifying whether a function should be performed by a human, a machine or the two together, and, if by a machine, to what level information acquisition, analysis, decision and execution should be automated.
+- **Learning outcome:** after working through this tool page you will be able to justify the allocation between human and machine function by function, using Price's classification and the Fitts list, and to choose the appropriate level of automation.
+- **V step:** 4. Architecture (alongside functional analysis and physical allocation); to be revisited when designing degraded operation and preparing the validation.
+- **Input:** the lowest level of the functional hierarchy (Tool page [-@sec-funkciofa]), the operating modes in the concept of operations, the characteristics and expectations of the users.
+- **Output:** allocation for each function with a justification, automation profile (four stages, levels 1–10), takeover needs in degraded operation, risks and measures.
+- **Time needed:** 2–3 hours for 10–20 functions, together with the user representatives.
+- **Handbook:** [Section 11.2](../../kezikonyv/fejezetek/11-ember.html#sec-automatizalas), Sections 11.2.1–11.2.3.
+- **Source:** [@nasa2015hsi].
+:::
+
+## When to use it
+
+- **When the functional hierarchy is ready**, and you have to decide what is left to people. The allocation determines the operator's tasks (which the HTA works out in detail, Tool page [-@sec-hta]), the information needs of the user interface, and the training.
+- **When an automation decision has to be justified.** The reasoning “it is technically feasible, so let's automate it” can lead to the pitfalls discussed in Section 11.2.3 of the Handbook: overreliance, loss of situation awareness and the erosion of skills [@parasuraman1997; @bainbridge1983].
+- **When the system also has to work in degraded operation**, and you need to know what the human takes over in that case.
+
+## Steps
+
+![The steps of function allocation.](../abrak/gen/lepesek-funkciomegosztas.svg){#fig-lepesek-funkciomegosztas width=100%}
+
+1. **Draw up the list of functions** from the lowest level of the functional hierarchy, in solution-neutral wording with verbs.
+2. **Assess the functions in the spirit of the Fitts list**: speed, consistency, judgement, handling unexpected situations, cost. For each aspect, mark which is better (machine, human, equal). After seven decades the Fitts list is still a good starting point, but it is not an algorithm [@fitts1951; @dewinter2014].
+3. **Assign the function to one of the six allocation cases** (Price's classification [@price1985]): 1 there is no difference; 2 the human is better; 3 the machine is better; 4 the machine is too weak, so the function goes to the human; 5 the human is too weak, so it goes to the machine; 6 neither is acceptable, and the function or the system has to be reconsidered.
+4. **Decide, and write down the justification.** In cases 1–3, Price's allocation rules also count besides the capabilities: mandatory allocation (imposed by legislation or by capability), balance of value, utilitarian and cost-based allocation, and affective and cognitive support, that is, whether those concerned accept the allocation and whether it leaves meaningful work for the human [@price1985].
+5. **Specify the level of automation** (Sheridan–Verplank scale, 1–10) in the four stages of information processing: information acquisition, information analysis, decision, execution [@sheridan1978; @parasuraman2000]. Choose the level for each stage on the basis of the cost of a wrong decision and the effect on human performance [@parasuraman2000].
+6. **Examine degraded operation**: who performs the function if the machine drops out? If it is done by the machine in normal operation and by the human in degraded operation, a takeover need arises.
+7. **Weigh the risks**: a high level of decision automation combined with rare human takeover leads to the irony of automation, in which the operator never practises the very thing that would be needed most [@bainbridge1983]. The remedy is regular practice, transparent automation, and feedback that also shows how reliable the automation is, so that trust is matched to its actual performance [@lee2004].
+8. **Check with a prototype** and with the users: Tool page [-@sec-tlx-sus] offers a method for measuring workload and usability.
+
+## Sample task and sample solution: allocating the functions of the CobotCell
+
+**Sample task.** Go through the thirteen subfunctions of the CobotCell's functional hierarchy, and decide for each whether it should be performed by a human, a machine or the two together. Give the level of automation in the four stages of information processing, and draw the automation profile of the system.
+
+**Sample solution.** The CobotCell team went through the thirteen subfunctions of the functional hierarchy (Handbook, Section 11.2). Some typical rows:
+
+| Function | Machine/human advantage (count) | Case | Decision | LOA (acquisition, analysis, decision, execution) | In degraded operation |
+|:--|:-:|:-:|:--|:-:|:--|
+| 1.1 clamping the motor housing | 2/3 | 2 | human | 3, 1, 1, 1 | human |
+| 2.2 tightening the screw | 3/1 | 3 | machine | 9, 7, 7, 8 | human |
+| 2.3 measuring the torque | 3/0 | 5 | machine | 10, 9, 8, 9 | machine |
+| 3.2 marking the defective part | 2/2 | 1 | shared | 9, 8, 4, 2 | human |
+| 4.1 monitoring the protective zone | 2/0 | 5 | machine | 10, 9, 10, 10 | machine |
+| 4.3 emergency stop | 1/2 | 1 | shared | 9, 8, 7, 10 | human |
+
+: Extract from the function allocation of the CobotCell. The advantage is the number of Fitts aspects in which the machine and the human, respectively, is better. {#tbl-fm-kobo tbl-colwidths="[24,14,7,13,24,18]"}
+
+Of the thirteen functions, ten were allocated to the machine, two are shared, and one went to the human. The automation profile of the system is highest in information acquisition (average 8.7) and lowest in decision (7.3) (Figure [-@fig-loa-hoterkep]).
+
+![The levels of automation of the CobotCell's functions in the four stages of information processing, and the automation profile of the system. Drawn with the notebook.](../abrak/gen/nb-loa-hoterkep.svg){#fig-loa-hoterkep width=100%}
+
+**Lessons learned:**
+
+- **Clamping the motor housing is a human function on the basis of the markings too.** Here judgement (variants, damaged parts), unexpected situations and cost speak for the human; the machine is better only in speed and consistency.
+- **The decision level of the shared functions is low.** For the defective part the machine gives a signal, but the human decides on repair or scrapping (level 4); the emergency stop is also triggered automatically by the machine, but the human can intervene at any time.
+- **In degraded operation the human has to take over six functions.** For five of these the decision level in normal operation is 7 or higher, so the operator does not practise these operations in everyday work. The team therefore prescribed manual practice every quarter for the degraded mode (UM-7).
+- **The affective aspect also changed the assignment of tasks.** The operators were afraid that they would be “just feeders next to the robot”; this is why quality inspection and variant changeover were included among the operator's tasks. The time chart of the HTA (Tool page [-@sec-hta]) showed that there is time for this during screwdriving.
+
+## Template and notebook
+
+- [funkciomegosztas_sablon.xlsx](../sablonok/funkciomegosztas_sablon.xlsx): up to 40 functions; five Fitts aspects with a drop-down list (machine, human, equal), a count of the machine and human advantages, allocation case, decision and contradiction flag; level of automation in the four stages, degraded operation and takeover need; a summary, and the Sheridan–Verplank scale on a separate sheet. Filled in with the CobotCell example.
+- [funkciomegosztas.ipynb](../notebookok/funkciomegosztas.ipynb) · [Open in Google Colab]({{< var colab >}}funkciomegosztas.ipynb): contradiction flags, automation heat map and profile (this is how Figure [-@fig-loa-hoterkep] was made), and a list of the takeover needs that indicates the risk of losing skills.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| The justification of the allocation decision is transparent and can be retraced | Comparing the Fitts aspects does not mechanically give the right decision; their weight depends on the situation [@dewinter2014] |
+| Treating the four stages separately is finer than the question “human or machine?” [@parasuraman2000] | The levels are ordinal: their average is for information only |
+| Uncovers the takeover needs of degraded operation | Struggles to describe dynamic (situation-dependent) allocation (Handbook, Section 11.2.5) |
+| Makes acceptance by those concerned part of the decision [@price1985] | The result depends on the judgement of the team; it has to be checked with a prototype |
+
+: Strengths and limitations of function allocation and the automation profile. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **“Let's automate whatever we can.”** The human is then left with the leftover tasks that the machine could not solve, often monotonous supervision with rare but difficult interventions [@bainbridge1983].
+- **A single level for the whole function.** The information acquisition of a function may be fully automatic while we deliberately keep the decision with the human; a single number conceals this.
+- **Leaving out degraded operation.** If it is not established what has to be taken over manually, the training and the written procedure will also be missing.
+- **Leaving out the users.** Acceptance is not a matter of communication after the event; it is one of the aspects of allocation.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: checking an allocation proposal"}
+```text
+Our system: [DESCRIPTION]. Our list of functions with the proposed
+allocation and its justification: [TABLE].
+Task: for every function, examine the justification in terms of
+the aspects of the Fitts list (speed, consistency, judgement,
+unexpected situations, cost) and of acceptance. Mark where the
+justification is incomplete or contradicts the aspects, and ask
+for the missing information. Do not change the decisions.
+```
+:::
+
+::: {.prompt title="Sample prompt: automation profile and risks"}
+```text
+The functions below are performed by machine; the levels of
+automation in the four stages (Sheridan–Verplank, 1–10) are given,
+together with who takes the functions over in degraded operation:
+[TABLE].
+Task: identify where there is a danger of overreliance, loss of
+situation awareness or erosion of skills. For each, suggest a
+design measure (feedback, practice, changing the level), and
+indicate what measurement you would use to check it on the
+prototype.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part two): function allocation"}
+In your own project, allocate the functions at the lowest level of the functional hierarchy between human and machine, with justification. For the machine and the shared functions, give the level of automation in the four stages, and mark what the human has to take over in degraded operation. For at least one function, describe why you did not choose the highest level that is technically available.
+:::

@@ -1,0 +1,116 @@
+# Requirements verification matrix {#sec-rvm}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Planning and tracking verification: a success criterion, verification method, level, location, owner, procedure, result and status for every mandatory requirement; a log of discrepancies; the statistical decision rule (confidence limit, success run testing).
+- **Learning outcome:** after working through this tool page you will be able to prepare a requirements verification matrix with success criteria, verification methods and levels, and to assign a statistical decision rule to a quantitative requirement.
+- **V step:** it starts when the requirements are defined (step 3) and comes to completion in verification (step 8).
+- **Input:** the approved requirements (identifier, text, source, verification method), the verification plan, the facilities and enabling items available.
+- **Output:** a completed matrix with success criteria and results, a discrepancy log, the status of verification and whether it can be closed, a sample size plan.
+- **Time needed:** 2–3 hours for the first version of a matrix with 20–30 requirements; it is updated continuously until verification is finished.
+- **Handbook:** [Chapter 18](../../kezikonyv/fejezetek/18-verifikacio.html).
+- **Source:** [@goldberg1994toolbox, secs. 6.1 and 6.5; @nasa2016seh, sec. 5.3 and app. D].
+:::
+
+## When to use it
+
+- **As early as the baselining of the requirements**: if no verification method and success criterion can be assigned to a requirement, the requirement is not verifiable and has to be reworded (Tool page [-@sec-kovetelmeny-iras]).
+- **When preparing the verification plan**: the matrix shows which requirements need an expensive facility, an enabling item or a long test, and when these are due [@engel2010].
+- **During and after the tests**: the status, the discrepancies and the result documents can be tracked in one place.
+- **Before transition**: verification can be closed if there is objective evidence or a waiver for every requirement, and every discrepancy has been closed.
+- **Less necessary** for a simple task with a handful of requirements; a checklist is enough there, but the success criteria still have to be recorded.
+
+## Steps
+
+![The steps of preparing and using the requirements verification matrix.](../abrak/gen/lepesek-rvm.svg){#fig-lepesek-rvm width=100%}
+
+1. **Collect the mandatory requirements.** Only “shall” requirements go into the matrix, each with a unique identifier and a reference to its source document [@ecss2018ver].
+2. **Choose the verification method.** Inspection, analysis, demonstration or test, or a combination of these; testing gives the most detailed data but is the most expensive [@iso29148_2018; @incose2023seh].
+3. **Record the success criterion.** What counts as compliance: sample size, conditions, decision rule. The criterion has to be recorded before the test.
+4. **Enter the level, the location and the phase.** Component, subsystem or system; laboratory, factory or site acceptance; and mark whether the requirement also has to be checked when each manufactured unit is accepted.
+5. **Appoint the owner and assign the procedure.** The procedure describes, step by step, the configuration, the measuring instruments, the actions, the safety rules and the handling of discrepancies.
+6. **Determine the sample size and the decision rule.** Use a confidence limit for quantitative requirements [@montgomery2020sqc] and success run testing for high-reliability requirements [@oconnor2012].
+7. **Carry out the verification and log the discrepancies.** If there is a discrepancy, stop, write a discrepancy report, and decide whether the fault lies in the product or in the procedure, the environment or the measuring instrument.
+8. **Track the status and close the verification.** Enter the document containing the result in the matrix; verification can be closed when every requirement has been met or granted a waiver, and no discrepancy is open.
+
+## Sample task and sample solution: verifying CobotCell
+
+**Sample task.** Maintain the requirements verification matrix of CobotCell up to site acceptance: record the success criterion, the method and the level for every requirement, handle the discrepancy reports raised during verification, and evaluate the status.
+
+**Sample solution.** The CobotCell matrix contains nine requirements ([Chapter 18](../../kezikonyv/fejezetek/18-verifikacio.html)). After site acceptance eight have been met; the demonstration of the product changeover (R-12) is in progress, because the second motor type will only arrive later. Three discrepancy reports were raised during verification (Table [-@tbl-rvm-elteresek]).
+
+| Discrepancy | Requirement | Description | Cause | Action and repeated verification |
+|:--|:--|:--|:--|:--|
+| E-01 | R-01 cycle time | FAT: 77.4 s instead of 75 s | product fault | cobot path reprogrammed; SAT: 74.1 s, upper limit 74.7 s |
+| E-02 | R-09 MES data | the MES stored an incorrect torque value | product fault | I-07 ICD clarified, receiving side modified; FAT repeated: 10/10 match |
+| E-03 | R-03 torque | the calibration of the torque meter expired on the day of the test | measuring instrument | measurement repeated with a calibrated instrument; the product is not affected |
+
+: The discrepancy log of CobotCell. {#tbl-rvm-elteresek tbl-colwidths="[9,15,26,12,38]"}
+
+E-03 shows clearly why causes have to be kept apart: the fault was not in the product but in the verification, so nothing had to be changed in the cell; only the measurement had to be repeated.
+
+The decision rule for R-01 is the one-sided upper confidence limit calculated from the shift averages: from shift averages of 73.8, 74.0 and 74.5 s, the 95% upper limit is 74.7 s, so the requirement is met. The notebook also calculates the power of the test: with three shifts, the test would have declared a cell with a true mean of 74.1 s compliant with a probability of 85%; four shifts would have been needed for a power of 90%. The reliability part of R-03 (a joint conforms with a probability of at least 0.999, at a confidence level of 90%) requires 2,302 faultless joints; if one failure is allowed, 3,889, and if two are allowed, 5,321 (Figure [-@fig-rvm]). The 8,096 faultless joints of the trial run demonstrate a reliability of 0.9997.
+
+![The verification status of CobotCell, the power of the cycle time test, and the number of trials required for success run testing. Drawn with the notebook.](../abrak/gen/nb-rvm.svg){#fig-rvm width=100%}
+
+**Lessons:**
+
+- **The success criterion completes the requirement.** “At most 75 s” can only be verified together with the sample size, the conditions and the decision rule.
+- **The sample size has to be chosen on the basis of power.** A successful test may also have been a lucky one; the plan shows what chance there was of the right decision.
+- **The cause of the discrepancy decides what to do.** For a product fault, a correction or a waiver; for a fault in the procedure or the instrument, a repeated test.
+- **An open item is information too.** The open status of R-12 signals that verification cannot be closed, and records what is missing.
+
+## Template and notebook
+
+- [rvm_sablon.xlsx](../sablonok/rvm_sablon.xlsx): “Matrix” sheet for up to 40 requirements, with drop-down lists for method, level and status, and an automatic check of each row; “Discrepancies” sheet for up to 20 discrepancy reports; “Status” sheet with totals by method and by status, a check of whether verification can be closed, and a chart; “Statistics” sheet with a one-sided confidence limit, an approximate sample size and success run testing. Filled in with the CobotCell example.
+- [rvm.ipynb](../notebookok/rvm.ipynb) · [Open in Google Colab]({{< var colab >}}rvm.ipynb): status summary, confidence limit, the power of the test from the noncentral *t* distribution, the required sample size, success run testing and the binomial calculation when failures occur (this is how Figure [-@fig-rvm] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| It assigns clear evidence to every mandatory requirement; gaps are visible early | It verifies only what is in the requirements; it does not make up for a missing requirement (that is the job of validation) |
+| Status and discrepancies can be tracked in one place, and it is clear whether verification can be closed | With many requirements a spreadsheet becomes hard to manage; a requirements management tool is needed |
+| The statistical decision rule makes the strength of the evidence transparent | The *t*-test assumes a nearly normal distribution and independent measurements [@montgomery2020sqc] |
+| Success run testing gives the required number of trials in a simple way | For high reliability the number of trials is practically unachievable; it has to be complemented by analysis [@oconnor2012] |
+
+: Strengths and limitations of the requirements verification matrix. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Success criterion written afterwards.** If the criterion is set when the result is already known, verification proves nothing.
+- **“Test” in every row.** The verification method has to be weighed up: inspection and analysis are often sufficient and cheaper.
+- **Treating consecutive cycles as an independent sample.** Consecutive measurements are correlated, so the confidence limit will be too tight. Independent units (shifts, days, items) have to be used as the sample.
+- **Closing a discrepancy verbally.** Every discrepancy needs a report, a cause, an action and a repeated verification.
+- **Status “met” without a result document.** The template warns you if a row marked “met” has no reference to a test record.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: formulating success criteria"}
+```text
+Requirements: [IDENTIFIER, TEXT, VERIFICATION METHOD].
+Task: suggest a success criterion for every requirement: what
+characteristic is measured, under what conditions, how many
+measurements or trials, and what the decision rule is (for example a
+one-sided confidence limit or the number of faultless trials). Mark
+any verification method that does not suit its requirement, and give
+your reasons. Do not change the text of the requirements.
+```
+:::
+
+::: {.prompt title="Sample prompt: analysing a discrepancy"}
+```text
+Discrepancy: [WHAT HAPPENED, WHICH REQUIREMENT, WHAT TEST, MEASURED
+VALUES, DATA OF THE TEST CONFIGURATION AND THE MEASURING INSTRUMENTS].
+Task: help me decide whether this is a product fault or a fault in the
+procedure, the environment, the measuring instrument or the execution.
+List the checks that can separate these possibilities, and the repeated
+verification needed in each case. Do not state a cause without
+evidence.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 8: verification plan"}
+Prepare a requirements verification matrix with at least eight mandatory requirements, including success criteria, methods, levels and owners. For one quantitative requirement, define the decision rule with a confidence limit, and use the notebook to calculate how many independent measurements are needed for a power of 90%. For one reliability requirement, give the number of trials required for success run testing.
+:::

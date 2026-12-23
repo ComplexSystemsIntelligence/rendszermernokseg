@@ -1,0 +1,311 @@
+# Function, form, concept: the architecture of the system {#sec-architektura}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-architektura.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- distinguish the function, the form and the concept of a system, and phrase a function in a solution-neutral way;
+- place the development of the architecture (logical decomposition) in the V-model, and list its steps;
+- carry out a functional analysis: prepare a functional hierarchy, a functional flow block diagram (FFBD) and an IDEF0 diagram;
+- allocate functions to the elements of form, and recognise the derived requirements that arise from the allocation;
+- identify the interfaces between subsystems with an N-squared diagram, and describe the tasks of interface management;
+- build a design structure matrix (DSM), form modules by clustering, and evaluate the modularity of an architecture.
+:::
+
+The same bricks, beams and glass can be made into a family house, a school or a shop. The difference comes not from the materials but from how the parts connect to one another and which part does what. It is the same with technical systems: two cells with the same robot and the same screwdriver can work in entirely different ways. Architecture is the decision that stays with us the longest and is the most expensive to change afterwards.
+
+The previous chapters moved in the problem space: we understood what the stakeholders expect (Chapter [-@sec-erdekelt-felek]) and translated this into measurable requirements (Chapters [-@sec-kovetelmenyek] and [-@sec-qfd]). The requirements tell us *what* the system has to be able to do. They say nothing yet about *what parts it consists of* and *how these work together*. This step is called architectural design; ISO/IEC/IEEE 15288 calls it the architecture definition process [@iso15288_2023, Clause 6.4.4].
+
+The architecture is the sum of the decisions about a system that are hardest to change. If we have sized a part badly, we replace it. But if we have distributed the functions badly among the subsystems, or have created too many and too complicated interfaces, the mistake accompanies the system throughout its life: it will be hard to integrate, test, maintain and develop further. Blanchard and Fabrycky describe this as the fundamental contradiction of development: changes are easiest to make at the beginning, but that is when we know the least about the system [@blanchard2011]. We therefore have to shape the architecture when we know the least, which is why systematic methods are needed.
+
+The chapter is built around four questions:
+
+- What do function, form and concept mean, and how are they related?
+- How do we decompose the functions of the system, and how do we represent their flow?
+- How do we assign the functions to the elements of form, and how do we identify the interfaces?
+- What makes an architecture good, and how can we form modules?
+
+## Function, form and concept {#sec-arch-alapfogalmak}
+
+This chapter builds on the view of system architecture taken by Crawley and his co-authors [@crawley2016]. In this view every system can be described from three viewpoints.
+
+::: {.fogalom title="Function, form, concept"}
+- **Function:** what the system *does*. An activity or process that creates or transforms something. According to Crawley and his co-authors, a function has two parts: the **process** (a verb) and the **operand** (a noun) on which the process acts [@crawley2016]. In the function “create screw joint”, creating is the process and the screw joint is the operand.
+- **Form:** what the system *is*. The totality of the elements and the way physical or logical reality is divided up: shape, configuration, structure. Form is what is implemented (manufactured, written, assembled), and it is often, though not always, visible.
+- **Concept:** the vision of the system, which maps function to form. According to Crawley and his co-authors, the concept embodies the principles of operation and is at the same time an abstraction of form [@crawley2016]. The concept is not the product itself but the mental mapping that shows how the function is realised in a given form.
+:::
+
+Crawley and his co-authors also base their definition of architecture on these three notions: architecture is the embodiment of the concept, that is, the allocation of physical and informational functions to the elements of form, and the definition of the relationships of the elements with one another and with the environment [@crawley2016]. The task of conceptual design is therefore threefold: to create the concept, to allocate the functions to suitable elements of form, and to define the relationships between the elements.
+
+Figure [-@fig-funkcio-forma] shows how the three notions are related, using one function of the CobotCell. The function “create screw joint” can be realised with at least three concepts: manual assembly, a collaborative robot, or a fixed multi-spindle screwdriving station. Each concept results in a different form, with different elements and different relationships. The choice of concept determines the greater part of the system's performance, cost and risks. This is why we have to choose between concepts deliberately (Chapter [-@sec-dontes]), and not stop at the first idea (Chapter [-@sec-kreativitas]).
+
+![Function, concept and form for the screwdriving function of the CobotCell. The same function can be realised with several concepts, each leading to a different form.](../abrak/gen/funkcio-forma.svg){#fig-funkcio-forma width=100%}
+
+### Solution-neutral statement of functions
+
+One of the most common traps of architectural design lies in how the function is worded. If we describe the function by the name of the solution (“robotic screwdriving”), we have decided on the concept in advance, and the other possibilities do not even come up. Crawley and his co-authors therefore recommend a **solution-neutral** statement: the function should be described so that it includes the operand and the desired change of state, but not the means of realisation [@crawley2016]. Instead of “robotic screwdriving”, then, we say “create screw joint with specified torque”. Starting from this wording, manual assembly, the cobot, the fixed station, and even doing without the screw joint (for example a snap-fit or adhesive joint) can all enter the competition.
+
+The systems engineering textbook of the US Defense Acquisition University (DAU) gives a simple rule for checking: functions should be verbs. If a function appears as a noun, something is wrong with our understanding of the functions [@dau2001, Chapter 5]. In practice this means a verb–object phrase (“feed screw”, “monitor protective zone”), from which the process and the operand can be read off unambiguously.
+
+::: {.pelda title="Velcro and barbed wire: nature as a source of concepts"}
+Two classic examples show how a new concept is born from the solution-neutral statement of a function [@vogel1998]. The hook-and-loop fastener (Velcro) was invented by the Swiss engineer George de Mestral, after a hunting trip on which burrs had caught in his dog's coat and he examined their hooked ends under a microscope. Barbed wire was created in nineteenth-century America for fencing off pastures. Until then settlers had tried thorny hedges, but these grew slowly; the first barbed wire patent, in 1868, explicitly stated the aim that the wire fence should resemble a thorny hedge. In both cases the function (“join two surfaces releasably”, “keep animals away”) led to a form that had been unusual until then. The methods of nature-inspired design are covered in Chapter [-@sec-kreativitas].
+:::
+
+## The place of architecture in the V-model {#sec-arch-v}
+
+ISO/IEC/IEEE 15288 devotes two processes to this step. The purpose of **architecture definition** is to generate architecture alternatives, to select the one that best addresses the stakeholders' concerns and meets the system requirements, and to express it in a set of consistent views and models. **Design definition**, in turn, provides as much detail about the system and its elements as is needed for their implementation [@iso15288_2023, Clauses 6.4.4 and 6.4.5]. In the V-model this is the second third of the left-hand side: it lies between the system requirements and the design of the subsystems and components (Chapter [-@sec-v-modell]).
+
+According to the standard, architecture definition consists of six activities [@iso15288_2023, Clause 6.4.4]:
+
+1. preparing for architecture definition (collecting the stakeholders' concerns and the most important requirements);
+2. developing the architecture viewpoints;
+3. developing models and views of the candidate architectures, and allocating functions and characteristics to architecture elements;
+4. relating the architecture to the detailed design;
+5. assessing the candidate architectures and making the selection;
+6. managing the selected architecture: approval, baseline, traceability.
+
+Three ideas deserve special attention. The first is that architecture is about how the elements fit together and into the whole, not about the internal working of the individual elements. If the relationships between the elements are well defined, the elements can be developed independently of one another and will still work together [@baldwin2000]. The second is that not one but *several* architecture alternatives have to be developed, because only then is there something to choose from; the standard, too, thinks in terms of alternatives [@iso15288_2023, Clause 6.4.4]. The third is that shaping the architecture is creative, recursive and iterative work. Functions can almost always be decomposed in more than one way, so the result depends greatly on the team's creativity, knowledge and experience. This is why Maier and Rechtin call architecting a science and an art at the same time [@maier2009].
+
+Recursion means repeating the same procedure at every level: the architecture of the system gives rise to subsystem requirements, the architecture of the subsystems to component requirements, and so on (Section [-@sec-rekurzio]). Iteration means that a difficulty recognised at a lower level may react on decisions made at a higher one. The systems engineer therefore has to remain open to changing the architecture and requirements recorded earlier. The time to finalise them comes when the system is defined at every level, and every requirement has proved to be feasible, verifiable and free of contradiction.
+
+::: {.kitekintes title="Architecture and architecture description"}
+ISO/IEC/IEEE 42010:2022 distinguishes the *architecture* of an entity from the *architecture description* that expresses it [@iso42010_2022]. The architecture is a fundamental property of the system; it exists even if nobody has written it down. The architecture description is the work product that records it with the help of viewpoints and views. The tools of this chapter (functional hierarchy, FFBD, IDEF0, N-squared diagram, DSM) each provide one view; none of them describes the complete architecture on its own. The relationship between viewpoints and model-based description is discussed in Section [-@sec-mod-mbse].
+:::
+
+## Functional analysis and the functional hierarchy {#sec-arch-funkcioelemzes}
+
+Functional analysis is the primary method for shaping the architecture and decomposing the functional requirements. It is a systematic top-down procedure that identifies, describes and relates the functions the system has to perform in order to achieve its objectives [@dau2001, Chapter 5; @nasa2016seh, Section 4.3]. Its starting point is the concept of operations (ConOps, Section [-@sec-pr-conops]). It consists of three main steps:
+
+1. translating the top-level requirements into functions, that is, determining which functions have to be performed to fulfil the requirements;
+2. decomposing the functions and allocating them to the lower levels of the product structure;
+3. identifying and describing the functional interfaces and those between subsystems.
+
+It is worth describing every identified function together with its inputs, outputs, possible failure modes, the consequences of failure and the interface requirements, and arranging the functions in logical order, so that any specified use of the system can be followed from beginning to end. This description is also the starting point of the later failure mode analysis (Section [-@sec-fmea]).
+
+### The functional hierarchy
+
+The simplest representation of functional decomposition is the **functional hierarchy**, drawn as a tree. The root of the tree is the main function of the system, its children are the subfunctions, and so on, until we reach the level at which a function can be assigned unambiguously to an element of form. We identify the functions by numbering (1, 1.1, 1.1.1), because the numbering can be carried through the entire analysis and allows tracing both downwards and upwards [@dau2001, Chapter 5].
+
+![The functional hierarchy of the CobotCell on two levels. The functions are verb phrases and solution-neutral.](../abrak/gen/funkciofa-kobo.svg){#fig-funkciofa-kobo width=100%}
+
+::: {.eset eset="A" title="CobotCell: the functional hierarchy"}
+The CobotCell team started from the scenarios of the concept of operations (Section [-@sec-pr-conops]) and identified five main functions (Figure [-@fig-funkciofa-kobo]): preparing the parts, creating the screw joint, verifying quality, protecting people and transferring the product. In the first version the second main function was “cobot screwdriving”. At the review the quality manager asked why “manual screwdriving” did not appear in the tree as an option. This revealed that the team had already decided on the concept while drawing up the tree. After solution-neutral rewording, creating the screw joint broke down into three subfunctions: feed screw, tighten screw, measure torque. Of these, only the second is tied directly to the cobot.
+
+The fourth main function (“protect people”) was given its own branch, because the allocation and verification of safety functions follow stricter rules (Section [-@sec-biztonsag]). The first two levels contain 5 main functions and 13 subfunctions. This is a manageable size: the team could survey it on a single wall chart.
+:::
+
+### How many elements per level?
+
+A frequently quoted rule of thumb is that one level of a clearly laid-out system should contain 5–9 parts. The rule can be traced back to Miller's classic paper, according to which the span of human absolute judgement and immediate memory is around seven, plus or minus two items [@miller1956]. Later research has refined this. According to Cowan's review, the true capacity of short-term memory, if grouping and rehearsal are excluded, is more like three to five units [@cowan2001]. The lesson for systems engineering practice is not an exact number. It is that if a level contains fifteen or twenty elements, the decomposition has probably skipped an intermediate level, and the team will not be able to take in the relationships.
+
+### Allocating performance to functions
+
+The functional architecture shows not only which functions have to be performed but also which performance requirements belong to them. According to the DAU textbook, the functional architecture is a top-down decomposition of the functional and performance requirements of the system, containing both the logical sequence of the functions and the performance requirements assigned to them [@dau2001, Chapter 5]. In the case of the CobotCell this is the cycle time budget (Table [-@tbl-ciklusido-kv]): we broke down the system-level requirement of 75 seconds into times assigned to the functions and those who perform them. Performance allocation is thus the joint product of the functional hierarchy and of requirements decomposition (Section [-@sec-kov-lebontas]).
+
+## The flow of functions: FFBD and IDEF0 {#sec-arch-ffbd}
+
+The functional hierarchy shows how the functions are subordinated to one another, but not their sequence. To understand the behaviour of the system we also have to know which function follows which, what runs in parallel, and where the process branches. Two traditional representations have become widespread for this.
+
+### Functional flow block diagram (FFBD)
+
+According to the DAU textbook, the purpose of the **functional flow block diagram** (FFBD) is to describe the system requirements in functional terms. The diagram is function-oriented, not solution-oriented, and can be used to check that all functions of the life cycle are covered and that the sequence of activities and the critical design interfaces are defined [@dau2001, Supplement 5-A]. The main rules of the FFBD are:
+
+- every function is represented by a single box with a solid outline, describing a definite, finite, discrete activity;
+- the numbering of the functions is consistent at each level and follows the numbering of the functional hierarchy;
+- the flow generally runs from left to right, and the arrows indicate functional sequence (not a pause in time or an intermediate activity);
+- circular summing gates indicate an AND or an OR relationship. AND means parallel functions, all of which have to be completed before proceeding; OR means alternative paths, any one of which is sufficient;
+- at branches, the condition for proceeding (for example “pass” or “fail”) is written beside the outgoing line.
+
+![The FFBD of one cycle of the CobotCell. The AND gate marks the parallelism of screwdriving and the preparation of the next part, the OR gate the two outcomes of the torque check.](../abrak/gen/ffbd-kobo.svg){#fig-ffbd-kobo width=100%}
+
+Figure [-@fig-ffbd-kobo] shows clearly what the FFBD adds to the cycle time budget. The cycle time is determined by the *serial* path. Functions running on the parallel branch (here, the preparation of the next part) do not increase it as long as they are shorter than the branch parallel to them. The same diagram also shows that sorting out a defective part is a separate path. If this happens frequently, the distribution of the cycle time becomes bimodal, which has to be taken into account when tracking the TPM (Section [-@sec-kov-mertekek]).
+
+### IDEF0
+
+The FFBD shows the sequence of the functions, but not what information or material flows between them, what controls them, or what performs them. This is the purpose of **IDEF0** (integration definition for function modeling), laid down in the FIPS 183 standard of the US National Institute of Standards and Technology (NIST) [@fips183]. In IDEF0 every function is a box, and the side at which an arrow joins the box indicates the role of the arrow [@dau2001, Supplement 5-B]:
+
+- **input** (from the left): the material or data that the function transforms;
+- **control** (from above): the rule, specification or information that governs how the function is performed;
+- **output** (to the right): the result of the function;
+- **mechanism** (from below): the resource (person, machine, software) that performs the function.
+
+The initials of the four roles give the abbreviation ICOM. The IDEF0 model is hierarchical: the top-level context diagram (A-0), consisting of a single box, is elaborated by child diagrams, on which the boxes are typically arranged in a staircase from top left to bottom right. IDEF0 is particularly suitable for analysing information and business processes and manufacturing processes, where the distinction between control and mechanism is essential.
+
+::: {.eset eset="C" title="TurnTech: the IDEF0 diagram of scheduling"}
+To analyse the causes of delays, the TurnTech team drew an IDEF0 diagram of the core of order fulfilment (Figure [-@fig-idef0-forgacs]). The diagram contains three functions: scheduling the production orders, performing the machining, and tracking the status. The most important insight concerned the feedback arrow. In current operation the deviation signal (for example, the unexpected stoppage of a machine) existed only in the shift supervisor's head and in spoken messages, and got back to function A1 only at the following week's scheduling. In the diagram this control arrow was missing. The digital shadow of the MES (a mechanism of function A3) makes it possible for the deviation signal to return to scheduling as a control within hours. This insight became one of the central elements of the TurnTech concept.
+:::
+
+![The IDEF0 diagram of TurnTech's order fulfilment. The turquoise feedback is the deviation signal, which returns to scheduling as a control.](../abrak/gen/idef0-forgacs.svg){#fig-idef0-forgacs width=100%}
+
+## Allocation: from function to form {#sec-arch-allokacio}
+
+The result of functional analysis is the functional architecture. What leads from there to the physical architecture is **allocation**: deciding which element of form (subsystem, component, person or software) performs which function. According to Kossiakoff and his co-authors, breaking the system down into building blocks is called functional allocation, and it is one of the fundamental tools of systems engineering [@kossiakoff2011, Section 1.2].
+
+The simplest way to record the result is an **allocation table**, with the functions in the rows and the elements of form in the columns (Table [-@tbl-allokacio-kobo]). The table immediately shows two things. If a function has no owner, the function has been lost. If a function has several owners, an interface arises between them, and this has to be designed.
+
+| Function | Cobot, gripper | Screwdriving unit | Workbench, feeding | Safety subsystem | Cell control, HMI | Operator |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1.1 clamp motor housing | | | × | | | × |
+| 1.2 position cover | × | | | | | |
+| 2.1 feed screw | | | × | | | |
+| 2.2 tighten screw | × | × | | | | |
+| 2.3 measure torque | | × | | | | |
+| 3.1 log data | | | | | × | |
+| 3.2 mark defective part | | | | | × | × |
+| 3.3 transfer data to MES | | | | | × | |
+| 4.1 monitor protective zone | | | | × | | |
+| 4.2 limit motion | × | | | × | | |
+| 4.3 emergency stop | | | | × | | × |
+| 5.1–5.2 remove to output station | × | | | | | |
+
+: Allocation of the CobotCell's functions to the elements of form. Functions assigned to several elements create interfaces. {#tbl-allokacio-kobo tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+### Modular and integral architecture
+
+According to Ulrich's classic paper, product architecture is the scheme by which the function of the product is allocated to physical components. More precisely, it comprises three things: the arrangement of the functional elements, the mapping from functional elements to physical components, and the specification of the interfaces between interacting components [@ulrich1995]. Ulrich distinguishes two basic types:
+
+- **Modular architecture:** there is a one-to-one mapping between functional elements and physical components, and the interfaces between components are loosely coupled. Changing one component does not require changes to the others.
+- **Integral architecture:** the mapping is complex (one component performs several functions, or one function is shared by several components), and/or the interfaces are tightly coupled [@ulrich1995].
+
+Neither type is inherently better than the other. Modular architecture supports variety, interchangeability, parallel development and maintainability. Integral architecture may optimise a particular performance characteristic (mass, size, cost at high volumes) better, because the “price” of standard interfaces does not have to be paid. The designer has to decide which property matters more over the life cycle of the system.
+
+In Table [-@tbl-allokacio-kobo] the CobotCell presents a mixed picture. The screwdriving unit and the safety subsystem are good modules: they perform a few well-defined functions. The cobot, however, takes part in four main functions (positioning, tightening, motion limitation, removal). This follows from the essence of the cobot concept, but it also means that any change to the cobot's program may affect several functions, and so regression testing (Chapter [-@sec-verifikacio]) is particularly important here.
+
+### Derived requirements
+
+Allocation gives birth to new requirements. These derived requirements arise from the selected architecture, so they could not have been among the requirements that form the input of the process (Section [-@sec-kov-lebontas]). Both the original and the derived requirements have to be allocated to the elements of the architecture and to the functions.
+
+::: {.eset eset="A" title="CobotCell: requirements from the allocation"}
+The function “limit motion” is assigned to both the cobot and the safety subsystem. According to system-level requirement R-11, the speed of the cobot in the collaborative zone may be at most 250 mm/s (Chapter [-@sec-kovetelmenyek]). Two derived requirements arose from the allocation. The safety subsystem shall signal entry into the zone to the cobot controller within a specified reaction time, and the cobot controller shall switch to reduced speed within a specified time after receiving the signal. The sum of the two times has to remain below the limit determined in the risk assessment. Neither requirement appeared among the stakeholders' expectations: both are consequences of the architecture. The same division also created an interface between the safety subsystem and the cobot controller, which is also shown by the N-squared diagram in the next section.
+:::
+
+## Interfaces: the N-squared diagram and interface management {#sec-arch-n2}
+
+According to Kossiakoff and his co-authors, one of the most important steps of system design is defining how the building blocks are connected functionally and physically. For this, all significant functional interactions have to be identified early, along with a way of grouping the functional elements so that strongly interacting elements end up in the same group, and the interactions between the groups are as simple as possible [@kossiakoff2011, Section 4.4]. The tool for identifying external interfaces is the context diagram (Section [-@sec-mod-kontextus]). For internal interfaces it is the N-squared diagram.
+
+### The N-squared diagram
+
+The **N-squared diagram** (N²) was developed by Lano at TRW in the 1970s, originally for analysing the interfaces of software systems [@lano1977]. It takes its name from the fact that for N elements it consists of N × N cells. Its structure:
+
+- the subsystems (or functions) are placed on the **diagonal**;
+- the cells off the diagonal represent the interfaces. In the usual reading, a cell in row *i* contains the *output* of element *i*, which becomes the *input* of the element in the column of the cell. Outputs thus run horizontally and inputs vertically, in a clockwise direction;
+- an empty cell means that there is no direct interface between the two elements.
+
+![The N-squared diagram of the CobotCell with six subsystems. The rows contain the outputs of the subsystems, the columns their inputs.](../abrak/gen/n2-kobo.svg){#fig-n2-kobo width=100%}
+
+The N-squared diagram (Figure [-@fig-n2-kobo]) quickly shows the number and distribution of the interfaces. Dense rows and columns mark the elements that communicate with many others: these are the critical points of integration. In the CobotCell's diagram the row and column of the cell control are the densest, as is to be expected in a centrally controlled architecture. The operator's row and column show the human–machine interfaces. These have to be designed with the same care as the technical interfaces (Section [-@sec-emberkozpontu]).
+
+The N-squared diagram can also be applied at the level of functions. In that case the functions are on the diagonal, and the cells contain the material, energy or information passed between them. The function structure of Pahl and his co-authors expresses the same idea: the subfunctions are connected by flows of material, energy and signals [@pahl2007]. The five categories introduced with the context diagram (data, signal, material, energy, activity) can also be used here to classify the contents of the cells (Section [-@sec-mod-kontextus]).
+
+### Interface management
+
+Identifying the interfaces is only the first step. Interface management is particularly important when the work is divided among several teams or suppliers: the interface is then the point where responsibilities meet and where most misunderstandings arise [@kossiakoff2011, Section 3.5]. It is worth identifying both the external and the internal interfaces early in development, on the basis of the concept of operations, and determining their source, their purpose and the characteristics of the material, energy or information transferred. As the architecture takes shape, new interfaces appear and existing ones change.
+
+Interfaces have to be documented. In large projects the established form for this is the interface requirements document (IRD), which records what the interface has to be able to do, and the interface control document or drawing (ICD), which describes the agreed technical solution. These fall under configuration management, which means that they can be modified only through controlled change management. Responsibility for coordinating the interfaces typically lies with an **interface working group**, made up of the technical representatives of the parties concerned [@dau2001; @nasa2016seh, Section 6.3]. The verification of interfaces during integration is covered in Chapter [-@sec-integracio].
+
+::: {.hiba title="The “we'll sort it out later” interface"}
+A common mistake is that the two sides of an interface are developed by two different teams or suppliers, and both assume that the details will be “sorted out later”. The interface then belongs to nobody, and the discrepancies come to light only at integration, when they are already expensive to fix. Every interface should have an owner; at least the signal or material transferred, its format, range and timing should be documented; and every change to it should be approved by both parties.
+:::
+
+## The design structure matrix and modularity {#sec-arch-dsm}
+
+A relative of the N-squared diagram is the **design structure matrix** (DSM). The DSM was introduced by Steward in 1981, originally for sequencing the steps of the design process [@steward1981]. The DSM is a square matrix whose rows and columns contain the same elements, and a cell indicates whether the element of the row depends on the element of the column (or the other way round, depending on the convention used). Unlike those of the N-squared diagram, the cells of a DSM generally contain not a textual description but a mark or a number (the strength of the relationship), so the DSM can be analysed by algorithms.
+
+According to the comprehensive book by Eppinger and Browning, the DSM has four main areas of application: product architecture (components and their interfaces), organisation architecture (teams and their communication), process architecture (activities and their information flow), and the linking of these in multidomain matrices [@eppinger2012]. Browning's earlier review distinguished static (component- and team-based) from time-based (activity- and parameter-based) DSMs: the former are typically analysed by **clustering**, the latter by **sequencing** [@browning2001]. Table [-@tbl-dsm-tipusok] summarises the types.
+
+| DSM type | Elements | Relationship | Main analysis operation | Use |
+|:--|:--|:--|:--|:--|
+| product architecture (component-based) | subsystems, components | physical, energy, material or information interface | clustering | forming modules, interface management |
+| organisation (team-based) | teams, disciplines | need for communication | clustering | team structure, coordination |
+| process (activity-based) | design activities | information transfer | sequencing, reducing feedback | scheduling the design process |
+| parameter-based | design parameters | dependence between parameters | sequencing | order of detailed design |
+
+: Types of DSM, based on Browning and on Eppinger and Browning. {#tbl-dsm-tipusok tbl-colwidths="[20,18,22,18,22]"}
+
+### Modularity and clustering
+
+The idea of modularity can be traced back to one of the oldest results of systems theory. According to Simon's influential paper, complex systems are typically hierarchical and **nearly decomposable**: interactions within subsystems are generally stronger than those between subsystems [@simon1962]. Kossiakoff and his co-authors define modularity as the degree of mutual independence of the system components. One of the fundamental aims of systems engineering is to achieve a high degree of modularity, so that interfaces and interactions are as simple as possible, which helps production, integration, testing, maintenance, reliability and later upgrading alike [@kossiakoff2011, Section 1.2]. The two yardsticks for designing modules are **cohesion**, which measures how closely the elements within a module belong together, and **coupling**, which measures the interactions between modules. What we want is high cohesion and loose coupling [@kossiakoff2011, Chapter 11].
+
+In a component-based DSM, forming the modules is a **clustering** task: the rows and columns have to be rearranged so that the relationships are concentrated in blocks around the diagonal and as few relationships as possible remain outside the blocks. The blocks are the modules, the relationships outside them the module interfaces. There are many algorithms for this, from manual rearrangement through hierarchical clustering to community detection from network science. Among the latter, Newman's modularity measure is the best known; it measures how many more links fall within the groups than would be expected if the connections were random [@newman2006].
+
+::: {.eset eset="B" title="HillBike: modules from the DSM"}
+The HillBike team identified 12 system elements and 19 mutual relationships between them: the elements of the bike (frame and drive, battery, motor and controller, bike lock, on-board telematics), the elements of the docking station (dock mechanics, charging unit, dock controller and display) and the elements of the software platform (mobile app, back-end system, payment module, rebalancing planner). In the original, listed order (Figure [-@fig-dsm-bringa]a) the relationships are scattered, and it is hard to say which elements belong together.
+
+The team carried out hierarchical clustering based on the similarity of the neighbourhood patterns (the method is described in detail on the DSM tool page and in the DSM notebook of the Practical guide). Three modules emerged in the rearranged matrix (Figure [-@fig-dsm-bringa]b): the platform (rebalancing planner, back-end system, mobile app, payment module), the dock (mechanics, charging unit, controller) and the bike (frame and drive, bike lock, telematics, battery, motor). Of the 19 relationships, 14 fall within the modules and only 5 between them: between the lock and the dock mechanics, the frame and the dock mechanics, the battery and the charging unit, the telematics and the back-end system, and the dock controller and the back-end system. These five relationships became the subject of the interface contracts between the three supplier packages.
+:::
+
+![HillBike's DSM in the original (a) and the clustered (b) order. The framed blocks are the modules, the cells outside the blocks the module interfaces.](../abrak/gen/dsm-bringa.svg){#fig-dsm-bringa width=100%}
+
+### Design rules and the mirror of the organisation
+
+Baldwin and Clark studied the economic and organisational consequences of modularity. In their view the key to modular design is to divide the design parameters into two groups. The **visible design rules** (the architecture, the interfaces and the conformity tests) are binding on everyone and have to be fixed early. The **hidden parameters** can be chosen freely by the developers of the modules within the limits of the rules. This is what allows the modules to be developed in parallel and independently of one another, and a better version of a module to be built in without modifying the rest of the system [@baldwin2000].
+
+Architecture and organisation are connected. As early as 1968 Conway made the observation we know today as Conway's law: organisations that design systems produce designs that copy their own communication structure [@conway1968]. Sosa, Eppinger and Rowles compared the design interfaces with the communication between teams in the development of a large aircraft engine. They examined two cases: when a known design interface is not matched by team communication, and when an observed communication cannot be explained by a design interface. According to their results, the alignment of the two is influenced by organisational and system boundaries, the strength of the interfaces, indirect relationships and the modularity of the system [@sosa2004]. The practical lesson is that comparing the product DSM with the organisation DSM reveals the interfaces for which nobody is responsible. These are the ones that need to be given an interface owner.
+
+::: {.eset eset="C" title="TurnTech: architecture and organisation"}
+When introducing the MES at TurnTech, the team compared two architectures at the concept stage. In the first, a single supplier delivers the MES together with machine data collection and the scheduling module. In the second, machine data collection is handled by the machine manufacturers' own solutions, and the MES merely receives the data. The second version seemed cheaper, but the N-squared diagram showed that six different interfaces would arise between machine data collection and the MES (with a different protocol for each machine), and that neither contract would have made clear who owned them. The team therefore leaned towards the first version, but made the final decision using the evaluation presented in Chapter [-@sec-dontes].
+:::
+
+## What makes an architecture good? {#sec-arch-ertekeles}
+
+Ultimately, the quality of an architecture is decided by how well it fulfils the requirements and the stakeholders' expectations throughout the life cycle. At the concept stage, however, when there is nothing to measure yet, several characteristics can be read off from the tools discussed in this chapter:
+
+- **Completeness:** every function has an owner in the allocation table, and every requirement is tied to at least one function.
+- **Clarity:** a manageable number of elements per level, unambiguous function names, consistent numbering.
+- **Modularity:** high cohesion within the modules and loose coupling between them. In the DSM most of the relationships fall inside the blocks.
+- **Simple interfaces:** few, well-defined and preferably one-way interfaces. According to Kossiakoff and his co-authors, modular architectures are the key to systems that can be maintained and upgraded [@kossiakoff2011, Section 4.4].
+- **Testability:** the modules can be verified separately, and integration can be carried out step by step, module by module.
+- **Fit with the organisation:** every module interface has someone responsible for it, and the organisational division does not cut through strongly coupled elements.
+- **Margin and extensibility:** there is a margin on the critical resources (cycle time, computing capacity, energy, space), and the expected extensions do not require the architecture to be reworked.
+
+These characteristics often conflict with one another and with the performance requirements. The more modular solution is usually more expensive or heavier, and the lowest-cost solution is often integral. Architectural design is therefore not a search for a single right answer but the generation of alternatives (Chapter [-@sec-kreativitas]) and a deliberate choice between them (Chapter [-@sec-dontes]).
+
+::: {.kitekintes title="Model-based and data-driven architectural design"}
+In model-based systems engineering (Section [-@sec-mod-mbse]) the allocation lives not in a separate table but in the system model: in SysML it takes the form of allocation relationships between the behavioural elements that describe the functions and the structural elements that describe the form. The advantage is that the functional hierarchy, the allocation table, the N-squared diagram and the DSM can all be generated from the same model, so they cannot come to contradict one another. The tools of network science (community detection, centrality, modelling the propagation of changes) are playing a growing role in the analysis of DSMs. They make it possible, even in large systems with several hundred elements, to identify the modules and the elements through which a change can spread to the greatest number of others.
+:::
+
+::: {.osszefoglalo}
+- A system can be described from three viewpoints: function is what it does (process and operand), form is what it is (elements and structure), and concept is the mapping between the two. Architecture is the embodiment of the concept: the allocation of functions to the elements of form and the definition of the relationships between the elements.
+- Functions have to be phrased in a solution-neutral way, as verb phrases; otherwise we have already decided on the concept when writing down the function.
+- Architecture definition creates the architecture and the derived requirements from the requirements by functional analysis. The work is creative, recursive and iterative, and several architecture alternatives always have to be developed.
+- The functional hierarchy shows how the functions are subordinated to one another, the FFBD their sequence and parallelism, and IDEF0 their inputs, controls, outputs and mechanisms.
+- Allocation assigns the functions to the elements of form. According to Ulrich, an architecture is modular if the mapping is one-to-one and the interfaces are loosely coupled, and integral if the mapping is complex or the interfaces are tightly coupled. Allocation gives rise to derived requirements.
+- The N-squared diagram identifies the internal interfaces (outputs in the rows, inputs in the columns). Interfaces have to be documented and kept under configuration management, and each of them must have an owner.
+- The DSM can be analysed by algorithms. Clustering a component-based DSM yields modules. A good architecture has high cohesion and loose coupling, and its structure fits the organisation that develops it.
+:::
+
+::: {.onell}
+1. Phrase the following functions in a solution-neutral way: (a) “lock the bike with a mobile app”, (b) “OEE display in the workshop”, (c) “robotic part removal”.
+2. What is the difference between the functional hierarchy and the FFBD? Which question does each of them answer?
+3. In an FFBD, two parallel branches run after an AND gate: one takes 25 s, the other 12 s. How much do the two branches contribute to the cycle time? What changes if the second branch grows to 30 s?
+4. The arrow “maintenance instructions” enters an IDEF0 box from above, and the arrow “maintenance technician” from below. What are their roles? What would be wrong with drawing the maintenance instructions as an input?
+5. On the basis of Table [-@tbl-allokacio-kobo], which subsystem is the least modular, and why? What consequence does this have for testing?
+6. In an N-squared diagram, the cell in row 3, column 5 is labelled “operating status”. What does this mean?
+7. A product DSM with 10 elements has 24 relationships. After clustering, 18 fall within the modules. How many module interfaces are left? What would you do if there were as many as 4 relationships between two modules?
+
+::: {.megoldas}
+1. (a) “Secure the bike against unauthorised removal” (the method of identification remains open). (b) “Make machine performance visible to decision makers”. (c) “Transfer the finished part to the output station”.
+2. The functional hierarchy shows what subfunctions a function consists of (hierarchy, “what is it made up of?”). The FFBD shows in what sequence, with what parallelism and with what branches the functions are performed (“what comes after what?”).
+3. The longer of the parallel branches determines the cycle time, so the two branches together contribute 25 s. If the second branch grows to 30 s, it becomes the critical branch and the contribution rises to 30 s, which means that the cycle time becomes 5 s longer.
+4. The maintenance instructions are a control: they govern how the function has to be performed. The maintenance technician is a mechanism: the one who performs it. An input is something that the function transforms (for example, the machine to be maintained). If we drew the instructions as an input, the diagram would claim that the function transforms the instructions, which is misleading.
+5. The cobot: it appears in four main functions (positioning, tightening, motion limitation, removal), so the mapping is not one-to-one. After any modification of the cobot's program, several functions need regression testing.
+6. The output of the element in row 3 is the “operating status”, which is the input of the element in column 5. In other words, element 3 sends operating status information to element 5.
+7. 24 − 18 = 6 module interfaces are left. If there are 4 relationships between two modules, it is worth examining whether they are in fact a single module, or whether an element has ended up in the wrong module. If merging is not possible, this pair of modules should be assigned to a common interface owner, and the interfaces should be given special attention.
+:::
+:::
+
+::: {.projekt title="Project step: the first version of the architecture"}
+For your own development project:
+
+1. state the main function of the system in a solution-neutral way, and prepare a functional hierarchy of at least two levels, with at most 7–9 elements per level;
+2. draw the FFBD of the main operating scenario with AND and OR gates;
+3. describe at least two concepts, and prepare an allocation table for one of them;
+4. prepare an N-squared diagram of the subsystems, and mark the three most critical interfaces;
+5. if you have at least 8 elements, build a DSM and propose modules by clustering;
+6. describe what derived requirements arose from the allocation.
+
+The templates for the functional hierarchy and the DSM, together with the notebooks, can be found on the functional hierarchy and N²/DSM tool pages of the Practical guide.
+:::

@@ -1,0 +1,248 @@
+# Defining the problem and the concept of operations {#sec-problema}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-problema.svg){fig-alt="V map: this chapter deals with the first step on the left-hand side of the V, defining the problem" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- separate the problem space from the solution space, and recognise when a problem statement actually contains a solution;
+- explore the causes and effects of a problem with a problem tree, and turn it into objectives;
+- delimit a problem precisely with the “is/is not” analysis;
+- write a concise, measurable problem statement that records the constraints, the assumptions and the success criteria;
+- recognise “wicked” (hard to define) problems, and adapt the design strategy accordingly;
+- prepare a concept of operations (ConOps) with modes of operation, normal and off-nominal scenarios, and use cases.
+:::
+
+A good doctor does not start with the medicine but with the question of what hurts, since when, and when it gets worse. In development projects it often happens the other way round: someone announces that “we need new software” or “we need a robot”, and the team immediately starts working on the solution. Months later it turns out that the real trouble was somewhere else. This chapter is about how to stop in time, and how to state the problem first.
+
+The left-hand side of the V-model does not begin with the requirements but with a question: *what problem are we solving?* This step is often shorter than it should be. The customer arrives with a ready-made solution (“we need an MES”, “let’s automate the workstation”, “let’s make an app”), and the team sets to work at once. In Chapter [-@sec-v-modell] we saw that most of the life cycle cost is already committed by the early decisions. A badly stated problem is therefore the most expensive mistake: even the best implementation is no help if it answers the wrong question.
+
+The chapter is built on four questions:
+
+- How do we separate *what* we want to achieve from *how* we want to achieve it?
+- How do we explore the causes and effects of a problem, and how do we state it precisely?
+- What do we do with problems that cannot be defined once and for all?
+- How do we describe the use of the future system in such a way that requirements can be derived from it?
+
+## Problem space and solution space {#sec-pr-ter}
+
+Design work takes place in two spaces that must be kept apart. The **problem space** is about *what* has to be achieved, *for whom*, *why* and *under what conditions*. The **solution space** is about *how* we achieve it. Blurring the two is one of the most common mistakes in systems engineering. INCOSE’s guide to writing requirements warns of this too: a requirement states *what* is needed, and should not state *how* it is to be implemented [@incose2023gtwr]. If a requirement does prescribe a solution, it is worth asking *why* it is needed: the answer often leads to the real requirement.
+
+The “double diamond” model, published by the British Design Council in 2005 and developed further in 2019, illustrates this separation vividly (Figure [-@fig-dupla-gyemant]) [@designcouncil2019]. The first diamond is the problem space: first we explore the situation with divergent thinking, then we define the problem precisely with convergent thinking. The second diamond is the solution space: first we develop many possible solutions, then we select and implement the best. On the border between the two diamonds stand the problem statement and the concept of operations. The model is not linear: knowledge gained in the solution space often leads back to the problem.
+
+![Separating the problem space from the solution space, after the Design Council’s “double diamond” model. In both spaces divergent thinking comes first, followed by convergent thinking.](../abrak/gen/dupla-gyemant.svg){#fig-dupla-gyemant width=100%}
+
+In the language of the V-model: the first two steps on the left-hand side (the problem and the needs of the stakeholders) are the first diamond, and the development and selection of alternative concepts (Chapters [-@sec-kreativitas] and [-@sec-dontes]) are the second. The requirements (Chapter [-@sec-kovetelmenyek]) mediate between the two. They originate in the problem space, but they already prescribe properties of the solution.
+
+::: {.eset eset="C" title="TurnTech: “we need an MES”"}
+TurnTech’s owner and managing director arrived at the project kick-off meeting with an MES seen at a trade fair. The systems engineer wrote on the board: “Problem: there is no MES.” Then came a question: “If there were an MES by tomorrow morning, how would the company’s situation be different a year from now?”
+
+One after another, the answers sketched out the real problem: “Deadlines wouldn’t slip.” “We would know how long the machines stand idle.” “We wouldn’t have to work overtime every Friday.” “We wouldn’t lose our biggest customer.” “There is no MES” was a *missing solution*. The problem was unreliable delivery, for which the MES was only one of the possible remedies. It later turned out that coordination between sales and production and the reduction of set-up times mattered at least as much. These do not need software.
+:::
+
+## Exploring the problem {#sec-pr-feltaras}
+
+### Problem tree and objective tree
+
+A **problem tree** arranges the causes and effects of a problem in a cause-and-effect hierarchy. The European Commission’s project cycle management guidelines describe it as the first step of planning with the logical framework. In the middle we place the main problem (the focal problem), below it its causes and above it its effects, while the arrows show the cause-and-effect relationships [@ec2004pcm]. The steps in preparing it are:
+
+1. **Collect the problems** together with the stakeholders, on cards. Each card should contain one problem, worded as a negative state (“38% of orders are delivered late”). Avoid the form of a missing solution (“there is no MES”).
+2. **Choose the main problem**, to which the others are linked as causes or effects.
+3. **Arrange the causes** below the main problem: what causes this? And what causes the cause? Keep going down until you reach causes that can be influenced.
+4. **Arrange the effects** above the main problem: what follows from it?
+5. **Check the logic:** is it true along every arrow that the lower item *causes* the upper one?
+
+![TurnTech’s problem tree. The causes are shown below the main problem and the effects above it. The lack of machine time and downtime measurement contributes to several of the causes.](../abrak/gen/problemafa.svg){#fig-problemafa width=100%}
+
+The problem tree is then turned into an **objective tree**: every negative state is reworded as the desired positive state. The main problem thus becomes the main objective (“at least 95% of orders are delivered on time”), the causes become means (“the plan is based on the real status of the machines”), and the effects become the higher-level, overall objectives (“revenue grows”). The guidelines also warn that not every means can be taken on in a single project. We must select from the objective tree the branch or branches on which the project will focus [@ec2004pcm].
+
+::: {.pelda title="Worked example: TurnTech's problem tree"}
+Figure [-@fig-problemafa] is the result of a two-hour problem analysis workshop at TurnTech. It was attended by the production manager, two machine operators, the production planner, the sales representative and the owner.
+
+**The main problem.** The team settled on “missed deadlines” and quantified it from the delivery data of the past six months: 38% of orders were delivered late.
+
+**The causes.** They identified four direct causes. At the deepest level one cause appeared on several branches: the lack of measurement of machine time and downtime. Because of this, it is impossible to plan on the basis of the real machine status, set-up times cannot be reduced because nobody knows how long they are, and deadlines are promised without knowledge of the capacity. A cause like this, recurring on several branches, is a particularly good point of intervention.
+
+**The objective tree and the scope of the project.** After the rewording, the team chose two branches on which the project would focus: the measurement of machine status and downtime (which needs the data collection part of the MES), and capacity-based delivery promises (which need a joint weekly meeting of sales and production and a simple capacity table). The introduction of material records was postponed to a later stage.
+:::
+
+### Delimiting the problem: the “is/is not” analysis
+
+The central tool of Kepner and Tregoe’s problem analysis method is the precise specification of the problem. It examines *what* the problem is, and *where*, *when* and *to what extent* it occurs, and for the same questions also where, when and to what extent it does *not* occur, although it could [@kepner1965]. The difference between “is” and “is not” often points directly to the cause.
+
+| Question | IS (where does it occur?) | IS NOT (where does it not occur, although it could?) | Difference, clue |
+|:--|:--|:--|:--|
+| **What?** | delay in small-batch, one-off orders | rare in the repeat orders of the three largest customers | repeat orders have a ready-made program and set-up sheet |
+| **Where?** | on the multi-axis machining centres | hardly at all on the conventional lathes | set-up of the machining centres is longer and more variable |
+| **When?** | mainly in the second half of the month | rare at the beginning of the month | urgent orders pile up in the second half of the month |
+| **How much?** | 4 working days on average, 38% of orders | – | half of the delays arise during set-up and material procurement |
+
+: “Is/is not” analysis of TurnTech’s missed deadlines. {#tbl-van-nincs tbl-colwidths="[11,30,30,29]"}
+
+Table [-@tbl-van-nincs] shows clearly what the analysis has to offer. The problem is not some general “disorganisation”. It demonstrably occurs with varied, one-off orders and on machines with long set-ups. This also puts the measurement and reduction of set-up times (the SMED approach discussed in Chapter [-@sec-folyamatelemzes]) at the centre.
+
+## Stating the problem {#sec-pr-megfogalmazas}
+
+The result of the exploration is summarised in a concise **problem statement**. This is one of the most important documents of the project. All stakeholders must understand the same thing by it, and every later decision can be measured against it. A good problem statement contains the following elements:
+
+- **the current situation:** what the problem is, whom it affects, where and when it occurs, how big it is (in numbers, if possible);
+- **the desired situation:** what we want to achieve, in measurable terms, with a deadline;
+- **the significance:** why it matters, and what happens if we do not solve it;
+- **the scope:** what belongs to the task and what does not;
+- **the constraints:** the conditions that the solution is obliged to observe;
+- **the assumptions:** what we accept as true but do not know for certain;
+- **the success criteria:** how we will be able to tell that the problem has been solved.
+
+The success criteria define what the system must achieve for us to consider it successful, and how well it must achieve it. They record the expectations of the stakeholders, and are therefore, together with the constraints, the sources of the top-level requirements. The literature calls measurable success criteria formulated from the stakeholders’ point of view measures of effectiveness (MOE): they show how well the system accomplishes its mission in the intended environment of use, under given conditions [@roedler2005; @nasa2016seh, sec. 4.1]. They are discussed in detail in Section [-@sec-ef-moe].
+
+::: {.eset eset="C" title="TurnTech: the problem statement"}
+**Current situation.** In the past six months 38% of TurnTech’s orders were delivered late, by four working days on average. The delays mainly affect small-batch, one-off orders and the multi-axis machining centres. The weekly schedule is on paper, there is no data on machine status and downtime, and deadlines are promised without knowledge of the capacity.
+
+**Desired situation.** Within eighteen months, at least 95% of orders should be delivered on time, the average delay of late orders should be no more than one working day, and the company should know the actual utilisation of every machine and the causes of its downtime.
+
+**Significance.** The two largest customers have made 95% on-time delivery and the traceability of orders conditions of the next framework contract. These two customers account for about 40% of revenue.
+
+**Scope.** The flow of information and material from the receipt of the order to delivery. Replacing the accounting system and refurbishing the machines are not part of the task.
+
+**Constraints.** The upper limit of the investment is HUF 45 million. During the introduction, production may not stop for longer than one week. The manufacturers’ warranty on the machine controllers must not be jeopardised.
+
+**Assumptions.** Most of the machines have a data connection option (to be checked for the older lathes). The machine operators will accept digital work instructions (feedback to be sought at the shop-floor meeting).
+
+**Success criteria.** Proportion of orders delivered on time ≥ 95% in three consecutive months; average delay ≤ 1 working day; a cause assigned to at least 90% of machine downtime.
+:::
+
+### Constraints and assumptions
+
+A **constraint** is a condition that the solution must meet in all circumstances, and about which the designers cannot decide. Examples are the budget, the deadline, a law, a standard, or compatibility with an existing system. According to ISO/IEC/IEEE 29148, a constraint is an externally imposed limitation on the requirements, the design, the implementation or the development process itself [@iso29148_2018]. Meeting a constraint cannot be waived even for reasons of cost or performance. Constraints narrow the solution space. It is therefore important to record only genuine constraints, and not to elevate a familiar or convenient solution to the rank of a constraint.
+
+An **assumption** is a statement that we accept as true in the course of design but do not know for certain. If an assumption proves to be false, the requirements and design decisions built on it may also collapse. It is therefore worth keeping a register of the assumptions and confirming them before the requirements are approved: who checks them, and by when. An unconfirmed assumption is a risk, and goes on the risk list (Section [-@sec-kockazat]).
+
+### Wicked problems
+
+Since Rittel and Webber’s 1973 paper, social and design problems that cannot be stated unambiguously and definitively have been called **wicked problems** [@rittel1973]. Of the ten characteristics given by the authors, a few are particularly important for the systems engineer:
+
+- **They have no definitive formulation.** Understanding the problem and searching for the solution are the same process: every attempt at a solution reveals another side of the problem.
+- **They have no stopping rule.** We cannot say when we have solved them, only when the situation is good enough.
+- **Their solutions are not true or false but better or worse**, and different stakeholders judge this differently.
+- **Every solution is a one-shot intervention with consequences.** There is no opportunity for trial and error without consequences.
+- **Every wicked problem is essentially unique**, so a solution that has worked elsewhere cannot be transferred without thought.
+
+HillBike is a problem of this kind. Behind “reducing traffic in the town centre” lie conflicting interests and patterns of behaviour. Introducing the bike-sharing system itself changes the problem: the demand for parking will be different, the utilisation of the buses will be different, and so will the complaints. The answer to wicked problems is not to give up on a precise statement. We should proceed in smaller, reversible steps (a pilot, an expandable network), re-examine the problem statement regularly, and involve the stakeholders throughout. This is the design strategy for complex systems discussed in Section [-@sec-rsz-komplexitas].
+
+## The concept of operations {#sec-pr-conops}
+
+The problem statement says what has to be achieved. The **concept of operations** (ConOps) describes how the future system will be used in order to achieve it. The ConOps is prepared at the beginning of the concept stage. It is a user-oriented document: it describes the quantitative and qualitative characteristics of the system in a way that users, the customer, the developers and the support organisations can all understand, and presents the user’s organisation, tasks and goals from an integrated systems point of view [@ieee1362_1998; @nasa2016seh, sec. 4.1]. It describes from an operational perspective, typically in chronological order, how the system will be used, and is therefore the starting point for the user-related requirements and for the architecture. The content of the ConOps document was originally laid down in the IEEE 1362 guide; in 2011 this was superseded by the requirements engineering standard, ISO/IEC/IEEE 29148. The current version of the standard treats the organisation-level concept of operations (ConOps) and the system-level operational concept (OpsCon) as separate information items [@iso29148_2018].
+
+The most important property of the ConOps is that **it speaks the user’s language**. It does not describe what parts the system consists of but who does what with it, when and in what situation, and what they experience meanwhile. This is why stakeholders who are not engineers can also read it, add to it and approve it. Like the requirements, the ConOps is implementation-independent: it says what the system and its elements must do, not how.
+
+The outline in the IEEE 1362 guide is to this day the most common structure for ConOps documents [@ieee1362_1998]. Slightly simplified, it consists of the following sections:
+
+1. **Scope:** identification of the system, purpose of the document, brief overview of the system.
+2. **Referenced documents.**
+3. **The current system or situation:** background and objectives; operational policies and constraints; description of current operation; modes of operation; user classes; support environment.
+4. **Justification for and nature of the changes:** what shortcomings make the new system necessary, and what changes.
+5. **Concept of the proposed system:** objectives; operational policies and constraints; description of the system; modes of operation; user classes; support environment (operation, maintenance, repair).
+6. **Operational scenarios:** under normal and off-nominal conditions.
+7. **Summary of impacts:** the expected impact on operations, on the organisation and on work during development.
+8. **Analysis of the proposed system:** the advantages, the disadvantages and limitations, and the alternatives considered.
+
+### Modes of operation
+
+The ConOps outline devotes a separate item to **modes of operation** in the description of both the current and the proposed system [@ieee1362_1998], that is, to the operating modes or configurations that the system may need during its life cycle. These include the test and training modes needed for development and familiarisation, the maintenance mode, and the modes that serve to handle off-nominal situations. The modes of operation and the transitions between them are represented by a state machine diagram (Section [-@sec-mod-sysml]).
+
+![The modes of operation of the CobotCell and the transitions between them. The diagram shows normal, restricted and off-nominal operation alike.](../abrak/gen/uzemmodok-kobo.svg){#fig-uzemmodok-kobo width=100%}
+
+::: {.eset eset="A" title="CobotCell: why do we need a degraded mode?"}
+The first concept of the CobotCell knew two states: “working” and “stopped”. At the ConOps workshop the shift supervisor asked: “What happens if the robot breaks down on Monday morning and the service engineer can’t come until Wednesday?” According to the production plan, the cell assembles about 610 motors a day. Two days of downtime means more than 1,200 motors, which is a breach of contract with the customer.
+
+This is how the **degraded mode** (Figure [-@fig-uzemmodok-kobo]) found its way into the concept: the robot is stopped, but the cell goes on working as a manual workstation, at a reduced rate. This decision also gave rise to several requirements. The height of the workbench must be suitable for manual assembly too. The screwdriving unit must also be usable by hand, with torque monitoring. The operators must practise manual assembly at least once a year. Had the degraded mode come up only at commissioning rather than in the ConOps, these requirements would have meant expensive modifications.
+:::
+
+### Operational scenarios
+
+An **operational scenario** describes how a specific situation unfolds over time: who does what, in what order, and how the system reacts. The scenarios must cover both normal and off-nominal conditions, and together they must extend to every expected function and capability: a missing scenario means a missing requirement. It is good practice to give each scenario its own identifier, because the requirements derived from it can then be traced back.
+
+Three types of scenario are worth distinguishing:
+
+- **normal (nominal) scenario:** everything happens according to plan;
+- **off-nominal scenario:** something deviates from the plan (faulty input, unexpected event, operating error), and the system has to handle it;
+- **degraded-mode scenario:** part of the system is not working, but the system continues to operate with reduced capability.
+
+::: {.pelda title="Worked example: a normal and an off-nominal scenario for HillBike"}
+**[FK-01] Morning rental (normal).** At 7:40 on a weekday morning Anna, a second-year student, uses the app to choose a bike at the station on the housing estate. The system displays the charge level of the bike (82%) and the number of free docks expected at the campus station (6). Anna confirms the rental. The dock releases the lock within two seconds. Anna reaches the campus in 12 minutes and pushes the bike into the dock there. The lock secures the bike, and the system closes the rental within one minute. Anna receives a notification of the fee, which is covered by a combined travel pass and does not have to be paid.
+
+**[FK-07] The destination station is full (off-nominal).** One morning in the exam period the campus docking station is full by 7:55. Bence cannot leave the bike there. According to the scenario, the system recognises the situation within 30 metres of the docking station, offers the nearest free dock (at the library, 250 metres away) and grants fifteen minutes of free extra time. If Bence does not accept this, the bike can also be left in the designated overflow area on campus, using a virtual lock. The rebalancing service is then alerted.
+
+The second scenario also brought to the surface three requirements that the team had not thought of before: the accuracy of positioning, the management of the overflow area, and the real-time alerting of the rebalancing service. Off-nominal scenarios usually yield more new requirements than normal ones.
+:::
+
+### Use cases
+
+A **use case** describes how an actor achieves a goal through interaction with the system. According to Cockburn’s classic book, a use case is a contract about the behaviour of the system, which describes how the system responds under various conditions to a request from a primary actor. Its central elements are the **main success scenario**, which is the most common way of achieving the goal, and the **extensions**, which describe the deviations and the handling of errors [@cockburn2001].
+
+The use case diagram provides an overview of the use cases (Figure [-@fig-hasznalati-eset]). The diagram shows the actors, the use cases and the relationships between them. An actor may be a person, an organisation or another system. The diagram in itself carries little information: its value lies in the textual descriptions that belong to it.
+
+![Some use cases of HillBike. The “payment” case is part of other cases («include» relationship).](../abrak/gen/hasznalati-eset-bringa.svg){#fig-hasznalati-eset width=85%}
+
+| Element | Content |
+|:--|:--|
+| Identifier, name | HE-01 Rent a bike |
+| Primary actor | user |
+| Goal | to set off from a station on a charged bike |
+| Precondition | the user is registered, with a valid payment method or pass |
+| Main success scenario | 1. The user chooses a bike in the app or at the dock. 2. The system displays the charge level and the fee. 3. The user confirms the rental. 4. The system checks the payment authorisation. 5. The dock releases the lock. 6. The user takes the bike; the system starts the rental. |
+| Extensions | 4a. The payment authorisation is not valid: the system offers to update the payment method. 5a. The lock does not release: the system offers another bike and opens a fault ticket. 6a. The bike is not taken within one minute: the system locks it again and cancels the rental. |
+| Postcondition | the rental is active, the bike is assigned to the user |
+
+: Description of use case HE-01, following Cockburn’s structure. {#tbl-he01 tbl-colwidths="[24,76]"}
+
+The scenarios of the ConOps and the use cases reinforce each other. A scenario is a specific story with specific characters. A use case generalises this and thinks through the deviations systematically. Both are among the main sources of requirements. Every step and every extension may give rise to one or more requirements, and during validation the same scenarios will form the basis of the tests (Chapter [-@sec-validacio]).
+
+::: {.hiba title="A solution inside the scenario"}
+A scenario is good if it is about the user’s goal and experience. If it already describes buttons, menu items and database fields, then it describes the solution space and narrows the possibilities. The sentence “Anna presses the green ‘Rent’ button in the bottom right corner of the home screen” is a user interface design, not a concept of operations. All the ConOps needs is: “Anna confirms the rental.”
+:::
+
+::: {.kitekintes title="Large language models for extending scenarios"}
+Discovering off-nominal scenarios is tiring work, and easily left incomplete. Large language models can be useful helpers here: from one normal scenario they quickly propose many possible deviations (“what if…”). The quality of the proposals varies, however, and the model does not know the real operating conditions. The sample prompt on the ConOps tool page of the Practical guide therefore asks the model to mark its proposals by likelihood and consequence as well, and the team decides together with the stakeholders which scenarios go into the ConOps.
+:::
+
+::: {.osszefoglalo}
+- The problem space describes what has to be achieved, for whom, why and under what conditions; the solution space describes how. Blurring the two is one of the most common mistakes in systems engineering. A request of the type “we need an X” is a missing solution, not a problem.
+- The problem tree arranges the causes and effects of the main problem in a cause-and-effect hierarchy, and the objective tree is its positive rewording. Causes that recur on several branches are good points of intervention.
+- By delimiting the problem precisely, the “is/is not” analysis steers us towards the causes.
+- The problem statement contains the current and the desired situation, the significance, the scope, the constraints, the assumptions and the success criteria. Unconfirmed assumptions are risks.
+- Wicked problems cannot be stated definitively. They can be managed with small, reversible steps, continuous restatement and the involvement of the stakeholders.
+- The concept of operations describes in the user’s language how the system will be used. It includes the description of the modes of operation and the normal, off-nominal and degraded-mode scenarios. Use cases put these into a systematic form. Both are sources of requirements and of validation tests.
+:::
+
+::: {.onell}
+1. What is the problem with the following statement: “Our problem is that we don’t have an automated warehouse”? Reword it.
+2. Draw a small problem tree for the following situation: at lunchtime there are 25-minute queues in front of a university canteen. Give at least three causes and two effects.
+3. What is the difference between a constraint and an assumption? Give one example of each from the CobotCell case.
+4. Why can HillBike be regarded as a wicked problem, and the CobotCell not? What follows from this for the scheduling of the project?
+5. Write an off-nominal scenario for the CobotCell for the case when the screw feeder runs out.
+6. Which of these sentences belongs in the ConOps, and which does not? (a) “The maintenance technician carries out the weekly check in 20 minutes.” (b) “The control cabinet of the robot has IP54 protection.” (c) “If the robot stops, the operator continues assembly in manual mode.”
+
+::: {.megoldas}
+1. The statement names a missing solution. The real problem might be, for example: “Order picking takes 4 hours on average and 2% of the items are wrong; as a result, orders arriving in the afternoon cannot be shipped until the next day.” This could be solved by an automated warehouse, a better warehouse layout or barcode checking.
+2. For example. Causes: there is only one till; students choose from the menu while standing at the counter; all the students arrive between 12:00 and 12:30 (because of the timetable). Effects: students are late for their afternoon classes; many would rather not eat at all. The main problem: a 25-minute wait at lunchtime.
+3. A constraint is a mandatory condition about which the designers cannot decide (for example, the cell must fit into the present space of 6 × 4 metres). An assumption is a statement that we accept as true but that needs to be checked (for example, that the plant’s MES can receive the data of the cell through the existing interface).
+4. Different stakeholders understand the HillBike problem differently, the intervention itself changes the problem, and there is no unambiguous solution. The goal of the CobotCell can be stated clearly and measured, and the solution can be tried out. HillBike should therefore be scheduled with a pilot and stepwise expansion, with regular reviews.
+5. For example: [FK-12] The screw feeder runs empty during a cycle. The cell completes the cycle with the screws it has, if it can; if not, it places the part in the output tray semi-finished and marked. The operator panel and the signal light indicate the shortage. The operator refills the feeder, acknowledges the signal, and has the semi-finished part completed in the next cycle. The system logs the event to the MES.
+6. (a) and (c) belong in the ConOps, because they describe use. (b) is a property of the solution, at most a design decision derived from an environmental requirement.
+:::
+:::
+
+::: {.projekt title="Project step: problem statement and concept of operations"}
+For your own development task:
+
+1. prepare a problem tree (at least one main problem, four causes and three effects) and turn it into an objective tree; mark what the project will focus on;
+2. write the problem statement with the seven elements presented in the chapter; the desired situation and the success criteria should be measurable;
+3. list the modes of operation of the system and draw a state diagram of them;
+4. write at least two normal and two off-nominal scenarios with identifiers;
+5. prepare a use case description with a main success scenario and at least three extensions.
+
+The tools and templates can be found on the interview and ConOps tool pages of the Practical guide.
+:::

@@ -1,0 +1,112 @@
+# Gantt chart and scheduling {#sec-gantt}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Determining the sequence and timing of jobs on one or more resources; showing the schedule on a Gantt chart; comparing sequencing rules by average flow time, tardiness and makespan.
+- **Learning outcome:** after working through this tool page you will be able to schedule jobs on one or more resources, show them on a Gantt chart, and evaluate the schedule with the usual measures.
+- **V step:** 6. Implementation (day-to-day control of production and services); 9. Operation. It can also be used for scheduling projects (Tool page [-@sec-wbs]).
+- **Input:** the list of jobs with processing times, due dates and order of arrival; the resources; the precedence and resource constraints; the objective function.
+- **Output:** a schedule (sequence, start and finish times), a Gantt chart, measures (average flow time, late jobs, maximum and total tardiness, makespan).
+- **Time needed:** 15–30 minutes to schedule a shift or a day once the data are available.
+- **Handbook:** [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html), Section 16.2.
+:::
+
+## When to use it
+
+- **When several jobs share a scarce resource**, and you have to decide in which order they should be processed.
+- **When meeting due dates or lead time is the problem**, and you need to show what a different sequencing rule would achieve.
+- **When waiting builds up between two consecutive operations** (for example machining and measurement): in this case Johnson's rule gives an optimal sequence [@johnson1954].
+- **When the schedule has to be presented clearly** on the shop floor or to managers: the Gantt chart has been a basic tool of production control for more than a hundred years [@wilson2003].
+- **Less suitable** for the optimal scheduling of job shops with many machines; these need a dedicated algorithm (heuristics, integer or constraint programming) [@pinedo2022].
+
+## Steps
+
+![The steps of scheduling.](../abrak/gen/lepesek-gantt.svg){#fig-lepesek-gantt width=100%}
+
+1. **List the jobs and the resources**: what has to be done, and on what.
+2. **Enter the processing times and the due dates** in the same time unit, measured from the start of the planning period.
+3. **Record the constraints**: time constraints (earliest start, whether a job can be interrupted), exclusion constraints (shared resource) and precedence constraints (one job waits for the result of another) [@lakatos_termelesi, sec. 6.1].
+4. **Choose the objective function**: average flow time, maximum tardiness, number of late jobs, makespan or changeover loss.
+5. **Sequence the jobs**: on one machine, SPT is optimal for average flow time and EDD for maximum tardiness; on two consecutive machines, Johnson's rule is optimal for makespan: the job with the shortest processing time goes to the front if that time is on the first machine, and to the end if it is on the second [@lakatos_termelesi, sec. 6.3].
+6. **Draw the Gantt chart**: one row for each resource, with bars whose length is the processing time.
+7. **Compare the measures**: what each sequence gains and what it loses.
+8. **Issue the schedule, and reschedule** when a disruption occurs (breakdown, urgent order, material shortage).
+
+## Sample task and sample solution: the TurnTech machining centre
+
+**Sample task.** Six orders are waiting for the TurnTech machining centre. Sequence them by four sequencing rules, compare the average flow time and the tardiness, and then schedule machining and 3D measurement on two machines with Johnson's rule.
+
+**Sample solution.** Six orders are waiting for the machining centre (Handbook, [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html)). Table [-@tbl-gantt-forgacs] shows the results of the four sequencing rules.
+
+| Rule | Sequence | Average flow time [hours] | Late | Maximum tardiness [hours] | Total tardiness [hours] |
+|:--|:--|--:|--:|--:|--:|
+| FCFS | R1, R2, R3, R4, R5, R6 | 16.8 | 4 | 12 | 27 |
+| SPT | R2, R4, R6, R5, R1, R3 | 13.0 | 1 | 2 | 2 |
+| EDD | R2, R4, R5, R1, R6, R3 | 13.5 | 0 | 0 | 0 |
+| CR | R5, R2, R1, R4, R3, R6 | 15.5 | 3 | 6 | 11 |
+
+: Sequencing rules on one machine. {#tbl-gantt-forgacs tbl-colwidths="[10,30,15,9,18,18]"}
+
+An exhaustive search (720 sequences) confirms that SPT is optimal for average flow time and EDD for maximum tardiness. After machining, the parts go to the 3D measuring machine; for five orders, the Johnson sequence (B, E, C, A, D) shortens the makespan from 20 hours to 16 hours, which is also the lower bound (Figure [-@fig-gantt]).
+
+![Sequencing rules on one machine, and the schedule of two machines in order of arrival and in Johnson sequence. Drawn with the notebook.](../abrak/gen/nb-gantt.svg){#fig-gantt width=100%}
+
+**Lessons:**
+
+- **Sequence costs nothing.** With the same machines and the same times, the number of late jobs falls from four to zero.
+- **Every rule serves a different goal.** SPT protects flow time, EDD protects due dates; if both matter, the MES scheduler starts with EDD and arranges jobs with the same due date by SPT.
+- **Johnson's rule reduces the idle time of the second machine.** It starts with jobs whose first operation is short, so that the second machine gets work early.
+- **The critical ratio is sensitive to the start of the planning period.** CR is meant for dynamic situations; for a static list it is not necessarily better than EDD.
+
+## Template and notebook
+
+- [gantt_sablon.xlsx](../sablonok/gantt_sablon.xlsx): “One machine” sheet for up to 20 jobs, with the completion times, tardiness and summary measures of all five sequences (FCFS, SPT, EDD, CR, manual), and the schedule and time-grid Gantt chart of the selected one; “Two machines (Johnson)” sheet for up to 15 jobs, with schedules in Johnson sequence and in order of arrival, a lower bound and a time grid. Filled in with the TurnTech example.
+- [gantt.ipynb](../notebookok/gantt.ipynb) · [Open in Google Colab]({{< var colab >}}gantt.ipynb): comparison of the sequences, exhaustive search to confirm the optimum for a small number of jobs, Johnson's rule, Gantt charts (this is how Figure [-@fig-gantt] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| The Gantt chart is easy to understand and can be used on the shop floor [@wilson2003] | With many jobs it becomes cluttered; it does not show dependencies well |
+| The sequencing rules are simple and fast, and on one machine each is provably optimal for a particular goal [@lakatos_termelesi, sec. 6.3] | They are optimal for a single objective function; handling several goals at once requires compromise |
+| Johnson's rule is optimal for two machines and can be applied by hand [@johnson1954] | For three or more machines and for job shops the problem is generally NP-hard [@pinedo2022] |
+| Alternatives can be compared quickly with the template and the notebook | It works with deterministic times; disruptions have to be answered by rescheduling |
+
+: Strengths and limitations of the Gantt chart and the sequencing rules. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Wrong time unit or starting point.** Due dates and processing times have to be measured in the same unit and from the same starting point.
+- **Leaving out setup time.** If sequence-dependent setups are significant, the results of the sequencing rules are misleading; setups have to be built into the model too.
+- **A schedule made once and never updated.** After a disruption the schedule is immediately out of date; the rules of rescheduling have to be laid down in advance.
+- **Optimising away from the bottleneck.** Fine-tuning the sequence of a machine that is not the bottleneck is worth little; attention belongs on the constraining resource.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: formulating a scheduling problem"}
+```text
+Description of the situation: [RESOURCES, ORDERS, DUE DATES, CUSTOMS].
+Task: formulate it as a scheduling problem: jobs, operations,
+resources, constraints (time, exclusion, precedence) and the
+objective function. Mark which data are missing and what
+simplification you suggest (for example one machine, or two machines
+in series).
+Do not produce a schedule: we will calculate it with the template.
+```
+:::
+
+::: {.prompt title="Sample prompt: explaining the schedule to the shop floor"}
+```text
+The schedule and the measures: [TABLE: sequence, start, finish,
+due date, tardiness; comparison with another sequence].
+Task: write a short, plain explanation for the shift supervisor of
+why this is the sequence, what we gain compared with the order of
+arrival, and what to do if an urgent order arrives or the machine
+stops. Do not change the numbers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (optional): scheduling"}
+If several jobs share a resource in your project, prepare a schedule for a typical day or shift with at least two sequencing rules, draw the Gantt chart, and give reasons for the sequence you chose. If the process has two consecutive scarce resources, apply Johnson's rule.
+:::

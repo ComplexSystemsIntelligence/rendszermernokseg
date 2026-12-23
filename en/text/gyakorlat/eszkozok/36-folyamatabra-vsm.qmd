@@ -1,0 +1,116 @@
+# Flowchart and value stream map {#sec-folyamatabra-vsm}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Mapping the path of a product, an order or a customer through the process: making visible the steps and their connections, the waiting and inventory between the steps, the processing time and the lead time, and the waste.
+- **Learning outcome:** after working through this tool page you will be able to prepare a flowchart and a value stream map, identify the steps that do not create value, and check the lead time with Little's law.
+- **V step:** 6. Implementation (designing the manufacturing or service process); 1. Problem and concept of operations (exploring the current process); 9. Operation (continuous improvement).
+- **Input:** the product family under study and the system boundary, on-site observation, measured processing times, the number of units waiting before the steps, the daily output.
+- **Output:** flowchart, current and future state value stream maps, lead time, process cycle efficiency, a list of wastes and improvement proposals.
+- **Time needed:** half a day to a day on site to record the current state for one product family; the future state takes one joint workshop.
+- **Handbook:** [Chapter 14](../../kezikonyv/fejezetek/14-folyamatelemzes.html), Sections 14.1 and 14.6.
+- **Source:** [@goldberg1994toolbox, sections 7.15 and 7.16].
+:::
+
+## When to use it
+
+- **When you have to understand how a process works** in reality, not only according to the rule book. The flowchart makes the steps of the process and their connections visible; a chart prepared by a group records the participants' shared interpretation, and helps to filter out the steps that do not create value [@rother1999].
+- **When the lead time is long**, and nobody knows where the time is lost. The timeline at the bottom of the value stream map shows waiting and processing time separately [@rother1999].
+- **When you want to improve the flow of work in a plant or an office**: workflow analysis is a special case of the flowchart, in which the workers and the management examine the workflow together in order to improve performance and the quality of work [@rother1999].
+- **Less suitable** if the process has many decision points, exceptions and participants; there the BPMN model is the better tool (Tool page [-@sec-bpmn]).
+
+## Steps
+
+![The steps of preparing a flowchart and a value stream map.](../abrak/gen/lepesek-folyamatabra-vsm.svg){#fig-lepesek-folyamatabra-vsm width=100%}
+
+1. **Select the product family and the system boundary**: which product or order you are following, from where to where. Little's law can be used as a check only if you measure the three quantities for the same boundary.
+2. **Draw the flowchart on site**, walking through the process backwards from dispatch [@rother1999]. Start with the main steps (a top-down chart), and add detail only where the study requires it [@rother1999]. Mark the steps with symbols: operation, inspection, transport, storage, waiting.
+3. **Measure the times and the inventories**: the processing time of every step (and how much of it is setup), and the number of units waiting before the step. Collect the data by observation and by asking questions, not from the operating plan, which shows how the process ought to work [@rother1999].
+4. **Draw the timeline**: the waiting time is the number of units before the step divided by the daily output. The lead time is the sum of the waiting times, and the process cycle efficiency is the ratio of the processing time to the lead time.
+5. **Check with Little's law**: the total number of units in the process divided by the daily output gives the average lead time [@little2011]. A large difference indicates a data error or a different system boundary.
+6. **Identify the waste** with Ohno's seven categories: overproduction, waiting, transport, overprocessing, inventory, unnecessary motion, defects [@ohno1988].
+7. **Design the future state**: where the steps can be linked, the release of orders tied to the bottleneck, the setup shortened, the batch size reduced [@rother1999].
+8. **Introduce it gradually**: try out the change first in a small area or on one shift, introduce it more widely once the faults have been corrected, then draw the new process and update the operating documentation [@rother1999]. Repeat the measurement after the change.
+
+## Sample task and sample solution: the value stream of a TurnTech order
+
+**Sample task.** Follow the path of a typical TurnTech order from production planning to dispatch. Prepare a value stream map with the processing and waiting times, calculate the process cycle efficiency, check it with Little's law, and design the future state.
+
+**Sample solution.** The TurnTech team followed the path of a typical order from production planning to dispatch (Table [-@tbl-vsm-forgacs]). On an average day 60 orders are in progress and 6 are completed; the plant works two shifts, 15 hours a day.
+
+| Step | Processing time [hours] | Waiting before it [days] | Orders waiting | Value to the customer |
+|:--|--:|--:|--:|:--|
+| production planning | 0.8 | 1.5 | 9 | necessary |
+| material preparation | 0.3 | 2.5 | 15 | value-creating |
+| machining (including 0.8 hours of setup) | 3.2 | 3.0 | 18 | value-creating |
+| deburring, washing | 0.5 | 1.0 | 6 | value-creating |
+| quality inspection | 0.6 | 1.0 | 6 | necessary |
+| packaging, dispatch | 0.4 | 1.0 | 6 | necessary |
+| **total** | **5.8** | **10.0** | **60** | |
+
+: The current value stream of a TurnTech order. {#tbl-vsm-forgacs tbl-colwidths="[36,16,18,15,15]"}
+
+The lead time is 10 working days (150 hours), the process cycle efficiency is $5.8/150 = 3.9\%$, and the share of the steps classified as value-creating is 2.7%. By Little's law, $60/6 = 10$ days: the map is consistent. In the future state the release of orders is tied to the capacity of the machining centre (at most 24 orders are in progress), the material is reserved when the order is released, and the changeover, shortened to 8 minutes with SMED, allows batches half the size (Tool page [-@sec-oee]). The lead time falls to 4 days, and the process cycle efficiency rises to 8.5% (Figure [-@fig-folyamatabra-vsm]).
+
+![The value stream maps of the current and the future state and their comparison. Drawn with the notebook.](../abrak/gen/nb-folyamatabra-vsm.svg){#fig-folyamatabra-vsm width=100%}
+
+**Lessons learned:**
+
+- **The time is lost in waiting.** The processing time falls only from 5.8 to 5.1 hours; almost all of the gain comes from the reduction in waiting.
+- **The longest wait is in front of the bottleneck.** The 3-day queue before the machining centre is the starting point of the capacity and OEE analyses (Tool pages [-@sec-kapacitas] and [-@sec-oee]).
+- **Waiting for material is a matter of organisation.** The 2.5 days before material preparation are due not to a lack of capacity but to the fact that procurement starts only after the order has been released.
+- **Little's law is a cheap check.** If the sum of the waiting times estimated step by step differs from the ratio $I/R$, the data have to be clarified first.
+
+## Template and notebook
+
+- [folyamatabra_vsm_sablon.xlsx](../sablonok/folyamatabra_vsm_sablon.xlsx): up to 15 steps with symbol, resource, processing and setup time, waiting time, waiting units and value classification; a summary (lead time, process cycle efficiency, value-creating share, Little check, location of the longest wait), a chart by step; a “Wastes” sheet with Ohno's seven wastes; a “Future” sheet and a comparison. Filled in with the TurnTech example.
+- [folyamatabra_vsm.ipynb](../notebookok/folyamatabra_vsm.ipynb) · [Open in Google Colab]({{< var colab >}}folyamatabra_vsm.ipynb): a summary of the two states, a Little check for each step as well, a simplified value stream map with a stepped timeline, and a comparison (this is how Figure [-@fig-folyamatabra-vsm] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple, can be prepared by hand on site, and creates a common language [@rother1999] | A snapshot; one average day does not describe a variable process |
+| Makes waiting and inventory visible, and so shows the main causes of the lead time | Copes poorly with branching processes that have many decision points |
+| Comparing the current and the future state sets the direction of improvement [@rother1999] | Made for one product family; with many families the shared resources have to be examined separately |
+| Can be checked with Little's law | Takes time to prepare and requires teamwork [@rother1999] |
+
+: Strengths and limitations of the flowchart and the value stream map. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A map drawn at a desk.** The prescribed process and the real process differ; the map has to be recorded on site.
+- **Too much detail in the first chart.** Detail at the start distracts attention from the main flow; the main steps have to come first.
+- **Leaving out the waiting.** If we draw only the operations, the map omits the most important thing of all, the greater part of the lead time.
+- **Every step is “value-creating”.** Inspection, transport and storage are at most necessary in the eyes of the customer; it is honest classification that shows the opportunities for improvement.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: recording the flowchart"}
+```text
+Description of the process, as told by the participants: [DESCRIPTION].
+The flow unit: [UNIT]; the system boundary: [FROM–TO].
+Task: turn it into a list of process steps in the order of the
+process, and for each mark the symbol (operation, inspection,
+transport, storage, waiting) and who performs it. Mark where
+information is missing, and what question we should ask during the
+site walk. Do not invent time data: we will measure those.
+```
+:::
+
+::: {.prompt title="Sample prompt: waste and future state"}
+```text
+Our current value stream map step by step (processing time, waiting,
+waiting units, value classification): [TABLE]. Daily output: [R].
+Task: (1) classify the observed problems into the categories of
+Ohno's seven wastes; (2) suggest at most five changes for the
+future state, and for each indicate which waiting time it reduces
+and what assumption it is based on. We will calculate the effect
+with the template.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (part one): flowchart and value stream"}
+Draw the flowchart of the process that implements your project (manufacturing, assembly, service or administration), record the value stream map of the current state with measured or estimated data, check it with Little's law, collect the wastes, and design the future state. Mark which data are measured and which are estimated.
+:::

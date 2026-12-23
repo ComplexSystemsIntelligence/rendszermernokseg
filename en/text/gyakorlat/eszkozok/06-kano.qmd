@@ -1,0 +1,216 @@
+# Kano analysis {#sec-kano}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Classifying the expectations of the stakeholders by how satisfaction depends on the fulfilment of each attribute: must-be, one-dimensional, attractive, indifferent or reverse.
+- **Learning outcome:** after working through this tool page you will be able to compile and evaluate a Kano questionnaire, sort expectations into Kano classes, and calculate the coefficients of satisfaction and dissatisfaction.
+- **V step:** 2. Needs of the stakeholders; its result is an input to the weighting of requirements and to QFD.
+- **Input:** list of attributes to be examined, the target groups, accessible respondents.
+- **Output:** a class for each attribute, satisfaction coefficients ($CS^{+}$, $CS^{-}$), satisfaction diagram.
+- **Time needed:** 2–3 hours to compile the questionnaire, days to collect the data, half an hour to evaluate it with the template.
+- **Handbook:** [Chapter 5](../../kezikonyv/fejezetek/05-erdekelt-felek.html), Section 5.5.
+:::
+
+## When to use it
+
+- **When you have to choose from many possible attributes** and need to know which are mandatory, on which it is worth competing, and which can set you apart.
+- **For services and consumer products**, where there are enough users to collect at least a few dozen answers per group.
+- **Before weighting the requirements**, as an input to the house of quality.
+
+**When not to use it?** If an attribute is so new that respondents cannot imagine it, first present it with a description, a picture or a prototype. If there are only a few respondents (a single customer, for example), an interview and a discussion are the better tool.
+
+## Steps
+
+![The steps of the Kano analysis. The dashed arrow shows that when the result is divided, the classification has to be repeated for each target group.](../abrak/gen/lepesek-kano.svg){#fig-lepesek-kano width=100%}
+
+1. **Choose the attributes.** They should be independent of one another, understandable to the user and, as far as possible, solution-independent. To keep the questionnaire short, examine at most 15–20 attributes at a time.
+2. **Formulate the pairs of questions.** Every attribute has a functional question (“How would you feel if …?”) and a dysfunctional question (“How would you feel if … not …?”). Apart from the negation, the wording of the two questions should be identical.
+3. **Try out the questionnaire** on a few people and correct any wording that can be misunderstood.
+4. **Collect data by target group.** Record the respondent's group as well (for example age group, shift, frequency of use), so that the result can be broken down later.
+5. **Classify the pairs of answers** with the evaluation table (Table [-@tbl-kano-tabla]).
+6. **Add up the results and calculate the coefficients** (Equation ([-@eq-cs])).
+7. **Interpret the result.** If the frequencies of two classes are nearly equal, or there are many reverse answers, break the analysis down by target group.
+8. **Transfer the result** to the requirements and the house of quality. Must-be attributes become mandatory requirements. One-dimensional ones are given a competitive target value. Attractive ones are the distinguishing criteria in concept selection.
+
+### The questionnaire
+
+Both questions have the same five possible answers:
+
+1. *I would like it.*
+2. *I expect it, it goes without saying.*
+3. *I am neutral.*
+4. *I could tolerate it.*
+5. *I would dislike it.*
+
+An example of a pair of questions for the operators of the CobotCell:
+
+- **Functional:** *“How would you feel if the height of the workbench could be adjusted to your own height at the touch of a button?”*
+- **Dysfunctional:** *“How would you feel if the height of the workbench were fixed?”*
+
+### Evaluation
+
+| Functional \\ dysfunctional | 1 Like | 2 Expect | 3 Neutral | 4 Tolerate | 5 Dislike |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| **1 Like** | Q | A | A | A | O |
+| **2 Expect** | R | I | I | I | M |
+| **3 Neutral** | R | I | I | I | M |
+| **4 Tolerate** | R | I | I | I | M |
+| **5 Dislike** | R | R | R | R | Q |
+
+: The Kano evaluation table. A = attractive, O = one-dimensional, M = must-be, I = indifferent, R = reverse, Q = questionable. Based on @berger1993. {#tbl-kano-tabla tbl-colwidths="[25,15,15,15,15,15]"}
+
+The satisfaction coefficients are [@berger1993]:
+
+$$
+CS^{+}=\frac{A+O}{A+O+M+I}, \qquad CS^{-}=-\frac{O+M}{A+O+M+I}.
+$$ {#eq-cs}
+
+$CS^{+}$ shows how much the presence of the attribute increases satisfaction (between 0 and 1). $CS^{-}$ shows how much its absence reduces it (between −1 and 0). On the satisfaction diagram we plot $CS^{+}$ against $|CS^{-}|$. The four quadrants (with limits at 0.5) separate the attractive, one-dimensional, must-be and indifferent attributes.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="demo kano-kalk">
+  <div class="demo-cim">Interactive calculator</div>
+  <p>Set the number of answers for an attribute and watch how its class and the satisfaction coefficients change. The initial values belong to the light signal of the CobotCell.</p>
+  <div class="kk-racs">
+    <label>Attractive (A) <input type="range" min="0" max="100" value="11" data-k="V"> <output>11</output></label>
+    <label>One-dimensional (O) <input type="range" min="0" max="100" value="5" data-k="E"> <output>5</output></label>
+    <label>Must-be (M) <input type="range" min="0" max="100" value="2" data-k="A"> <output>2</output></label>
+    <label>Indifferent (I) <input type="range" min="0" max="100" value="6" data-k="Ko"> <output>6</output></label>
+    <label>Reverse (R) <input type="range" min="0" max="100" value="0" data-k="F"> <output>0</output></label>
+  </div>
+  <p class="kk-eredmeny"></p>
+  <svg viewBox="0 0 330 300" width="100%" style="max-width:460px" role="img" aria-label="Satisfaction diagram">
+    <rect x="45" y="10" width="130" height="120" fill="#DDEFE4"/>
+    <rect x="175" y="10" width="130" height="120" fill="#E6EEF6"/>
+    <rect x="175" y="130" width="130" height="120" fill="#F6DEDE"/>
+    <rect x="45" y="130" width="130" height="120" fill="#F1F2F4"/>
+    <text x="50" y="24" font-size="11" fill="#3E8E63" font-weight="700">attractive</text>
+    <text x="300" y="24" font-size="11" fill="#285780" font-weight="700" text-anchor="end">one-dimensional</text>
+    <text x="300" y="244" font-size="11" fill="#B83A3A" font-weight="700" text-anchor="end">must-be</text>
+    <text x="50" y="244" font-size="11" fill="#6B7280" font-weight="700">indifferent</text>
+    <line x1="45" y1="250" x2="305" y2="250" stroke="#6B7280"/><line x1="45" y1="10" x2="45" y2="250" stroke="#6B7280"/>
+    <text x="45" y="264" font-size="10" text-anchor="middle" fill="#6B7280">0</text>
+    <text x="175" y="264" font-size="10" text-anchor="middle" fill="#6B7280">0.5</text>
+    <text x="305" y="264" font-size="10" text-anchor="middle" fill="#6B7280">1</text>
+    <text x="38" y="254" font-size="10" text-anchor="end" fill="#6B7280">0</text>
+    <text x="38" y="134" font-size="10" text-anchor="end" fill="#6B7280">0.5</text>
+    <text x="38" y="14" font-size="10" text-anchor="end" fill="#6B7280">1</text>
+    <text x="175" y="284" font-size="11" text-anchor="middle" fill="#1F2933">|CS−|: dissatisfaction caused by absence</text>
+    <text x="12" y="130" font-size="11" text-anchor="middle" fill="#1F2933" transform="rotate(-90 12 130)">CS+: satisfaction from presence</text>
+    <circle class="kk-pont" cx="0" cy="0" r="8" fill="#285780" stroke="#fff" stroke-width="2"/>
+  </svg>
+</div>
+<script>
+(function () {
+  var gyoker = document.currentScript.previousElementSibling;
+  var csuszkak = gyoker.querySelectorAll("input[type=range]");
+  var kiir = gyoker.querySelector(".kk-eredmeny");
+  var pont = gyoker.querySelector(".kk-pont");
+  var nevek = {V: "attractive", E: "one-dimensional", A: "must-be", Ko: "indifferent", F: "reverse"};
+  function fmt(x) { return x.toFixed(2).replace("-", "−"); }
+  function frissit() {
+    var v = {};
+    csuszkak.forEach(function (c) { v[c.dataset.k] = +c.value; c.nextElementSibling.value = c.value; });
+    var n = v.V + v.E + v.A + v.Ko;
+    var csp = n ? (v.V + v.E) / n : 0, csm = n ? -(v.E + v.A) / n : 0;
+    var max = Object.keys(v).sort(function (a, b) { return v[b] - v[a]; })[0];
+    kiir.innerHTML = "<strong>Most frequent class:</strong> " + nevek[max] +
+      " · <strong>CS+ =</strong> " + fmt(csp) + " · <strong>CS− =</strong> " + fmt(csm);
+    pont.setAttribute("cx", 45 + 260 * Math.abs(csm));
+    pont.setAttribute("cy", 10 + 240 * (1 - csp));
+  }
+  csuszkak.forEach(function (c) { c.addEventListener("input", frissit); });
+  frissit();
+})();
+</script>
+```
+:::
+
+## Sample task and sample solution: Kano analysis with the CobotCell operators
+
+**Sample task.** Use the Kano questionnaire to ask the 24 operators of the CobotCell's three shifts about five possible attributes of the user interface and the workplace. Classify the attributes, calculate the coefficients of satisfaction and dissatisfaction, and decide which attribute should be implemented first.
+
+**Sample solution.** The CobotCell team asked the 24 operators of the three shifts about five possible attributes of the cell's user interface and workplace. The totals and the coefficients are shown in Table [-@tbl-kano-kobo], the satisfaction diagram in Figure [-@fig-kano-kobo] (illustrative data).
+
+| Code | Attribute | A | O | M | I | R | Q | Class | $CS^{+}$ | $CS^{-}$ |
+|:--|:--|:-:|:-:|:-:|:-:|:-:|:-:|:--|:-:|:-:|
+| J1 | Adjustable workbench height | 3 | 6 | 13 | 2 | 0 | 0 | must-be | 0.38 | −0.79 |
+| J2 | Light signal showing the next operation | 11 | 5 | 2 | 6 | 0 | 0 | attractive | 0.67 | −0.29 |
+| J3 | Display of the cobot's status and zone | 4 | 9 | 6 | 5 | 0 | 0 | one-dimensional | 0.54 | −0.63 |
+| J4 | Voice control | 5 | 1 | 0 | 12 | 6 | 0 | indifferent | 0.33 | −0.06 |
+| J5 | Individual performance display on the cell | 3 | 3 | 1 | 8 | 9 | 0 | reverse | 0.40 | −0.27 |
+
+: Result of the Kano analysis with the CobotCell operators (24 respondents, illustrative data). {#tbl-kano-kobo tbl-colwidths="[6,32,5,5,5,5,5,5,12,10,10]"}
+
+![Satisfaction diagram of the Kano analysis with the CobotCell operators. The $CS^{-}$ values are shown as absolute values.](../abrak/gen/kano-elegedettseg.svg){#fig-kano-kobo width=78%}
+
+**Interpretation:**
+
+- **The adjustable workbench is a must-be** ($CS^{-}=-0.79$). Its absence would cause strong dissatisfaction, so the team recorded it as a mandatory requirement.
+- **The light signal is attractive.** It is not expected, but it would bring great satisfaction and may speed up learning as well. It is cheap, so it was included in the concept.
+- **The status display is one-dimensional.** The better it is, the more satisfied the operators are. Because of the sense of safety and trust, the aim here is a competitive level.
+- **Voice control leaves the majority indifferent**; the six reverse answers may stem from the noisy environment. It is not included in the concept.
+- **The individual performance display is reverse.** Some of the operators expressly do not want it. This is an important signal. The team is planning a display at shift level, serving to improve the process, instead of an individual one, and will also discuss the solution with the works council. With such a small sample (24 people) the classes are uncertain, so the team also checks the result with targeted interviews before important decisions.
+
+## Template and notebook
+
+- [kano_sablon.xlsx](../sablonok/kano_sablon.xlsx): attributes and questions, coded answers (1–5), automatic classification with the evaluation table, totals, coefficients and satisfaction diagram. Filled in with the 120 answers of the Handbook's HillBike example.
+- [kano_elemzes.ipynb](../notebookok/kano_elemzes.ipynb) · [Open in Google Colab]({{< var colab >}}kano_elemzes.ipynb): the same in Python: classification, coefficients and satisfaction diagram. It runs straight away with the built-in example; for your own data it reads the “Answers” sheet of the completed template. No installation is needed.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Shows the non-linear effect of the attributes as well; helps to set priorities | Needs many respondents; with a small sample the classification is uncertain |
+| Simple, standard questionnaire; quick to evaluate | The two-question form is tiring, and respondents may misunderstand it |
+| Uncovers divisive and undesired attributes too | A snapshot; the classes change over time (attractive attributes become expected) |
+
+: Strengths and limitations of the Kano analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A pair of questions that do not mirror each other.** If the two questions are not about the same thing (“How would you feel if it were fast?” / “How would you feel if it were slow?”), the classification is distorted. The dysfunctional question should ask about the *absence* of the attribute.
+- **Lumping groups together.** If the answers of students and older residents are added up together, an attribute may seem indifferent, while it is a must-be for one group and reverse for the other.
+- **Too many attributes.** After thirty pairs of questions, the quality of the answers declines.
+- **Overinterpreting the “most frequent class”.** If the two largest classes are nearly equal, do not declare a clear-cut class.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: wording and checking the pairs of questions"}
+```text
+We are preparing a Kano questionnaire for [target group] on the
+following system: [description of the system]. The attributes to be
+examined: [list].
+
+Task:
+1. For every attribute, formulate a functional question ("How would you
+   feel if ...?") and a dysfunctional one ("How would you feel if ...
+   not ...?") in simple language that the target group understands.
+2. Check that the two questions are identical apart from the negation,
+   and that neither of them suggests an answer.
+3. Point out if an attribute actually covers two attributes, or
+   prescribes a solution instead of a need.
+Format: table (attribute | functional | dysfunctional | comment).
+```
+:::
+
+::: {.prompt title="Sample prompt: checking the interpretation of the results"}
+```text
+The table below is the summarised result of a Kano analysis (counts of
+A, O, M, I, R, Q and the values of CS+ and CS−), with [n] respondents,
+[description of the groups].
+[PASTE THE TABLE HERE]
+
+Task: point out which classifications are uncertain (nearly equal class
+frequencies, many reverse or questionable answers, small sample), and
+suggest targeted questions or a breakdown by group to clarify them.
+Do not recalculate the coefficients; if you notice a calculation error,
+point it out.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 2 (optional extension): Kano analysis"}
+Choose 5–8 attributes in your own project and prepare a Kano questionnaire on them. Collect at least 20 answers from the main user group(s), evaluate them with the template, and describe how the result changes the priority of the requirements.
+:::

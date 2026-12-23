@@ -1,0 +1,103 @@
+# 15. Process modelling with BPMN
+
+@ sec-bpmn-eletciklus
+E: What is the correct order of the business process management life cycle according to Dumas and co-authors?
++ identification → discovery → analysis → redesign → implementation → monitoring and controlling
+- discovery → implementation → identification → analysis → monitoring → redesign
+- analysis → identification → redesign → discovery → implementation → monitoring
+- implementation → monitoring → identification → discovery → analysis → redesign
+= The cycle is repeated and can be fitted to the steps of the V-model.
+
+P: Match the life cycle phase with its output.
+~ identification :: process architecture
+~ discovery :: a model of the current state
+~ analysis :: the weaknesses and their effect
+~ redesign :: a model of the future state
+= Monitoring yields conformance and performance data.
+
+@ sec-bpmn-feltaras
+E: Why is a single discovery method not enough?
++ because each has a different weakness: a document may be out of date, observation sees few cases, an interview gives one person’s viewpoint
+- because the methods are expensive
+- because the standard prescribes several
+- because a single method always gives a false result
+= In practice we combine the methods and have the draft approved at a workshop.
+
+@ sec-bpmn-jeloles
+E: What is the difference between sequence flow and message flow?
++ sequence flow shows the order of execution within one participant, message flow the communication between two independent participants (pools)
+- the two are the same, only in a different colour
+- message flow shows the order
+- sequence flow connects two pools
+= Only message flow can run between two pools.
+
+P: Match the gateway with its example.
+~ exclusive (XOR) :: the order is either approved or rejected
+~ parallel (AND) :: preparing the CAM program and the material run at the same time
+~ inclusive (OR) :: heat treatment, surface treatment or both may be needed
+= BPMN 2.0 is an OMG standard (2011), also adopted as an ISO/IEC standard.
+
+P: Match the BPMN element with its meaning.
+~ pool :: an independent participant (organisation, customer, IT system)
+~ lane :: a role or organisational unit within a pool
+~ subprocess :: an activity detailed in a model of its own
+~ intermediate event :: something that happens during the process (for example the arrival of a message)
+= The start event starts the process, the end event completes it.
+
+@ sec-bpmn-iranyelvek
+T: Which are among the 7PMG modelling guidelines?
++ the model should use as few elements as possible
++ there should be one start event and one end event
++ every splitting gateway should have a matching join of the same type
++ activity names should have a “verb + object” structure
+- use as many inclusive (OR) gateways as possible
+= Mendling, Reijers and van der Aalst (2010); inclusive gateways are to be avoided.
+
+@ sec-bpmn-szimulacio
+S: A process consists of three sequential steps (1, 2 and 1 hours). Between the second and the third, a 4-hour check is inserted with a probability of 30%. What is the average cycle time?
+> 5.2 ± 0.01 hours
+= 1 + 2 + 0.3 · 4 + 1 = 5.2 hours: the time of the exclusive branch is weighted by its probability.
+
+S: A 2-hour step has to be repeated with a probability of 20%. What is its expected duration?
+> 2.5 ± 0.01 hours
+= T/(1 − r) = 2/(1 − 0.2) = 2.5 hours.
+
+S: Two parallel branches last 3 and 5 hours. How long does the parallel section take?
+> 5 ± 0 hours
+= At an AND gateway the longest branch decides: max(3, 5) = 5 hours.
+
+S: TurnTech order confirmation: registration 0.5 hours, capacity estimate 16 hours, a 24-hour negotiation of the due date for 40% of orders, sending 0.5 hours. What is the average cycle time?
+> 26.6 ± 0.05 hours
+= 0.5 + 16 + 0.4 · 24 + 0.5 = 26.6 hours.
+
+E: When is simulation needed instead of flow analysis?
++ when the effect of resource contention and variation also has to be examined, because flow analysis gives only an average cycle time without waiting
+- never
+- only if the process is sequential
+- only if there are no data
+= Performance is measured in terms of time, cost, quality and flexibility.
+
+@ sec-bpmn-banyaszat
+P: Match the process mining task with its description.
+~ discovery :: a model is built from the log, without a prior model
+~ conformance checking :: the existing model is compared with the log
+~ enhancement :: the model is enriched with data from the log (waiting times, bottlenecks)
+= Every row of an event log is an event: case identifier, activity, timestamp.
+
+E: Which process mining task would you use to find out whether workers are bypassing the approval step?
++ conformance checking: we look for the cases in which the approval is missing or the order differs
+- discovery
+- enhancement
+- none of them
+= TurnTech’s log showed a “re-routing” step, not present in the model, for 17% of orders.
+
+@ sec-bpmn-llm
+E: Why does a process model produced with a language model also have to be approved by the participants in the process?
++ because the language model works only from the description it was given and from its general knowledge: it may fill gaps with “usual” steps and cannot know what really happens
+- because the language model does not know BPMN
+- because the participants then work less
+- because the standard prohibits artificial intelligence
+= A two-step workflow: first interpretation only, then the model; after that, checking in a modelling tool.
+
+I-: When discovering the current process, the language model may freely optimise the description and supplement it according to best practice.
+= It must be asked explicitly not to optimise or add anything: the current state has to be modelled as described, otherwise it draws the rule book instead of reality.

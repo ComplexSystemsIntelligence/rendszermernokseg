@@ -1,0 +1,87 @@
+# 17. Integration and interface management
+
+@ sec-integ-strategiak
+P: Match the integration strategy with its characteristic.
+~ all at once (big bang) :: quick for a small, well-known system, but a fault is hard to localise
+~ bottom-up :: checked elements are put together at every level, system-level operation is seen late
+~ top-down :: the control logic can be tried out early, missing elements are replaced by stubs
+~ thread by thread :: a complete function works early from input to output
+= In practice the strategies are mixed.
+
+E: When would you choose top-down integration?
++ when the control is the riskiest part and substitutes for the missing elements (stubs, simulators) can be produced cheaply
+- when all the elements are completed at the same time
+- when the physical fit is the most critical
+- when there is no control logic
+= Bottom-up is good when the elements are completed early and the physical fit is critical.
+
+E: Why is integration not a one-off event?
++ because it begins with analysis and simulation, proceeds through ever more realistic assemblies to the end product, and is repeated at every level of the system hierarchy
+- because suppliers are always late
+- because the standard prescribes three integrations
+- because every element has to be assembled twice
+= Its planning has to begin as early as the concept stage.
+
+@ sec-integ-interfesz
+P: Match the interface document with its content.
+~ interface requirements document (IRD) :: the requirements of the interface, preferably without prescribing a solution
+~ interface control document (ICD) :: the detailed implementation of the requirements (dimensions, protocols, signal levels)
+~ interface control plan :: the process for managing the IRDs and ICDs
+= Following DAU and NASA practice.
+
+E: Why should a solution not be prescribed in the IRD?
++ because it narrows the design space unnecessarily, and a better solution could later be introduced only by a requirement change
+- because the customer writes the IRD
+- because the solution is secret
+- because nobody reads the IRD
+= The IRD is the “what”, the ICD the “how”.
+
+P: Match the type of interface with the robot vacuum cleaner example.
+~ mechanical :: the mounting of the brush
+~ energy :: the contacts of the charging station
+~ data and signal :: the connection between the mobile app and the robot
+~ human–machine :: the buttons and the audible signals
+~ environmental :: the floor, the thresholds, the dust
+= Material, energy, information or a force passes across an interface.
+
+I+: Interface management is an activity spanning the whole life cycle: interfaces have to be identified and documented, and their changes managed in a controlled way.
+= Every interface must have an owner.
+
+@ sec-integ-terv
+T: What does the description of a step in the integration plan contain?
++ the elements to be integrated and the location of the activity
++ the enabling tools needed (software, test equipment, stub, driver)
++ the verification that closes the step
++ the people responsible and the timing
+- the project manager’s pay
+= The plan also justifies the chosen strategy.
+
+E: Why is it useful for every integration step to be closed by a check?
++ because then a fault is to be sought in the most recently added element or its interface, and troubleshooting is quick
+- because fewer tests are needed
+- because the customer then pays
+- because system verification can then be dropped
+= Without it faults accumulate and are hard to localise.
+
+E: Why were the control system and the safety circuit put together first in the CobotCell integration?
++ because every further step can be carried out safely only with working safety functions
+- because they are the cheapest
+- because they arrived last
+- because the MES asked for it
+= The team chose a mixed strategy, bottom-up and thread by thread.
+
+@ sec-integ-kockazatok
+T: What are the typical integration risks?
++ interfaces fixed late or ambiguous
++ unknown behaviour of supplier items in boundary situations
++ differences between the test environment and the operating environment
++ changes in software and firmware versions during integration
+- interface documentation completed too early
+= The lack of enabling tools is also a risk: the step can be carried out only when every element has arrived.
+
+E: What are the FAT and the SAT, and why does one not replace the other?
++ the FAT is the acceptance test at the manufacturer, the SAT at the place of use; the environment (power supply, floor, network, operators, materials) differs, so new faults may appear on site
+- the two are the same
+- the FAT is the test of the software, the SAT of the hardware
+- the SAT is done only on paper
+= “Test it as it will be used, and use it as you tested it.”

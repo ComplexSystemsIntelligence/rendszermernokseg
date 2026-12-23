@@ -1,0 +1,109 @@
+# Preface {.unnumbered}
+
+On 23 September 1999 NASA's Mars Climate Orbiter fell silent as it was entering orbit around Mars, and was never heard from again. A nine-month journey and years of careful design work were lost. The investigation board found that the root of the trouble was a single file of a piece of ground navigation software, which passed on its data in English units while the receiving side expected metric ones [@nasa1999mco]. Nobody had miscalculated. The fault lived *between* two teams, two programs and two assumptions, and the verification processes of the development did not notice it.
+
+This story is the key to the book. A premium car today contains seventy to a hundred electronic control units, and the software running in them adds up to nearly a hundred million lines of code [@charette2009]. In the digital transition of a manufacturing cell, mechanical engineers, electrical engineers, IT specialists, quality professionals, operators, buyers and managers all work together. In a public transport service, the technical solution is only one player alongside the city's leaders, the users and the operator. The road from an idea to a working solution is longer and more complicated today than ever before. The system is too large for any one person to see through, there are too many stakeholders for them to agree of their own accord, and the decisions are too expensive for us to work out along the way what it was we wanted. This is when coordination and methodological support are needed.
+
+That is what **systems engineering** provides: a transdisciplinary and integrative approach that draws on systems principles and concepts, together with scientific, technological and management methods, so that engineered systems can be realised, used and retired successfully [@incose2019def]. The systems engineer does not replace the engineers of the individual disciplines. The systems engineer is the one who keeps the whole in view as well as the details: who asks what the real problem is, whom we have to satisfy, what exactly “good” means, where the parts meet, what can go wrong, and how we will know that what we wanted has been achieved.
+
+It is no accident that NASA is one of the most important workshops of systems engineering. You cannot take a space probe back to the garage under warranty, every mission is unique, and the price of failure is enormous. That is why NASA has been organising and publishing its experience for decades. The *NASA Systems Engineering Handbook* describes the complete systems engineering process [@nasa2016seh], while *System Engineering “Toolbox” for Design-Oriented Engineers*, published by the Marshall Space Flight Center in 1994, presents fifty-five tools in a uniform structure: description, application, procedures, example, advantages, limitations and references [@goldberg1994toolbox]. That small handbook inspired this book, and its practical volume in particular. The idea of the tool pages, the worked examples, and the conviction that it is not enough to know methods, you also have to be able to use them, all come from there. The methods themselves, however, I have thought through afresh from the perspective of today's standards, today's literature and today's problems.
+
+## Why did I write this book?
+
+I have spent most of my career on complex systems: modelling processes, analysing data, working with machine learning, and finding out how these can be built into solutions that work in real plants, in the hands of real people. With our research group we develop Industry 4.0 and Industry 5.0 solutions. We have studied which technologies support the people who work in manufacturing [@ruppert2018operator], and we have built a demonstration laboratory in which we digitalise old machines and control them with a digital twin, and in which students learn the human- and society-centred solutions of Industry 5.0 [@ruppert2023labor]. Building on the life cycle of business process management, we have developed a data-driven methodology for creating Industry 4.0 solutions [@czvetko2022bpm], and we have used network methods to rethink how the voice of the customer is translated into design [@abonyi2022qfd]. All of this work taught the same lesson: technology is rarely the bottleneck. Far more often the trouble is that we did not understand the problem well enough, somebody's need was left out, two subsystems understood the same thing differently, or it did not become clear in time that the finished solution was not solving what needed to be solved.
+
+I have had the same experience as a leader, in improving business processes and in social innovation initiatives. The workings of an organisation, the introduction of a new service or a regional partnership are systems just as much as a robotic cell is: they have elements, relationships, boundaries and stakeholders, and they can go wrong *between* the parts in just the same way. Systems engineering thinking therefore does not belong to engineers alone. Those who learn it acquire a way of working that can be used from the machine room to the meeting room.
+
+This is the way of working I would like to pass on to you. I have written the book the way an experienced colleague would explain their methods: I tell you why they came into being, what they are for, how to use them, and where their limits lie. By the end of the chapters you will not only know what FMEA or the house of quality is; you will also be able to do something with it in a real task. This is the difference between knowledge of systems engineering and expertise in systems engineering, and it is the latter that this book aims to lead you to.
+
+## Who is the book for?
+
+Primarily for **engineering students**: engineering management students, mechatronics engineers, and everyone who takes part in IT development. The book is designed for independent study. It introduces the concepts step by step and demonstrates every method on a worked example, and every chapter closes with self-check questions and the next step of a development project.
+
+It is just as much for **practising engineers**, developers, quality professionals and project managers. If you need a method quickly, the chapters of the handbook can be read on their own, and the companion volume, *Systems Engineering Toolbox – Practical guide*, was made specifically for you. Its fifty-five tool pages show, in a uniform structure, when and how to use each method, and each of them comes with a worked sample task. For most of the methods there is also a downloadable Excel template and a Python notebook that runs in the browser, as well as sample prompts with which a large language model can assist your work rather than replace it. For lecturers I have also included an editable slide deck and a self-check quiz for every chapter of the book. The handbook, the toolbox, the templates, the notebooks, the slides and the quizzes form a single package and build on the same three running cases.
+
+## What will you know by the end of the book?
+
+The learning outcomes of the book are set out in the four dimensions of the Hungarian Qualifications Framework (HuQF): knowledge, skills, attitudes, and autonomy and responsibility [@mkkr2012]. The level corresponds to that of a bachelor's degree, which is equivalent to level 6 of the European Qualifications Framework [@eu2017eqf]. Together, the four dimensions describe what expertise in systems engineering means (Figure [-@fig-mkkr]). Knowledge is not enough in itself: skills make it usable, attitudes make it reliable, and autonomy and responsibility turn it into something a team or a client can entrust to you. Each chapter opens with a detailed version of these outcomes, specific to that chapter.
+
+![The learning outcomes of the whole book in the four dimensions of the HuQF. Moving from knowledge to responsibility, we progress from the question “what do you know?” to the question “what can you be entrusted with?”; expertise in systems engineering needs all four. Author's own figure, based on @mkkr2012.](abrak/gen/mkkr-eredmenyek.svg){#fig-mkkr width=100%}
+
+## The structure of the book: along the V-model
+
+The book follows the V-model of systems development, and this structure is also the backbone of its content (Figure [-@fig-felepites]). The V expresses the fact that development proceeds in two directions. On the left-hand side we move *downwards*: from a hazy need towards ever more precise definitions, from the whole of the system towards its parts. On the right-hand side we move *upwards*: we assemble the realised parts into larger and larger units, and at every level we check whether we got what we planned at the corresponding level of the left-hand side.
+
+![The structure of the book along the V-model. Each chapter belongs to one development step; the dashed lines connect the definitions on the left-hand side with the checks on the right-hand side, and indicate that every definition is also the plan of the corresponding check. The foundations and technical management span the whole V. Author's own figure.](abrak/gen/konyv-felepites.svg){#fig-felepites width=100%}
+
+**Part I** lays the foundations. Chapter [-@sec-rendszerek] introduces systems thinking and the role of the systems engineer; Chapter [-@sec-v-modell] presents the life cycle, the V-model and the two loops of development: verification, which asks whether we are *building the system right*, and validation, which asks whether we are *building the right system*. Chapter [-@sec-modellek] is about how models help us to think, in place of documents or alongside them.
+
+**Part II** moves down the left-hand side of the V. First we understand the problem and formulate the concept of operations (Chapter [-@sec-problema]), identify the stakeholders and their needs (Chapter [-@sec-erdekelt-felek]), and then translate the needs into measurable requirements (Chapters [-@sec-kovetelmenyek] and [-@sec-qfd]). Next we enter the solution space: we build an architecture (Chapter [-@sec-architektura]), generate concept variants (Chapter [-@sec-kreativitas]), and make a justified choice among them (Chapter [-@sec-dontes]). The part closes with the three major concerns of detailed design: people in the system (Chapter [-@sec-ember]), risk, reliability and safety (Chapter [-@sec-kockazat-megb]), and robust design and tolerances (Chapter [-@sec-robusztus]).
+
+**Part III** pauses at the bottom of the V, at realisation. Here the process is an object of design as well as the product: how to analyse and improve manufacturing and service processes (Chapter [-@sec-folyamatelemzes]), how to model them with BPMN (Chapter [-@sec-bpmn]), and how to schedule work and manage inventories and queues (Chapter [-@sec-utemezes]).
+
+**Part IV** moves up the right-hand side of the V: from integration and the management of interfaces (Chapter [-@sec-integracio]), through verification (Chapter [-@sec-verifikacio]) and validation (Chapter [-@sec-validacio]), to transition, operation and continuous improvement (Chapter [-@sec-uzemeltetes]).
+
+**Part V** summarises the technical planning and management that span the whole V (Chapter [-@sec-menedzsment]): the schedule and the critical path, risk and configuration management, reviews and technical measures.
+
+Every chapter begins with a small V-map that highlights which step of the development we have reached. If you lose the thread, this map will always lead you back to the big picture.
+
+## How should you study from this book?
+
+I have written the book so that you can work through it on your own. For each chapter I suggest the following order:
+
+1. Read the **learning outcomes** at the start of the chapter and look at the V-map: they tell you what you should know by the end of the chapter, and where we are in the development.
+2. Work through the text, and stop at the **running case** boxes: they show how the method works on a specific system.
+3. Do the calculations in the **worked examples** yourself, on paper or in the templates of the Practical guide. Recalculating the numbers teaches you more than reading them.
+4. Answer the **self-check questions** before you look at the solution. If you cannot answer one, go back to the section it belongs to.
+5. Move on with your own **development project**. Choose a smaller development task, alone or in a team, and take it through the steps of the V-model. The project steps at the end of the chapters build on each other: by the end they add up to the complete systems engineering documentation of a smaller system.
+
+## Selected routes
+
+The chapters can also be read on their own: each begins with its learning outcomes, and where a chapter builds on an earlier one, a cross-reference says so. If you want to go deeper into just one topic, choose one of the routes in Figure [-@fig-utvonalak]. A quality professional, for example, will gain most from the chapters on the house of quality, risk analysis, robust design and continuous improvement; a software developer from those on requirements, architecture, people and verification.
+
+![Selected reading routes through the book. Each row is a topic, and the dots are the chapters recommended for it; the colours of the header mark the five parts of the book. The routes cross each other: stakeholder analysis appears in almost all of them. Author's own figure.](abrak/gen/olvasasi-utvonalak.svg){#fig-utvonalak width=100%}
+
+## The running cases
+
+The book demonstrates the methods on the same three fictional but realistic systems. The three cases are deliberately different: a machine, a service and an organisation. This way you can see every method at work on three kinds of terrain.
+
+- **CobotCell:** a collaborative robotic assembly cell in a supplier's plant, where human and robot work side by side, and where cycle time, quality and operator safety all matter at once;
+- **HillBike:** a public electric bike-sharing system in a hilly university city, where the technical solution has to reconcile the needs of the city's leaders, the operator and very different users;
+- **TurnTech:** the digital transition of a small company that machines CNC components, where the hardest questions are not about technology but about processes and people.
+
+The cases are described in detail in Appendix A.
+
+## Highlighted boxes
+
+Recurring boxes in the text help you to find your way around:
+
+- **Learning outcomes:** what you will know by the end of the chapter;
+- **Key concept:** a precise definition;
+- **Running case:** the method applied to the cases (blue: CobotCell, green: HillBike, purple: TurnTech);
+- **Worked example:** a task calculated step by step;
+- **Common pitfall:** typical mistakes, and how to avoid them;
+- **Looking further:** the research frontier of the field and newer directions;
+- **Summary:** the essence of the method or the chapter in one place;
+- **Check yourself:** questions with solutions;
+- **Project step:** the next task of your own development project.
+
+## Sources
+
+The theoretical backbone of the book is provided by the international standards of systems engineering: ISO/IEC/IEEE 15288:2023, which describes the life cycle processes [@iso15288_2023], ISO/IEC/IEEE 24748-1 on life cycle management [@iso24748_1_2024] and ISO/IEC/IEEE 29148 on requirements engineering [@iso29148_2018]. Practical knowledge is summarised in the INCOSE systems engineering handbook [@incose2023seh], the freely available Systems Engineering Body of Knowledge (SEBoK) [@sebok2025] and the classic textbooks [@blanchard2011; @kossiakoff2011]. I always present the individual methods on the basis of their original literature and the standards that apply to them, supplemented with more recent results from quality management, decision support, safety engineering and human-centred design. The citations are in the text, at the points where the source of an idea or a figure is needed; the list of references at the end of the book collects them all.
+
+The material of the book builds on several years of experience in teaching the systems engineering course at the University of Pannonia and on the industrial projects of our research group.
+
+## Free use
+
+The text and figures of the book may be used under the Creative Commons Attribution–NonCommercial–ShareAlike 4.0 licence (CC BY-NC-SA 4.0). The source files and the accompanying program code are under the MIT licence. Every figure in the book is a vector graphic, and its source code can be found in the [repository](https://github.com/ComplexSystemsIntelligence/rendszermernokseg). The name, coat of arms and logo of the University of Pannonia are part of the university's visual identity; the licence does not extend to them.
+
+The releases of the book are archived by Zenodo. Please cite it as follows:
+
+> János Abonyi (2026): *Systems Engineering: Concepts and Methods – From idea to working system along the V-model* (handbook and practical guide). University of Pannonia, Veszprém. DOI: [10.5281/zenodo.24414135](https://doi.org/10.5281/zenodo.24414135)
+
+## Before you set off
+
+You do not have to read the book from beginning to end. You may be struggling with a list of requirements right now, and need only Chapter [-@sec-kovetelmenyek]; you may be looking for something to hold on to in a risk analysis; or you may be facing a whole development and want to travel the full route. Whichever road you take, I hope you will find on it what is important and useful to you, and that once you have put the book down, you will look at the systems around you a little differently.
+
+Veszprém, December 2026
+
+János Abonyi

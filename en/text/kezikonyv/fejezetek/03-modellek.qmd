@@ -1,0 +1,308 @@
+# Models and model-based systems engineering {#sec-modellek}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-modellek.svg){fig-alt="V map: models run through every step of the V-model" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain what models are for in systems engineering, and why every model is an approximation;
+- choose the type of model that suits the task (physical, conceptual, mathematical, simulation, data-driven);
+- mark out the boundary of a system with a context diagram, and organise its external interfaces;
+- distinguish the verification of a model from its validation;
+- compare document-centred and model-based systems engineering, and interpret the concepts of viewpoint and view;
+- name the SysML diagram types and what each is for, and interpret a simple SysML v2 textual model;
+- distinguish a digital model, a digital shadow and a digital twin.
+:::
+
+An architect does not show the client the finished house but drawings, renderings and a small mock-up. These can be argued over, they can be redrawn cheaply, and they reveal that you cannot see the garden from the kitchen before a single wall has gone up. The model is the engineer’s cheapest opportunity to be wrong: we make our mistakes where they do not yet cost anything.
+
+The previous chapter was about systems. This one is about how we think about them, and how we talk to each other about them. Systems engineers cannot try out a system that does not yet exist, nor can they experiment freely on a large existing one. They therefore use models: simplified representations of which they can ask questions, and which help the team to form a shared picture of the system. On the left-hand side of the V-model, models are the tools of design; on the right-hand side they are the yardsticks of checking: we compare the measured results with the predictions of the model.
+
+The chapter seeks the answers to four questions:
+
+- What is a model good for, and how do we choose the one that suits the task?
+- How do we mark out the boundary of the system, and how do we describe its relationships with its environment?
+- How do we know that we can trust a model?
+- What do model-based systems engineering, SysML and the digital twin mean?
+
+## Why do we model? {#sec-mod-miert}
+
+A **model** is a purposefully simplified representation of a system that serves to answer a particular question. The two key words of the definition are *purposefully* and *simplified*. There is no such thing as “the” model of a system, only a model that suits a given question. The three-dimensional CAD model of the CobotCell is suitable for checking whether the robot can reach every screw, but it says nothing about how many motors the cell assembles in a shift. For that we need a simple process model or a simulation.
+
+According to the often quoted remark of the statistician George Box, all models are wrong, but some are useful [@box1979]. What makes a model useful is that it leaves out the irrelevant. If a map were as detailed as the terrain, you could not find your way with it. The modeller’s main question is therefore not whether the model is “true”, but whether it is good enough to answer the question asked.
+
+In a frequently cited essay, Epstein lists sixteen reasons other than prediction why it is worth building models [@epstein2008]. From the systems engineer’s point of view, four of these are the most important:
+
+- **We think in structures.** Building a model forces us to identify the elements, uncover the relationships and state our assumptions.
+- **Our decisions are better founded.** With a model we can calculate what would happen under different decisions and compare the alternatives before we build anything.
+- **We become more productive.** A model also raises questions we had not thought of and reveals relationships that are not intuitively obvious: equilibrium, cyclical, random or complex behaviour.
+- **Models teach us caution.** A model exposes logical constraints and shows where our knowledge is uncertain.
+
+To these we can add a fifth role, perhaps the most important in systems engineering: **communication**. In a matter of minutes, a good context diagram or state machine diagram creates a shared picture among a mechanical engineer, a programmer, an ergonomist and a buyer. In words this would take pages.
+
+::: {.fogalom title="Model, simulation, digital twin"}
+- **Model:** a purposefully simplified representation of a system, built to answer a question.
+- **Simulation:** running the model, typically over time, in order to observe its behaviour. Simulation is thus not a type of model but a way of using one.
+- **Digital twin:** a digital model with an automatic, two-way data connection to the real system (Section [-@sec-mod-iker]).
+:::
+
+## Types of model {#sec-mod-tipusok}
+
+In systems engineering practice it is worth distinguishing five families of models (Figure [-@fig-modelltipusok]).
+
+- **Physical models:** mock-ups, scale models, prototypes, test rigs. Their advantage is that they embody the real physical phenomenon, so they also reveal effects we had not thought of. Their disadvantage is that they are expensive and slow to modify.
+- **Conceptual, descriptive models:** context diagrams, functional hierarchies, flow charts, SysML diagrams. They describe the structure, behaviour and relationships of the system, and primarily serve understanding and communication.
+- **Mathematical, analytical models:** equations and formulas that describe the relationships between the characteristics of the system. They may be static or dynamic, deterministic or stochastic, continuous or discrete. Reliability block diagrams and queueing formulas also belong here.
+- **Simulation models:** these play out the behaviour of the system over time. In manufacturing and logistics, discrete-event simulation has become widespread [@law2015]. System dynamics models are suited to strategic questions full of feedback [@sterman2000]. Agent-based models are the choice for patterns emerging from the behaviour of many independent decision makers, and Monte Carlo simulation for studying how uncertainty propagates.
+- **Data-driven models:** statistical and machine learning models that learn relationships from measured data. They are useful when the mechanism is too complicated to be described from first principles but there is enough good-quality data.
+
+![The main families of models and the scale from white box to black box. A white-box model is built on the internal mechanism, a black-box model on the measured relationship between input and output.](../abrak/gen/modelltipusok.svg){#fig-modelltipusok width=100%}
+
+Models can also be classified by how much we know about the inner workings of the system being modelled. According to Karplus’s classic analysis, models lie along a spectrum. At one end are the “white-box” models built on well-known physical laws (electrical and mechanical systems), at the other the “black-box” models built only on observed data (social and economic systems). At the black-box end of the spectrum, models are suitable at most for speculation and prediction; moving towards the white box, they become suitable for analysis, then control, and finally design [@karplus1977]. Lakatos’s lecture notes use the same spectrum to characterise how amenable systems are to modelling [@lakatos_rendszerek]. Between the two are the **grey-box** models: their structure follows from first principles, but their parameters are estimated from measured data.
+
+The choice of model starts from the question, not from the tool. Table [-@tbl-mod-valasztas] matches models to some typical questions from the running cases.
+
+| Question | Type of model | Why this one? |
+|:--|:--|:--|
+| Can the robot reach every screw, and does it collide with the operator? (A) | physical and geometric (CAD, robot simulator) | it is about spatial relationships; the kinematics are known |
+| What is the cycle time of the cell with the given division of work? (A) | analytical (timing diagram, critical path) | sum and overlap of deterministic operation times |
+| How much does the cell produce in a shift if the robot stops from time to time? (A) | discrete-event simulation | interaction of random stoppages and buffers |
+| Who is connected to the system, and through what flows? (C) | conceptual (context diagram) | the aim is to clarify the boundary and the interfaces |
+| How will the number of users develop over five years? (B) | system dynamics | dominated by feedbacks and delays |
+| How many rentals can be expected at a new station? (B) | data-driven (regression based on similar stations) | the mechanism is complex, but there is data |
+| What effect does introducing an MES have on meeting deadlines? (C) | process model and simulation | queueing, scheduling, information delay |
+
+: Questions and types of model in the running cases. {#tbl-mod-valasztas tbl-colwidths="[40,26,34]"}
+
+::: {.hiba title="The tool chooses the model"}
+Novice modellers often work with the model whose tool they happen to know. Those who have learned a simulation program want to simulate everything. Those who are at home in spreadsheets calculate everything in a spreadsheet. The right question is always: what is the simplest model that gives a sufficiently accurate answer to the question asked? A back-of-the-envelope estimate is often worth more than a simulation built over several weeks, if the order of magnitude is enough for the decision.
+:::
+
+## System boundary and context diagram {#sec-mod-kontextus}
+
+The very first, and often the most important, model is the **context diagram**. Kossiakoff and co-authors regard it as one of the systems engineer’s most important means of communication: it shows the external entities in the system’s environment and their interactions with the system. It depicts the system as a black box, that is, as a single shape in the middle, with its internal structure hidden [@kossiakoff2011, sec. 3.4]. The diagram has three components:
+
+1. **External entities:** every actor, system or object with which the system interacts. They are the sources of the inputs and the recipients of the outputs.
+2. **Interactions:** arrows whose direction shows the direction of the flow. Every arrow must be labelled with what crosses the boundary. According to Kossiakoff, one-way arrows are clearer, and labels that say nothing, such as “data” or “communication”, should be avoided.
+3. **The system:** a single shape in the middle, with nothing but the name of the system.
+
+The interactions crossing the boundary fall into five categories: **data, signals, materials, energy and activities** [@kossiakoff2011, sec. 3.4]. Data is information to be processed (an order). A signal carries some state or event that calls for a reaction (a fault alarm). Material is a physical flow (raw material, finished parts, waste). Energy may be electrical, mechanical or thermal. An activity is work done on the system by an external actor (repair, operation).
+
+![The context diagram of TurnTech’s order fulfilment system. The colour and style of the arrows indicate the type of interaction.](../abrak/gen/kontextus-forgacs.svg){#fig-kontextus-forgacs width=100%}
+
+::: {.pelda title="Worked example: TurnTech's context diagram"}
+Figure [-@fig-kontextus-forgacs] is the context diagram of TurnTech’s order fulfilment system. It was prepared in four steps.
+
+**1. Naming the system.** The team deliberately called the system not “the MES” but the order fulfilment system. The software is only one element of the system, to which the machines, the people and the procedures also belong (Section [-@sec-rsz-fogalom]).
+
+**2. Collecting the external entities.** The team started from the list of stakeholders (Chapter [-@sec-erdekelt-felek]) and from a walk through the existing processes. Seven external entities remained: customers, raw material suppliers, accountancy firm, customer auditor, machine service provider, electricity supplier and waste contractor.
+
+**3. Drawing the interactions and assigning types to them.** For every relationship they asked what crosses the boundary, in which direction, and of what type. The label “communication with the customer” thus became three arrows: the order and the workshop drawing inwards, the confirmation with the delivery date outwards, and the finished part with the delivery note, also outwards.
+
+**4. Checking.** The team went through the diagram to see whether there was any entity that only gives and receives nothing, or the other way round, and whether there was any input that does not lead to an output. It turned out that the waste contractor had originally been left out. Yet the removal of swarf and cutting fluid carries a statutory record-keeping obligation, so it was also added to the information tasks of the system.
+
+On a single page the diagram shows what the system has to be connected to, and what is not the subject of the development. At the first meeting with the MES supplier it became the starting point of the conversation.
+:::
+
+### Interfaces and interface elements
+
+The arrows of the context diagram show the **external interfaces**. In the same way, there are **internal interfaces** inside the system, between the subsystems. To identify interfaces systematically, Kossiakoff and co-authors distinguish three types of interface element [@kossiakoff2011, sec. 3.5]:
+
+- **connectors**, which allow electricity, fluid, force and other effects to be transmitted between components;
+- **isolators**, which inhibit such interactions;
+- **converters**, which change the form of the medium that carries the interaction.
+
+| Medium | Connector | Isolator | Converter |
+|:--|:--|:--|:--|
+| electrical | the cables, plugs and switches of the cell controller | the EMC shielding of the robot’s control cabinet | the analogue-to-digital converter of the torque sensor |
+| mechanical | the quick-change coupling of the gripper | the vibration-damping feet of the workbench | the planetary gear of the screwdriving spindle |
+| pneumatic | the compressed air hose and valve of the gripper | the seals of the cylinders | the pressure-reducing valve |
+| human–machine | the operator panel and the signal light | the transparent protective cover | the touchscreen as an input device |
+
+: Interface elements in the CobotCell, following the classification of Kossiakoff and co-authors. {#tbl-interfeszelemek tbl-colwidths="[16,28,28,28]"}
+
+The simplicity of interface elements is deceptive. Kossiakoff and co-authors stress that, in their experience, a significant proportion of system failures arise at the interfaces, and that it is expressly the systems engineer’s responsibility to make sure that the interfaces are compatible and reliable [@kossiakoff2011, sec. 3.5]. Chapter [-@sec-architektura] deals with the systematic exploration of internal interfaces, using the N-squared diagram and the design structure matrix, and Chapter [-@sec-integracio] with interface management.
+
+::: {.eset eset="A" title="CobotCell: the forgotten human–machine interface"}
+The first interface list of the CobotCell contained twenty-three items. It had every cable, hose and data link between the robot, the screwdriver, the safety controller and the MES. The operator appeared in a single line: “HMI – touchscreen”. It took a question from the ergonomist to reveal that the operator in fact interacts with the cell in six different ways. The operator inserts the part (material), acknowledges the start of the cycle (signal), reads the fault code (data), removes and visually inspects the finished motor (material and activity), refills the screw feeder (material), and can trigger an emergency stop (signal). All six were given requirements of their own: reach distance, display time, placement of controls. These are discussed in the part of the book on human-centred design (Section [-@sec-emberkozpontu]).
+:::
+
+## Can we trust the model? {#sec-mod-vv}
+
+A model helps a decision only if we can trust it. We examine the credibility of models with the same two questions as the system itself (Chapter [-@sec-v-modell]):
+
+- **Verification of the model:** have we built the model right? Does the computerised model do what the conceptual model prescribes, in other words is it free from programming, formula and configuration errors?
+- **Validation of the model:** have we built the right model? Does the model describe the real system accurately enough for its intended purpose?
+
+Sargent’s widely used framework describes the modelling process as the relationship between three elements: the real system (the problem entity), the conceptual model and the computerised model. Four checking tasks belong to these (Figure [-@fig-modell-vv]) [@sargent2013]:
+
+- **conceptual model validity:** the theories and assumptions underlying the conceptual model are correct, and the structure, logic and causal relationships of the model are reasonable for its intended purpose;
+- **computerised model verification:** the programming and implementation of the conceptual model are correct;
+- **operational validity:** the output of the model is accurate enough for its intended purpose over its domain of applicability;
+- **data validity:** the data used for building and evaluating the model and for the experiments are adequate and correct.
+
+![Verification and validation of a model, after Sargent’s simplified framework.](../abrak/gen/modell-vv.svg){#fig-modell-vv width=80%}
+
+Sargent also makes an important qualification: the validity of a model must always be judged with respect to a given purpose and a given domain of applicability [@sargent2013]. The simulation model of the CobotCell may be valid in the range of 90,000–140,000 units a year, but it says nothing about what would happen at 300,000 units a year, when entirely different bottlenecks would appear.
+
+::: {.eset eset="A" title="CobotCell: validating the simulation"}
+The discrete-event simulation model of the CobotCell was prepared by the robot integrator. The systems engineer checked it in three steps.
+
+1. **Verification.** For a deterministic case without stoppages, the systems engineer calculated the expected cycle time by hand and compared it with the result of the simulation. Because of a slip, the screwdriving time appeared twice in the model; this was corrected.
+2. **Data validity.** The integrator had taken the robot’s stoppage data from the one-year log of a similar cell operating at another customer. The systems engineer checked whether the type of screwdriver had been the same there and the volume similar. The volume was much smaller, so the stoppage frequency was also tried at twice its value in a sensitivity analysis.
+3. **Operational validity.** The current performance of the manual workstation was also run with a simplified version of the model, and compared with the actual production data extracted from the MES. The difference stayed below 3%, which is accurate enough for the investment decision.
+:::
+
+::: {.hiba title="Beautiful result, unchecked model"}
+The results of models, especially colourful simulation animations and numbers with many decimal places, create a false sense of security. A model does not become more accurate by being beautiful. Next to every model result we must write down with what assumptions, with what data and in what range it is valid. The result can never be better than the quality of the model’s input data.
+:::
+
+## From documents to models: MBSE {#sec-mod-mbse}
+
+Systems engineering has traditionally been based on documents. The requirements specification, the system design, the interface description, the analysis report and the test plan are all separate documents that have to be kept consistent by hand. If a requirement changes, the change has to be carried through every document affected. In large systems this is almost impossible, and the contradictions turn into expensive errors in the later phases (Figure [-@fig-dok-vs-modell]).
+
+According to INCOSE’s definition, **model-based systems engineering** (MBSE) is the formalised application of modelling to support system requirements, design, analysis, verification and validation, beginning in the conceptual design phase and continuing throughout development and later life cycle phases [@incose2007vision]. The key lies in the word *formalised*. There have always been drawings. In MBSE, however, the information about the system lives in a single, coherent model built according to uniform rules, and the documents, diagrams and tables are *views* of this model.
+
+![Document-centred and model-centred systems engineering. In the model-centred approach the different views are produced from a single shared model.](../abrak/gen/dok-vs-modell.svg){#fig-dok-vs-modell width=100%}
+
+The expected benefits of MBSE are the following:
+
+- **A single source of truth.** Every element of the system appears once in the model and the views are generated from it, so they cannot contradict each other.
+- **Impact analysis.** Since the requirements, functions, structural elements and tests are linked, the impact of a change can be traced automatically.
+- **Early checking.** Part of the model can be executed or analysed. Contradictions, missing interfaces and performance problems can come to light during design.
+- **Better communication.** All stakeholders see the view that is relevant to them, but they are all looking at the same system.
+
+MBSE does not come free. A modelling language and a tool have to be learned, modelling rules have to be developed, and the model has to be maintained. In small projects, well-organised tables and diagrams can also fulfil this role, provided they are managed consistently. The Practical guide follows this approach too: the linked tables of the templates form a simple but genuine system model.
+
+### Viewpoints and views
+
+A complex system cannot be shown in full in a single diagram. The international standard on architecture description, ISO/IEC/IEEE 42010:2022, therefore distinguishes between the **architecture** of a system (its fundamental concepts and properties) and the **architecture description**, which is the work product that expresses the architecture [@iso42010_2022]. An architecture description consists of **views**. Every view is prepared according to a **viewpoint**, which specifies which questions (concerns) of which stakeholders it answers, and with which modelling techniques.
+
+The architecture description of the CobotCell, for example, may include the following views:
+
+- a **functional view** for the systems engineer and the robot integrator: what functions the cell performs, and who or what performs them;
+- a **safety view** for the health and safety team: where and how a human can come into contact with the robot, and what protective functions there are;
+- an **operator view** for the operators: what the operator sees, does and reacts to in the course of a cycle;
+- a **data view** for the IT department: what data the cell sends to the MES, how often and in what format.
+
+The views are not independent documents. They are different cross-sections of the same model, so if the function allocation changes, the safety, operator and data views change accordingly.
+
+## The SysML language {#sec-mod-sysml}
+
+The most widely used language of model-based systems engineering is **SysML** (Systems Modeling Language). The first version was developed by the Object Management Group (OMG) in cooperation with INCOSE, building on UML, the language used in software development. SysML 1.x defines nine diagram types in four groups (Figure [-@fig-sysml-diagramok]) [@friedenthal2014]:
+
+- **requirement diagram:** the requirements and their relationships (derive, satisfy, verify);
+- **behaviour diagrams:** activity diagram (processes, flow of functions), sequence diagram (the order of message exchanges in time), state machine diagram (states and transitions), use case diagram (the goals of the users);
+- **structure diagrams:** block definition diagram (the elements of the system and their hierarchy), internal block diagram (the connections and interfaces between the elements), package diagram (the organisation of the model);
+- **parametric diagram:** mathematical relationships between the characteristics of the system, which can be linked to engineering analyses.
+
+![The diagram types of SysML 1.x, after the classification of Friedenthal and co-authors.](../abrak/gen/sysml-diagramok.svg){#fig-sysml-diagramok width=100%}
+
+### SysML v2
+
+One weakness of SysML 1.x is that its semantics are not fully formal, so models created in different tools are hard to exchange and analyse. In July 2025 the OMG gave final approval to the new, second major version of the language. SysML v2 is built on a new, application-independent foundation language, KerML (Kernel Modeling Language), and also defines a standard programming interface (Systems Modeling API and Services). The formal specifications were published in September 2025 [@omg2025sysml]. The most important innovations of SysML v2 are:
+
+- **formal semantics:** the meaning of the model is unambiguous, so models can be checked and analysed by machine;
+- **textual and graphical notation:** the same model can also be written and read as text, so it can be managed in a version control system just like program code;
+- **standard API:** the model can be queried and modified from programs (for example from Python), so it can be linked to simulation and analysis tools.
+
+The following textual SysML v2 model describes some elements of the CobotCell and one requirement:
+
+```{.sysml}
+package CobotCell {
+    private import ScalarValues::Real;
+
+    part def Cell {
+        part cobot : Cobot;
+        part screwdriver : ScrewdrivingUnit;
+        part operator : Operator;
+        attribute cycleTime : Real;      // seconds
+    }
+    part def Cobot;
+    part def Operator;
+    part def ScrewdrivingUnit {
+        attribute torque : Real;         // newton metres
+    }
+
+    requirement def CycleTimeRequirement {
+        doc /* The cycle time of the cell shall not exceed 75 s. */
+        subject c : Cell;
+        require constraint { c.cycleTime <= 75.0 }
+    }
+}
+```
+
+In the model, `part def` specifies the type (definition) of a system element, `part` a part of that type and `attribute` a characteristic, while `requirement def` specifies a requirement whose subject is the cell and which sets a limit on the cycle time. From this textual description the modelling tool can also generate a block definition diagram and a requirement diagram.
+
+Other approaches besides SysML are also in widespread use. The Arcadia method and the associated open-source tool Capella, for example, offer a set of views of their own that leads from operational analysis to the physical architecture [@voirin2017]. When choosing the method and the language, the most important considerations are that the team and its partners use the same one, and that the modelling has a clear purpose.
+
+::: {.kitekintes title="Large language models in modelling"}
+Large language models (LLMs) can propose a draft context diagram, an interface list, and even a SysML v2 or BPMN textual model from written descriptions. This speeds up the first draft, especially when plenty of descriptions, minutes or regulations are available. The generated model, however, is only a *proposal*. It must be checked just like any other model. The external entities must exist in reality, the direction and content of the arrows must be correct, and the model must fit its intended purpose. This is why the sample prompts in the Practical guide always include a checking step. The owner of the model is still a human, and the source of truth is the model approved by the team.
+:::
+
+## Digital thread and digital twin {#sec-mod-iker}
+
+A logical continuation of the model-based approach is that the models should not live only during design but should remain connected to the real system throughout its life cycle. The **digital thread** is the connected chain of data and models created at the different stages of the life cycle. From the requirements through the designs and the manufacturing data to the measurements taken in operation, everything can be traced back. INCOSE’s vision names model-based, digital engineering as one of the main directions in which the profession is developing [@incose2022vision].
+
+The concept of the **digital twin** was described in detail by Grieves and Vickers: a set of virtual information constructs that fully describes a planned or existing physical product and is linked to it throughout its life cycle. According to the authors, a digital twin helps us to recognise and prevent unexpected and undesirable emergent behaviour before it appears in the real system [@grieves2017]. In practice the term is used in a great many senses. Kritzinger and co-authors therefore distinguish three levels according to how far the data connection is automated (Figure [-@fig-digitalis-iker]) [@kritzinger2018]:
+
+- **Digital model:** there is no automatic data connection between the physical and the digital object. Data exchange is manual, and the model serves design and analysis purposes.
+- **Digital shadow:** the state of the physical object is updated automatically in the digital object, but intervention in the opposite direction is manual.
+- **Digital twin:** the data flow is automatic in both directions. A change in the digital object can also modify the state of the physical object.
+
+![The distinction between a digital model, a digital shadow and a digital twin by the degree of automation of the data connection, after Kritzinger and co-authors.](../abrak/gen/digitalis-iker.svg){#fig-digitalis-iker width=100%}
+
+In the field of manufacturing, the ISO 23247 series of standards provides a framework for digital twins. Its first part was published in 2021 and contains the overview, concepts and general principles of digital twins in manufacturing [@iso23247_2021].
+
+::: {.eset eset="C" title="TurnTech: digital twin or digital shadow?"}
+The MES supplier’s offer spoke of “the digital twin of the entire plant”. The systems engineering review revealed that the system can in fact do the following:
+
+- it automatically collects the status of the machines (running, stopped, faulty) and the part counts every minute, and generates a real-time OEE display from them;
+- it does not modify the programs and settings of the machines; intervention remains the job of the machine operator and the production manager.
+
+By the classification of Kritzinger and co-authors this is a **digital shadow**, and this is exactly what TurnTech needs for its goals. The system shortens the control loop (Section [-@sec-rsz-muszaki-gazdasagi]), but the human remains the decision maker. A genuine digital twin, one that automatically reschedules the machines, for example, would be justified only if production were easy to model, high-volume and stable. This is not true of TurnTech’s one-off and small-batch production. Precise wording is not hair-splitting here: on the strength of the “digital twin” expectation the company would have ordered a far more expensive and complicated system than the one it needs.
+:::
+
+::: {.osszefoglalo}
+- A model is a purposefully simplified representation of a system, built to answer a question. Every model is an approximation. A good model is accurate enough for the question asked and as simple as possible.
+- We distinguish five families of models: physical, conceptual, mathematical, simulation and data-driven. White-box models are built on the mechanism, black-box models on measured data.
+- The context diagram depicts the system as a black box and shows the external entities and the labelled interactions with them (data, signals, materials, energy, activities). Interface elements are connectors, isolators or converters. A significant proportion of failures arise at the interfaces.
+- The verification of a model asks whether we have built the model right, its validation whether we have built the right model. Validity is always tied to a purpose and a domain.
+- In MBSE the information about the system lives in a single, formalised model. Documents and diagrams are views of this model, prepared according to viewpoints that reflect the concerns of the stakeholders.
+- SysML is the most widely used systems modelling language. SysML v2, adopted in 2025, has formal semantics, can be written both textually and graphically, and has a standard API.
+- The digital model, the digital shadow and the digital twin differ in the degree of automation of the data connection. Precise wording also matters for the requirements and the costs.
+:::
+
+::: {.onell}
+1. Why is there no such thing as “the” model of a system? Give two different questions from the HillBike case that need different models.
+2. Which family of models would you choose, and why? (a) How many docking points does a station need so that in the morning a bike can be returned with 95% probability? (b) What shape should the handlebars have to be comfortable? (c) How does a change in the tariff affect use over three years?
+3. What is wrong with the following label on a context diagram: “data exchange with the bank”? Improve it.
+4. Classify the following interface elements (connector, isolator, converter): thermal insulation cover, USB cable, microphone, coupling, fire wall, frequency converter.
+5. A simulation model reproduces TurnTech’s lead times of last year very well. Can we conclude that the model is valid for predicting the situation after the introduction of the MES? Why?
+6. What is the difference between an architecture and an architecture description, and between a viewpoint and a view?
+7. The process control system of a thermal power plant updates the simulation model of the boiler every minute from measured data and, on the basis of the model, automatically modifies the set point of the fuel feed. Is this a digital model, a digital shadow or a digital twin?
+
+::: {.megoldas}
+1. Because a model is always made for a question and leaves out what is irrelevant to that question. For example: “where should the stations be?” (a geospatial and data-driven demand model), and “how much rebalancing is needed each day?” (a simulation or a queueing model).
+2. (a) A stochastic analytical model (a queueing or probability model) or discrete-event simulation, because random arrivals and departures are involved. (b) A physical model (prototype) with user trials, because perceived comfort is difficult to calculate. (c) A system dynamics model, because feedbacks and delays determine the long-term behaviour.
+3. It is two-way and says nothing. Use, for example, two arrows instead: “payment request” from the system to the bank, and “payment confirmation” from the bank to the system.
+4. Isolator: thermal insulation cover, fire wall. Connector: USB cable, coupling. Converter: microphone (turns an acoustic signal into an electrical one), frequency converter (changes the frequency of electrical energy).
+5. Not necessarily. Validity applies to a domain of applicability. Introducing the MES changes the information flow and the scheduling, so the structure of the model has to be modified too, and the validity of the conceptual model has to be examined again for the new situation.
+6. The architecture is the fundamental concepts and properties of the system, and the architecture description is the work product that expresses it. A viewpoint is the specification for preparing a view (for whom, to answer which concern, with which technique), and a view is a description prepared according to a given viewpoint.
+7. A digital twin, because the data flow is automatic in both directions.
+:::
+:::
+
+::: {.projekt title="Project step: context diagram"}
+For your own development task:
+
+1. name the system in such a way that its name expresses its function, not a solution;
+2. collect the external entities (at least six) and draw the context diagram;
+3. label every interaction specifically, and assign it a type (data, signal, material, energy, activity);
+4. check that every entity has a meaningful input or output, and whether any environmental effect has been left out (waste, emissions, noise);
+5. write down which models you would use to answer the two most important questions of your project.
+
+The tool and the template can be found on the context diagram tool page of the Practical guide.
+:::

@@ -1,0 +1,205 @@
+---
+aliases:
+  - 20-bpmn.html
+---
+
+# Process modelling with BPMN {#sec-bpmn}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-bpmn.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- place process modelling within the business process management life cycle;
+- choose suitable methods of process discovery and compare their strengths and weaknesses;
+- model a process with several participants in BPMN 2.0, using events, activities, gateways, lanes and message flows;
+- build a simple process into a BPMN model step by step, adding sequence, decision, parallelism, several participants and a timer;
+- think through the execution of a model with tokens, and recognise a deadlock and a lack of synchronisation;
+- apply the modelling guidelines so that the model is understandable and free of errors;
+- calculate the lead time of the process from the model, and decide when simulation is needed;
+- distinguish the three tasks of process mining, and compare the model with an event log;
+- use a large language model responsibly to produce and check the model.
+:::
+
+Ask five people at a company how an order gets fulfilled there, and you will hear five different stories. Each of them is true, but each is only a piece of the whole: the salesperson sees the negotiation with the customer, the production manager the allocation of machines, the storekeeper the issue of material. The process model is the shared map on which these five stories are laid side by side for the first time, and which reveals where one ends and the next begins, and where something falls through the gap between them.
+
+The previous chapter described the process in numbers: flow, capacity, efficiency. To do that, however, we need to know what steps the process consists of, who performs them, where it branches and what information flows between the participants. This is what the **process model** records. In systems engineering the process model has a dual role. It describes the object of the development (a manufacturing or service process), and it is also a source of requirements for the IT system to be developed, because it shows which steps the system has to support or automate. The chapter builds on the textbook synthesis of business process management [@dumas2018], the BPMN 2.0 standard [@omg2011bpmn] and the foundational work on process mining [@vanderaalst2016].
+
+## The business process management life cycle {#sec-bpmn-eletciklus}
+
+Dumas and his co-authors describe business process management as a recurring cycle of six phases (Figure [-@fig-bpm-eletciklus]) [@dumas2018, chap. 1]. **Process identification** maps the organisation's processes and the relationships between them (the process architecture), and selects the process to be improved. **Process discovery** produces the current (as-is) model. **Process analysis** uncovers the weaknesses and their impact, using qualitative and quantitative methods. **Process redesign** produces the future (to-be) model. **Process implementation** carries out the organisational changes and provides the IT support for the process. **Process monitoring and control** measures the process from its execution data and feeds back into the next cycle.
+
+![The business process management life cycle and the outputs of its phases [after @dumas2018, chap. 1].](../abrak/gen/bpm-eletciklus.svg){#fig-bpm-eletciklus width=72%}
+
+The cycle fits well with the V-model: discovery and analysis belong to problem definition and the concept of operations (Chapter [-@sec-problema]), redesign to architecture and concept selection, implementation to realisation and integration, and monitoring to operation. TurnTech's MES project (Chapter [-@sec-dontes]), for example, began with the discovery of the order fulfilment process, and the data from the system once introduced allow the process to be improved further in a new cycle.
+
+It is worth distinguishing three groups of processes: **business** (core) processes create value for the customer (order fulfilment, for example), **development** processes create new products and capabilities, and **operational** (support) processes provide the conditions for running the organisation (maintenance, procurement, IT).
+
+## Process discovery {#sec-bpmn-feltaras}
+
+The difficulty of process discovery is that the people who know the process do not usually build models, while the modeller does not know the process. The knowledge is scattered: everyone knows their own steps and rarely sees the whole process [@dumas2018, chap. 5]. Table [-@tbl-feltaras] summarises the methods of discovery.
+
+| Method | Strength | Weakness |
+|:--|:--|:--|
+| document analysis | structured information; takes none of the stakeholders' time | outdated material, unsuitable level of detail |
+| observation | a rich picture of the process as it really is | can be intrusive; people may behave differently when observed; covers few cases |
+| automated discovery (process mining) | many cases, objective data | data quality may be poor |
+| interview | detailed, in-depth questioning | takes a lot of the stakeholders' time; needs several rounds of reconciliation |
+| workshop | conflicting views can be resolved directly | requires several stakeholders to be present at once |
+
+: Methods of process discovery [after @dumas2018, chap. 5]. {#tbl-feltaras tbl-colwidths="[24,38,38]"}
+
+In practice we combine the methods: we draw up a sketch from the documents and the logs of the IT systems, refine it through interviews and observation, and have it approved in a workshop. Interview techniques are covered in Chapter [-@sec-erdekelt-felek], and the methods of observation and task analysis in Section [-@sec-emberkozpontu].
+
+## The BPMN 2.0 notation {#sec-bpmn-jeloles}
+
+**BPMN** (Business Process Model and Notation) is a standard of the Object Management Group (OMG). Version 2.0 was published in 2011 [@omg2011bpmn] and has also been adopted as an ISO/IEC standard [@iso19510_2013]. Its aim is that business and technical people alike should understand the model, and that the model can also be turned into an executable process description. The standard groups its elements into five basic categories: flow objects (events, activities, gateways), data, connecting objects, swimlanes for the participants (pools and lanes) and artifacts [@omg2011bpmn, sec. 7.2]. Figure [-@fig-bpmn-elemek] shows the most frequently used elements.
+
+![The most frequently used elements of BPMN 2.0 [after @omg2011bpmn].](../abrak/gen/bpmn-elemek.svg){#fig-bpmn-elemek width=100%}
+
+- **Events:** something that happens. The start event starts the process and the end event finishes it; an intermediate event occurs while the process is running (a message arriving or a deadline expiring, for example). The type of event is shown by an inner marker: message, timer, error, signal.
+- **Activities:** units of work. A task is an activity that is not broken down further; a sub-process is a group of activities detailed in a model of its own. Markers indicate looping, multiple instances or compensation; the type of task can also be shown (user, service, manual, send).
+- **Gateways:** where the process splits and joins. The **exclusive** (XOR) gateway selects exactly one branch on the basis of the conditions; the **parallel** (AND) gateway starts every branch, or waits for all of them to finish; the **inclusive** (OR) gateway starts one or more branches; the **event-based** gateway chooses according to which event occurs first.
+- **Connecting objects:** the **sequence flow** shows the order of execution within one participant, the **message flow** shows an exchange of messages between two participants, and the **association** links artifacts to elements.
+- **Participants:** a **pool** represents an independent participant (an organisation, a customer, an IT system), and a **lane** represents a role or organisational unit within the pool. Only message flow is allowed between two pools.
+- **Data and artifacts:** a data object represents a document or data produced or used in the process; groups and text annotations help the reader of the model.
+
+### A process model step by step {#sec-bpmn-lepesek}
+
+The easiest way to learn the elements of BPMN is on an everyday process. Let us take the work of a laptop repair shop and build the model in four steps (Figures [-@fig-bpmn-lepesek-1] and [-@fig-bpmn-lepesek-2]).
+
+**Step one: sequence.** The simplest model begins with a start event (laptop received), continues with a series of tasks (diagnosing the fault, repair, handover) and finishes with an end event (case closed). The sequence flow arrows show the order of execution. Even this model forces two decisions: what starts the process, and when do we regard it as finished? It is surprisingly common for the participants to answer these two questions differently.
+
+**Step two: decision.** The diagnosis may show that the repair is not worthwhile. An **exclusive (XOR) gateway** expresses this: exactly one of the two outgoing branches is executed, depending on the condition. The branches join in another exclusive gateway, because handover follows in both cases. The split and the join are of the same type, so the model remains structured.
+
+![The process of a laptop repair shop in BPMN, steps one and two. a) The simplest model: start event, series of tasks, end event. b) The decision is expressed by an exclusive gateway; the two branches join in another exclusive gateway. Author's own figure.](../abrak/gen/bpmn-lepesek-1.svg){#fig-bpmn-lepesek-1 width=100%}
+
+**Step three: parallelism.** If we do the repair, a part has to be ordered, and meanwhile the customer has to be informed. The two tasks are independent of each other, so there is no point in putting them in sequence. The **parallel (AND) gateway** starts both branches, and its joining counterpart waits until both have finished: only then can the part be replaced. The model thus also shows where the lead time can be shortened: the duration of the parallel block is that of the longer branch, not the sum of the two (Section [-@sec-bpmn-szimulacio]).
+
+**Step four: two participants.** The customer is not part of the repair shop but an independent participant, and therefore gets a separate **pool**. Between two pools there is no sequence flow, only **message flow**: the repair shop sends a quotation, the customer an approval. The repair shop cannot know whether the reply will arrive, so it uses an **event-based gateway** to wait for two events: the approval message and a three-day **timer**. Whichever occurs first decides: approval is followed by repair, silence by the return of the laptop. This pattern (we wait for a message, but not for ever) is very common in real processes, and it is an important source of requirements for IT systems: somebody has to watch the deadline.
+
+![The process of a laptop repair shop in BPMN, steps three and four. c) Independent tasks are started in parallel by an AND gateway and synchronised by an AND gateway. d) The customer is a separate pool, connected by message flow; the repair shop uses an event-based gateway to wait for approval or for the deadline to expire. Author's own figure.](../abrak/gen/bpmn-lepesek-2.svg){#fig-bpmn-lepesek-2 width=100%}
+
+### The logic of execution: tokens and typical errors {#sec-bpmn-tokenek}
+
+A BPMN model is more than a drawing: it has a precise execution logic. The easiest way to picture this is with **tokens** [@omg2011bpmn; @dumas2018]. The start event creates a token, which travels along the sequence flows. An exclusive gateway passes the token on to a single branch. A parallel gateway sends a new token down every outgoing branch, while a joining parallel gateway waits until a token has arrived on every incoming branch, and only then lets one through. An instance of the process ends when all of its tokens have reached an end event.
+
+Tokens also make it easy to recognise two typical modelling errors (Figure [-@fig-bpmn-hibak]) [@dumas2018]. A **deadlock** arises when an exclusive split is closed by a parallel join: the split sends only one token, but the join expects one on both branches, so the process is stuck for ever. The reverse error is a **lack of synchronisation**: if a parallel split is closed by an exclusive join, both tokens pass through, and the steps after the join are executed twice. In an invoicing process this means an invoice sent out twice, in a manufacturing process a job started twice. Both errors are ruled out if every split has a matching join of the same type, as the modelling guidelines also recommend (Section [-@sec-bpmn-iranyelvek]).
+
+![The logic of execution with tokens. a) The parallel split sends two tokens, and the parallel join waits for both. b) Exclusive split and parallel join: deadlock, because the second token never arrives. c) Parallel split and exclusive join: for lack of synchronisation, the continuation is executed twice. Author's own figure based on @dumas2018.](../abrak/gen/bpmn-hibak.svg){#fig-bpmn-hibak width=100%}
+
+::: {.eset eset="C" title="TurnTech: the future order fulfilment process"}
+When introducing the first phase of the MES, the TurnTech team modelled the future order fulfilment process in BPMN (Figure [-@fig-bpmn-forgacs]). The customer is a separate pool: its internal workings are of no interest, only the exchange of messages with it. TurnTech's pool is divided into four lanes. When an order arrives, sales records it in the MES, and production planning uses the MES scheduler to check capacity and material. If the requested deadline cannot be met, sales agrees a new one with the customer, and only then sends the confirmation. Preparation of the CAM program and reservation of the material run in parallel. The order is released to the machine only if the number of orders in progress is below the limit (Chapter [-@sec-folyamatelemzes]). After quality control, nonconforming parts go to rework and are then inspected again.
+
+![The future BPMN model of TurnTech's order fulfilment process.](../abrak/gen/bpmn-forgacs.svg){#fig-bpmn-forgacs width=100%}
+
+The model of the current process showed two important differences. Capacity was estimated by the production manager once a week, on paper, so confirmation took more than a day on average. And urgent orders were moved forward by word of mouth, which appeared nowhere in the model although it was common in reality (Section [-@sec-bpmn-banyaszat]).
+:::
+
+## Modelling guidelines {#sec-bpmn-iranyelvek}
+
+The same process can be modelled in many ways, and the models differ greatly in how understandable and how error-prone they are. On the basis of empirical studies, Mendling, Reijers and van der Aalst formulated seven process modelling guidelines (7PMG) [@mendling2010]:
+
+1. the model should use as few elements as possible;
+2. as few branches as possible should enter and leave any one element;
+3. there should be one start event and one end event;
+4. the model should be as structured as possible: every split gateway should have a matching join gateway of the same type;
+5. inclusive (OR) gateways should be avoided;
+6. activity names should follow the “verb + object” pattern (for example “record order”);
+7. a model with more than 50 elements should be decomposed into sub-processes.
+
+In practice a few further rules are added to these. The model should have a clear purpose and viewpoint (who it is for, what it has to show). The level of detail should be even: strategic steps and keystrokes should not be mixed in one model. The connection between pools is always a message flow, and a handover between lanes is a sequence flow. TurnTech's model (Figure [-@fig-bpmn-forgacs]) uses one start event and one end event, draws the joins of the exclusive gateways explicitly, and closes the parallel branches with a gateway of the same type, so it is structured; with its 12 activities it stays well below the limit of 50 elements.
+
+## Measures and simulation {#sec-bpmn-szimulacio}
+
+We measure the performance of a process in four dimensions: time, cost, quality and flexibility [@dumas2018, chap. 2]. The four often conflict: a faster process may be more expensive, a more flexible one slower. It is worth distinguishing two levels of measures. **Key performance indicators** (KPIs) are linked to the goals of the organisation as a whole and remain stable over the longer term (the proportion of orders fulfilled on time, for example). **Actionable metrics** follow a single process step or sub-process and allow direct intervention (the lead time of order confirmation, for example).
+
+Parameters can be assigned to the elements of the model: cycle time, resource, cost and availability to the activities, and probabilities to the branches of the gateways. From these, **flow analysis** calculates the average cycle time of the process. For sequential steps the times add up; for the branches of an exclusive gateway we take the probability-weighted average of the branch times; for parallel branches we take the time of the longest branch; and the expected time of a block of duration $T$ that is repeated with probability $r$ is $T/(1-r)$ [@dumas2018, chap. 7]:
+
+$$
+CT_\text{sequence} = \sum_i T_i, \qquad CT_\text{XOR} = \sum_i p_i T_i, \qquad CT_\text{AND} = \max_i T_i, \qquad CT_\text{rework} = \frac{T}{1-r}.
+$$ {#eq-folyamataram}
+
+::: {.eset eset="C" title="TurnTech: how long does confirmation take?"}
+In the current process, recording the order takes half an hour and estimating capacity takes 16 hours on average (including waiting for the production manager). For 40% of orders a new deadline has to be agreed, which takes 24 hours including the customer's reply, and sending the confirmation takes half an hour. The average confirmation time is $0.5 + 16 + 0.4 \cdot 24 + 0.5 = 26.6$ hours. With the MES scheduler the capacity check takes 2 hours, and because the deadlines offered are based on capacity, only 20% of orders need negotiation: $0.5 + 2 + 0.2 \cdot 24 + 0.5 = 7.8$ hours. On the parallel branches the CAM program takes 6 hours and preparing the material 4 hours; the duration of the block is the longer branch, 6 hours, whereas done in sequence it would be 10 hours. Quality control takes 0.6 hours, and 5% of the parts need 1 hour of rework and re-inspection, so the expected time of the block is $(0.6 + 0.05 \cdot 1)/(1 - 0.05) = 0.68$ hours.
+:::
+
+Flow analysis works with averages. It ignores the fact that activities share resources and that fluctuating arrivals cause queues. These questions are answered by queueing models (Chapter [-@sec-utemezes]) and by **process simulation**. Simulation executes the model event by event with random arrival and processing times, and answers “what if” questions: what happens if the number of orders grows, if a resource drops out, or if we automate a step [@dumas2018, chap. 7]. The result of a simulation is only as reliable as its input data and the validation of the model (Chapter [-@sec-modellek]). A simulation model running on continuously updated data is one form of digital twin.
+
+## Process mining {#sec-bpmn-banyaszat}
+
+IT systems (ERP, MES, administrative systems) log every step. Each row of the **event log** is an event: which case it belongs to (case identifier), which activity took place, when (timestamp), and often who performed it. **Process mining** extracts knowledge from these logs about the process as it actually runs. Van der Aalst distinguishes three types of task [@vanderaalst2016]:
+
+- **discovery:** a model is produced from the log, without any prior model;
+- **conformance checking:** the existing model is compared with the log to find out where reality deviates from the model;
+- **enhancement:** the existing model is enriched with data from the log, for example with waiting times or bottlenecks.
+
+::: {.eset eset="C" title="TurnTech: the log that revealed the hidden step"}
+In the log of the first three months of the MES, 17% of orders contained a “reprioritise order” event that did not appear in the future model: the production manager was still moving urgent orders forward, only now in the system. The reprioritised orders were completed on time, but the orders they overtook reached the machine almost two working days later on average, and more than a third of them were completed late. The team built the step into the model and tied it to a rule: an order may be reprioritised only if, according to the scheduler, the deadlines of the overtaken orders can still be met. The tools and steps of process mining are presented on the process mining tool page of the Practical guide.
+:::
+
+The result of process mining depends on the quality of the log: missing or inaccurate timestamps, inconsistent activity names and a poorly defined notion of a case all give a distorted model [@vanderaalst2016]. The event log may also contain personal data about everyone involved in the process, so the purpose of the analysis and the way the data are handled must be laid down in advance.
+
+## Large language models in process modelling {#sec-bpmn-llm}
+
+Large language models (LLMs) can produce a process model from a textual process description. Grohs and his co-authors examined GPT-4 on three tasks: extracting an imperative process model from text, extracting a declarative model from text, and judging which tasks are suitable for robotic process automation. In all three they obtained results similar to or better than those of purpose-built solutions, without any special preparation [@grohs2024]. Kourani and his co-authors proposed a framework in which the language model does not draw directly but generates intermediate, verifiable process modelling code; the system feeds errors back automatically, and the finished model can be exported to BPMN or a Petri net [@kourani2024]. Describing models in text and refining them iteratively in dialogue has thus become a practical modelling tool.
+
+The language model, however, does not know reality: it knows only the description it was given and its own general knowledge. Three rules follow from this:
+
+1. **A two-step workflow.** The model should first only interpret the description: list the participants, events, activities and decision points, and ask clarifying questions. It should generate the model only on the basis of the approved interpretation.
+2. **The current state as described.** During discovery we must explicitly ask the model not to optimise and not to fill gaps: adding the “usual” steps hides precisely the real deviations.
+3. **Checking.** The generated model must be opened in a modelling tool (is it valid, is it legible?) and approved by the participants in the process. The language model can also support conformance checking (given the event log and the model together), but the conclusion must be confirmed by frequencies calculated from the log.
+
+The BPMN tool page of the Practical guide contains fully worked example prompts.
+
+::: {.kitekintes title="Executable models and workflow engines"}
+BPMN 2.0 is not only a notation; it also defines execution semantics. The model can be run in a workflow engine, which assigns the user tasks, calls the service tasks and logs every step [@omg2011bpmn]. In that case the model is part of the working system, and the logged data are direct inputs to process mining. TurnTech's MES follows the steps of order fulfilment in this way. An executable model, however, needs a much more detailed description (data, conditions, exception handling) than a model meant for understanding, and the two are best kept apart.
+:::
+
+::: {.hiba title="The model that draws the rule book"}
+A common mistake is to build the model of the current process from the regulations or from a manager's account, so that it shows how the process ought to work. Conclusions drawn from such a model are wrong, because the workarounds, the exceptions and the hidden steps are missing from it. The current state must be discovered with the people who perform the process, through observation and, where possible, from an event log.
+:::
+
+::: {.osszefoglalo}
+- The business process management life cycle: identification, discovery, analysis, redesign, implementation, monitoring; the cycle can be matched to the steps of the V-model.
+- The methods of discovery (document analysis, observation, automated discovery, interview, workshop) complement one another.
+- The elements of BPMN 2.0: events, activities, gateways, connecting objects, participants (pool, lane), data and artifacts; only message flow is allowed between pools.
+- The 7PMG guidelines (few elements, one start and one end event, a structured model, “verb + object” names, sub-processes) make the model easier to understand and more likely to be correct.
+- Flow analysis calculates an average cycle time from the model; competition for resources and variability require simulation.
+- The tasks of process mining: discovery, conformance checking, enhancement; the result depends on the quality of the log.
+- A large language model speeds up modelling, but its output must be checked through a two-step workflow, in a modelling tool and with the participants.
+:::
+
+::: {.onell}
+1. List the phases of the business process management life cycle and their outputs.
+2. Why is a single discovery method not enough? Which method would you choose to discover the material supply process of a manufacturing plant working in three shifts, and why?
+3. What is the difference between sequence flow and message flow? Why can a sequence flow not connect two pools?
+4. What is the difference between the exclusive, the parallel and the inclusive gateway? Give an example of each.
+5. A process consists of three sequential steps (1, 2 and 1 hours). With a probability of 30%, a 4-hour checking step is inserted between the second and the third step. What is the average cycle time?
+6. A 2-hour step has to be repeated with a probability of 20%. What is its expected duration?
+7. What are the three tasks of process mining? Which one would you use to find out whether employees bypass the approval step?
+8. Why must a process model made with a language model also be approved by the participants in the process?
+
+::: {.megoldas}
+1. Identification (process architecture), discovery (as-is model), analysis (weaknesses and their impact), redesign (to-be model), implementation (executable process), monitoring and control (conformance and performance data).
+2. Because each has a different weakness: a document may be outdated, observation covers few cases, an interview gives one person's point of view. In a three-shift plant the full picture comes from a combination of observation in several shifts, interviews with the workers and the log of the warehouse system; the sketch is best approved in a workshop.
+3. Sequence flow shows the order of execution within one participant, message flow the communication between two independent participants. Two pools operate independently of each other: what links their order is an exchange of messages, not control of one by the other.
+4. Exclusive: exactly one branch (the order is approved or rejected). Parallel: every branch (the CAM program and the material are prepared at the same time). Inclusive: one or more branches (the order may need heat treatment, surface treatment or both).
+5. $1 + 2 + 0.3 \cdot 4 + 1 = 5.2$ hours: the time of the exclusive branch is weighted by its probability.
+6. $2/(1 - 0.2) = 2.5$ hours.
+7. Discovery, conformance checking, enhancement. Bypassing is revealed by conformance checking: it looks for cases in which the approval event is missing or the order differs from the model.
+8. Because the language model works only from the description it was given and its general knowledge: it may fill gaps with “usual” steps, and it cannot know what actually happens. Approval by the participants is part of validation.
+:::
+:::
+
+::: {.projekt title="Project step: process model"}
+For your own development project:
+
+1. choose the process that matters most for the realisation, and define the purpose and viewpoint of the model;
+2. discover the current process with at least two methods (for example interviews and observation or documents);
+3. build a BPMN 2.0 model with at least three participants (pools or lanes) and at least ten activities, and check it against the 7PMG guidelines;
+4. assign times to the activities and probabilities to the gateways, and calculate the average cycle time;
+5. use the BPMN tool page of the Practical guide, and draw the model in a BPMN editor (for example the web editor at bpmn.io).
+:::

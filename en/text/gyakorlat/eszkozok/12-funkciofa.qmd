@@ -1,0 +1,109 @@
+# Functional hierarchy and allocation table {#sec-funkciofa}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Breaking down the functions of the system hierarchically in a solution-neutral way, then assigning them to the elements of form (subsystem, component, human, software), and recognising functions without an owner and the interfaces that arise.
+- **Learning outcome:** after working through this tool page you will be able to write a solution-neutral functional hierarchy made up of verb phrases, allocate the functions to the elements of form, and identify the derived requirements from the allocation.
+- **V step:** 4. Architecture (logical decomposition); repeated recursively at the lower levels.
+- **Input:** system requirements, concept of operations (ConOps) and scenarios, description of the concept.
+- **Output:** numbered functional hierarchy, allocation table, list of functions with several owners (candidate interfaces), derived requirements.
+- **Time needed:** 2–3 hours of teamwork for the first version of the functional hierarchy; 1 hour per concept for the allocation.
+- **Handbook:** [Chapter 8](../../kezikonyv/fejezetek/08-architektura.html), Sections 8.1, 8.3 and 8.5.
+- **Source:** [@nasa2016seh, Section 4.3].
+:::
+
+## When to use it
+
+- **After the requirements have been recorded**, when work on the architecture begins and it is not yet clear what parts the system consists of.
+- **When comparing concepts:** the same functional hierarchy can be allocated to several concepts, and comparing the allocation tables reveals the structural differences between them.
+- **Before the morphological box:** the second level of the functional hierarchy gives the rows of the box (Tool page [-@sec-morfologiai-doboz]).
+- **Before failure mode analysis:** a functional FMEA is built on the functions of the functional hierarchy.
+
+## Steps
+
+![The steps of building the functional hierarchy and the allocation.](../abrak/gen/lepesek-funkciofa.svg){#fig-lepesek-funkciofa width=100%}
+
+1. **State the main function in a solution-neutral way.** According to Crawley and co-authors, a function consists of a process (verb) and an operand (noun), and it should be worded so that the means of realisation does not appear in it [@crawley2016]. Instead of “robotic screwdriving”: “create screw joint with specified torque”.
+2. **Collect the main functions** from the scenarios of the concept of operations: what does the system have to do throughout its life cycle, not only in normal operation but also during set-up, fault handling and maintenance?
+3. **Break the main functions down into subfunctions**, and number them (1, 1.1, 1.1.1). The numbering can be carried through the whole analysis and makes traceability possible [@dau2001, Chapter 5].
+4. **Check the breadth and the depth.** One level should typically have 2–9 elements. If a function has a single child, the level is superfluous; if it has more than ten, an intermediate level is probably missing. Stop the decomposition where a function can be assigned unambiguously to one element of form.
+5. **Check the wording.** The DAU textbook gives a simple rule: functions should be verbs; if a function appears as a noun, something is wrong with our understanding of the functions [@dau2001, Chapter 5]. Filter out the names of solutions as well (robot, software, app).
+6. **Allocate the lowest-level functions to the elements of form.** The rows of the allocation table are the functions, its columns the elements of form; an “x” shows that the element takes part in the function.
+7. **Examine the number of owners.** A function without an owner is a lost function. A function with several owners creates an interface, which has to be shown on the N-squared diagram (Tool page [-@sec-n2-dsm]).
+8. **Record the derived requirements.** The chosen architecture gives rise to requirements that were not among the input requirements; these have to be allocated too (Handbook, [Chapter 8](../../kezikonyv/fejezetek/08-architektura.html)).
+
+## Sample task and sample solution: the functions of the CobotCell
+
+**Sample task.** Break down the main function of the CobotCell (“assemble motor”) into main functions and subfunctions, check their wording, and assign the subfunctions to the elements of form of the cell in an allocation table.
+
+**Sample solution.** The main function of the CobotCell is “assemble motor”. The team identified five main functions and thirteen subfunctions (the functional hierarchy shown in Section 8.3 of the Handbook). The checking columns of the template flagged two errors in the first version: “cobot screwdriving” contained the name of a solution, and “MES interface” was a noun phrase. After rewording (“create screw joint”, “transfer data to MES”) both flags disappeared.
+
+The notebook draws the allocation table as a heat map (Figure [-@fig-funkciofa-allokacio]). Of the thirteen subfunctions, eight have one owner and five have two. The modularity indicator (the proportion of functions with a single owner) is therefore 62%.
+
+![The allocation table of the CobotCell, drawn with the notebook. The rows with a turquoise frame create interfaces; the bar chart on the right shows how many functions each element takes part in.](../abrak/gen/nb-funkciofa-allokacio.svg){#fig-funkciofa-allokacio width=100%}
+
+**Lessons learned:**
+
+- **The cobot is an integral element.** It takes part in five functions, belonging to four different main functions. This follows from the essence of the cobot concept, but after any change to the cobot's program several functions have to be checked again.
+- **The operator is an element too.** The operator takes part in three functions (clamping, marking the defective part, emergency stop). Human–machine interfaces have to be designed just like technical ones.
+- **Every function with several owners is an interface.** “Limit motion” belongs both to the cobot and to the safety subsystem; this gave rise to two derived requirements, on the time allowed for signalling and for speed reduction (Handbook, Section 8.5).
+
+::: {.kitekintes title="Functional flow block diagram and IDEF0"}
+The functional hierarchy shows the hierarchy but not the sequence. The flow of the functions is described by the functional flow block diagram (FFBD) with AND and OR gates, and the inputs, controls, outputs and mechanisms by the IDEF0 diagram [@dau2001, Supplements 5-A and 5-B; @fips183]. Both use the same numbering as the functional hierarchy. The FFBD of the CobotCell and TurnTech's IDEF0 diagram are presented in Section 8.4 of the Handbook.
+:::
+
+## Template and notebook
+
+- [funkciofa_sablon.xlsx](../sablonok/funkciofa_sablon.xlsx): functional hierarchy with identifiers and parents; automatic level, number of children, breadth check, flags for verb phrases and names of solutions (the lists on the “Dictionary” sheet can be extended); allocation table with the number of owners, status flags and modularity indicator. Filled in with the CobotCell example.
+- [funkciofa.ipynb](../notebookok/funkciofa.ipynb) · [Open in Google Colab]({{< var colab >}}funkciofa.ipynb): drawing of the functional hierarchy, breadth check, heat map of the allocation (this is how Figure [-@fig-funkciofa-allokacio] was made) and the modularity indicator.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple representation that everyone can understand | Shows only the hierarchy, not the sequence or the flows |
+| Solution-neutral wording keeps the range of concepts open | The decomposition is not unique: the same system can be broken down in several ways |
+| The allocation immediately reveals the lost functions and the interfaces | The allocation table does not tell you what the interface is like |
+| Provides a basis for requirements decomposition, the FMEA and the morphological box | For a large system the tree and the table soon become hard to survey |
+
+: Strengths and limitations of the functional hierarchy and the allocation table. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A solution in place of a function.** “Cobot screwdriving” already decides on the concept. The function is “create screw joint”.
+- **A parts tree instead of a functional hierarchy.** If the elements of the tree are nouns (“cobot”, “table”), it is the product structure, not the hierarchy of the functions.
+- **Normal operation only.** The functions of set-up, fault handling, maintenance and emergencies are often left out, although it is precisely in these situations that most accidents and failures occur.
+- **Ignoring the interfaces.** Every function with several owners means an interface; if nobody owns it, the error comes to light only at integration.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: draft of a solution-neutral functional hierarchy"}
+```text
+The purpose and main scenarios of our system: [DESCRIPTION].
+Task: suggest a numbered functional hierarchy on two levels (1, 1.1 …),
+with at most 7 main functions and 2–5 subfunctions for each.
+Every function should be a verb phrase (verb + object), and must NOT
+contain a solution, a device or a technology.
+Take into account the life cycle stages beyond normal operation as well
+(set-up, fault handling, maintenance, emergency).
+At the end, list the functions that are worth checking with the team.
+```
+:::
+
+::: {.prompt title="Sample prompt: reviewing the allocation table"}
+```text
+Our allocation table (functions × elements of form, “x” = takes part):
+[TABLE].
+Task: (1) list the functions without an owner and those with several
+owners; (2) for every function with several owners, describe what
+interface arises between the two elements (what they pass to each
+other); (3) mark the elements that perform many functions, and describe
+what risk this poses when changes are made.
+Do not suggest new elements, only analyse the existing ones.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 4 (part one): functional hierarchy and allocation"}
+Prepare a solution-neutral functional hierarchy with at least two levels for your own project, and check it with the template (breadth, verb phrases, names of solutions). Describe one concept and allocate the lowest-level functions to it. List the functions with several owners, and word at least one derived requirement for each.
+:::

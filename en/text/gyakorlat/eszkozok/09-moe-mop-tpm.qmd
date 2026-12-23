@@ -1,0 +1,113 @@
+# Measures of success: MOE, MOP, TPM {#sec-moe-mop-tpm}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Formulating the measures of the system's success (MOE) from the viewpoint of the stakeholders, breaking them down into measures of performance (MOP), and tracking the critical characteristics as technical performance measures (TPM) during development.
+- **Learning outcome:** after working through this tool page you will be able to derive MOEs from the goals of the stakeholders and MOPs from the MOEs, choose the TPMs to be tracked, and track a TPM with a planned profile and a tolerance band.
+- **V step:** 2–3. Stakeholders and system requirements; returns at the reviews and in validation.
+- **Input:** need–goal–objective hierarchy, problem statement with the criteria of success, Kano and QFD results.
+- **Output:** MOE–MOP hierarchy with thresholds and target values, list of TPMs, TPM tracking charts.
+- **Time needed:** 2–4 hours of teamwork for the hierarchy; half an hour per review for TPM tracking.
+- **Handbook:** [Chapter 6](../../kezikonyv/fejezetek/06-kovetelmenyek.html), Section 6.4; [Chapter 5](../../kezikonyv/fejezetek/05-erdekelt-felek.html), Section 5.6.
+- **Source:** [@nasa2016seh, Sections 4.1 and 4.2].
+:::
+
+## When to use it
+
+- **When the objectives are in place** but it is not yet clear how we will see that the system is successful.
+- **When there are many requirements** and you have to choose the few that need to be watched continuously during development.
+- **At every review**, to update the estimated or measured values of the TPMs.
+- **When planning validation:** the MOEs are the yardstick of validation.
+
+## Steps
+
+![The steps of defining and tracking MOEs, MOPs and TPMs.](../abrak/gen/lepesek-moe-mop-tpm.svg){#fig-lepesek-moe width=100%}
+
+1. **Collect the objectives and the success criteria** from the problem statement and the stakeholder analysis.
+2. **Formulate the MOEs** from the viewpoint of the stakeholder. MOEs measure, from the perspective of the acquirer and the user, whether the system is successful in its intended operational environment [@roedler2005]. Keep them few (3–6 per project).
+3. **Break the MOEs down into MOPs.** MOPs are formulated in technical language, from the supplier's viewpoint; an MOE typically has several quantitative MOPs [@roedler2005]. For every MOP, give the measure, the unit and the conditions under which it is valid [@kossiakoff2011, Chapter 6].
+4. **Set the threshold and the target value.** The threshold is the requirement: short of it, the system is not acceptable. The target value is the desirable level.
+5. **Choose the TPMs.** Those MOPs (or technical characteristics derived from them) should be TPMs that are critical to success and whose fulfilment is uncertain during development. Typically 3–10 TPMs are tracked per project.
+6. **Plan the profile of the TPMs with a tolerance band.** What estimated value do you expect at each milestone, given the maturity of the design, and how much deviation is still acceptable?
+7. **Estimate or measure the TPMs at every review**, and compare them with the plan. By comparing the currently achieved value or best estimate with the value planned for that point in time, TPMs confirm progress and give early warning of shortfalls [@roedler2005].
+8. **Intervene if a TPM leaves the tolerance band**, even if the final threshold could still be met in principle. When a new estimate is made, update the tracking.
+
+## Sample task and sample solution: the CobotCell's measures
+
+**Sample task.** Formulate the two most important measures of effectiveness (MOE) of the CobotCell from the expectations of the plant manager and the operators, break them down into measures of performance (MOP), and choose a technical performance measure (TPM) whose evolution has to be tracked during development.
+
+**Sample solution.** The CobotCell team formulated two MOEs from the expectations of the plant manager and the operators, and broke each of them down into two or three MOPs (Table [-@tbl-kobo-moe]).
+
+| MOE | MOP | Unit | Threshold | Target value | Conditions | TPM? |
+|:--|:--|:--|:-:|:-:|:--|:-:|
+| MOE-1: meeting customer demand at acceptable quality | MOP-1: cycle time | s | ≤ 75 | ≤ 70 | reference motor type, trained operator, continuous operation | yes |
+| | MOP-2: monthly availability | % | ≥ 95 | ≥ 97 | excluding planned stoppages | no |
+| | MOP-3: first-pass yield | % | ≥ 99.5 | ≥ 99.8 | with torque checking | yes |
+| MOE-2: reducing the ergonomic strain on the operators | MOP-4: maximum trunk inclination in a cycle | degrees | ≤ 20 | ≤ 15 | for every body height group | no |
+| | MOP-5: mass of hand-held tool | kg | 0 | 0 | in normal operation | no |
+
+: The MOE–MOP hierarchy of the CobotCell. {#tbl-kobo-moe tbl-colwidths="[22,24,10,8,8,20,8]"}
+
+The team chose two TPMs: the cycle time and the first-pass yield. Both are critical, and at the concept stage it was uncertain whether either would be achieved. The tracking of the cycle time is shown in Figure [-@fig-tpm-pelda].
+
+![TPM tracking of the CobotCell's cycle time, drawn with the notebook. The value measured at the FAT left the tolerance band; the trend line shows that without intervention it would be around the threshold at the SAT.](../abrak/gen/nb-tpm-kovetes.svg){#fig-tpm-pelda width=95%}
+
+**Lessons learned:**
+
+- **The tolerance band follows the maturity of the design.** The concept-stage estimate (SRR) was still 9 s above the threshold, and that was all right, because the design had not yet been optimised. By the FAT, however, it should have been within the tolerance band.
+- **The TPM shows when to intervene.** On the basis of the 77.4 s measured at the FAT, the team immediately rewrote the path of the cobot, and at the SAT the value was 74.1 s. Enter this value in the notebook or the template and see how the status changes.
+- **MOP-4 and MOP-5 are not TPMs.** Whether they are met is settled early in the design (adjustable bench, screwdriver not held in the hand), so it is enough to verify them once.
+
+## Template and notebook
+
+- [moe_mop_tpm_sablon.xlsx](../sablonok/moe_mop_tpm_sablon.xlsx): MOE–MOP hierarchy with threshold, target value, conditions and TPM flag; TPM tracking sheet with planned profile, tolerance band, deviation, automatic status, remaining margin to the threshold and a chart. Filled in with the CobotCell example.
+- [tpm_kovetes.ipynb](../notebookok/tpm_kovetes.ipynb) · [Open in Google Colab]({{< var colab >}}tpm_kovetes.ipynb): the TPM tracking chart (this is how Figure [-@fig-tpm-pelda] was made), calculation of the deviation and the margin, and a linear trend forecast based on the latest measurements.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Success worded in the stakeholder's language becomes measurable | MOEs are often hard to measure directly; a proxy measure is needed |
+| TPM tracking gives early warning before an error becomes expensive | Setting the planned profile and the tolerance band takes experience |
+| Focuses attention on a few well-chosen measures | With too many TPMs, tracking turns into administration |
+| Reviews become more factual | The quality of the estimates depends on the quality of the models and measurements |
+
+: Strengths and limitations of the MOE–MOP–TPM approach. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **An MOP in place of an MOE.** “Cycle time ≤ 75 s” is an MOP; the MOE is the reason why it matters (meeting customer demand). If there are only MOPs, the team forgets what the real goal is.
+- **A measure without conditions.** “Cycle time” cannot be measured unambiguously on its own: for which type, with what kind of operator, in what kind of operation?
+- **Watching only the final threshold.** If a TPM is compared only with the threshold, intervention comes too late.
+- **Turning everything into a TPM.** TPM tracking takes resources; track only the critical and uncertain characteristics.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: draft MOE–MOP hierarchy"}
+```text
+The objectives and success criteria of our project: [LIST].
+Our stakeholders and their main expectations: [LIST].
+Task: suggest 3–5 MOEs from the viewpoint of the stakeholders, and 2–3
+MOPs for each. For every MOP give the measure, the unit and the
+conditions of measurement, and mark the threshold [TBR] if it does not
+follow from the data provided (do not invent a number).
+Finally, state which MOPs you would recommend as TPMs, and why.
+```
+:::
+
+::: {.prompt title="Sample prompt: evaluating a TPM deviation before a review"}
+```text
+TPM: [name, threshold, target value, direction].
+Planned profile and tolerance band by milestone: [TABLE].
+Estimated or measured values so far: [TABLE].
+Task: evaluate the status (inside or outside the tolerance band),
+calculate the remaining margin to the threshold, and list 3–5 questions
+to be asked at the review about the possible causes and interventions.
+Do not suggest a specific technical solution.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 3 (part three): measures"}
+Formulate at least two MOEs for your own project, and at least two MOPs for each, with units, conditions, thresholds and target values. Choose one TPM, plan its profile over the milestones of the project with a tolerance band, and give an (estimated) value for at least two milestones. Draw the tracking chart with the template or the notebook, and describe when you would have to intervene.
+:::

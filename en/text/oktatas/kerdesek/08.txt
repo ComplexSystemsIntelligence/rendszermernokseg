@@ -1,0 +1,126 @@
+# 8. Function, form, concept: the architecture of the system
+
+@ sec-arch-alapfogalmak
+P: Match the terms as understood by Crawley and co-authors.
+~ function :: what the system does (process and operand)
+~ form :: what the system is (elements and structure)
+~ concept :: the mapping between function and form
+= Architecture is the embodiment of the concept: the assignment of functions to elements of form and the relationships between the elements.
+
+E: Which is the solution-neutral statement of the function in place of “locking the bike lock with a mobile app”?
++ “Securing the bike against unauthorised removal”
+- “Developing a mobile app for the lock”
+- “Fitting a Bluetooth lock”
+- “Closing the lock with a key”
+= If we name the solution when writing down the function, we have already decided on the concept.
+
+E: In the function “making a screw joint”, what is the process and what is the operand?
++ making is the process (verb), the screw joint is the operand (noun)
+- the screw is the process, the joint is the operand
+- both are operands
+- the screwdriver is the process
+= According to Crawley, a function consists of two parts: a process and an operand.
+
+@ sec-arch-v
+I+: Architecture is about how the elements fit together and into the whole, not about the internal workings of the individual elements.
+= Architecture definition is creative, recursive and iterative work, and several alternatives always have to be developed.
+
+@ sec-arch-funkcioelemzes
+E: What does Cowan’s refinement of Miller’s “seven plus or minus two” rule say about the number of elements at one level of a system?
++ the true capacity of short-term memory without grouping is more like three to five units, so the number of elements per level has to be kept manageable
+- there must be at least 20 elements at one level
+- the number of elements does not matter
+- there can be exactly seven elements per level
+= The often quoted rule of thumb of 5–9 goes back to Miller’s 1956 paper.
+
+@ sec-arch-ffbd
+E: What is the difference between a functional hierarchy and an FFBD?
++ the functional hierarchy shows the hierarchy (“what does it consist of?”), the FFBD the sequence, parallelism and branching (“what follows what?”)
+- the two are the same
+- the FFBD can be used only for software
+- the functional hierarchy shows the order in time
+= IDEF0 shows the inputs, controls, outputs and mechanisms.
+
+S: In an FFBD two parallel branches run after an AND gate: 25 s and 30 s. How much do they contribute to the cycle time together?
+> 30 ± 0 s
+= With parallel branches the longer one determines the time; if the second branch took 12 s, the contribution would be 25 s.
+
+P: Match the direction of the IDEF0 arrow with its role.
+~ arrow entering from the left :: input, which the function transforms
+~ arrow entering from above :: control, which governs the execution
+~ arrow entering from below :: mechanism, which performs the function
+~ arrow leaving to the right :: output
+= The “maintenance instruction” is a control, the “maintenance technician” a mechanism.
+
+E: What does the AND summing gate mean on an FFBD?
++ parallel functions, all of which have to be completed before proceeding
+- alternative branches, one of which is executed
+- a failure branch
+- a timer
+= The OR gate denotes alternative branches, with a condition.
+
+@ sec-arch-allokacio
+E: When is an architecture modular according to Ulrich?
++ if the mapping between functions and physical components is one-to-one and the interfaces are loosely coupled
+- if a single component performs every function
+- if the components are tightly coupled
+- if the product is cheap
+= An architecture is integral if the mapping is complex or the interfaces are tightly coupled.
+
+E: Why is the cobot the least modular subsystem of the CobotCell?
++ because it takes part in four main functions, so after any program change several functions need regression testing
+- because it is the most expensive
+- because it has no interface
+- because a supplier develops it
+= The allocation table immediately shows the functions assigned to several elements and the interfaces that arise from this.
+
+I+: Derived requirements are born from allocation.
+= When a function is assigned to an element, new requirements on that element arise (for example ergonomic requirements relating to the operator).
+
+@ sec-arch-n2
+E: What does the label “operating state” in row 3, column 5 of an N-squared diagram mean?
++ an output of element 3 is the operating state, which is an input of element 5
+- element 5 sends the operating state to element 3
+- elements 3 and 5 are identical
+- there is no interface between the two elements
+= The usual reading: outputs are in the rows, inputs in the columns; the elements are on the diagonal.
+
+E: What did the N-squared diagram show for TurnTech’s second architecture alternative?
++ that six interfaces with different protocols from machine to machine would arise between the machine data collection and the MES, whose owner would not be clear in any of the contracts
+- that the second alternative is cheaper and simpler
+- that there is no interface
+- that the MES is unnecessary
+= Every interface must have an owner and be kept under configuration management.
+
+@ sec-arch-dsm
+S: A product DSM of 10 elements contains 24 relationships, 18 of them inside modules after clustering. How many module interfaces remain?
+> 6 ± 0
+= 24 − 18 = 6; a good architecture has high cohesion and loose coupling.
+
+E: What does Conway’s law state?
++ organisations that design systems produce designs that copy their own communication structure
+- the cost of a system grows with the number of modules
+- every interface causes a fault
+- modularity always reduces performance
+= Conway (1968); Sosa, Eppinger and Rowles examined the match between interfaces and communication in jet engine development.
+
+P: Match the type of DSM with its method of analysis.
+~ product architecture (component-based) :: clustering, forming modules
+~ organisational (team-based) :: clustering, team structure
+~ process (activity-based) :: sequencing, reducing feedback
+= Steward (1981) introduced the DSM; Eppinger and Browning systematised it.
+
+E: What does the separation of “visible design rules” and “hidden parameters” mean according to Baldwin and Clark?
++ the architecture, the interfaces and the conformance tests are binding on everyone and must be fixed early; the developers may shape the internal parameters of the modules freely
+- the rules have to be kept secret
+- the hidden parameters are the costs
+- every parameter has to be fixed early
+= This is what makes it possible to develop modules in parallel and independently of one another.
+
+@ sec-arch-ertekeles
+T: By which characteristics can the quality of an architecture be judged at the concept stage?
++ completeness and clarity
++ modularity and simple interfaces
++ testability and fit with the organisation
+- the colour of the diagrams
+= These characteristics often conflict with one another and with the performance requirements.

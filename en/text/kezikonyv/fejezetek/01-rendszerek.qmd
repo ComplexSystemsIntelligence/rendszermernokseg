@@ -1,0 +1,373 @@
+# Systems and systems thinking {#sec-rendszerek}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-rendszerek.svg){fig-alt="V map: this chapter deals with the concepts that underpin the whole V-model" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- define what a system is, and identify the elements, attributes, relationships, boundary and environment of a given system;
+- explain what an emergent property is, and why the behaviour of a system cannot be derived from its elements alone;
+- break a system down into hierarchical levels and place it within its containing system;
+- describe techno-economic systems in terms of their subsystems and control structure;
+- distinguish simple, complicated and complex systems, and tell apart the tasks of systems analysis, systems design and systems control;
+- represent the feedbacks in a system with a causal loop diagram;
+- distinguish systems thinking, systems engineering and engineering systems, and describe the role and competencies of the systems engineer.
+:::
+
+Think of a morning coffee in your favourite café. The machine, the roast, the hardness of the water, the barista’s movements, the length of the queue and the software in the till together decide whether the coffee is good, and whether it is ready in time for your lecture. No single element is responsible for the result. You may have the best espresso machine in town, but if the grinder is badly set or the order gets stuck at the till, the outcome will be poor. This is the essence of a system: quality is created *between* the parts, and that is also where it is lost.
+
+This chapter lays down the common language of the book. Every step of the V-model (Figure [-@fig-v]) is about systems. On the left-hand side we describe, in increasing detail, a system that does not yet exist; at the bottom we build its elements; on the right-hand side we check whether the assembled whole does what we expected of it. For this you need to know what we call a system, where its boundary lies, why the whole behaves differently from its parts, and what the systems engineer does in all this.
+
+The chapter answers five questions:
+
+- What is a system, and what general properties do systems have?
+- How is a system structured, and how does it fit into larger systems?
+- How does a manufacturing cell differ from an urban transport service, and what does this mean for design?
+- Why do we need to think in terms of feedback?
+- What is systems engineering, and what makes a good systems engineer?
+
+::: {.kitekintes title="Warm-up: the nine-dot puzzle"}
+Draw nine dots in three rows and three columns. Connect all nine with four straight lines without lifting your pen. Most people fail at first, because they tacitly assume that the lines may not leave the square formed by the dots. The puzzle says no such thing. Once we discard the imagined boundary, the solution is within easy reach. When you have found it, try it with three lines!
+
+The lesson is one of the basic ideas of systems engineering. The boundary of a problem must always be drawn deliberately. If we fail to do so, the unspoken boundary in our heads limits the range of solutions. Drawing the system boundary is discussed in detail in Chapter [-@sec-modellek] and Chapter [-@sec-problema].
+:::
+
+## What is a system? {#sec-rsz-fogalom}
+
+Everyone uses the word “system”, and everyone means something different by it. Engineering practice therefore relies on precise definitions. According to the international standard on system and software engineering life cycle processes, a system is a combination of interacting elements organised to achieve one or more stated purposes. The standard also stresses that the elements can be of many kinds: hardware, software, data, humans, processes, procedures, facilities and materials [@iso15288_2023].
+
+An important detail of the definition is that *people* and *procedures* are also elements of the system. A collaborative robot cell does not consist only of the robot, the screwdriver and the controller. The operator, the work instruction and the maintenance procedure are as much a part of it as the servo motor. If we treat the human as part of the system’s environment, the design leaves out the very interaction on which performance so often depends. The human-centred parts of the book (Chapter [-@sec-ember]) take up this idea in detail.
+
+In 2019 the International Council on Systems Engineering (INCOSE) defined the concept at two levels [@incose2019def]. According to the *general* definition, a system is an arrangement of parts or elements that together exhibit behaviour or meaning that the individual constituents do not. An *engineered system*, in turn, is a system designed or adapted to interact with an anticipated operational environment so as to achieve one or more intended purposes while complying with applicable constraints. An engineered system is not necessarily technical: a service or an organisation can be one too, if it is shaped deliberately, using the methods of systems engineering.
+
+### Elements, attributes, relationships
+
+The classic textbook by Blanchard and Fabrycky describes a system in terms of three building blocks [@blanchard2011]:
+
+- **Components (elements):** the operating parts of the system. They may be physical objects (a motor, a sensor), software modules, people or procedures.
+- **Attributes:** the characteristics of the components and of the system, which describe them and make them measurable (mass, cycle time, reliability, price, ease of use).
+- **Relationships:** the interactions between the components. Material, energy and information flow through them.
+
+A system is separated from its **environment** by its **boundary**. The environment is whatever the system acts upon and whatever acts upon the system, but which we do not design in the course of the development. **Inputs** (material, energy, information, labour) enter across the boundary, and **outputs** (products, services, value, but also by-products and emissions) leave across it. The system is exposed to **disturbances** from the environment, and itself affects that environment (Figure [-@fig-rendszer-kornyezet]). To describe the inside of a system, Lakatos’s lecture notes use three concepts: the **structure** is the arrangement of the elements and their relationships, the **state** is the set of variables describing the momentary condition of the system, and the **parameters** are the (nearly) constant characteristics that determine how it operates [@lakatos_rendszerek].
+
+![The system and its environment. We are the ones who draw the system boundary; inputs enter and outputs leave across it, and disturbances reach the system from the environment. Emergent properties can be observed only on the system as a whole.](../abrak/gen/rendszer-kornyezet.svg){#fig-rendszer-kornyezet width=100%}
+
+::: {.eset eset="C" title="TurnTech: what is the system and what is the environment?"}
+The first debate in TurnTech’s digital transition was about what belonged to the system to be developed. “The MES software,” said the owner. “The whole workshop,” said the production manager. By the end of the conversation the team had drawn the following boundary:
+
+- **Part of the system:** the flow of information and material from the receipt of the order to the delivery of the finished part. This includes the data connections of the CNC machines, production planning, the machine operators’ work instructions and the MES software.
+- **Part of the environment:** the customers’ ordering systems, the accountancy firm, the raw material suppliers and the machine tool manufacturers. The system has to be connected to these, but we do not redesign them.
+
+Drawing the boundary is a decision, not a discovery. For a different development objective we would delimit the same workshop differently. In an energy efficiency project, for example, the compressed air network would be the system and the MES the environment.
+:::
+
+### Emergent properties
+
+Perhaps the most important idea in systems thinking is that the whole is more than the sum of its parts. One of the basic ideas in Maier and Rechtin’s book on systems architecture is that the value a system adds beyond the independent contributions of its parts arises primarily from the relationships between the parts, that is, from the way we connect them [@maier2009]. A property that appears only at the level of the whole system, and that none of the elements possesses separately, is called an **emergent property**.
+
+Here are a few examples from the running cases:
+
+- The **cycle time** of the CobotCell does not follow from the speed of the robot or the skill of the operator, but from how the work is shared and synchronised between them. A faster robot improves nothing if it has to wait for the operator.
+- The **availability** of HillBike (is there a bike nearby when you need one?) is not a property of a single bike or a single dock. It is the joint result of the fleet, the station network, user behaviour and the rebalancing service.
+- **Safety** is an emergent property too. A component may be reliable and the system can still be dangerous if the interaction of the elements takes it into an unexpected state. Section [-@sec-biztonsag] deals with this idea.
+
+Emergence carries a warning in two directions. Desired properties (performance, usability, safety) cannot be “designed onto” individual elements: it is the relationships between the elements that must be shaped deliberately. Undesired properties (vibration, deadlock, an overloaded operator), on the other hand, often surface only during integration. This is why we need to integrate and verify step by step on the right-hand side of the V-model (Chapter [-@sec-integracio]).
+
+### General properties of systems
+
+The literature of systems theory highlights a few general properties of systems [@bertalanffy1968; @lakatos_rendszerek]. For the designer these are also rules of thought.
+
+- **A system is a goal-oriented unit.** There is a system-forming factor, and the system operates in order to realise it. In an engineered system this is the stated purpose. If the purpose is not clear, the system will not be either.
+- **A system is autonomous and heteronomous at the same time.** It has internal laws of its own (autonomous), but its operation is also influenced by its environment, and it acts on that environment in turn (heteronomous).
+- **A system is a structured whole.** It can be broken down into subsystems and elements and assembled from them, and the elements can also be examined separately. The properties of the elements appear in the system, but the whole also has properties that are characteristic of it alone.
+- **A system is a set of interacting elements.** It cannot be divided into two parts without at least one meaningful relationship remaining between them. If a “system” consists of two parts that have no relationship whatsoever with each other, then we are in fact dealing with two systems.
+- **A system is hierarchical.** It consists of subsystems and is itself part of a larger system. This gives rise to the *hierarchy paradox*: we can describe a system only if we describe it as an element of a higher-level system, but for that we must also be able to describe it in itself, as a whole made up of lower-level elements. In practice we resolve the paradox by iteration: we go through the hierarchy several times, both top-down and bottom-up. This is exactly what the recursive application of the V-model does (Section [-@sec-rekurzio]).
+
+Lakatos’s lecture notes also classify systems by their form, their origin, their relationship with the environment and further criteria (Table [-@tbl-rsz-osztalyozas]). The table shows clearly how many decisions we make when we describe a system. When calculating cycle time, we may treat a manufacturing cell as deterministic and static; when analysing queues and failures, we have to treat it as a stochastic, dynamic system.
+
+| Criterion | One extreme (example) | Other extreme (example) |
+|:--|:--|:--|
+| Form | concrete (the hardware of the CobotCell) | abstract (the cell’s control program) |
+| Origin | natural (a river basin) | artificial (a wastewater treatment plant) |
+| Relationship with the environment | closed (approximately, a sealed tank) | open (every service) |
+| Behaviour over time | static (a truss) | dynamic (a controlled drive) |
+| Determinacy | deterministic (a gear train) | stochastic (demand for rentals) |
+| Structure | rigid (a special-purpose machine) | flexible (a reconfigurable robot cell) |
+| Number of elements and relationships | few, simple (a screwdriving unit) | very many, complex (an urban transport network) |
+
+: Morphological classification of systems after Lakatos’s lecture notes, with examples from the running cases. {#tbl-rsz-osztalyozas tbl-colwidths="[24,38,38]"}
+
+## The structure of a system: hierarchy and containing system {#sec-rsz-hierarchia}
+
+Kossiakoff and co-authors point out that the concept of a “system” applies at any level of aggregation. A telephone exchange with its lines is a system, but it is also a subsystem of the city’s telephone network. Every system is a subsystem of a higher-level system, and every subsystem can itself be regarded as a system [@kossiakoff2011, sec. 3.2]. Complex systems therefore have a hierarchical structure. They consist of a few major interacting elements, the subsystems. These are built from simpler functional units, and so on, down to elementary parts such as a gear or a light bulb.
+
+The names given to the levels of the hierarchy vary between disciplines. In this book we use the following levels (Figure [-@fig-rendszerhierarchia]):
+
+- **containing system:** the larger system of which our system is an element;
+- **system:** the subject of the development, whose requirements we define;
+- **subsystem:** a major functional unit of the system, often the responsibility of a separate team or supplier;
+- **component:** a unit that can be specified, procured or manufactured on its own;
+- **part:** an elementary item that is not broken down any further.
+
+In practice the hierarchy is recorded as a product breakdown structure (PBS). Requirements are assigned to the levels of the product structure, and the work breakdown structure (WBS) also builds on it, because the WBS is product-oriented [@pmi2019wbs; @milstd881f]. Work breakdown is covered in Chapter [-@sec-menedzsment].
+
+![The system hierarchy of the CobotCell. The containing system is the plant’s production system; the example of the screwdriving unit shows the breakdown all the way to individual parts. The operator is an element of the system.](../abrak/gen/rendszerhierarchia.svg){#fig-rendszerhierarchia width=100%}
+
+::: {.eset eset="A" title="CobotCell: why do we need to know the containing system?"}
+For the first few weeks the CobotCell development team dealt only with the cell. The containing system, the plant’s production system, came up only at the first design review, when the logistics manager asked: where do the motor covers come from, and how often do they arrive at the cell? It turned out that the material handling that supplies the cell currently delivers once an hour, in crates of 120. For a cell with a cycle time of 75 seconds this means about two and a half hours’ worth of material, which has to be stored next to the cell. The planned layout, with its small footprint, could not accommodate it.
+
+The lesson: the inputs and outputs of a system are determined by its containing system. We do not redesign the containing system, but we need to know the points where we connect to it (Chapter [-@sec-modellek]) from the very first step.
+:::
+
+### Systems of systems
+
+Some systems have elements that are themselves independent, working systems. These are called **systems of systems** (SoS). According to Maier’s classic paper, an assemblage can be regarded as a system of systems if its elements are independent both operationally and managerially: they fulfil their purpose on their own as well, and they are run by their own owners for their own goals, while together they provide a capability that none of them can offer alone [@maier1998].
+
+HillBike is a good example. The bike-sharing system also works on its own, but it creates real value when it works together with the local bus network, the city card scheme, the university’s access control system and navigation apps. These systems are in the hands of other owners, and they will not change for the sake of HillBike. The designer therefore cannot give them orders but has to negotiate with them, and must build on standard, stable interfaces. Here stakeholder analysis (Chapter [-@sec-erdekelt-felek]) is literally a system-level issue.
+
+## Techno-economic systems {#sec-rsz-muszaki-gazdasagi}
+
+The subject of engineering work is seldom a purely technical system. As Lakatos’s lecture notes define it, a techno-economic system is a complicated human–machine organisation of heterogeneous composition, made up of a very large number of elements and relationships, whose purpose is to produce goods or services. It consists of subsystems of different kinds, and its technical subsystems are dynamic systems [@lakatos_rendszerek, sec. 1.2].
+
+Systems engineering decomposes such systems in two ways (Figure [-@fig-muszaki-gazdasagi]):
+
+- **By the nature of the activity**, into technical, economic and information subsystems. In the technical subsystem, material and energy are produced, transmitted, stored, transformed and used. The economic subsystem produces value, goods and services. The information subsystem produces and uses information.
+- **From the point of view of control**, into a controlling and a controlled subsystem. The controlling subsystem processes information and intervenes in the operation of the controlled subsystem. It then corrects the intervention on the basis of feedback from the controlled subsystem.
+
+![Two ways of decomposing a techno-economic system, after Lakatos’s lecture notes: a) technical, economic and information subsystems; b) controlling and controlled subsystems.](../abrak/gen/muszaki-gazdasagi.svg){#fig-muszaki-gazdasagi width=100%}
+
+::: {.eset eset="C" title="TurnTech: where does the control loop break?"}
+TurnTech’s technical subsystem (the machines, the tools, the material handling) works well, and the machines are modern. The economic subsystem is in order too: the company is profitable and customers are satisfied with the quality. The trouble lies in the information subsystem. On Monday morning the production manager hands out the week’s work on paper, but does not find out until Friday afternoon what has actually been completed. The control loop thus closes with a delay of one week, and interventions are always a week late.
+
+Seen from this angle, the point of introducing an MES is not to install a piece of software but to shorten the control loop, so that feedback becomes daily or even real-time. This gives the development a more precise goal than the initial “we need an MES”. The effects of delayed feedback are discussed in Section [-@sec-rsz-visszacsatolas].
+:::
+
+## Simple, complicated and complex systems {#sec-rsz-komplexitas}
+
+The CobotCell and HillBike are both systems, but they present very different design situations. The boundaries of the cell are easy to draw, there is experience with similar cells, the number of possible solutions is limited, and once the cell is ready it can be tried out: measurement will decide whether it meets the 75-second cycle time. The boundary of the urban bike-sharing system is blurred. There are many stakeholders with conflicting goals, behaviour depends on the decisions of the users, and there is no clearly “good” solution, only more or less acceptable ones.
+
+Snowden and Boone’s decision-making framework (the Cynefin framework) sorts situations into categories according to how far the relationship between cause and effect can be known in them [@snowden2007]. Applying the concepts of the framework to systems gives us a useful distinction (Table [-@tbl-komplexitas]).
+
+- In a **simple** situation, cause and effect are obvious to everyone; good practice is known and should be applied.
+- In a **complicated** situation, the relationship between cause and effect can be discovered, but it takes expert analysis. There may be several good solutions, and these can be compared by analysis.
+- In a **complex** situation, the relationship between cause and effect can be recognised only in retrospect. A good solution cannot be worked out by analysis in advance: we have to feel our way towards it with safe-to-fail experiments and build on the patterns that emerge.
+- In a **chaotic** situation there is no discernible relationship between cause and effect. We must act first, to stabilise the situation. This is the world of crisis management.
+
+| Characteristic | Complicated technical system (e.g. CobotCell) | Complex sociotechnical system (e.g. HillBike) |
+|:--|:--|:--|
+| Boundary | easy to draw, can be isolated | blurred, open to debate |
+| Experience | available from similar systems | every situation is to some extent unique |
+| Range of solutions | limited, can be explored by analysis | very large, cannot be explored in advance |
+| Stakeholders | few, easy to identify | many, with conflicting goals |
+| Behaviour | predicted well by models | hard to predict, emergent patterns |
+| Verifiability | can be tried out and measured | can be tested only in part, effects appear with a delay |
+| Good design strategy | analysis, optimisation, thorough verification | small steps, experiments, rapid feedback, flexibility |
+
+: Comparison of the design situations of complicated and complex systems. Author’s own compilation, based on the concepts of the Cynefin framework [@snowden2007]. {#tbl-komplexitas tbl-colwidths="[20,40,40]"}
+
+The distinction also determines the choice of method. For complicated systems the classic, plan-ahead approach of the V-model works well. For complex systems we also proceed along the V-model, but in shorter cycles, incrementally, with measurable experiments (Section [-@sec-eletciklus-modellek]). This is why HillBike does not launch with all 30 stations at once. First there is a pilot with eight stations, and the network is then expanded on the basis of the rental data.
+
+::: {.hiba title="Treating a complex problem as a complicated one"}
+A common mistake is to take a complex situation for a complicated one, and to believe that sufficiently thorough analysis will find the good solution in advance. Months are then spent on the “perfect” plan, which collapses after the first real use because the users behave differently from what we assumed. The opposite mistake also occurs: a complicated technical task that lends itself well to analysis is tackled by “trial and error”, and a series of expensive prototypes is built where one calculation would have been enough.
+:::
+
+### Three basic tasks: analysis, design, control
+
+The trio of input, system and output gives rise to three basic tasks, depending on which of them is unknown (Figure [-@fig-harom-feladat]) [@lakatos_rendszerek, sec. 3.1]:
+
+1. **Systems analysis (direct problem):** the input and the system are given, and we are looking for the output. How much does the existing cell produce if this many orders arrive?
+2. **Systems design, systems organisation (first inverse problem):** the input and the desired output are given, and we are looking for the system. What kind of cell can assemble 140,000 motors a year?
+3. **Systems control (second inverse problem):** the system and the desired output are given, and we are looking for the input. How should we schedule the orders so that the deadlines are met?
+
+![The three basic tasks related to a system. The unknown element is shown in turquoise: the output in analysis, the system itself in design, the input in control.](../abrak/gen/harom-feladat.svg){#fig-harom-feladat width=100%}
+
+At the centre of systems engineering is the first inverse problem: design. Inverse problems generally have no unique solution: many different systems can produce the same output. According to Lakatos’s lecture notes, design is a process of search between goals and possibilities, aimed at satisfying functional, performance and aesthetic requirements. The careful designer takes stock of the possible alternatives and chooses among them [@lakatos_rendszerek, sec. 3.1]. Generating alternatives is the subject of Chapter [-@sec-kreativitas], and choosing between them that of Chapter [-@sec-dontes]. While designing, however, we also solve direct problems all the time: we analyse each alternative to see what it would be capable of.
+
+## Thinking in feedback {#sec-rsz-visszacsatolas}
+
+Systems thinking is not only about the relationship between the parts and the whole but also about behaviour over time. Since Bertalanffy’s general system theory we have known that the behaviour of open systems is shaped by exchange with the environment and by internal feedback [@bertalanffy1968]. According to Donella Meadows’s introduction to systems thinking, the key to a system’s behaviour is its structure: the stocks, the flows and the feedback loops. The same structure produces similar behaviour, whoever the actors are [@meadows2008].
+
+We distinguish two basic types of feedback:
+
+- **Reinforcing (positive) feedback:** the change strengthens itself. More users bring in more revenue, which pays for more bikes, which attract even more users. A loop of this kind causes growth or collapse.
+- **Balancing (negative) feedback:** the change limits itself and steers the system towards a goal or an equilibrium. This is how a thermostat, a controlled drive or a pricing rule works.
+
+Feedbacks are represented by a **causal loop diagram**. The arrows stand for cause-and-effect relationships. The “+” sign means that the two variables move in the same direction, the “−” sign that they move in opposite directions. A loop is reinforcing (R) if it contains an even number of negative links, and balancing (B) if it contains an odd number [@sterman2000].
+
+![The causal loop diagram of HillBike. Loop R drives growth; loop B1 shows that, because of the terrain, use itself degrades availability; loop B2 is the intervention of the rebalancing service.](../abrak/gen/okhurok-bringa.svg){#fig-okhurok-bringa width=100%}
+
+::: {.pelda title="Worked example: the feedbacks of HillBike"}
+Figure [-@fig-okhurok-bringa] shows the three loops of HillBike.
+
+**R – growth.** As the number of users grows, so does fee revenue. With this the consortium can expand the fleet and the network of docks, which improves availability, and that attracts new users. Every link in the loop is positive, so the loop is reinforcing.
+
+**B1 – self-limitation.** Bakonyvár is a hilly town. Users are happy to roll down the hill but less happy to pedal back up, even with electric assistance. As use increases, the docks at the top of the hill empty and those in the valley fill up. This degrades availability: at the top there is no bike, at the bottom there is nowhere to leave one. Poorer availability reduces the number of users. There is one negative link in the loop, so it is balancing: the system itself limits its own growth.
+
+**B2 – intervention.** The greater the imbalance, the more rebalancing is needed, and rebalancing reduces the imbalance. This loop is balancing too, but it costs money.
+
+**What does the designer learn from this?** Someone who sees only loop R will conclude that the more bikes, the better. Once loop B1 has been recognised, other questions come to the fore. How can the imbalance be handled more cheaply, for example with a discount for those who take a bike uphill? Where should the stations be placed so that traffic is more balanced? The cost of rebalancing will be one of the main items in the business model, and we estimate it with queueing and simulation models (Chapter [-@sec-utemezes]).
+:::
+
+Feedback loops conceal three typical traps that the systems engineer has to watch out for.
+
+- **Delay.** If feedback arrives late, the intervention overshoots the target and oscillation sets in. Because of TurnTech’s one-week information delay, the production manager is always reacting to last week’s situation.
+- **Unintended consequences.** An intervention may trigger the opposite effect at another point of the system, through another loop. If HillBike financed rebalancing by raising its fees, loop R would weaken.
+- **Treating the symptoms.** A quick fix for the symptoms often masks the real cause. If TurnTech makes up for delays with overtime, deadlines are met in the short term, but the scheduling problem remains hidden. Treating symptoms and root cause analysis are the subject of Chapter [-@sec-uzemeltetes].
+
+## Systems thinking, systems engineering, engineering systems {#sec-rsz-harom-fogalom}
+
+Three similar-sounding terms are worth separating precisely:
+
+- **Systems thinking** is a general way of thinking. It sees the world as a network of interconnected systems, and focuses on interactions, feedbacks and the behaviour of the whole rather than on the elements. Anyone can apply it: a manager, a doctor, an economist or an engineer.
+- **Systems engineering** is the practical, engineering application of systems thinking to the creation of specific systems. It is a methodology and a profession that accompanies a system through its entire life cycle, from the stated need to retirement.
+- The term **engineering systems** refers to those large systems, complex in technological, social and economic terms alike, that are the subjects of engineering work: energy networks, transport infrastructures, health care systems. According to the book by de Weck, Roos and Magee, their study is a discipline in its own right, one that unites the perspectives of engineering, management and the social sciences [@deweck2011].
+
+Several official definitions of systems engineering are in use. According to the one formulated by INCOSE in 2019, which also appears in the 2023 edition of ISO/IEC/IEEE 15288, systems engineering is a transdisciplinary and integrative approach that enables the successful realisation, use and retirement of engineered systems, using systems principles and concepts together with scientific, technological and management methods [@incose2019def; @iso15288_2023]. The word *transdisciplinary* means that systems engineering is not simply cooperation between several disciplines. It creates a common purpose, common concepts and a common way of thinking that go beyond the boundaries of the individual disciplines. The classic textbook by Blanchard and Fabrycky puts the entire life cycle at the centre: the system must be designed from concept to retirement, life cycle costs included [@blanchard2011].
+
+### The balanced view
+
+In a 2007 lecture Michael Griffin, former head of NASA, described systems engineering as the art and science of creating an operable system that meets its requirements within constraints that often contradict one another. In his view systems engineering is a holistic, integrating discipline: it weighs the contributions of mechanical, electrical, software, human factors and other specialists against each other, in order to produce a coherent whole that is not dominated by the perspective of any single discipline [@griffin2007].
+
+The systems engineer’s task is summed up most concisely by Boehm’s classic pair of questions. It is not enough to *build the product right* (so that it meets the requirements); we must also make sure that we *build the right product* (so that it serves the operational goals and meets the expectations of the stakeholders) [@boehm1984]. The first question is answered by verification and the second by validation, on the right-hand side of the V-model (Chapters [-@sec-verifikacio] and [-@sec-validacio]).
+
+Systems engineering is closely intertwined with project management. The systems engineer is responsible for the technical content of decisions, including their consequences for cost and schedule; the project manager is responsible for costs, the schedule, resources and contractual relationships. The two roles overlap at many points: planning, stakeholder management, risk and configuration management, and reviews are common ground [@sebok2025; @incose2023seh]. In a well-run project the two complement each other, and neither makes decisions without knowing the other’s concerns.
+
+::: {.kitekintes title="“Good enough” design"}
+It is often said that systems engineering is the art of designing things that are *just good enough*. The idea is related to Simon’s concept of “satisficing”: in a complex situation the decision maker does not look for the mathematical optimum but for a solution that is good enough in every important respect [@simon1956]. The saying does not praise carelessness. It expresses the fact that a system does not optimise for a single metric but balances performance, cost, risk, schedule, human factors and sustainability. Over-designing one subsystem, for example with a needlessly fast robot, takes money and time away from elsewhere and does not improve the system as a whole. The literature calls this suboptimisation: it is the whole system that must be optimised, not one subsystem at the expense of the others [@blanchard2011].
+:::
+
+## The systems engineer {#sec-rsz-rendszermernok}
+
+Who is the systems engineer, and what does the job involve? From more than sixty role descriptions in the literature, Sheard distilled twelve typical systems engineering roles [@sheard1996]. The most important are:
+
+- **requirements owner:** derives system and subsystem requirements from the needs of the stakeholders, and maintains them;
+- **system designer:** is responsible for the architecture of the system as a whole;
+- **analyst:** uses models and calculations to show that the design can meet the requirements;
+- **verification and validation engineer:** plans and evaluates the checks;
+- **operations and logistics engineer:** represents the concerns of use, maintenance, training and retirement;
+- **the “glue” between subsystems:** the owner of the interfaces, who resolves conflicts between teams;
+- **liaison** with the customer and the users;
+- **technical manager:** plans and tracks the technical work and manages the risks.
+
+NASA’s systems engineering handbook describes the same diversity. As it puts the matter, systems engineering is about trade-offs: it uses the perspective of the whole system instead of that of any single discipline, and the systems engineer typically plays a key role in developing the concept of operations and the architecture, in defining the system boundary, and in defining and allocating requirements [@nasa2016seh, ch. 2].
+
+Roles are not job titles. In a large project they are filled by different people, in a small project by a single engineer, or indeed by the project manager. The point is that somebody has to perform the systems engineering functions.
+
+The systems engineer’s daily work is correspondingly varied:
+
+- analyses and clarifies requirements, and negotiates them with the stakeholders;
+- updates the system design and tracks the effects of changes;
+- coordinates the work of the specialist teams (mechanical, electrical, software, human factors);
+- agrees interfaces and resolves conflicts between teams;
+- identifies risks and prepares trade-off decisions;
+- plans and evaluates tests, and tracks defects;
+- communicates with the customer and the users.
+
+### What makes a good systems engineer?
+
+In 2008 Williams and Derro studied 37 systems engineers at NASA whom their colleagues regarded as outstanding. Using interviews, observation and job shadowing, they investigated which behaviours set these people apart [@williams2008]. The study identified five broad themes: leadership, attitudes and attributes, communication, problem solving and systems thinking, and technical acumen. Among the characteristics of highly regarded systems engineers, it lists the following [@williams2008]:
+
+- **intellectual curiosity:** the desire and the ability to learn new things;
+- **seeing the big picture without losing the details:** able to see the system as a whole and yet immerse themselves in the details;
+- **being comfortable with change** and tolerating uncertainty;
+- **exceptional two-way communication:** able to listen and to explain clearly;
+- **diverse technical skills and sound judgement;**
+- **making system-wide connections:** recognising where a decision has an effect, and on whom;
+- **a proper degree of “paranoia”:** expecting the best but preparing for the worst;
+- **being a good team player and leader;**
+- **being self-confident and decisive without being arrogant.**
+
+Figure [-@fig-jo-rsz] arranges these characteristics under the five themes of the study. If you look through it, you will notice that technical acumen is only one column out of five. What sets outstanding systems engineers apart is not that they know more about their own field, but that curiosity, communication and system-level thinking make their knowledge usable.
+
+![Characteristics of the outstanding systems engineer under the five themes of Williams and Derro’s NASA study. Technical acumen is necessary but not sufficient: the difference comes from leadership, attitude, communication and systems thinking. Author’s own figure based on @williams2008.](../abrak/gen/jo-rendszermernok.svg){#fig-jo-rsz width=100%}
+
+The goal, then, is not the engineer who knows everything. Good systems engineers think, communicate and decide at system level, and know when to bring in an expert.
+
+### Competencies and the T-shaped professional
+
+The competency framework published by INCOSE in 2018 describes 36 systems engineering competencies in five groups, each at five levels of proficiency [@incose2018comp]:
+
+- **core competencies** (for example systems thinking, life cycles, capability engineering, critical thinking);
+- **professional, behavioural competencies** (for example communications, ethics, leadership, negotiation, team dynamics);
+- **technical competencies** related to the technical processes of systems engineering (requirements, architecture, integration, verification, validation and so on);
+- **systems engineering management competencies** (planning, monitoring and control, decision management, risk management, configuration management and so on);
+- **integrating competencies**, which allow the perspectives of others to be brought together in a coherent picture (project management, logistics, quality, finance).
+
+The career of a systems engineer is often described with the image of the **T-shaped professional** (Figure [-@fig-t-alak]). The vertical stem of the T is deep knowledge of one field: mechanical engineering, control engineering, computer science or logistics. The horizontal bar is the broad, system-level view: understanding the language of the other disciplines, communication, management and business awareness. Engineers at the start of their careers typically begin with the vertical stem, and the horizontal bar widens with experience. If you are at the beginning of your own career, don’t worry that your horizontal bar is still short: this book gives you the tools to widen it deliberately. Degree programmes in engineering management and in mechatronics aim at the same duality.
+
+![The T-shaped professional. The vertical stem is deep knowledge of one field, the horizontal bar is the system-level view. Systems engineering expertise is born where the two meet: depth gives credibility, breadth connects. Author’s own figure.](../abrak/gen/t-alaku-szakember.svg){#fig-t-alak width=88%}
+
+::: {.eset eset="A" title="CobotCell: who is the systems engineer?"}
+Kobold Drive Systems has no job title called “systems engineer”. In the CobotCell project the systems engineering tasks were given to a mechatronics engineer, a young member of the production engineering department, while the project manager was the manufacturing director. The engineer’s task was not to design the robot path or the safety controls personally: that was done by the robot integrator and the electrical designer. The engineer’s job was to make sure that
+
+- everyone knew and understood the same requirements;
+- the concerns of the robot integrator, the health and safety team and the operators were confronted with each other, and that these clashes led to decisions;
+- every interface (mechanical, electrical, data and human) had a known owner;
+- at handover it could be proved that the cell met the agreed objectives.
+
+Six months later the engineer summed up the experience like this: “I did fewer calculations than I expected, but I talked a lot more. My most important tools turned out to be the requirements table and the review minutes.”
+:::
+
+## From Industry 4.0 to Industry 5.0 {#sec-rsz-ipar50}
+
+The goals of systems engineering change along with the technological and social environment. Industry 4.0 put the digitalisation of manufacturing, cyber-physical systems, connected machines and data-driven decisions to the fore. The European Commission’s 2021 report complements this paradigm with the concept of Industry 5.0. According to the report, industry can be a resilient source of prosperity if the technological transformation is organised around three values [@breque2021]:
+
+- **human-centricity:** technology serves people, supports workers’ abilities and creates a safer, more satisfying working environment, rather than simply replacing people;
+- **sustainability:** production respects planetary boundaries, and is circular and resource-efficient;
+- **resilience:** systems are able to withstand disruptions and to recover from them, be it a break in the supply chain or an energy crisis.
+
+![The starting points of Industry 4.0 and Industry 5.0. Industry 5.0 does not replace Industry 4.0 but complements it: the technologies are largely the same, but the starting point of design is human, environmental and social value. Author’s own figure based on @breque2021.](../abrak/gen/ipar40-50.svg){#fig-ipar50 width=100%}
+
+Industry 5.0, then, is not a list of new technologies but a choice of values (Figure [-@fig-ipar50]). The technologies are largely the same as in Industry 4.0, but the starting point of design is social and environmental value. For the systems engineer this means specific tasks. The circle of stakeholders must include workers and future generations (Chapter [-@sec-erdekelt-felek]). Function allocation should aim to support human abilities (Section [-@sec-automatizalas]). And risk analysis must also cover the resilience of the system (Section [-@sec-kockazat]).
+
+What this means in practice I can best show through the work of our research group. For years we have been developing solutions that support people working in manufacturing: wearable sensors, indoor positioning, smart work instructions and digital twins. In one of our review papers we examined which technologies enable what are known as Operator 4.0 solutions, in which the operator is a supported part of the cyber-physical system rather than one at its mercy [@ruppert2018operator]. At the university we have built a demonstration laboratory in which we digitalise old machines by retrofitting, monitor and control the operation of the cell with a digital twin, and let students try out Industry 5.0 solutions with their own hands [@ruppert2023labor]. The lesson was the same in every project: a technological solution works only if we derive the requirements from the people, the process and the goals of the organisation, and not from the technology. This is systems engineering thinking. We followed the same approach when we examined the relationship between Industry 5.0 solutions and organisational sustainability [@czvetko2025].
+
+INCOSE sets out similar directions in its vision for the future of systems engineering. The systems of the future will have to respond to an ever wider range of societal needs and be smarter, more sustainable, more robust and safer, while development will have to rely increasingly on models and digital tools [@incose2022vision]. The model-based approach is discussed in the next chapter.
+
+::: {.eset eset="A" title="CobotCell: Industry 4.0 or Industry 5.0?"}
+The first, internal version of the CobotCell objective read: “We will replace the manual workstation with an automated cell and cut the headcount by half.” This is a typical Industry 4.0 formulation. After the works council and the health and safety team had been involved, the objective changed: “The cell will serve the growing demand by reducing the ergonomic load on operators and improving quality. The operator will be the controller and quality inspector of the cell.” The technical solution, a collaborative robot, may be the same in both cases. The requirements, the function allocation, the user interface and the training plan, however, turn out entirely differently.
+:::
+
+::: {.osszefoglalo}
+- A system is a combination of interacting elements organised for a purpose. Its elements include people and procedures. We describe it in terms of elements, attributes, relationships, a boundary and an environment.
+- The value added by a system arises mainly from the relationships between its elements. Emergent properties such as cycle time, availability or safety appear only in the whole.
+- Systems are hierarchical: every system is part of a containing system and can be broken down into subsystems. We need to know the containing system because it determines the inputs and the outputs. A system of systems consists of independently owned and independently operating systems.
+- Techno-economic systems consist of technical, economic and information subsystems, or, seen another way, of a controlling and a controlled subsystem.
+- Complicated systems can be designed through analysis. Complex systems call for small steps, experiments and rapid feedback. Design is an inverse problem, which generally has many solutions.
+- The behaviour of a system is shaped by its feedback loops. Delay, unintended consequences and treating the symptoms are the typical traps that systems thinking warns us about.
+- Systems thinking is a way of thinking, systems engineering is its engineering application, and engineering systems are the large sociotechnical systems. The systems engineer sees the whole system, balances, communicates and decides.
+- Industry 5.0 makes human-centricity, sustainability and resilience the starting point of design.
+:::
+
+::: {.onell}
+1. Why is it important that the standard definition of a system includes people and procedures among its elements? Give an example from the CobotCell case where neglecting this would lead to an error.
+2. Name one emergent property from the TurnTech plant and one from your own surroundings.
+3. When a mobile app is being developed, what might be the containing system, the system, a subsystem and a component?
+4. Which of the following tasks is analysis, which is design and which is control? (a) How often does the rebalancing van need to do its round so that the hilltop stations do not run empty? (b) How many bikes will there be on average at a station at 8 a.m. if we know the demand and the fleet? (c) How many stations and how large a fleet do we need for 95% of rentals to be successful?
+5. Draw the following loop and decide whether it is reinforcing or balancing. When TurnTech’s delays increase, overtime increases; overtime increases fatigue; fatigue increases scrap; scrap increases delays.
+6. How do systems thinking and systems engineering differ?
+7. Why is it not enough for the objective of a collaborative robot cell to be a reduction in headcount? Which Industry 5.0 value would you refer to?
+
+::: {.megoldas}
+1. Because the performance of the system depends on the interaction between the technical elements and the people. If we treat the operator as part of the environment, the design may leave out, for example, how long it takes to insert the part, in what posture it is done, and what the operator needs to see on the display. As a result, neither the cycle time nor the ergonomic objectives will be met.
+2. TurnTech: the lead time of the orders, which results from the machines, the scheduling, the material handling and the information flow taken together. An example of your own might be the mood of a team or a traffic jam in a part of town.
+3. For example: the containing system is the bank’s complete customer service system; the system is the mobile banking app with its back-end services; a subsystem is the login and authentication module; a component is the library that handles fingerprint reading.
+4. (a) control (the system and the desired state are given, and we are looking for the intervention); (b) analysis (the system and the input are given, and we are looking for the output); (c) design (we are looking for the system).
+5. Every link in the loop is positive (delays → overtime → fatigue → scrap → delays), so it is reinforcing. In the longer term overtime makes the situation worse; this is a typical case of the trap of treating the symptoms.
+6. Systems thinking is a general way of thinking that can be applied in any field. Systems engineering is its practical, engineering application over the life cycle of a specific system, with processes, methods and responsibilities of its own.
+7. Because the objective focuses solely on cost and disregards the workers as stakeholders. According to the principle of human-centricity, technology should support human abilities and create safer, more satisfying work.
+:::
+:::
+
+::: {.projekt title="Project step: formulating the development task"}
+Over the course of the book you will take a development project of your own through the steps of the V-model, alone or in a team (see the project assignment in the Practical guide). Choose a smaller development that genuinely interests you: each chapter will then add another piece to your own system. In this first step:
+
+1. choose an (imaginary) organisation and a development task on the theme of the “green and digital transition”;
+2. describe in a few sentences the problem, the relevance of the development and the expected benefits;
+3. identify the system to be developed and its containing system; list at least five subsystems;
+4. name at least two emergent properties on which the success of the development depends;
+5. draw the most important feedback loop of the system as a causal loop diagram.
+:::
+

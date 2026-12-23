@@ -1,0 +1,392 @@
+# Stakeholder analysis {#sec-erdekelt-felek}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-erdekelt-felek.svg){fig-alt="V-map: this chapter covers the second step on the left-hand side of the V, the needs of the stakeholders" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- determine who the stakeholders of a system are, and distinguish the customer, the users and the other stakeholders;
+- identify the stakeholders of a development project systematically, using the life cycle stages and the onion model, including the “silent” and the negative stakeholders;
+- prioritise stakeholders with the power–interest grid and the stakeholder salience model, and assign an engagement strategy to each of them;
+- choose and apply suitable methods for eliciting expectations (interview, observation, workshop, questionnaire, data analysis, prototype);
+- classify expectations with a Kano questionnaire and calculate the satisfaction coefficients;
+- derive a system of needs, goals and objectives, together with measures of effectiveness (MOE), from the expectations.
+:::
+
+Imagine a hospital introducing a new patient admission system. Management, the IT staff and the senior consultants have worked on it for months, and the system is fast, clear and secure. Yet on the very first night shift, admissions grind to a halt: the night nurses work the system alone, jumping between three tasks, and the order of the screens does not fit their work at all. Nobody had asked them. The system was not a bad one. Somebody had been left out.
+
+The left-hand side of the V-model starts with the stakeholders (Figure [-@fig-v]). The reason is simple: a system is successful if it creates value for someone and does no unjustified harm to others. If we do not know who that “someone” and those “others” are, even the best technical solution may lead nowhere.
+
+The chapter is built around four questions:
+
+- Who are the stakeholders, and why is it not enough to listen to the customer?
+- How can we identify them systematically, so that nobody important is left out?
+- How much attention should each of them receive?
+- How do we elicit, classify and phrase their expectations so that measurable requirements can be derived from them in the next step (Chapter [-@sec-kovetelmenyek])?
+
+At the end of the chapter we turn the stakeholders' expectations into measures of effectiveness. These will be the yardsticks of validation on the right-hand side of the V.
+
+## Who are the stakeholders? {#sec-ef-fogalom}
+
+The concept of the stakeholder came to engineering practice from strategic management. In R. Edward Freeman's classic definition, a stakeholder is any group or individual that can affect the achievement of the organisation's objectives, or is affected by it [@freeman1984]. The ISO/IEC/IEEE 15288 standard words it for system development: a stakeholder is an individual or organisation having a right, share, claim or interest in a system, or in its possession of characteristics that meet their needs and expectations [@iso15288_2023].
+
+Both definitions work in two directions. Those who *affect* the system (finance it, license it, build it) are stakeholders, and so are those *whom* the system affects (they use it, put up with its noise, lose their jobs because of it). In systems engineering practice it is worth distinguishing three groups.
+
+- **The customer** is the party that asks for the product and typically pays for it. Who the customer is depends on the level of the product structure. ISO/IEC/IEEE 15288 thinks in terms of acquirer and supplier roles, and these roles appear at every level of the product structure, even within a single organisation [@iso15288_2023, Clause 6.1]. At the top level of the system the customer is the purchasing organisation, but for the developer of a subsystem it is the team that integrates the subsystem into the larger unit.
+- **Users and operators** are the people who run or use the system directly. They feel its strengths and faults most keenly. Yet often they are not the ones who decide on the purchase.
+- **Other stakeholders** set the wider framework (authorities, standards bodies), provide life cycle services (maintainers, suppliers, waste handlers), or bear the effects of the system (neighbours, the environment, future generations).
+
+::: {.fogalom title="Need, expectation, requirement"}
+Everyday language often blurs these three concepts. In systems engineering, however, they mean different things, and the difference also mirrors the steps of the V-model.
+
+- **Need:** the problem or lack that the stakeholder would like to see resolved. It is independent of the solution: *“I want to get up to the university on the hill safely and without tiring myself out”*.
+- **Expectation:** the stakeholder's idea of what the system should provide and under what conditions. It may be qualitative and imprecise: *“there should always be a bike nearby”*.
+- **Requirement:** an unambiguous, measurable, verifiable statement about the system, derived from the expectations: *“at peak times, at least 90% of the stations shall have at least two bikes available for hire”*. Requirements are the subject of Chapter [-@sec-kovetelmenyek].
+:::
+
+Why is it not enough to listen to the customer? Because the customer is only one voice among many, and often does not even know what matters to the others. Eliciting stakeholder needs is the first technical step of the V-model, and all further work builds on it [@iso15288_2023, Clause 6.4.2]. If the customer, the other stakeholders and the systems engineer jointly record at the start of the project what the product will be able to do, they can prevent the requirements from growing unchecked during development (a phenomenon known as *requirements creep*). A stakeholder who has been left out does not disappear. They turn up later, typically at the worst possible moment: during regulatory approval, at commissioning, or in a news story.
+
+::: {.eset eset="B" title="HillBike: the initial list"}
+At its first meeting, the municipality's project team listed four stakeholders: the city leadership, the operator, the “users” and the public transport company. After an hour of structured thinking the list had grown to more than thirty. Among others, it now included:
+
+- older residents and residents with reduced mobility;
+- city-centre shopkeepers, who worry about the space taken by the docking stations;
+- pedestrians, who are bothered by bikes left on the pavement;
+- the police;
+- the electricity supplier;
+- groups who vandalise the bikes.
+
+The group of users also split into students, commuters and tourists, because they differ in when they ride, how they pay and how comfortable they are with technology. The next section shows how to carry out this expansion systematically rather than by luck.
+:::
+
+## Identifying stakeholders systematically {#sec-ef-azonositas}
+
+Identifying stakeholders takes creativity and discipline at the same time. Creativity is needed to think of the less obvious players, discipline to make the search complete. Three complementary viewpoints help: the life cycle, the onion model and a few targeted check questions.
+
+### The life cycle viewpoint
+
+The circle of stakeholders changes over the life cycle of the system. This is why ISO/IEC/IEEE 15288 requires us to identify the stakeholders who have an interest in the system *throughout its life cycle* [@iso15288_2023, Clause 6.4.2]. Table [-@tbl-ef-eletciklus] lists the typical stakeholders by the life cycle stages of Section [-@sec-eletciklus]. If there is nobody on our list who deals with production, maintenance or retirement, we have probably missed someone.
+
+| Life cycle stage | Typical stakeholders |
+|:--|:--|
+| Concept | Sponsor and strategic decision makers, customer, potential users, funders, regulatory authorities |
+| Development | Customer, engineering disciplines, safety and occupational safety specialists, suppliers, production engineering, testers |
+| Production | Production, quality, logistics, suppliers, employees and their representatives |
+| Utilisation | Users and operators, customer service, beneficiaries of the output, neighbours bearing the effects of the system |
+| Support | Maintainers, spare parts suppliers, trainers, those who provide software updates |
+| Retirement | Waste handlers and recyclers, environmental authorities, the general public |
+
+: Typical stakeholders in the life cycle stages. Author's own compilation. {#tbl-ef-eletciklus tbl-colwidths="[22,78]"}
+
+### The onion model
+
+Ian Alexander arranges the stakeholders in concentric circles, an “onion”, drawn around the system [@alexander2005]. At the centre is the product itself, which is not a stakeholder. It is surrounded by three rings (Figure [-@fig-hagyma]).
+
+- The **our system** ring contains the people who run the product directly: the day-to-day operators, the maintainers and those who support operation (trainers, customer service). The product and these roles together form the working system that actually delivers the service.
+- The **containing system** ring holds the beneficiaries of the product's output, those responsible for interfacing systems, the customer, and the project sponsor, who initiates, finances and protects the development.
+- In the **wider environment** ring we find the financial and political beneficiaries, the regulators, the developers, the consultants, the suppliers, and the **negative stakeholders**: those whom the system may harm, or who want to harm it.
+
+![The onion model of stakeholders, illustrated with the CobotCell. Based on the role categories of @alexander2005, author's own figure.](../abrak/gen/hagyma-modell.svg){#fig-hagyma width=88%}
+
+The greatest benefit of the onion model is that it makes us think in **roles**, not in persons. The same person may appear in several roles: a shift supervisor can be an operator, a trainer and the voice of resistance to change all at once. Conversely, one role may be filled by several groups. Alexander observes that projects often fail not because of bad requirements but because the viewpoint of a role is missing altogether. A whole group of scenarios and requirements belonging to that role is then absent [@alexander2005].
+
+### Check questions
+
+The questions below help with the “who is missing?” review. It is worth asking every one of them and assigning a specific group or organisation to every answer.
+
+1. Who **pays** for the system, and who **pays for its operation**?
+2. Who **uses** it daily, occasionally, in exceptional situations? Who uses it **under abnormal conditions** (fault, emergency, bad weather)?
+3. Who **builds, installs, maintains, updates and retires** it?
+4. Who **regulates, licenses, inspects** it?
+5. Whose **interests does it harm**, whom does it **disturb**, whose **work does it change**?
+6. Whose **system does it connect to**? Which existing process, data or infrastructure does it affect?
+7. Who **has no voice** and yet is affected? Examples are the natural environment, future generations, people with disabilities and those with few digital skills.
+8. Who **can block** success if left out (authority, employee representatives, press, social media)?
+
+::: {.hiba title="The “user” as a single group"}
+One of the most common mistakes is to treat users as a single homogeneous group. HillBike's student users ride in the evenings and at weekends, from a mobile phone, paying by bank card. Commuters ride in the morning and the afternoon, with a season ticket. Tourists ride occasionally and expect a foreign-language interface and simple registration. For older residents, large print, a stable bike and the possibility of personal assistance are what matter. These groups mean different expectations, different scenarios and different requirements. The personas of Section [-@sec-emberkozpontu] provide a tool for describing user groups.
+:::
+
+## How much attention to whom? Prioritising stakeholders {#sec-ef-priorizalas}
+
+It is impossible to deal with all thirty stakeholders with the same intensity. Prioritising does not mean ignoring some of them. It means choosing deliberately whom we involve in decisions, whom we keep informed, and whose position we monitor. We present two complementary tools.
+
+### The power–interest grid
+
+The grid places stakeholders by two criteria: how much **power** (influence) they have over the fate of the system, and how strong their **interest** is, that is, how much the system concerns them. The idea was put forward by Mendelow in the context of environmental scanning [@mendelow1981]. The four quadrants and the strategies attached to them were developed by Eden and Ackermann [@eden1998; @ackermann2011].
+
+- **Players** (high power, high interest): work closely with them and involve them in decisions.
+- **Subjects** (low power, high interest): keep them informed and involved. They can often assert their interests only by joining forces, so their coalitions should be taken into account.
+- **Context setters** (high power, low interest): keep them satisfied, and try to raise their interest. They are often the ones who shape the environment of the project (regulation, funding).
+- **Crowd** (low power, low interest): monitoring them is enough, but be prepared for their position to change.
+
+Ackermann and Eden also point out that the grid is not a static map. A stakeholder's position changes, and it can even be changed deliberately [@ackermann2011]. A supportive but weak group of subjects can be strengthened and so become a player. The interest of an indifferent context setter can be aroused. A potential opponent can be neutralised by early involvement.
+
+::: {.pelda title="Worked example: the power–interest grid of HillBike"}
+Four members of the project team independently scored the twelve stakeholders they considered most important, from 1 to 5 on both criteria. They then discussed the differences and recorded the average (Table [-@tbl-ef-racs]). The scoring considered the following points.
+
+- **Power:** whether the stakeholder has decision-making authority (permit, funding, contract), possesses an indispensable resource (land, network, customer base), and is able to mobilise public opinion.
+- **Interest:** how much the system changes the stakeholder's everyday life or business results, and how actively they engage with it.
+
+| Stakeholder | Power | Interest | Quadrant | Rationale (in brief) |
+|:--|:-:|:-:|:--|:--|
+| Municipality | 5.0 | 4.8 | player | provides funding and public space, bears political responsibility |
+| Operator consortium | 4.3 | 4.6 | player | contractual partner, owns the business results |
+| Public transport company | 3.6 | 3.3 | player | season ticket system, interchange points; both partner and competitor |
+| University | 3.2 | 3.9 | player | many potential users, can offer sites |
+| Student users | 1.9 | 4.5 | subject | the main target group, but unorganised |
+| Accessibility advocacy group | 1.6 | 4.1 | subject | legal and moral weight, little direct power |
+| Environmental NGOs | 1.25 | 3.45 | subject | supporters, can mobilise public opinion |
+| Pedestrians, shopkeepers | 1.7 | 2.6 | crowd | may gain weight later because of pavement use |
+| Local media | 2.3 | 1.6 | crowd | a single bad story can magnify the problems |
+| Electricity supplier | 3.4 | 1.4 | context setter | grid connection, charging tariffs |
+| Transport authority | 4.5 | 1.9 | context setter | approvals, road traffic rules |
+| Police | 3.5 | 2.1 | context setter | public order, thefts, accidents |
+
+: Scores of HillBike's stakeholders (team average, illustrative data). {#tbl-ef-racs tbl-colwidths="[25,9,11,14,41]"}
+
+The result is shown in Figure [-@fig-racs]. Two lessons emerge immediately. The accessibility advocacy group and the environmentalists are subjects: because they have little power, it would be easy merely to inform them. By involving them early, however, the project can win credible allies and avoid costly redesign later, for example in making the docking stations accessible. Pedestrians and shopkeepers belong to the crowd today, but if bikes flood the pavements they can quickly become subjects or, with the help of the local media, even context setters.
+:::
+
+![The power–interest grid of HillBike's stakeholders. Quadrant names based on @eden1998 and @ackermann2011; the engagement strategies follow the general recommendations of the literature. Illustrative data, author's own figure.](../abrak/gen/hatalom-erdekeltseg.svg){#fig-racs width=96%}
+
+### The stakeholder salience model
+
+The power–interest grid is simple and easy to grasp, but it is blind to two important aspects: whether a stakeholder's claim is legitimate, and how urgent it is. Mitchell, Agle and Wood therefore use three attributes to determine how “salient” a stakeholder is to decision makers [@mitchell1997]:
+
+- **power:** whether the stakeholder is able to impose their will (by coercion, through resources or by symbolic means);
+- **legitimacy:** whether the claim is socially accepted and rightful (law, contract, moral right);
+- **urgency:** how time-critical the claim is, and how important it is to the stakeholder.
+
+The combinations of the three attributes give seven stakeholder classes (Figure [-@fig-venn], Table [-@tbl-ef-szaliencia]). The more attributes a stakeholder has, the more attention they receive from decision makers. The most important lesson of the model, however, is its *dynamics*. A stakeholder can move from one class to another by acquiring an attribute, and from the project's point of view this is a foreseeable risk.
+
+![The stakeholder salience model: the seven classes given by the combinations of power, legitimacy and urgency. Based on @mitchell1997, author's own figure.](../abrak/gen/fontossag-venn.svg){#fig-venn width=72%}
+
+| Class | Attributes | Example from the running cases |
+|:--|:--|:--|
+| Dormant | power | The parent company's central purchasing department, which currently takes no interest in the CobotCell but could stop the investment |
+| Discretionary | legitimacy | One of TurnTech's smaller customers, who would welcome online order tracking |
+| Demanding | urgency | A resident next to a HillBike docking station who complains about the noise every day |
+| Dominant | power + legitimacy | The occupational safety authority in the case of the CobotCell |
+| Dangerous | power + urgency | An organised group vandalising HillBike's bikes |
+| Dependent | legitimacy + urgency | The operators of the CobotCell, whose health complaints are justified and urgent but who have no decision-making power |
+| Definitive | all three | The plant manager of the CobotCell (sponsor, with a deadline), or the operators, if the works council takes up their cause |
+
+: The seven classes of the salience model with examples. Classes according to @mitchell1997. {#tbl-ef-szaliencia tbl-colwidths="[22,20,58]"}
+
+::: {.eset eset="A" title="CobotCell: a dependent stakeholder becomes definitive"}
+At first the operators are dependent stakeholders: their claim, a reduction of the physical strain, is legitimate and urgent, but they have no power. If the works council takes up the matter and initiates an occupational safety investigation, the operators gain power as well and become definitive stakeholders. The project team does not wait for this turn of events but pre-empts it. It involves two operators in the design of the cell from the very beginning. This does more than reduce conflict: experienced operators bring tacit knowledge (such as the small tricks of fitting the cover) without which the allocation of functions would be wrong (Section [-@sec-automatizalas]).
+:::
+
+The results of the two models finally come together in an **engagement plan**. For each stakeholder, the plan specifies:
+
+- the mode of engagement (joint decision, consultation, information, monitoring);
+- the channel;
+- the frequency;
+- the contact person responsible.
+
+The *Power–interest and salience analysis* tool page of the Practical guide also provides a template for this.
+
+## Eliciting expectations {#sec-ef-feltaras}
+
+Once we know who the stakeholders are, we have to find out what they expect of the system. This is harder than it looks. People cannot always put into words what they need. They often name a solution instead of the problem. And they frequently fail to mention their most important expectations at all, because they take them so much for granted. This is why there are several elicitation methods, and good practice combines them (Table [-@tbl-ef-modszerek]).
+
+| Method | Strengths | Limitations | When is it particularly useful? |
+|:--|:--|:--|:--|
+| Document analysis | Structured information; does not take up stakeholders' time | May be out of date; not at the right level of detail | Early orientation, regulatory background |
+| On-site observation | A rich picture embedded in its context; uncovers tacit knowledge | Time-consuming; those observed may behave differently; few cases | Workflows, operating situations |
+| Interview | Detailed, deep understanding | Takes up stakeholders' time; several rounds needed | Key stakeholders, experts, uncovering conflicts |
+| Workshop | Differing views are confronted and resolved directly | Requires many stakeholders to attend at the same time | Conflicting expectations, shared vision |
+| Questionnaire | Many respondents, quantifiable results | Rarely reveals new aspects; low response rate | Weighting expectations, Kano analysis |
+| Data analysis, automated discovery | Large number of cases, objective data | Data quality; shows only current operation | Improving an existing system or process |
+| Prototype, mock-up | Concrete feedback; unspoken expectations surface | May steer towards one solution too early | User interfaces, ergonomics, service experience |
+
+: Methods for eliciting expectations. The first five rows follow the process discovery methods of @dumas2018, with our own additions. {#tbl-ef-modszerek tbl-colwidths="[18,28,28,26]"}
+
+### The need behind the solution
+
+One of the most important skills in elicitation is hearing the real need behind the stated solution. If a stakeholder names a solution, it is always worth asking: *what would this solution make possible, and why does that matter?* This does not mean rejecting the proposal. It means measuring the solution against the need, and leaving room for other, possibly better solutions.
+
+::: {.eset eset="C" title="TurnTech: “we need a tablet next to every machine”"}
+In one of the interviews an experienced CNC machine operator stated firmly that there should be a tablet next to every machine. The conversation revealed what lay behind this:
+
+- several times a day the operator has to walk to the office for the workshop drawing of the next order;
+- with paper drawings, the version at hand is sometimes not the latest one;
+- the data needed for tool changes are kept in a notebook.
+
+The real need, then, is this: *“I want to access the current drawing and process data of the next job from beside the machine, without having to search for them”*. The tablet is only one possible answer. Work instructions displayed on the machine controller, or a shared terminal for the machine group, are equally conceivable. Stating the need also opens the way to comparing alternatives (Chapter [-@sec-dontes]).
+:::
+
+### Interviewing in practice
+
+The interview is the most frequently used elicitation method. A few proven rules improve its results considerably.
+
+- **Prepare**, but do not read out a questionnaire. A short topic outline is better than a rigid list of questions.
+- **Ask about specific cases.** “How do you usually…?” yields generalities. “Tell me what happened the last time…” yields real situations and real problems.
+- **Avoid leading questions.** Almost everyone will answer yes to “It would be important, wouldn't it, if…?”
+- **Ask why**, patiently and several times if necessary, until you get from the solution to the need.
+- **Ask about the exceptions.** What happens in the event of a fault, bad weather, peak hours, illness? Abnormal situations often yield the most important requirements.
+- **Record what is said word for word**, and at the end of the interview sum up what you have understood. Send the summary back for approval. This is the first validation of the expectation.
+
+::: {.kitekintes title="Large language models in stakeholder analysis"}
+Large language models quickly produce long lists of stakeholders and their typical expectations, and they can also help to draft interview outlines and questionnaires. This can be a useful checklist, especially for the “who is missing?” question. Two limitations must be kept in mind, however. First, their lists reproduce what is typical, not the specific situation: local players, conflicts that are not public and unspoken interests do not appear in them. Second, the model's answer is not a source. Only the stakeholder can confirm a stakeholder's expectation. For this reason the sample prompts in the Practical guide always combine the model's output with human review and consultation with the stakeholders.
+:::
+
+## Classifying expectations: the Kano model {#sec-ef-kano}
+
+Not all expectations are alike. There are some whose absence causes outrage, while their presence excites nobody. There are some where the better they are fulfilled, the more satisfied the user is. And there are some that nobody expects but that bring unexpected delight when they appear. The model published by Noriaki Kano and his co-workers in 1984 makes this non-linear relationship manageable [@kano1984]. It classifies product attributes by how satisfaction depends on the fulfilment of the attribute (Figure [-@fig-kano]).
+
+- **Must-be attributes:** their absence causes strong dissatisfaction, while their presence only ensures a neutral state. They are the conditions of market entry.
+- **One-dimensional attributes:** satisfaction grows roughly in proportion to the degree of fulfilment. These are what comparisons with competitors are about.
+- **Attractive attributes:** nobody complains if they are missing, but their presence causes outstanding satisfaction.
+- **Indifferent attributes:** neither their presence nor their absence has any real influence on satisfaction.
+- **Reverse attributes:** for some people it is their absence that is desirable.
+
+![The Kano model: the relationship between satisfaction and the fulfilment of an attribute for the different attribute types. Based on @kano1984 and @berger1993, author's own figure.](../abrak/gen/kano-modell.svg){#fig-kano width=82%}
+
+The classes are not permanent. As users grow accustomed to it, an attribute that is attractive today becomes one-dimensional and later a must-be expectation. Showing real-time availability in bike-sharing systems was still a novelty a few years ago; today it counts rather as an expectation. This life cycle phenomenon has been studied in its own right in the literature [@lofgren2011]. The practical consequence is that the Kano analysis has to be repeated from time to time.
+
+### The Kano questionnaire and its evaluation
+
+The classification uses a distinctive questionnaire [@berger1993]. We ask two questions about each attribute:
+
+- **functional question:** *“How would you feel if the real-time availability of bikes were shown in the app?”*
+- **dysfunctional question:** *“How would you feel if the real-time availability of bikes were not shown in the app?”*
+
+Both questions offer a choice of five answers: *I would like it*; *I expect it, it goes without saying*; *I am neutral*; *I could tolerate it*; *I would dislike it*. The combination of the two answers gives the class of the attribute for the given respondent, as shown in Table [-@tbl-kano-ertekeles].
+
+| Functional \\ dysfunctional | Like | Expect | Neutral | Tolerate | Dislike |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| **Like** | Q | A | A | A | O |
+| **Expect** | R | I | I | I | M |
+| **Neutral** | R | I | I | I | M |
+| **Tolerate** | R | I | I | I | M |
+| **Dislike** | R | R | R | R | Q |
+
+: The Kano evaluation table. Notation: M = must-be, O = one-dimensional, A = attractive, I = indifferent, R = reverse, Q = questionable (contradictory answer). Based on @berger1993. {#tbl-kano-ertekeles tbl-colwidths="[25,15,15,15,15,15]"}
+
+We add up the respondents' classifications for each attribute. The class of the attribute is typically the most frequent category. If two categories have nearly the same frequency, this points to differing tastes among user groups, and it is worth analysing the groups separately. The result is more expressive if we also calculate the satisfaction coefficients [@berger1993]. The formulas use the usual letters $A$, $O$, $M$ and $I$ for the number of attractive ($A$), one-dimensional ($O$), must-be ($M$) and indifferent ($I$) classifications:
+
+$$
+CS^{+}=\frac{A+O}{A+O+M+I}, \qquad CS^{-}=-\frac{O+M}{A+O+M+I}.
+$$ {#eq-kano-cs}
+
+$CS^{+}$ (between 0 and 1) shows how much the presence of the attribute increases satisfaction. $CS^{-}$ (between −1 and 0) shows how much its absence reduces it. The formula disregards reverse and questionable answers.
+
+::: {.pelda title="Worked example: the Kano analysis of HillBike"}
+The project team had 120 residents complete a Kano questionnaire on five possible service attributes. The totals and the coefficients are shown in Table [-@tbl-kano-pelda] (illustrative data).
+
+| Attribute | A | O | M | I | R | Q | Class | $CS^{+}$ | $CS^{-}$ |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:--|:-:|:-:|
+| Reliable lock and hire process | 6 | 22 | 80 | 10 | 0 | 2 | must-be | 0.24 | −0.86 |
+| Real-time availability in the app | 18 | 62 | 28 | 10 | 0 | 2 | one-dimensional | 0.68 | −0.76 |
+| Joint season ticket with local buses | 58 | 24 | 8 | 26 | 2 | 2 | attractive | 0.71 | −0.28 |
+| Phone charger on the handlebar | 30 | 10 | 4 | 70 | 4 | 2 | indifferent | 0.35 | −0.12 |
+| Audible signal when the bike sets off | 6 | 6 | 4 | 54 | 46 | 4 | indifferent (many reverse) | 0.17 | −0.14 |
+
+: Kano analysis of five service attributes of HillBike (120 respondents, illustrative data). A = attractive, O = one-dimensional, M = must-be, I = indifferent, R = reverse, Q = questionable. {#tbl-kano-pelda tbl-colwidths="[31,5,5,5,5,5,5,17,11,11]"}
+
+Take the joint season ticket as an example. Here $A=58$, $O=24$, $M=8$, $I=26$, so the denominator is $58+24+8+26=116$. This gives $CS^{+}=(58+24)/116\approx 0.71$ and $CS^{-}=-(24+8)/116\approx -0.28$. The attribute can therefore cause great satisfaction, while its absence causes hardly any dissatisfaction: a typical attractive attribute.
+
+The lessons for design:
+
+- The **reliable lock and hire process** is a must-be. Its absence causes serious dissatisfaction ($CS^{-}=-0.86$), but over-fulfilling it brings no extra satisfaction. The aim is dependable fulfilment, not excellence.
+- **Real-time availability** is one-dimensional. Here it is worth looking for the competitive level, because every improvement pays off in satisfaction.
+- The **joint season ticket** is attractive. It is not compulsory, but it could be one of the project's most effective distinguishing features, and it also requires the cooperation of the public transport company, one of the players.
+- The **phone charger** leaves most respondents indifferent. It is worth spending resources on it only if it is cheap.
+- For the **audible signal**, the proportions of indifferent and reverse answers are nearly the same. This suggests divided opinions. It is worth examining which groups reject it (residents of quiet neighbourhoods, for example) and whether the signal could be made to depend on the situation.
+:::
+
+The Kano model connects well to the steps that follow. The classes help with weighting customer expectations in the house of quality (Chapter [-@sec-qfd]). Matzler and Hinterhuber explicitly recommend this integration [@matzler1998]. The model also helps with evaluating concepts (Chapter [-@sec-dontes]). The *Kano analysis* tool page of the Practical guide contains a questionnaire template, an evaluation table and an interactive calculator.
+
+## From expectations to measurable objectives {#sec-ef-moe}
+
+Stakeholder expectations are not yet requirements. They are imprecise, often contradict one another, and are not always measurable. The task of the second step of the V-model is to turn them into an agreed, traceable and approved set of expectations that serves as the input to requirements definition. ISO/IEC/IEEE 15288 defines a separate process for this [@iso15288_2023, Clause 6.4.2; @nasa2016seh, Section 4.1]. Figure [-@fig-elvaras-folyamat] shows its activities and tasks arranged in eight steps.
+
+![The stakeholder expectations definition process with its inputs and outputs. Based on Clause 6.4.2 of ISO/IEC/IEEE 15288, author's own figure [@iso15288_2023; @nasa2016seh, Figure 4.1-1].](../abrak/gen/elvaras-folyamat.svg){#fig-elvaras-folyamat width=100%}
+
+### Need, goal, objective
+
+A proven framework for organising expectations is the hierarchy of needs, goals and objectives. INCOSE's guide to needs and requirements gives a detailed procedure for developing it: starting from the problem statement, it proceeds through the mission, the goals and the objectives to the measures [@incose2024nrm].
+
+- The **need** is a single statement of the problem we want to solve. It does not contain the solution.
+- The **goals** elaborate what has to be achieved in order to satisfy the need. They do not have to be quantitative, but they must allow us to judge whether we have achieved them.
+- The **objectives** are specific, measurable target levels, each tied to a goal.
+
+According to Doran's much-quoted criteria, a good objective is SMART [@doran1981]:
+
+1. **specific:** it refers to a definite result and states *what* has to be achieved, not *how*;
+2. **measurable:** it has a measure and a target value, so its fulfilment can be verified;
+3. **assignable:** it is possible to say who is responsible for achieving it;
+4. **realistic:** it can be achieved with the available resources, but is not trivial;
+5. **time-related:** it specifies by when it has to be fulfilled.
+
+The strength of the hierarchy lies in traceability. If a goal serves no need, or an objective serves no goal, it does not belong in the system.
+
+::: {.eset eset="B" title="HillBike: need, goals, objectives"}
+**Need:** residents of and visitors to Bakonyvár should be able to make city-centre trips of up to a few kilometres comfortably, without a car and regardless of the terrain.
+
+**Goals and objectives (extract):**
+
+- *G1 – Availability:* bikes should be where they are needed.
+    - At peak times, at least 90% of the stations should have at least two bikes available for hire.
+- *G2 – Impact:* the system should genuinely replace car trips.
+    - In the second year after launch, the share of city-centre car trips shorter than 3 km should fall by at least 10% compared with the baseline survey.
+- *G3 – Inclusion:* the system should be usable by everyone.
+    - Among people over 65, the proportion of successful first hires should reach 85% even without assistance.
+:::
+
+### Measures of effectiveness
+
+Those objectives that measure the success of the system as a whole from the stakeholders' point of view are called **measures of effectiveness** (MOE). In the example above, the objective under G2 is a typical MOE. It does not say how fast the bike is or how many stations there are, but whether the system achieves its purpose. The MOEs will be the yardsticks of validation on the right-hand side of the V. Measures of performance (MOP) and technical performance measures (TPM), which can be derived from the MOEs, are covered in Chapter [-@sec-kovetelmenyek].
+
+### Conflicting expectations
+
+In the case of HillBike the municipality would like a dense network of stations, the operator low investment and operating costs, the pedestrians a clear pavement, and the accessibility advocacy group wants no docking station to narrow the pavement below the width a wheelchair needs. Contradictions are a natural part of every system with many stakeholders. The systems engineer's task is not to make them disappear but to **make them visible and manageable**.
+
+1. **Make the conflict explicit:** which expectation clashes with which, and why.
+2. **Look for the underlying interest.** Behind station density lies the need for availability, which fewer but better placed stations might also satisfy.
+3. **Express both sides measurably**, so that the alternatives can be compared.
+4. **Record who decides.** Clarifying decision rights is part of the stakeholder analysis; the methodology of the decision is the topic of Chapter [-@sec-dontes].
+
+At the end of the process the stakeholders approve the validated expectations. These are baselined, and from then on they can be modified only through controlled change management (Section [-@sec-felulvizsgalatok]). Stakeholders should be involved not only in the initial phase but in every phase of the project, because their regular feedback acts as a self-correcting loop. ISO/IEC/IEEE 15288 also requires the analysed requirements to be fed back to the stakeholders, who must confirm that their needs have been captured correctly [@iso15288_2023, Clause 6.4.2].
+
+::: {.osszefoglalo}
+- A stakeholder is anyone who affects the system or is affected by it. The customer is only one of them. A stakeholder who is left out will turn up later, usually at a high cost.
+- Three viewpoints help with identification: the life cycle stages, the roles of the onion model and a few targeted check questions. Users should not be treated as a single homogeneous group.
+- The power–interest grid gives four quadrants (players, subjects, context setters, crowd). The salience model distinguishes seven classes on the basis of power, legitimacy and urgency. Both are dynamic, and both take concrete form in an engagement plan.
+- Several methods are available for eliciting expectations. Behind the stated solution we always look for the real need.
+- The Kano model sorts expectations into must-be, one-dimensional, attractive, indifferent and reverse categories. The satisfaction coefficients help to set design priorities.
+- The expectations become a hierarchy of needs, goals and objectives, together with measures of effectiveness (MOE). These are the sources of the requirements and the yardsticks of validation.
+:::
+
+::: {.onell}
+1. Why does the concept of the stakeholder work in two directions? Give one example of each direction from the CobotCell case.
+2. In which ring of the onion model would you place TurnTech's machine operators, the MES supplier and the customer's quality auditor?
+3. What is the difference in approach between the power–interest grid and the salience model? What does one see that the other does not?
+4. Rephrase the following proposed solution as a need: “The docking stations need a touchscreen.”
+5. For an attribute, 100 answers were received: $A=20$, $O=15$, $M=45$, $I=18$, $R=2$, $Q=0$. Which class does it belong to, and what are $CS^{+}$ and $CS^{-}$?
+6. Why is even a well-phrased objective not yet a requirement?
+
+::: {.megoldas}
+1. Those who affect the system include the plant manager (provides funding, sets the deadline) and the occupational safety authority (grants approval). The system affects the operators (their work and workload change) and the works council (because of the future of the jobs).
+2. The machine operators belong to the “our system” ring (day-to-day operators), the MES supplier to the wider environment (developer or supplier), and the customer's auditor to the containing system or the wider environment, depending on whether the customer acts as a beneficiary of the output or as a regulator.
+3. The grid arranges stakeholders by two quantitative criteria and indicates the intensity of engagement. The salience model also examines the legitimacy and the urgency of the claim, and shows how a stakeholder can move from one class to another, for example how a dependent stakeholder can become definitive.
+4. For example: “A user hiring at the docking station should be able to hire a bike and ask for help on the spot, even without a smartphone.” A screen, a card reader or a telephone helpline could all satisfy this.
+5. The most frequent category is must-be ($M=45$). The denominator is $20+15+45+18=98$, so $CS^{+}=35/98\approx 0.36$ and $CS^{-}=-60/98\approx -0.61$.
+6. Because it expresses the desired result from the stakeholder's point of view, and is not yet a statement about the system that can be verified at the level of the solution. During requirements definition we derive from the objectives the unambiguous requirements that the system has to fulfil.
+:::
+:::
+
+::: {.projekt title="Project step: stakeholders and expectations"}
+For your own development project:
+
+1. identify at least ten stakeholders with the help of the life cycle table, the onion model and the check questions (at least three from outside the system);
+2. draw up the power–interest grid and mark the players;
+3. conduct a short interview with the two most important stakeholders, and phrase at least five expectations as needs;
+4. state the need, at least three goals and at least one measurable objective per goal; mark which one is an MOE.
+
+The templates can be found on the stakeholder tool pages of the Practical guide.
+:::

@@ -1,0 +1,219 @@
+---
+aliases:
+  - 26-menedzsment.html
+---
+
+# Technical planning and management {#sec-menedzsment}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-menedzsment.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- survey the technical management processes and place them along the V-model;
+- draw up a work breakdown structure, and build a schedule and a budget on it;
+- track the progress of the project with technical measures and with earned value management;
+- plan configuration management, and handle change requests in a controlled way;
+- prepare and conduct a technical review;
+- draw up a network diagram, and calculate the float and the critical path with a forward and a backward pass;
+- estimate the probability of meeting a deadline with three-point PERT estimates, and know the limitations of the method;
+- weigh up when and how agile methods can be fitted into a system development.
+:::
+
+Anyone who has organised a wedding, a house move or a larger family celebration knows that most of the tasks are simple, and the difficulty lies in coordinating them: what depends on what, what may slip and what may not, who is responsible for what, and what we do if something comes up. In a system development the same question arises with several hundred tasks, dozens of people and much higher stakes. Technical management provides methods for this.
+
+The technical work that proceeds along the V-model has to be managed: it has to be planned, its progress tracked, changes and risks handled, and the results regularly assessed. These **technical management processes** span the whole life cycle and apply at every level of the product structure; ISO/IEC/IEEE 15288 describes eight of them [@iso15288_2023, sec. 6.3]. Table [-@tbl-irany-folyamatok] shows where the book discusses each process.
+
+| Management activity | ISO/IEC/IEEE 15288 process (clause) | Where the book discusses it |
+|:--|:--|:--|
+| technical planning | project planning (6.3.1) | this chapter |
+| assessing progress | project assessment and control (6.3.2); measurement (6.3.7) | this chapter; Chapter [-@sec-kovetelmenyek] |
+| preparing decisions | decision management (6.3.3) | Chapter [-@sec-dontes] |
+| risk management | risk management (6.3.4) | Section [-@sec-kockazat] |
+| configuration management | configuration management (6.3.5) | this chapter |
+| technical data management | information management (6.3.6) | this chapter |
+| quality assurance | quality assurance (6.3.8) | Chapter [-@sec-uzemeltetes] |
+| requirements management | part of system requirements definition (6.4.3) | Chapter [-@sec-kovetelmenyek] |
+| interface management | part of architecture and design definition (6.4.4–6.4.5) | Chapter [-@sec-integracio] |
+
+: Technical management activities and the processes of ISO/IEC/IEEE 15288 [@iso15288_2023]. {#tbl-irany-folyamatok tbl-colwidths="[26,40,34]"}
+
+## Technical planning: work breakdown, schedule, budget {#sec-men-tervezes}
+
+### Work breakdown structure
+
+The **work breakdown structure** (WBS) is a product-oriented, hierarchical division of the hardware, software, services, data and facilities needed to produce the project's end products [@milstd881f; @nasa2016seh, sec. 6.1]. It also reflects how the work is done, and how the cost, schedule, technical and risk data are collected, summarised and reported [@pmi2019wbs]. The WBS thus builds on the product tree (the product structure), but it also contains the work that creates the product: project management, systems engineering, integration, verification, installation and training (Figure [-@fig-wbs-kobo]).
+
+The most important rule of the WBS is the **100% rule**: every level contains exactly the whole work of the element above it, no more and no less [@pmi2019wbs]. The elements at the lowest level are the **work packages**: units of work that can be planned, assigned to an owner, estimated and tracked independently.
+
+![The top two levels of the CobotCell project's work breakdown structure, with the budget.](../abrak/gen/wbs-kobo.svg){#fig-wbs-kobo width=100%}
+
+### Scheduling: the network diagram and the critical path {#sec-men-cpm}
+
+The work packages of the WBS take time and have to follow one another in a certain order: integration of the cell cannot begin until the robot has arrived, and operator training cannot begin until the cell is working. The **network diagram** makes these dependencies explicit. We draw the activities as nodes, and the arrows represent the precedence relationships.
+
+At the end of the 1950s two independent developments made the network diagram a basic tool of project management. Specialists at the chemical company DuPont and at Remington Rand worked out the **critical path method** (CPM) for scheduling maintenance and investment projects [@kelley1959]. At the same time the US Navy introduced **PERT** (program evaluation and review technique) to manage the development of the Polaris submarine-launched missile; this method also handles uncertain durations [@malcolm1959]. Today the two methods live side by side: CPM gives the structure and the float, PERT the uncertainty.
+
+CPM calculates in two passes. In the **forward pass** we calculate the earliest start ($ES$) and earliest finish ($EF$) for every activity: an activity can start when all of its predecessors have finished, $ES_j = \max_{i \to j} EF_i$, and $EF_j = ES_j + d_j$. The duration of the project is the largest $EF$. In the **backward pass** we start from the end of the project and calculate the latest finish ($LF$) and latest start ($LS$): $LF_i = \min_{i \to j} LS_j$, and $LS_i = LF_i - d_i$. The difference between the two is the **total float**:
+
+$$
+t_i = LS_i - ES_i = LF_i - EF_i .
+$$ {#eq-tartalek}
+
+The float tells us how much an activity can be delayed without endangering the completion of the project. The **critical path** is the chain of activities with zero float: the longest sequence of dependent activities, which determines the duration of the project [@kelley1959].
+
+::: {.pelda title="The critical path of the CobotCell project"}
+**The task.** The detailed schedule of the CobotCell project consists of 18 activities (see the WBS tool page of the Practical guide). Here we work with nine aggregated activities (Figure [-@fig-halo-kobo]). The requirements and the baseline (A, 3 weeks) are followed by the detailed design and the review (B, 4 weeks). Four parallel pieces of work build on this: procurement of the cobot and the fixture (C, 12 weeks), the controller and the safety system (D, 8 weeks), the user interface and the MES connection (E, 6 weeks), and the screwdriving unit and the cell frame (F, 9 weeks). Integration and factory acceptance (G, 6 weeks) needs all four to be finished; it is followed by delivery, installation and training (H, 3 weeks), and finally by validation and transition (I, 3 weeks). How long does the project take, and which activities endanger the deadline if they are delayed?
+
+**The forward pass.** A starts in week 0 and finishes in week 3, and B finishes in week 7. The four parallel activities can start in week 7, and can finish in weeks 19 (C), 15 (D), 13 (E) and 16 (F). G can start only after the latest of its four predecessors, C, has finished, in week 19, and it ends in week 25. H finishes in week 28 and I in week 31. The project therefore takes 31 weeks.
+
+**The backward pass and the float.** Working backwards, I must start by week 28 at the latest, H by week 25 and G by week 19. D, E and F also have to be finished by week 19, so D has a float of 4 weeks, E of 6 weeks and F of 3 weeks. The critical path is A–B–C–G–H–I (Figure [-@fig-gantt-kritikus]).
+
+**The lesson.** The duration of the project is set by procurement, not by the design work. If the team wants to speed things up, it has to intervene on the critical path: order the cobot earlier, or negotiate a shorter delivery time with the supplier. Speeding up the user interface does not gain a single day. F also has to be watched: its float of three weeks is small, and after a slip by a supplier the screwdriving unit can easily become critical. The numbers come from the script `_shared/esetek/utemezes_kobo.py`, which aggregates the detailed schedule of the Practical guide.
+:::
+
+![The network diagram of the CobotCell project. The top row of each node shows the earliest start, the duration and the earliest finish; the bottom row the latest start, the float and the latest finish. The red nodes and arrows mark the critical path: a delay here directly pushes back the completion of the project. Author's own figure.](../abrak/gen/halo-kobo.svg){#fig-halo-kobo width=100%}
+
+![The schedule of the CobotCell project as a bar (Gantt) chart. The red bars are the activities of the critical path; the dashed line after the blue bars shows the float. The deterministic plan is 31 weeks; compared with this, the eight-month, 35-week time frame gives a reserve of four weeks, and the PERT estimate shows why it is needed. Author's own figure.](../abrak/gen/gantt-kritikus.svg){#fig-gantt-kritikus width=100%}
+
+### Uncertain durations: PERT {#sec-men-pert}
+
+The duration of development work is rarely known precisely. PERT therefore asks for three estimates for every activity: an optimistic ($a$), a most likely ($m$) and a pessimistic ($b$) time. From these, the approximations of the expected duration and the standard deviation are [@malcolm1959]:
+
+$$
+t_e = \frac{a + 4m + b}{6}, \qquad \sigma = \frac{b - a}{6} .
+$$ {#eq-pert}
+
+The expected length of the critical path is the sum of the expected times of its activities, its variance is the sum of their variances, and by the central limit theorem the duration of the project is approximately normally distributed. From this we can estimate the probability of meeting a deadline.
+
+::: {.pelda title="How certain are the 31 weeks?"}
+The CobotCell team drew up three-point estimates for every activity. For the procurement of the cobot and the fixture, for example, it gave 10, 12 and 18 weeks: the most likely value is 12 weeks, but a delivery slip can easily add six weeks. This gives $t_e = (10 + 4 \cdot 12 + 18)/6 = 12.67$ weeks and $\sigma = (18 - 10)/6 = 1.33$ weeks. For the aggregated activities we add up the expected times and variances of the detailed elements. The expected duration of the critical path is thus 32.6 weeks, with a standard deviation of 1.77 weeks.
+
+The result is thought-provoking. According to the estimate, there is only a 19% chance of achieving the 31 weeks of the deterministic plan, because the pessimistic estimates lie much further above the most likely value than the optimistic ones lie below it: the asymmetry pushes the expected time out. The estimated probability of meeting 33 weeks is 59%, and of meeting the eight-month, 35-week time frame 91%. The four weeks of reserve are therefore less reassuring than they appear; the Monte Carlo simulation in the Practical guide, which takes every path into account, gives a somewhat lower probability of 89%.
+:::
+
+The PERT approximation is useful but optimistic. It considers only the critical path, whereas because of the uncertainty a near-critical path (in the example, the branch containing F with its three weeks of float) may become critical at any time; the real completion time is then longer than PERT gives. The standard deviation calculated from three-point estimates is also only a rough approximation [@maccrimmon1964]. If the stakes are high, it is worth evaluating the network by Monte Carlo simulation, which handles every path and any distribution of the activities; we met the basics of the method in the tolerance stack-up calculation (Section [-@sec-rob-turesek]) and in the sensitivity analysis of decisions (Section [-@sec-dont-sulyozott]). Experience shows that cost and technical problems often appear first as schedule problems, so watching the critical path is also an early warning system.
+
+### Budget
+
+The budget is built up from the WBS and the schedule: from the needs for labour and other resources, the direct and indirect costs, the supplier and material costs, and the reserve. The WBS, the schedule and the budget depend on one another and have to be managed together [@fleming2010]. In practice, the three together produce the project's **performance measurement baseline**, against which earned value management, presented in the next section, compares actual progress.
+
+### The systems engineering management plan
+
+The **systems engineering management plan** (SEMP) is the top-level technical management document of the project: it describes which technical processes the project uses, with what activities, in what organisation, and at what cost and schedule [@incose2023seh; @sebok2025]. It is drawn up as early as the concept phase and updated continuously during the life cycle; the other technical plans have to be consistent with it. The main value of the SEMP is not the document itself but the planning work that creates it: its length is immaterial, and what counts is that it covers the technical needs of the project.
+
+## Tracking performance {#sec-men-kovetes}
+
+Technical assessment is a continuous feedback loop: planning, execution, status reporting, assessment, decision and, if necessary, replanning [@iso15288_2023, sec. 6.3.2 and 6.3.7; @nasa2016seh, sec. 6.7]. The principles of good practice are well-defined measures agreed in advance; a uniform format at every level; aggregation of the measures along the WBS; retention of historical data so that trends can be recognised; and colour-coded (red, yellow, green) alert zones for the measures. The measures have to be tracked regularly, for example monthly, and at the more important reviews their trends also have to be assessed [@roedler2005].
+
+Technical progress is tracked by the technical performance measures (TPMs) (Chapter [-@sec-kovetelmenyek]), and cost and schedule together by **earned value management** (EVM). Earned value is the planned cost of the work actually completed by a given date; the method measures performance by handling technical content, schedule and cost together. It works with three quantities [@fleming2010]:
+
+- **planned value** (PV): the planned cost of the work planned up to the given date;
+- **earned value** (EV): the planned cost of the work actually completed by the given date;
+- **actual cost** (AC): the actual cost of the work completed.
+
+From these
+
+$$
+\mathrm{SV} = \mathrm{EV} - \mathrm{PV}, \quad \mathrm{CV} = \mathrm{EV} - \mathrm{AC}, \quad \mathrm{SPI} = \frac{\mathrm{EV}}{\mathrm{PV}}, \quad \mathrm{CPI} = \frac{\mathrm{EV}}{\mathrm{AC}}, \quad \mathrm{EAC} = \frac{\mathrm{BAC}}{\mathrm{CPI}},
+$$ {#eq-evm}
+
+where SV is the schedule variance and CV the cost variance, SPI and CPI are the schedule and cost performance indices, BAC is the total approved budget (budget at completion), and EAC is the forecast cost at completion (assuming that the remaining work proceeds at the present cost efficiency) [@fleming2010].
+
+::: {.eset eset="A" title="CobotCell: the project at the end of month four"}
+The budget of the CobotCell project is HUF 78 million, and its duration eight months (Figure [-@fig-wbs-kobo]). At the end of month four the planned value is HUF 41 million, the earned value HUF 36 million and the actual cost HUF 40 million (Figure [-@fig-evm-kobo]). The schedule performance index is 0.88 and the cost performance index 0.90: the project is behind schedule and costing more than expected. The forecast cost at completion is $78/0.90 = 86.7$, that is, HUF 86.7 million. The analysis found two causes: the supplier of the cobot was two weeks late, and the additional safety measurements required after the risk assessment (Section [-@sec-kockazat]) took more work than planned. The team ordered a back-up enabling tool (a simulator) for the integration steps on the critical path, and requested approval to cover the extra cost from the reserve.
+
+![Tracking the CobotCell project by earned value at the end of month four.](../abrak/gen/evm-kobo.svg){#fig-evm-kobo width=88%}
+:::
+
+## Configuration management and technical data management {#sec-men-konfiguracio}
+
+The purpose of **configuration management** is that the configuration of the product should always be known and reflected in the product information, that every change should be justified and implemented without harmful consequences, and that changes should be handled in a controlled way. It reduces technical risk, distinguishes between product versions, and keeps the product and the information about it consistent [@iso10007_2017; @milhdbk61b; @nasa2016seh, sec. 6.5]. The ISO 10007 standard distinguishes five activities [@iso10007_2017]:
+
+- **planning and management:** the strategy and plan of configuration management;
+- **identification:** designating the configuration items (documents, hardware, software, models), identifying them uniquely and baselining them (Section [-@sec-felulvizsgalatok]);
+- **change management:** the systematic submission, justification and evaluation of change proposals, and the implementation and checking of approved changes;
+- **configuration status accounting:** recording and reporting current and earlier configurations and the status of change requests, deviations and waivers;
+- **verification and audit:** demonstrating that the product fulfils the requirements (functional configuration audit), and that its design is documented and consistent with the product (physical configuration audit).
+
+Changes are divided into two classes according to their impact [@milhdbk61b]. A change is **major** (class I) if it significantly affects the baselined configuration documentation: it requires retrofitting of products already delivered, or it affects the specification, the cost, safety, compatibility with interfacing products, or the training of operators or maintainers. A change is **minor** (class II) if it corrects the documentation or the processes in a way that does not affect the interchangeability of products and items. A **waiver** is a documented agreement intentionally releasing a project from meeting a requirement; it does not change the baseline [@milhdbk61b]. Figure [-@fig-valtozaskezeles] shows the change management process; major changes are decided by the **configuration control board** (CCB).
+
+![The change management process after ISO 10007 [@iso10007_2017] and MIL-HDBK-61B [@milhdbk61b], simplified.](../abrak/gen/valtozaskezeles.svg){#fig-valtozaskezeles width=78%}
+
+::: {.eset eset="A" title="CobotCell: a second acknowledgement button"}
+During validation the team proposed a second acknowledgement button on the operator's side (Chapter [-@sec-validacio]). At first sight the change is a trifle: a push button and two wires. The impact analysis, however, showed that it affected the interface control document of the user interface (I-06), the user guide, the task analysis and the training of the operators, and the safety engineer had to demonstrate that it did not affect the safety functions. Because of its impact on training the change is a major one, so it was approved by the configuration control board. After implementation, the change request was closed only when the new version of every document affected had been baselined and the operators had been trained.
+:::
+
+**Technical data management** means identifying, storing, protecting, making available and archiving the technical data generated during the project (designs, models, analyses, test data, reports); in the standard this is the information management process [@iso15288_2023, sec. 6.3.6]. Together with configuration management, it ensures that everyone uses the same approved version, and that the rationale of decisions can still be retrieved later.
+
+## Technical reviews {#sec-men-felulvizsgalat}
+
+Section [-@sec-felulvizsgalatok] presented the place of technical reviews in the life cycle. The activities connected with reviews are [@ieee15288_2_2014]: identifying, planning and conducting the reviews between phases; recording the purpose, the subject, and the **entry criteria** and **success criteria** of every review; assembling the review team; and finally identifying and closing the actions arising from the review. Reviews are the points at which the technical measures and their trends have to be examined carefully for early signs of possible problems. A review is concluded by minutes, which record the results, the recommendations and the actions concerning fulfilment of the success criteria.
+
+Besides the formal reviews, **peer reviews** examine individual work products (a design, code, an analysis) in detail in a smaller circle. Their strictest form is Fagan's inspection method, and the IEEE 1028 standard gives a classification of the types [@fagan1976; @ieee1028_2008; @nasa2016seh, app. N].
+
+::: {.eset eset="B" title="HillBike: the preliminary design review"}
+The entry criteria for HillBike's preliminary design review were the system architecture, the allocated requirements, the interface register, the design FMEA of the docking station, the usability results of the first prototype of the rental app, and the simulation of the rebalancing strategy. The reviewers received the documents ten days before the review; the review team included the municipality, the operator, the accessibility advocacy group and an independent systems engineer. The review produced 23 comments, two of them serious: the compatibility of the docking station with the width of the pavement had not been demonstrated at two stations, and no scenario had been prepared for winter operation (snow, ice). The outcome of the review was a conditional pass: the next phase could begin, but the two serious comments had to be closed, with an owner and a deadline, before the critical design review. In retrospect the missing winter scenario was particularly instructive (Chapter [-@sec-uzemeltetes]).
+:::
+
+## Agile and hybrid management {#sec-men-agilis}
+
+Agile development proceeds in short cycles, delivering working partial results (Chapter [-@sec-v-modell]). The Agile Manifesto gives priority to individuals and interactions, a working product, collaboration with the customer and responding to change [@beck2001agile]. The most widespread framework, Scrum, works in sprints of fixed length (at most one month): from a prioritised product backlog derived from the product goal, the team produces a usable increment in each sprint, reviews it together with the stakeholders at the end of the sprint, and then also evaluates its own way of working [@schwaber2020].
+
+For systems that include hardware, a purely agile approach is rarely practicable: long procurement times, the safety demonstration and physical integration cannot be broken down into two-week cycles. In practice a **hybrid** solution has become common: system-level requirements, the architecture, the interfaces and the safety demonstration are handled according to the V-model, with baselines and reviews, while work within the software and certain subsystems proceeds in agile cycles [@incose2023seh]. The Incremental Commitment Spiral Model links this with risk-driven decision points: at the end of every cycle the stakeholders decide on continuation on the basis of the evidence [@boehm2014icsm].
+
+::: {.eset eset="C" title="TurnTech: introducing the MES in a hybrid way"}
+The team organised the introduction of TurnTech's MES in a hybrid way. It baselined the system-level requirements (on-time delivery, traceability, preserving the warranty of the machine controllers), the architecture and the interfaces with the machines (Chapter [-@sec-integracio]), and changed them only by decision of the configuration control board. Configuration of the MES and the additional software development were carried out in two-week cycles: at the end of every cycle the shift supervisors tried out the new functions in the test environment, and the tasks of the next cycle were prioritised on the basis of their feedback. This practice, however, did not reveal in time that the operators' authorisations were missing (Chapter [-@sec-validacio]), because the test environment did not contain the real shift assignments: agile feedback is only as good as the realism of the environment in which the users try out the product.
+:::
+
+::: {.kitekintes title="Model-based project management"}
+Model-based systems engineering (Chapter [-@sec-modellek]) also transforms technical management. If the requirements, the architecture, the interfaces and the verification relationships live in a single model, configuration management becomes the management of versions of the model, the impact analysis of a change can be automated by traversing the relationships in the model, and reviews can be based on views of the model instead of documents. The model is credible, however, only if the organisation also plans and funds its maintenance.
+:::
+
+::: {.hiba title="The plan in the drawer"}
+A common mistake is to prepare the WBS, the schedule and the SEMP carefully at the start of the project and then never update them again. A plan without updates becomes obsolete, and the project may slide unnoticed into an uncontrolled state. Plans are living documents: change management, the reviews and the monthly status assessment turn them into tools for managing the project.
+:::
+
+::: {.osszefoglalo}
+- The technical management processes (planning, requirements, interface, risk, configuration and data management, assessment, decision analysis) operate throughout the life cycle, at every level.
+- The WBS is a product-oriented, hierarchical division of work; by the 100% rule, every level contains exactly the whole work of the element above it. The schedule, the critical path and the budget are built on it.
+- The SEMP is the top-level technical management plan; its main value is the planning work, and it has to be updated continuously.
+- Performance is tracked by the TPMs and by earned value management: SPI = EV/PV, CPI = EV/AC, EAC = BAC/CPI.
+- The five elements of configuration management are planning, identification, change management, status accounting and audit; major changes are decided by the configuration control board.
+- Reviews have entry and success criteria fixed in advance, and the actions have to be closed, with an owner and a deadline.
+- For systems that include hardware, hybrid management has become common: baselines and reviews at system level, agile cycles in the software and certain subsystems.
+:::
+
+::: {.onell}
+1. What is the difference between the product tree and the WBS?
+2. What does the 100% rule state, and why is it important?
+3. Why does the critical path have to be monitored continuously?
+4. The budget of a project is HUF 120 million. At a given date PV = 50, EV = 45 and AC = 55 (HUF million). Calculate SV, CV, SPI, CPI and EAC, and interpret them.
+5. List the five elements of configuration management.
+6. When is a change a major one? Why was the CobotCell's second acknowledgement button a major change?
+7. What is the difference between a change and a waiver?
+8. When is hybrid management recommended, and what limits agile feedback?
+
+::: {.megoldas}
+1. The product tree is the hierarchy of the system's elements; the WBS builds on these but contains the whole work needed to create the product, including project management, systems engineering, integration, verification, installation, training and documentation.
+2. Every level contains exactly the whole work of the element above it, no more and no less. Without this, work may be left out of the plan (and the budget), or the same work may appear twice.
+3. Because the critical path is the sequence of activities that determines the duration of the project, and it changes during the project: if a non-critical activity is delayed so much that its float runs out, it becomes critical.
+4. SV = 45 − 50 = −5, that is, HUF −5 million; CV = 45 − 55 = −10, that is, HUF −10 million; SPI = 0.90; CPI = 0.82; EAC = 120/0.82 ≈ 146.7, that is, HUF 146.7 million. The project is behind schedule and its cost efficiency is poor: if it continues like this, it will exceed the budget by about HUF 27 million.
+5. Planning and management, identification, change management, status accounting, verification and audit.
+6. If it significantly affects the baselined configuration documentation: it requires retrofitting of delivered products, or it affects the specification, the cost, safety, compatibility with the interfaces, or the training of operators or maintainers. The acknowledgement button affected the training of the operators and the interface document of the user interface.
+7. A change modifies the baseline; a waiver is a documented agreement intentionally releasing a project from meeting a requirement, and the baseline remains unchanged.
+8. When the system-level requirements, the architecture and the safety demonstration call for a stable baseline, but the software or certain subsystems can be developed in short cycles with rapidly changing needs. Agile feedback is only as good as the realism of the trial environment; the conditions of real use (shift assignments, load, environment) have to be represented in the trial as well.
+:::
+:::
+
+::: {.projekt title="Project step: technical plan"}
+For your own development project:
+
+1. draw up a WBS of at least three levels, observing the 100% rule, and assign an owner and an estimated effort to the work packages;
+2. draw up a network schedule, and determine the critical path;
+3. designate the configuration items, and describe how you handle change requests;
+4. plan the reviews with entry and success criteria;
+5. use the WBS, review and configuration management tool pages of the Practical guide.
+:::

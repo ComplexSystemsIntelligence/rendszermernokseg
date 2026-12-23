@@ -1,0 +1,109 @@
+# Event tree analysis {#sec-esemenyfa}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Following an initiating event forwards to see what outcomes it can lead to, depending on whether the successive layers of protection (safety functions, alarms, human interventions, barriers) work; estimating the frequency of the outcomes.
+- **Learning outcome:** after working through this tool page you will be able to construct an event tree for an initiating event, calculate the frequency of the outcomes, and assess the effect of the layers of protection.
+- **V step:** 4–5. Architecture and detailed design (designing the layers of protection), 8–9. Verification and validation (testing the layers), operation (emergency planning).
+- **Input:** the initiating event and its frequency, the layers of protection in chronological order, the probability of success or failure of the layers (often from a fault tree).
+- **Output:** event tree, frequency and severity of the outcomes, sensitivity of the most severe outcome to the layers.
+- **Time needed:** 1–3 hours for one initiating event.
+- **Handbook:** [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag), Section 12.3.5.
+- **Source:** [@goldberg1994toolbox, section 3.8].
+:::
+
+## When to use it
+
+- **When a well-known initiating event** (overheating, leakage, power failure, collision) can have several different consequences, depending on whether the protection works.
+- **When designing layers of protection**: how many layers are needed, and which one is most worth improving? This is the basis of the analysis of layered protection (Tool page [-@sec-stpa] and Section 12.4 of the Handbook).
+- **Strength and limitation:** the event tree works in the domains of success and failure at the same time, and the end states do not have to be known in advance; its limitation is that it examines a single initiating event and has difficulty in distinguishing partial success [@ericson2015].
+
+## Steps
+
+![The steps of event tree analysis.](../abrak/gen/lepesek-esemenyfa.svg){#fig-lepesek-esemenyfa width=100%}
+
+1. **Define the initiating event and its frequency** (for example per year, for the whole fleet or for one system).
+2. **List the layers of protection in chronological order**, as they come into action in the process [@iec62502_2010].
+3. **Draw the branches**: every layer is a fork into a success branch and a failure branch. If a layer is called upon only when the previous one fails, the tree is stepped; if it comes into action in every branch, the tree is complete ($2^n$ sequences).
+4. **Describe the outcomes**, and assign a severity to them (on the scale of the risk matrix, Tool page [-@sec-kockazati-matrix]).
+5. **Estimate the probabilities of the branches.** The failure probability of each layer often comes from a fault tree (Tool page [-@sec-hibafa]).
+6. **Calculate the frequency of the outcomes**: the frequency of the initiating event multiplied by the probabilities along the path. As a check, the frequencies of the outcomes add up to the frequency of the initiating event.
+7. **Examine sensitivity and independence**: how much does the most severe outcome change if a layer deteriorates or improves, and do the layers have a common point (common sensor, common power supply)?
+8. **Propose measures**: a new layer, a better layer, or a lower frequency of the initiating event.
+
+## Sample task and sample solution: battery overheating at HillBike
+
+**Sample task.** Construct an event tree for the overheating of a HillBike battery during charging: the initiating event is followed by three stepped layers of protection. Calculate the annual frequency of each outcome, and decide which layer it pays most to strengthen.
+
+**Sample solution.** The HillBike team constructed an event tree for the battery hazard identified in the risk analysis (Handbook, [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag)). The initiating event is abnormal heating during charging, twice a year in the whole fleet; three stepped layers of protection follow.
+
+| Sequence | Path | Outcome | Frequency [1/year] | Return period |
+|:--|:--|:--|--:|--:|
+| S1 | the BMS stops the charging (0.99) | safe shutdown | 1.98 | every six months |
+| S2 | BMS fails, alarm works (0.95) | local damage, intervention | 0.019 | 53 years |
+| S3 | BMS and alarm fail, the housing contains the fire (0.9) | damage to the dock | $9 \cdot 10^{-4}$ | 1100 years |
+| S4 | every layer fails | the fire spreads | $1 \cdot 10^{-4}$ | 10,000 years |
+
+: The event tree for battery overheating at HillBike. {#tbl-esemenyfa-bringa tbl-colwidths="[9,36,23,16,16]"}
+
+![The stepped event tree and the sensitivity of the most severe outcome to the failure probability of the layers. Drawn with the notebook.](../abrak/gen/nb-esemenyfa.svg){#fig-esemenyfa width=100%}
+
+**Lessons learned:**
+
+- **The initiating event is frequent, the severe outcome rare.** Of the two overheating events a year, the layers together let through one spreading fire in ten thousand years; without the layers this would happen twice a year.
+- **In a stepped tree every layer has the same effect.** The frequency of the most severe outcome is proportional to the product of the failure probabilities of the layers, so a tenfold deterioration of any one layer means a tenfold frequency (Figure [-@fig-esemenyfa], right-hand side). The choice between the layers is decided by the cost of the improvement and by independence.
+- **Independence is the key question here too.** If the BMS and the alarm use the same temperature sensor, the failures of the two layers are not independent; the team therefore designed the alarm with a separate sensor.
+- **The probability of a layer itself needs analysis.** The 0.99 success probability of the BMS is the manufacturer's figure; the team estimated the failure probability of the alarm chain with a fault tree.
+
+## Template and notebook
+
+- [esemenyfa_sablon.xlsx](../sablonok/esemenyfa_sablon.xlsx): an initiating event with its frequency, up to four layers of protection with success probability and data source; a stepped tree with the frequency, severity and return period of the outcomes; a complete tree with all 16 sequences; a check of the total. Filled in with the HillBike example.
+- [esemenyfa.ipynb](../notebookok/esemenyfa.ipynb) · [Open in Google Colab]({{< var colab >}}esemenyfa.ipynb): the frequency of the outcomes, a drawing of the tree, and the sensitivity of the most severe outcome to the layers (this is how Figure [-@fig-esemenyfa] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Shows the paths of success and failure at the same time [@ericson2015] | Examines a single initiating event |
+| The outcomes do not have to be known in advance; the tree reveals them | Does not distinguish partial success (for example a delayed intervention) |
+| Illustrates the effect of layered protection clearly | Assumes that the layers are independent |
+| Links up well with the fault tree (probability of the layers) and with the risk matrix | The order and the conditions of the layers can also be written down wrongly |
+
+: Strengths and limitations of event tree analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Wrong order.** The layers must be written down in the order in which they come into action in the process; otherwise the conditions of the branches are false.
+- **Layers with a common cause.** Two layers based on the same sensor or power supply are in reality one layer.
+- **Underestimating the initiating event.** The frequency of a rare initiating event is often estimated optimistically; this distorts every outcome in proportion.
+- **The most severe outcome only.** The combined cost of the intermediate outcomes (S2, S3) can also be significant.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: layers of protection and outcomes"}
+```text
+Initiating event: [EVENT], our system: [DESCRIPTION].
+Task: list in chronological order the layers of protection
+(technical safety functions, alarms, human interventions, passive
+barriers) that may come into action after the initiating event,
+and outline the branches and outcomes of the event tree. Mark
+where two layers may have a common point. Do not give
+probabilities.
+```
+:::
+
+::: {.prompt title="Sample prompt: examining independence"}
+```text
+The layers of our event tree and their implementation: [TABLE: layer,
+sensor, controller, actuator, power supply, person responsible].
+Task: find the common elements of the layers and their possible
+common cause failures (sensor, power supply, software,
+maintenance, environment), and suggest a way to increase
+independence (diversity, separation).
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (optional): event tree"}
+In your own project, choose an initiating event, and construct an event tree with at least three layers of protection. Estimate the frequency of the outcomes, examine the independence of the layers, and propose a measure that substantially reduces the frequency of the most severe outcome.
+:::

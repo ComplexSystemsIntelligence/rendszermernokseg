@@ -1,0 +1,114 @@
+# Queueing models {#sec-sorbanallas}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Estimating the waiting time, queue length and utilisation of a service unit (machine, workstation, counter, customer service desk) from the arrivals, the service times and the number of servers; comparing added capacity with reduced variability.
+- **Learning outcome:** after working through this tool page you will be able to calculate waiting time, queue length and utilisation with a simple queueing model, and to determine the number of servers needed.
+- **V step:** 6. Implementation (sizing capacity); 4. Architecture (choosing the number of servers and the degree of automation); 8. Validation (checking the service level); 9. Operation.
+- **Input:** the arrival rate and the coefficient of variation of the interarrival times; the mean service time and its coefficient of variation; the number of servers.
+- **Output:** utilisation, probability of waiting, mean waiting time and mean time in the system, mean number in the queue and in the system, comparison of scenarios.
+- **Time needed:** 30–60 minutes after the measurements; a few hours with simulation.
+- **Handbook:** [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html), Sections 16.3–16.4.
+:::
+
+## When to use it
+
+- **When capacity is sufficient on average, yet queues form**: waiting is caused by variability and utilisation together [@hopp2008].
+- **When you have to decide how many servers are needed** for a given waiting time target (for example, a mean wait of at most 15 minutes).
+- **When you have to estimate the effect of an improvement**: more capacity, or less variability (appointments, standard work, smaller batches)?
+- **When the customer of a service waits in the queue**, and waiting is part of the quality of the service.
+- **Less suitable** for arrivals that vary strongly over time, for finite time horizons and for complex routings; these need discrete event simulation [@law2015].
+
+## Steps
+
+![The steps of queueing analysis.](../abrak/gen/lepesek-sorbanallas.svg){#fig-lepesek-sorbanallas width=100%}
+
+1. **Define the service unit**: what the “customer” is (workpiece, bicycle, client), what the server is, and where the queue begins and ends.
+2. **Measure the arrivals**: the arrival rate ($\lambda$) and the coefficient of variation of the interarrival times ($c_a$); for random (Poisson) arrivals $c_a \approx 1$.
+3. **Measure the service**: the mean service time ($t_s$) and its coefficient of variation ($c_s$).
+4. **Enter the number of servers** ($c$).
+5. **Calculate the utilisation**: $\rho = \lambda t_s / c$; if $\rho \geq 1$, the queue grows without limit.
+6. **Calculate the characteristics**: exactly for M/M/c (Erlang C), with an approximation for general distributions; for a single server, with Kingman's approximation: $W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1-\rho} \cdot t_s$ [@kingman1961; @hopp2008]. Check the result with Little's law: $L = \lambda W$ [@lakatos_termelesi, sec. 8.3].
+7. **Examine scenarios**: more servers, shorter service, less variability; if the course of events within the day also matters, simulate.
+8. **Decide**: either add capacity or reduce variability; then check the decision again with measured data.
+
+## Sample task and sample solution: the HillBike repair workshop
+
+**Sample task.** The bottleneck of the HillBike repair workshop is drivetrain repair. Use a queueing model to calculate the waiting time and the queue length in the base case and in a few scenarios, and check them with a simulation of the whole workshop.
+
+**Sample solution.** The bottleneck of the workshop is drivetrain repair: 5.33 bicycles arrive per hour, the repair takes 9 minutes on average, and utilisation is 80% (Handbook, [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html)). Table [-@tbl-sorbanallas-bringa] is the result from the “Scenarios” sheet of the template.
+
+| Scenario | $\rho$ | $c$ | $c_a$ | $c_s$ | $W_q$ [min] | $L$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| drivetrain, M/M/1 | 0.80 | 1 | 1 | 1 | 36.0 | 4.0 |
+| drivetrain, measured service variability | 0.80 | 1 | 1 | 0.5 | 22.5 | 2.8 |
+| brake repair, 2 mechanics | 0.62 | 2 | 1 | 1 | 9.3 | 2.1 |
+| washing + chain cleaning, summer peak | 0.86 | 1 | 1 | 1 | 41.5 | 5.9 |
+| brake repair, summer peak | 0.86 | 2 | 1 | 1 | 38.7 | 6.4 |
+| washing, peak, with appointments | 0.86 | 1 | 0.5 | 0.5 | 10.4 | 2.1 |
+
+: Waiting times in the repair workshop in various situations (G/G/c approximation). {#tbl-sorbanallas-bringa tbl-colwidths="[40,10,8,8,8,13,13]"}
+
+For brake repair with two mechanics, the approximation (9.3 minutes) agrees well with the exact M/M/2 value (8.8 minutes). According to a discrete event simulation of the whole workshop, the mean wait before drivetrain repair is about 13 minutes with even arrivals: the workshop opens empty every morning, and the preceding workstations smooth out the arrivals. If 60% of the bicycles arrive in the first three hours, the morning queue builds up and the wait nearly doubles (Figure [-@fig-sorbanallas]).
+
+![Waiting time as a function of utilisation, comparison of the formulas with the simulation at the five workstations of the workshop, and the development of the queue during the day. Drawn with the notebook.](../abrak/gen/nb-sorbanallas.svg){#fig-sorbanallas width=100%}
+
+**Lessons:**
+
+- **Waiting explodes as utilisation approaches 100%.** When utilisation rises from 80% to 86%, the wait grows from 36 to 42 minutes; at 95% it would be 19 times the service time.
+- **Reducing variability works even without adding capacity.** Standard work (smaller $c_s$) and appointments (smaller $c_a$) cut the peak wait for washing from 41 to 10 minutes.
+- **Pooling parallel servers is an advantage.** At the same utilisation, two mechanics with a shared queue keep customers waiting less than two separate queues do [@cachon2013].
+- **The course of the day can paint a different picture.** The steady-state formula gives the long-term average; the queues after opening and in the peak period are revealed by simulation.
+
+## Template and notebook
+
+- [sorbanallas_sablon.xlsx](../sablonok/sorbanallas_sablon.xlsx): “M-M-c” sheet with exact M/M/c calculation (Erlang C, P0, $L_q$, $W_q$, $W$, $L$, the probability of exceeding a waiting time limit, a check with Little's law); “Scenarios” sheet for up to 20 situations, with the G/G/c approximation and warnings; “Utilisation” sheet with the curve of waiting time against utilisation. Filled in with the HillBike example.
+- [sorbanallas.ipynb](../notebookok/sorbanallas.ipynb) · [Open in Google Colab]({{< var colab >}}sorbanallas.ipynb): comparison of exact and approximate formulas, discrete event simulation of the whole workshop with even arrivals and with a morning peak, the development of the queue during the day (this is how Figure [-@fig-sorbanallas] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A quick, easily interpreted estimate from few data [@lakatos_termelesi, sec. 8.3] | It assumes a steady state: rates that are constant in the long run and $\rho < 1$ |
+| It shows the effect of utilisation and variability [@hopp2008] | The approximations are accurate at high utilisation, less so at low utilisation and in complex networks |
+| With Little's law the measurements are easy to check [@little1961] | The variability of arrivals and service has to be measured; assuming an exponential distribution may overestimate waiting |
+| Simulation can be extended to any level of detail [@law2015] | Simulation needs data and time, and its results call for the statistical evaluation of several runs |
+
+: Strengths and limitations of queueing models. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Sizing for 100% utilisation.** With variable arrivals the queue grows without limit; the bottleneck needs spare capacity.
+- **Mixing units.** The rate is per hour, the service time in minutes: they have to be brought to the same unit in the formulas.
+- **Assuming an exponential distribution without measurement.** With standard work the service time varies much less, and the wait will be shorter than estimated.
+- **Average day, average hour.** If arrivals vary strongly within the day, the wait calculated from the daily average is misleading.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: selecting the queueing model"}
+```text
+Description of the system: [ARRIVALS, SERVERS, MEASURED DATA, DAILY COURSE].
+Task: (1) describe the system in Kendall's notation and give your
+reasons; (2) mark which assumptions (steady state, independent
+arrivals, infinite queue) hold and which do not; (3) say whether the
+formula is enough or a simulation is needed, and what measurements the
+decision requires.
+Do not estimate numbers: we will do the calculation with the template.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the scenarios for the decision maker"}
+```text
+Scenarios from our queueing analysis: [TABLE: scenario, ρ, c, ca, cs,
+Wq, L]. Our target: [SERVICE TARGET, for example mean wait ≤ 15 min].
+Task: summarise in plain language which scenario meets the target, what
+it may cost (capacity or organisational change), what risks it
+involves, and what has to be measured after its introduction.
+Do not change the numbers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (optional): queueing"}
+If your project contains a service unit (machine, workstation, counter), measure or estimate the arrivals and the service times, calculate the waiting time for the current situation and at least two scenarios (capacity, variability), and explain which intervention is more effective.
+:::

@@ -1,0 +1,123 @@
+# Cost–benefit analysis {#sec-koltseg-haszon}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Comparing mutually exclusive alternatives by the present value of the benefits and costs over the whole life cycle: benefit–cost ratio (B/C), net present value, incremental analysis, and a Monte Carlo study of the uncertainty.
+- **Learning outcome:** after working through this tool page you will be able to compare mutually exclusive alternatives with present value calculations, carry out an incremental analysis, and take risk into account with a factor or with Monte Carlo simulation.
+- **V step:** 4. Architecture (concept selection); at any time for investment, make-or-buy and development decisions.
+- **Input:** measurable requirements, alternatives, estimates of the investment and operating costs, an estimate of the benefits, time horizon, interest rate.
+- **Output:** present values, B/C, net present value, payback period, incremental analysis, distribution of the net present value.
+- **Time needed:** collecting the estimates may take days; the calculation takes minutes.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Section 10.7.
+- **Source:** [@goldberg1994toolbox, section 2.2].
+:::
+
+## When to use it
+
+- **For investment decisions** where the benefits and costs can be expressed in money and arise over several years.
+- **When the weighted evaluation or the AHP does not give a clear result**, and the financial aspect can decide.
+- **When the budget is not fixed**, and you have to decide whether the additional cost of the more expensive alternative is worthwhile.
+- Use it **with caution** when a large part of the benefits is hard to put a price on (safety, ergonomics, environmental impact): it is better to treat these as mandatory requirements or as separate criteria.
+
+## Steps
+
+![The steps of cost–benefit analysis.](../abrak/gen/lepesek-koltseg-haszon.svg){#fig-lepesek-koltseg-haszon width=100%}
+
+The steps follow the textbook procedure of cost–benefit analysis [@boardman2018].
+
+1. **Formulate measurable, verifiable requirements** to which the benefits can be linked.
+2. **Collect the credible, mutually exclusive alternatives**, in enough detail for every significant cost and benefit to be identified.
+3. **Identify the costs** (investment, operation, maintenance; the residual value as a saving) **and the benefits** (performance, time, reliability, safety, productivity; the disadvantages as negative benefits).
+4. **Fix the time horizon, the interest rate and the risk factor.** The implementation risk and the technical maturity can be taken into account with a factor $f$ on the benefit side. As this is a subjective estimate, a few coarse levels are enough (for example 0.5, 0.75, 1).
+5. **Convert the costs and the benefits to present value**, then calculate the B/C ratio and the net present value. The present value of an amount $X$ due every year for $T$ years at an interest rate $r$ is $X \sum_{t=1}^{T} (1+r)^{-t}$.
+6. **Exclude the alternatives with a B/C ratio below 1.**
+7. **Carry out an incremental analysis** if the budget is not fixed: arrange the remaining alternatives in order of increasing cost, and at each step examine whether the additional cost of the more expensive alternative is worthwhile ($\Delta B / \Delta C > 1$). The preferred alternative is not necessarily the one with the highest B/C ratio.
+8. **Examine the uncertainty.** Instead of point estimates, give pessimistic, most likely and optimistic values, and use Monte Carlo simulation to see how often each alternative turns out to be the best, and how likely a loss is.
+
+## Sample task and sample solution: TurnTech's MES concepts
+
+**Sample task.** Compare TurnTech's three MES concepts with a cost–benefit analysis over a five-year horizon at an interest rate of 8%: calculate the present value of the benefits and the costs, the B/C ratio and the net present value, and carry out an incremental analysis.
+
+**Sample solution.** The TurnTech team compared the three MES concepts over a five-year horizon at an interest rate of 8% (Handbook, Section 10.7). The annuity factor is 3.993. The result with the point estimates:
+
+| | M1: full MES | M2: manufacturers' + MES | M3: phased |
+|:--|--:|--:|--:|
+| investment / annual operation / annual benefit [million HUF] | 42 / 4 / 28 | 30 / 6 / 22 | 14 / 3 / 15 |
+| risk factor | 0.75 | 0.5 | 1.0 |
+| C / B (present value) [million HUF] | 58.0 / 83.8 | 54.0 / 43.9 | 26.0 / 59.9 |
+| B/C | 1.45 | 0.81 | 2.31 |
+| net present value [million HUF] | 25.9 | −10.0 | 33.9 |
+
+: TurnTech's cost–benefit analysis (5 years, 8%). {tbl-colwidths="[40,20,20,20]"}
+
+M2 dropped out (B/C < 1). The increment of moving from M3 to M1 is $\Delta B = 24.0$ million HUF, $\Delta C = 32.0$ million HUF, $\Delta B/\Delta C = 0.75 < 1$, so the additional cost is not worthwhile; the preferred alternative is M3.
+
+In the Monte Carlo simulation the risk is carried not by the factor but by a skewed triangular distribution of the benefit, whose expected value equals the factor (M1: 0.35–0.85–1.05; M3: 0.8–1.05–1.15 as a proportion of the point estimate); the distribution of the investment is also skewed upwards (Figure [-@fig-kh-montecarlo]). Based on 10,000 simulations:
+
+| | Median NPV [million HUF] | 10th percentile of NPV [million HUF] | P(NPV > 0) | P(highest NPV) |
+|:--|--:|--:|--:|--:|
+| M1 | 25.3 | −0.6 | 89% | 32% |
+| M2 | −12.9 | −28.0 | 14% | 0% |
+| M3 | 33.7 | 26.8 | 100% | 68% |
+
+: Characteristics of the distribution of the net present value in the Monte Carlo simulation. {tbl-colwidths="[16,21,25,19,19]"}
+
+![The distribution of the net present value for the three concepts in 10,000 simulations. Drawn with the notebook.](../abrak/gen/nb-kh-montecarlo.svg){#fig-kh-montecarlo width=88%}
+
+**Lessons learned:**
+
+- **The advantage of M3 is its low risk.** Its net present value is practically always positive, and in two thirds of the cases it is the highest. The upper part of M1 is attractive, but in one case out of ten it does not pay back within five years.
+- **The highest B/C is not always the answer.** Here it coincided with the result of the incremental analysis, but it need not: by the rule of incremental analysis, the preferred alternative is the last one whose increment is still worthwhile [@sullivan2019].
+- **The number is not everything.** The weakness of M3 is its expandability; the team therefore made it a mandatory condition that the first phase be built on an expandable platform.
+
+## Template and notebook
+
+- [koltseg_haszon_sablon.xlsx](../sablonok/koltseg_haszon_sablon.xlsx): interest rate, time horizon, annuity factor; up to 8 alternatives with investment, operation, benefit and risk factor; present values, B/C, net present value, payback period, exclusion flag; an incremental sheet with a defender–challenger comparison and the selection of the preferred alternative. Filled in with the TurnTech example.
+- [koltseg_haszon.ipynb](../notebookok/koltseg_haszon.ipynb) · [Open in Google Colab]({{< var colab >}}koltseg_haszon.ipynb): present values, incremental analysis and Monte Carlo simulation with triangular estimates (this is how Figure [-@fig-kh-montecarlo] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Assesses cost-effectiveness over the whole life cycle | With incomplete or overly general requirements the benefits cannot be measured |
+| Documents the parameters and alternatives examined | Only as complete as the list of alternatives |
+| Incremental analysis also examines whether extra spending makes sense | Gives a wrong result with inaccurate cost estimates |
+| The Monte Carlo study also makes the risk visible | Putting a price on the benefits is often disputed, especially for non-financial ones |
+
+: Strengths and limitations of cost–benefit analysis [@boardman2018]. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Different time horizons.** The alternatives must be calculated over the same horizon; otherwise the one with the longer life appears unjustifiably better or worse.
+- **Counting risk twice.** If you reduce the benefits with a risk factor and also use a skewed distribution in the Monte Carlo simulation, you take the same risk into account twice.
+- **Including sunk costs.** Money already spent is not part of the decision: only future costs and benefits count.
+- **Forcing everything into money.** Do not try to express safety and ergonomics in money just to fit them into the B/C ratio; treat them as mandatory requirements.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: identifying cost and benefit items"}
+```text
+Our alternative: [DESCRIPTION]. The lifetime of the system: [YEARS].
+Task: list the cost items (investment, operation, maintenance,
+training, changeover, residual value) and the benefit items (and
+disadvantages) by category. For each, describe from what data or
+by whom it can be estimated, and mark those that are hard to
+express in money. Do not give numerical estimates.
+```
+:::
+
+::: {.prompt title="Sample prompt: explaining the incremental analysis"}
+```text
+The result of our cost–benefit analysis: [TABLE OF B, C, B/C, NPV].
+Task: explain to someone without a financial background, through
+the steps of the incremental analysis, why the alternative with
+the highest B/C ratio (or the highest NPV) is not the preferred
+one, or why it is. Formulate two questions that probe the most
+uncertain point of the estimates.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part six): benefit–cost estimate"}
+In your own project, prepare a benefit–cost estimate for at least two alternatives over the expected lifetime of the system. Carry out the incremental analysis, then give pessimistic, most likely and optimistic values for the two most uncertain estimates, and run the Monte Carlo simulation of the notebook. Describe whether the uncertainty changes your recommendation.
+:::

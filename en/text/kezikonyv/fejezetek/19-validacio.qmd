@@ -1,0 +1,165 @@
+---
+aliases:
+  - 24-validacio.html
+---
+
+# Validation {#sec-validacio}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-validacio.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain how validation differs from verification, and why it begins as early as the first phase of design;
+- draw up a validation plan and a validation matrix from the stakeholders' expectations and the MOEs;
+- plan a usability test, and interpret the measures of effectiveness, efficiency and satisfaction;
+- estimate the number of participants needed, and evaluate the measured proportions with a confidence interval;
+- recognise why a system that has passed verification may fail validation.
+:::
+
+You have surely met a door whose handle invites you to pull when you have to push. The door meets its technical specification: it opens, it closes, it bears the load. Yet it is a bad door, because everyone who uses it tries to open it the wrong way first, every time. In his book on the design of everyday things, Norman presents such objects as textbook examples of bad design [@norman2013]. Validation asks the question that the designer of such a door forgot: have we built what the user really needs?
+
+Verification demonstrates that the product fulfils the requirements. The requirements, however, are a translation of the stakeholders' expectations, and a translation can be incomplete or wrong. In Boehm's short questions, verification proves that *we built the product right*, and validation that *we built the right product* [@boehm1984]. Verification gives objective evidence that every “shall” in the requirements has been fulfilled. Validation, according to ISO/IEC/IEEE 15288, gives objective evidence that the system, when in use, fulfils its business or mission objectives and the stakeholder requirements, in other words that it achieves its intended use in its intended environment [@iso15288_2023, sec. 6.4.11; @nasa2016seh, sec. 5.4]. Figure [-@fig-vv-kapcsolat] shows the relationship between the two processes.
+
+Section [-@sec-ket-hurok] and Figure [-@fig-vv-kapcsolat] have already presented the difference between the two loops; this chapter deals with the methods for closing the long loop, that of validation.
+
+## The purpose and subject of validation {#sec-val-cel}
+
+Validation, then, demonstrates that the end product satisfies the stakeholders' expectations (the MOEs) in the intended operational environment, and wherever possible it is performed by the expected operators and users. From the viewpoint of human systems integration (Section [-@sec-ek-hsi]) it has two sides [@booher2003; @iso9241_210_2019]:
+
+- **demonstrating intended use:** the product, operated in its intended environment, achieves its purpose; this applies at every level of the system structure, from the lowest end product to the system;
+- **demonstrating the proper integration of people:** the user interface satisfies human factors considerations, the operators and maintainers have acquired the necessary skills, the instructions have been written, the training has been organised, and the working environment supports health and safety (Section [-@sec-emberkozpontu]).
+
+The methods of validation are the same as those of verification: analysis, demonstration, inspection and test. The yardstick, however, is the stakeholders' goals, the concept of operations and the MOEs, not the text of the requirements [@ieee1012_2024]. A validation test focuses on the expected environment and operation, whereas a qualification test focuses on worst-case loads and environmental conditions (Chapter [-@sec-verifikacio]).
+
+Validation does not begin at the end of development. It has to be carried out as early as possible and iteratively, because the sooner the need for redesign emerges, the cheaper it is (Section [-@sec-eletciklus]) [@incose2023seh]. The standard on human-centred design prescribes the same: designs have to be evaluated with users, several times in the course of design [@iso9241_210_2019]. In the concept phase, thinking through the operational scenarios together serves as evidence of validation; later mock-ups, prototypes and simulations do, and after realisation trial operation and operational data.
+
+## The validation plan and the validation matrix {#sec-val-terv}
+
+The sources of the validation plan are the concept of operations, the stakeholders' needs, goals and objectives, the rationale of the requirements, the lessons of earlier projects, the models of the system architecture, and the systems engineering, human systems integration, and verification and validation plans. The means of validation can be very varied: evaluation and feedback by stakeholders, peer reviews, physical models of varying fidelity, simulations and virtual models, tests, fit checks, trials of the procedures, and feedback received at reviews [@engel2010].
+
+For every validation activity the **validation matrix** gives the identifier, a description of the activity, the objective (what the stakeholder has to evaluate), the method, the location, the life cycle phase, the organisation responsible and the document containing the result. In contrast to the verification matrix, the starting points of the rows here are not the requirements but the stakeholders' goals and the MOEs.
+
+::: {.eset eset="B" title="HillBike: the validation matrix"}
+The yardstick of validation is HillBike's three objectives (Chapter [-@sec-erdekelt-felek]): C1 (at peak times at least two bicycles at no fewer than 90% of the stations), C2 (in the second year the share of car trips under 3 km in the city centre should fall by at least 10%) and C3 (among people over 65 the proportion of successful first rentals without assistance should be at least 85%). Table [-@tbl-validacio-bringa] is an extract from the validation matrix. The activities extend from the early phase of design to the second year of operation.
+
+| ID | Activity | Objective | Method | Phase | Responsible | Result |
+|:--|:--|:--|:--|:--|:--|:--|
+| V-1 | trial of two prototypes of the rental app with 12 participants | rental is understandable for every user group (C3) | test (usability) | detailed design | UX team | SUS 64 → 79; task success 75% → 96% |
+| V-2 | simulation of the rebalancing strategy with the rental data | C1 is achievable with the planned number of vans | analysis | detailed design | systems engineer | 93% in the simulation |
+| V-3 | first rental at a trial station with 30 participants over 65 | preliminary evaluation of whether C3 is achievable | test | trial operation | UX team, council for older people | 26/30 successful (87%) |
+| V-4 | measurement of station occupancy in the first three months | C1 | test (operational data) | operation | operator | 86% → 92% after the rebalancing was modified |
+| V-5 | log of the first rentals of registered users over 65 | C3 | test (operational data) | operation, first half-year | operator | 571/640 successful (89%) |
+| V-6 | traffic count and household survey | C2 | test (field survey) | operation, second year | municipality | in progress |
+
+: An extract from HillBike's validation matrix. {#tbl-validacio-bringa tbl-colwidths="[6,22,18,12,12,12,18]"}
+:::
+
+The table carries two important lessons. Part of validation can be performed only during operation: impact measure C2 cannot be demonstrated until the end of the second year, so the validation plan also covers the first two years of operation (Chapter [-@sec-uzemeltetes]). And the early evidence (V-1 to V-3) does not demonstrate that the MOE is met, but it does show whether the design is heading in the right direction, and allows cheap correction.
+
+## Involving users and usability testing {#sec-val-hasznalhatosag}
+
+The most common form of validation that involves users directly is the **usability test**. According to the ISO 9241-11 standard, usability is the extent to which a system, product or service can be used by specified users to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use [@iso9241_11_2018]. Typical measures belong to the three components:
+
+- **effectiveness:** the proportion of tasks completed successfully, the number and severity of errors;
+- **efficiency:** the time and resources spent on the task;
+- **satisfaction:** the users' own assessment, for example with the System Usability Scale (SUS) questionnaire [@brooke1996]; according to large databases the average SUS score is around 68 [@sauro2016].
+
+In a usability test, participants representing the user population carry out realistic tasks derived from the operational scenarios, while a moderator observes them and records success, time, errors and points where they get stuck [@rubin2008]. When preparing for validation, care must be taken that the participants properly represent the users (body size, skills, knowledge, training, clothing, equipment), and genuine end users should be involved wherever possible [@iso9241_210_2019].
+
+Tests can serve two purposes. A **formative** test is aimed at uncovering problems during design: what hinders the user, and why. A **summative** test compares the measured performance of the finished or nearly finished product with target values, for example with the 85% success rate of C3. The two need different sample sizes.
+
+### How many participants are needed to uncover the problems?
+
+According to the model of Nielsen and Landauer, if a problem occurs with probability $p$ for one participant, then $n$ participants uncover a proportion
+
+$$
+1 - (1 - p)^{n}
+$$ {#eq-felderites}
+
+of the problems [@nielsen1993]. In the projects analysed by the authors the average of $p$ was 0.31; in that case five participants find some 84% of the problems (Figure [-@fig-felderites-gorbe]). This is the source of the often quoted rule that “five participants are enough”, which Virzi's earlier studies also supported [@virzi1992]. The rule is conditional, however. If $p$ is small, for example because the user groups behave differently or because the problems appear only in rare situations, five participants will not uncover even half of the problems. Sauro and Lewis therefore recommend estimating $p$ from one's own test data, and bearing in mind that in a small sample the estimate is biased upwards [@sauro2016]. If there are several user groups, participants have to be recruited for each group.
+
+![The proportion of problems uncovered as a function of the number of participants [based on the model of @nielsen1993].](../abrak/gen/felderites-gorbe.svg){#fig-felderites-gorbe width=82%}
+
+### Proportions and confidence intervals
+
+In a summative test the success rate is likewise an estimate from a sample. For small samples the interval based on the normal approximation (the “Wald” interval) is unreliable; Agresti and Coull recommend the adjusted Wald interval, which for $x$ successes out of $n$ trials is
+
+$$
+\tilde{p} = \frac{x + z^2/2}{n + z^2}, \qquad \tilde{p} \pm z\sqrt{\frac{\tilde{p}(1-\tilde{p})}{n + z^2}},
+$$ {#eq-modositott-wald}
+
+where $z = 1.96$ at the 95% level [@agresti1998]. Sauro and Lewis recommend this interval for the success rates of usability tests [@sauro2016].
+
+::: {.eset eset="B" title="HillBike: are 26 successful first rentals out of 30 enough?"}
+At the trial station (V-3), 26 of the 30 participants over 65 completed their first rental without assistance. This is 87%, so the sample proportion exceeds the 85% target. The 95% interval according to Equation ([-@eq-modositott-wald]), however, is 70–95%: a sample of 30 people is not enough to demonstrate that the success rate in the population is at least 85%. The team therefore treated the trial as a formative result. Three of the four unsuccessful participants were looking for the button on the docking station that releases the lock, so the release procedure was supplemented with spoken guidance and larger text on the docking station's display. Fulfilment of C3 was demonstrated by the operational log (V-5): in the first half-year, 571 of the 640 first rentals by registered users over 65 succeeded without help from customer service (89%; 95% interval 87–91%).
+:::
+
+::: {.eset eset="A" title="CobotCell: validation with the operators"}
+The verification of the CobotCell demonstrated the cycle time, the torque and the safety functions (Chapter [-@sec-verifikacio]). Validation asked whether the cell fulfils its purpose in the real shift pattern, with the real operators: does it keep up with the rate of 140,000 motors a year, and is the operators' work really easier? In the two weeks after site acceptance, each of the six trained operators worked at least three shifts at the cell. In the first week, in the troubleshooting scenarios (jammed screw, missing cover), the operators often went behind the cell because of the distance between the acknowledgement button and the display showing the error message; the team moved acknowledgement to the operator's side. In the second week the operators' average SUS score was 74, and the physical demand component of the NASA-TLX was substantially lower than for the earlier manual assembly (Section [-@sec-emberkozpontu]). Weekly output reached the planned rate.
+:::
+
+## Validation during operation {#sec-val-uzem}
+
+Many MOEs can be measured only while the system is operating: the availability and impact of HillBike, the on-time delivery of TurnTech. Validation of such MOEs continues after transition, and the validation plan has to specify from what data, for how long and by whom the result will be evaluated (Chapter [-@sec-uzemeltetes]). The advantage of validation with operational data is the large sample size and the real environment; its disadvantage is that by then it is expensive to correct any deficiency found. Validation cannot be regarded as complete until every problem found and every action has been closed.
+
+## When verification succeeds but validation does not {#sec-val-kudarc}
+
+It is a particularly unpleasant situation when a system passes verification but fails at a critical phase of validation. This can cause delay, substantial rework and compromises with the stakeholders. The key to prevention is a concept of operations that is developed early and refined continuously during requirements work and design, together with clarity in the human systems integration plan about how users will be involved, and frequent, iterative communication with the stakeholders. Care must also be taken that the correction of validation deficiencies does not conflict with the stakeholders' expectations without prior agreement with them, and that it does not cause new faults in parts that previously worked properly; the tool for this is repeating the earlier acceptance tests (regression testing).
+
+The design is not always the reason why validation fails. It is worth distinguishing three groups of causes: poor execution of the validation (missing or faulty enabling tools, untrained operators, procedures not followed, uncalibrated instruments, an unsuitable environment); deficiencies in verification; and, in the case of models and simulations, wrong initial and boundary conditions, inaccurate equations and inadequate resolution (Section [-@sec-mod-vv]). Only when these have been excluded can we state that the design does not meet expectations.
+
+::: {.eset eset="C" title="TurnTech: the verified MES and 89% on-time delivery"}
+TurnTech's MES fulfilled every requirement at verification (Chapter [-@sec-verifikacio]). According to the problem statement, however, the criterion of success was that at least 95% of orders should be completed on time in three consecutive months (Chapter [-@sec-problema]). In the first three months the proportion was 92, 87 and 89%: a substantial improvement on the initial 62%, but below the target. The analysis showed that the shift supervisors had modified 41% of the scheduler's resequencing proposals. The logged reasons revealed that the scheduler did not know which operator was authorised to run the five-axis machining centre, so some of its proposals could not be carried out in practice (Section [-@sec-automatizalas]). This information did not appear in any requirement, because nobody had mentioned it in the discovery interviews: to the shift supervisors it was self-evident. The team added the operators' authorisation matrix to the scheduler's constraints and repeated the earlier acceptance tests on the modules affected, and in the next three months the proportion was 95.6, 96.1 and 95.2%. The MOE was met.
+:::
+
+::: {.kitekintes title="Validation and certification in regulated fields"}
+For medical devices, vehicles and railway systems, validation is prescribed by legislation and harmonised standards. In these cases the evidence of validation is part of the conformity assessment, and is examined, alongside the design documentation, by the authority or the designated certification body. For medical devices a separate standard prescribes the usability engineering process, including the summative evaluation of usability, because use errors can be dangerous to the patient [@iec62366_2015]. The systems engineering principle is the same as in the rest of the chapter: the validation plan has to be prepared early, and has to be built on the concept of operations and the users.
+:::
+
+::: {.hiba title="Validation with the developers"}
+A common mistake is to have the “user trial” performed by members of the development team or by colleagues who know the system well. They know where to look for the button, what the error message means and in what order the steps have to be performed, so they do not get stuck where a real user would. The participants in validation have to represent the user population, including those groups (older people, people with impaired vision, occasional users, new operators) that are not found among the developers.
+:::
+
+::: {.osszefoglalo}
+- Verification demonstrates that we built the product right, validation that we built the right product: its yardstick is the stakeholders' goals, the concept of operations and the MOEs.
+- Validation is carried out in the intended environment, preferably with genuine users, and also demonstrates the proper integration of people.
+- Validation has to be carried out early and iteratively: with mock-ups, prototypes, simulation and trial operation; some MOEs can be demonstrated only during operation.
+- For every activity the validation matrix gives the objective, the method, the phase, the person or body responsible and the result.
+- Usability consists of effectiveness, efficiency and satisfaction; uncovering problems takes few participants, demonstrating a success rate takes many, and proportions are evaluated with the adjusted Wald interval.
+- Even a system that has passed verification may fail validation if the requirements translated the expectations incompletely; the key to prevention is a good concept of operations and the continuous involvement of users.
+:::
+
+::: {.onell}
+1. Formulate the question asked by verification and the question asked by validation in one sentence each.
+2. What are the two sides of validation from the viewpoint of human systems integration?
+3. How does a validation test differ from a qualification test?
+4. Why does validation begin as early as the first phase of design? What tools does it have at that point?
+5. In the test of an app, problems occur for one participant with an average probability of 0.2. What percentage of them do five and ten participants uncover?
+6. In a trial, 18 out of 20 participants succeed. Calculate the adjusted Wald interval. Does this demonstrate that the success rate is at least 80%?
+7. List three reasons why a validation may be unsuccessful even though the design is adequate.
+8. What does the TurnTech case teach about eliciting requirements?
+
+::: {.megoldas}
+1. Verification: did we build the product right, that is, does it fulfil the requirements? Validation: did we build the right product, that is, does it satisfy the stakeholders' expectations in the intended environment?
+2. Demonstrating that the product achieves its purpose in the intended environment, and that people have been properly integrated into the system (interface, skills, instructions, training, working environment).
+3. A validation test focuses on the expected environment and operation, a qualification test on worst-case loads and environmental conditions.
+4. Because the sooner it emerges that the design does not meet expectations, the cheaper the correction is. Its tools: thinking through the operational scenarios together with the stakeholders, mock-ups, prototypes, simulations, virtual models, feedback from reviews.
+5. $1 - 0.8^{5} = 0.67$, that is 67%; $1 - 0.8^{10} = 0.89$, that is 89%.
+6. $\tilde{p} = (18 + 1.92)/(20 + 3.84) = 0.836$; the half-width is $1.96\sqrt{0.836 \cdot 0.164 / 23.84} = 0.149$; the interval is 69–98%. It does not demonstrate it, because the lower limit is below 80%, although the sample proportion (90%) is above it.
+7. Missing or malfunctioning enabling tools, untrained operators, a procedure not followed, uncalibrated instruments, an unsuitable environment; deficiencies in verification; for models, wrong initial or boundary conditions.
+8. That unspoken knowledge regarded as self-evident (the operators' authorisation) is easily left out of the requirements and comes to light only in real use. During elicitation it helps to observe the work and to play through the scenarios together, and validation during operation brings such gaps to the surface.
+:::
+:::
+
+::: {.projekt title="Project step: validation plan"}
+For your own development project:
+
+1. collect the MOEs and the operational scenarios, and indicate which stakeholder group they affect;
+2. draw up a validation matrix with at least four activities, including at least one early activity (mock-up, prototype, simulation) and one during operation;
+3. plan a usability test: participants by group, tasks with success criteria and target times, measures (success, time, SUS);
+4. estimate the number of participants needed to uncover the problems and to demonstrate the success rate, and explain the difference;
+5. use the usability test tool page of the Practical guide.
+:::

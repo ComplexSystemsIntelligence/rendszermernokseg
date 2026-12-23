@@ -17,6 +17,7 @@ Nyílt hozzáférésű, magyar nyelvű rendszermérnöki tankönyv és gyakorlat
 | Olvasás és gyakorlás | |
 |:--|:--|
 | A webhely nyitóoldala | <https://complexsystemsintelligence.github.io/rendszermernokseg/> |
+| Angol kiadás (English edition) | <https://complexsystemsintelligence.github.io/rendszermernokseg/en/> – leírás és munkarend: [en/](en/README.md) |
 | Kézikönyv – webkönyv (kereshető) | <https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/> |
 | Kézikönyv – PDF (nyomtatható, A4) | [rendszermernokseg-kezikonyv.pdf](https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/rendszermernokseg-kezikonyv.pdf) |
 | Kézikönyv – EPUB (e-könyv-olvasóra) | [rendszermernokseg-kezikonyv.epub](https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/rendszermernokseg-kezikonyv.epub) |

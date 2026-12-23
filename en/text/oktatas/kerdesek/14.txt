@@ -1,0 +1,101 @@
+# 14. Process analysis and efficiency
+
+@ sec-fa-little
+S: A customer service desk has 45 open cases on average and closes 15 cases a day. What is the average flow time of a case?
+> 3 ± 0 days
+= Little’s law: T = I/R = 45/15 = 3 days.
+
+E: Under what conditions does Little’s law (I = R · T) hold?
++ in a stable system, for long-run averages, measured for the same system boundary and period; independently of the distributions and of the order of service
+- only for normally distributed arrivals
+- only for a single server
+- only for first-come, first-served order
+= Little (1961).
+
+P: Match the process characteristic with its meaning.
+~ flow rate (R) :: the number of units passing through per unit of time
+~ flow time (T) :: the average time a unit spends in the process
+~ inventory (I) :: the number of units in the process at a given moment
+= Cachon and Terwiesch (2013).
+
+@ sec-fa-kapacitas
+S: In a three-step process 1, 2 and 1 workers work at the steps, and the processing times are 4, 10 and 3 minutes per unit. What is the process capacity in units per hour?
+> 12 ± 0
+= Capacities: 60/4 = 15, 2 · 60/10 = 12, 60/3 = 20; the bottleneck is the second step, 12 units per hour.
+
+S: In the previous process the demand is 10 units per hour. What is the utilisation of the bottleneck as a percentage? (to a whole number)
+> 83 ± 1 per cent
+= u = R/K = 10/12 ≈ 83%; the process is demand-constrained.
+
+E: When is a process capacity-constrained?
++ when demand exceeds process capacity; then the utilisation of the bottleneck is 100%
+- when every resource has spare capacity
+- when demand is lower than capacity
+- when there is no bottleneck
+= The flow rate is R = min{D, min Kᵢ}.
+
+@ sec-fa-munkaero
+S: The labour content is 17 minutes, the cycle time 6 minutes and there are 4 workers. What is the average labour utilisation? (one decimal place)
+> 70.8 ± 0.1 per cent
+= ū = 17/(6 · 4) ≈ 70.8%; the unused time also has to be paid for.
+
+@ sec-fa-utemido
+S: An assembly line works two shifts with 7 hours of net time per shift, and the daily demand is 420 products. What is the takt time?
+> 120 ± 0 s
+= TT = 2 · 7 · 3600 / 420 = 120 s.
+
+S: The labour content is 230 s, the takt time 120 s. What is the minimum number of stations needed?
+> 2 ± 0
+= N_min = ⌈230/120⌉ = 2; because of precedence constraints the theoretical minimum cannot always be achieved.
+
+E: What does a Yamazumi chart show that a table of station times does not?
++ the composition of the station times (manual work, machine time, walking, waiting) and the margin relative to the takt time
+- the colour of the products
+- the pay of the workers
+- the price of the machines
+= It shows where manual work can be redistributed without changing the machine time.
+
+@ sec-fa-oee
+S: The planned production time of a machine is 480 minutes, of which 60 minutes are stoppages; the ideal cycle time is 1 minute, and the machine produced 380 pieces, 361 of them good. What is the OEE? (three decimal places)
+> 0.752 ± 0.002
+= A = 420/480 = 0.875; P = 380/420 ≈ 0.905; Q = 361/380 = 0.95; OEE ≈ 0.752 (check: 361/480).
+
+P: Match the group of the six big losses with the OEE factor.
+~ breakdowns, set-up and changeover :: availability (A)
+~ idling, minor stoppages, reduced speed :: performance (P)
+~ scrap, rework, start-up losses :: quality (Q)
+= Following Nakajima’s TPM concept.
+
+E: Why is it not advisable to compare the OEE values of two different plants directly?
++ because the classification of losses, the accuracy of data collection, the definition of the ideal cycle time and the product mix may differ
+- because OEE is always 100%
+- because OEE is to be measured in money
+- because the standard forbids it
+= The indicator is suitable for tracking one’s own progress; OLE applies the same to labour.
+
+@ sec-fa-ertekaram
+T: Which are among Ohno’s seven types of waste?
++ overproduction and waiting
++ transport and over-processing
++ inventory and unnecessary motion
++ defective products
+- value-adding machining
+= In the Toyota Production System every activity either creates value for the customer or is waste.
+
+S: The lead time of an order is 10 days (4800 minutes of working time), and the sum of the operation times is 96 minutes. What is the process cycle efficiency (PCE) as a percentage?
+> 2 ± 0.05 per cent
+= PCE = 96/4800 = 0.02; on a value stream map the process cycle efficiency is often a few per cent.
+
+@ sec-fa-smed
+P: Match the SMED stage with its content.
+~ stage 1 :: separating internal and external operations
+~ stage 2 :: converting internal operations into external ones (for example by presetting)
+~ stage 3 :: simplifying every operation (quick fasteners, parallel work)
+= Shingo (1985).
+
+E: What is the difference between an internal and an external set-up operation?
++ an internal one can be done only with the machine stopped (for example inserting a tool), an external one can also be done while the machine is running (for example preparing the next tool)
+- the machine operator does the internal one, the maintenance technician the external one
+- the internal one is cheaper
+- the external one takes place inside the machine
+= Separating them alone gives a large saving, because external operations can be done while the machine is running.

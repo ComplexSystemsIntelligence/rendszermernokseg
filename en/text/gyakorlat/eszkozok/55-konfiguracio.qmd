@@ -1,0 +1,127 @@
+# Configuration management and change requests {#sec-konfiguracio}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Identifying and registering configuration items (documents, software, hardware, data, models), recording the impact links between them, classifying change requests, analysing their impact, deciding on them and closing them, and managing waivers.
+- **Learning outcome:** after working through this tool page you will be able to identify configuration items, analyse the impact of a change request along the links, and classify the change as major or minor.
+- **V step:** cross-cutting; from the first baseline (the approved requirements) to the end of operation.
+- **Input:** the product breakdown structure and the list of the project's documents, software and drawings; the baselines; the change proposals received.
+- **Output:** a configuration register with versions and owners; impact links; a change request log with classification, decision maker, status and lead time; a list of incomplete impact analyses.
+- **Time needed:** 2–3 hours to enter the items and the links for the first time; from half an hour to a few days for the impact analysis of a request.
+- **Handbook:** [Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html).
+- **Source:** [@nasa2016seh, sec. 6.5].
+:::
+
+## When to use it
+
+- **From the first baseline onwards**: the approved requirements, then the architecture and finally the product documentation may only be changed in a controlled way. Configuration management ensures that the configuration of the product is known and is reflected in the product information, and that every change is controlled [@iso10007_2017].
+- **When several people work on the same items**: everybody has to use the same approved version.
+- **When a change looks like a “trifle”** but may affect safety, interfaces or training: impact analysis brings the hidden consequences to light.
+- **During operation**: for maintenance, spare parts and failure analysis you have to know the exact configuration of the product working on site.
+- **Less necessary** for short, one-person work; version control is enough there. Version control of software (for example Git) is a tool of configuration management, but it does not replace the classification of changes and impact analysis.
+
+A change is **major** (Class I) [@milhdbk61b] if it significantly affects the configuration documentation of the baseline: it requires retrofitting of delivered products, or it affects the specification, the cost, safety, compatibility with interfacing products, or the training of operators or maintainers. It is **minor** (Class II) if it corrects the documentation or the processes without affecting interchangeability. A **waiver** is a documented agreement on intentionally releasing a requirement from being met; it does not change the baseline [@milhdbk61b].
+
+## Steps
+
+![The steps of configuration management and of handling a change request.](../abrak/gen/lepesek-konfiguracio.svg){#fig-lepesek-konfiguracio width=100%}
+
+1. **Identify the configuration items.** Decide which documents, software, hardware elements, data and models come under configuration management; give each a unique identifier, a version number, an owner and a storage location [@iso10007_2017].
+2. **Record the links and the baselines.** A link means that after the source item has been modified, the target item has to be checked (for example, the user interface application after the interface control document). Mark which item is part of which baseline (functional, allocated, product).
+3. **Receive the change request.** What is requested, why and by whom; how urgent it is; whether it is a change or a waiver.
+4. **Carry out the impact analysis.** For every item, decide whether it has to be modified (x), or whether you have examined it and found it not affected (n). Go along the links to check that you have examined every item on which a modified item has an impact. Changes can spread from one item to another like a chain [@clarkson2004].
+5. **Classify the change.** If any of the six impact criteria (specification, cost, safety, interface, training, delivered product) is affected, the change is major; otherwise it is minor [@milhdbk61b].
+6. **Decide.** The configuration control board (CCB) decides on major changes, the configuration manager on minor ones. Record the decision with its reasons.
+7. **Implement the change, and baseline the new versions.** The new version of every affected item is completed, passes review and is entered in the register.
+8. **Verify, close and audit.** The request can be closed only when the new version of every affected item has been baselined and the related tasks (such as training) have been done. In the periodic audits, the functional configuration audit confirms that the product meets the requirements, and the physical configuration audit that the documentation and the product agree [@milhdbk61b].
+
+## Sample task and sample solution: configuration management of CobotCell
+
+**Sample task.** Register the configuration items of CobotCell and the impact links between them, handle the change requests received, and use impact analysis to examine which items need a new version.
+
+**Sample solution.** CobotCell keeps 18 configuration items on record: the requirements specification, the architecture, two interface control documents (I-06, I-07), the risk assessment and safety case, four pieces of software (cell controller, cobot, safety controller, user interface), the screwdriving parameter set, two drawing packages, the FMEA, the operating manual, the task analysis, the training material, the maintenance instructions and the verification matrix. Among the 36 impact links between them, the architecture and the interface control document of the user interface have an impact on the most items (four each). Seven items have an impact on the verification matrix, so it has to be checked after almost every product change.
+
+| Request | Subject | Classification | Status | Days | Not examined |
+|:--|:--|:--|:--|--:|:-:|
+| CR-001 | Unit of measurement typo in the requirements specification | minor | closed | 4 | 0 |
+| CR-002 | Wear-resistant insert on the stop of the fixture | minor | closed | 25 | 0 |
+| CR-003 | Second acknowledgement button on the operator side | major (interface, training) | closed | 35 | 0 |
+| CR-004 | Changing the cobot path to reduce cycle time | major (safety) | being implemented | 40 | 2 / 5 |
+| CR-005 | Typos in the operating manual | minor | closed | 4 | 0 |
+| CR-006 | Serial number field in the screwdriving data (I-07) | major (interface) | awaiting decision | 14 | 2 / 2 |
+| CR-007 | Operation without the MES connection for four weeks | waiver | in force | 26 | – |
+
+: The change requests of CobotCell, status as of 18 May. The configuration control board (CCB) decided on the major changes and the waiver, the configuration manager on the minor ones. For closed requests, days mean the lead time; for open ones, the time since submission. Number of items not examined: direct impact / full chain. {#tbl-konfiguracio-kobo tbl-colwidths="[11,39,20,16,6,8]"}
+
+Table [-@tbl-konfiguracio-kobo] shows three things. The second acknowledgement button (CR-003) became a major change, as described in the Handbook, because it affected the training of the operators and the interface control document of the user interface. The decision was made in seven days, but closure took 35, because a new version of each of the eight affected items was needed and the operators had to be trained as well ([Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html)). Minor changes were decided in 1.7 days on average, major ones in 7 days. This is the purpose of classification: small matters should not burden the board.
+
+The instructive case is the change to the cobot path (CR-004). The process engineer's request marked only the cobot program as an item to be modified, and rightly indicated that the change affects safety: in collaborative operation, a change of path and speed calls for a review of the risk assessment. Yet the impact analysis did not examine the safety case. From the links, the template flags two items that are directly affected but have not been examined (the safety case and the verification matrix). The notebook follows the whole chain and finds three more: if the safety case changes, the safety controller, the operating manual and the training material also have to be checked (Figure [-@fig-konfiguracio]). The impact stops at the items that somebody has examined and found not to be affected; this is why the “not affected” decisions have to be recorded too.
+
+![Propagation of the impact of the change to the cobot path (CR-004) among the configuration items, and the lead times of the requests. Drawn with the notebook.](../abrak/gen/nb-konfiguracio.svg){#fig-konfiguracio width=100%}
+
+The notebook also compares the classification with the impact analysis. For CR-004, the entry “safety: yes” is not matched by an examined safety case. With CR-001 the situation is the reverse: the requirements specification is modified, yet the classification is minor. This is correct here, because only a typo in a unit of measurement was fixed, but the reason has to be recorded. Because of the delay in the MES interface, the waiver (CR-007) releases the data transfer requirement for four weeks; the baseline does not change, and after the deadline the requirement applies again.
+
+**Lessons:**
+
+- **Classification depends on the impact of the change, not on its size.** A push button may be major, and a change to a drawing minor.
+- **Impact analysis proceeds along the links.** The requester sees their own field; the table of links puts everyone else's on the table too.
+- **“Not affected” is also a decision.** If it is not recorded, nobody can tell later whether an item was examined.
+- **Closing a request means updating the register.** CR-003 was closed when the new version of every affected item had been baselined and the training had taken place.
+
+## Template and notebook
+
+- [konfiguracio_sablon.xlsx](../sablonok/konfiguracio_sablon.xlsx): “Configuration items” sheet for up to 25 items, with type, baseline, version, status, and the number of open requests and links; “Links” sheet with the matrix of impact links between the items; “Change requests” sheet for up to 20 requests, with six impact criteria, automatic classification, decision maker, status, lead time and warnings; “Impact matrix” sheet with the x/n marks for each request and automatic flagging of items that are directly affected but have not been examined; “Summary” sheet with totals by class and status, lead times and a chart. Filled in with the CobotCell example.
+- [konfiguracio.ipynb](../notebookok/konfiguracio.ipynb) · [Open in Google Colab]({{< var colab >}}konfiguracio.ipynb): register and lead time statistics, calculation of impact propagation over the full chain on the graph of links, comparison of the classification with the impact analysis by two rules (this is how Figure [-@fig-konfiguracio] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Everybody uses the same approved version; the product and the documentation stay in agreement [@iso10007_2017] | An administrative burden; control that is too strict slows down development |
+| Classification directs the board's attention to the changes that are really major | Classification is a professional judgement; the assessment of the impact criteria may be disputed |
+| Regular use of the impact links uncovers effects that spread like a chain [@clarkson2004] | The quality of the table of links limits the quality of the impact analysis; the tool cannot find a missing link either |
+| The register and the lead time data also support improvement of the process [@iso10007_2017] | Simple (yes/no) links do not show the likelihood and size of an impact; for this, change prediction methods assign likelihoods and impacts to the links [@clarkson2004] |
+
+: Strengths and limitations of configuration management and change request handling. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **“It's only a small change.”** The size of a change does not show its impact; the classification is decided by the impact criteria.
+- **Impact analysis limited to the requester's own field.** Without the table of links, the consequences for other fields stay hidden.
+- **Not recording the “not affected” decisions.** Afterwards nobody can tell whether an item was examined.
+- **Closing after implementation but before updating the register.** The old and the new version are in circulation at the same time.
+- **A waiver instead of a change.** A recurring waiver is really a sign that the requirement or the design has to be changed, and this has to be settled through change management.
+- **An outdated table of links.** When a new item is added, its links have to be recorded as well.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: preparing an impact analysis"}
+```text
+Configuration items: [IDENTIFIER, NAME, TYPE].
+Impact links: [SOURCE -> TARGET LIST].
+Change request: [WHAT, WHY, WHICH ITEMS THE REQUESTER MARKED].
+Task: list the items on which the change may have an impact, directly
+and through the chain of links, and what has to be checked for each
+item. Mark which impact criterion (specification, cost, safety,
+interface, training, delivered product) may be affected. The
+configuration control board decides on the classification; do not
+decide in its place.
+```
+:::
+
+::: {.prompt title="Sample prompt: writing a change request"}
+```text
+Problem or proposal: [DESCRIPTION], product and version affected:
+[ITEMS], how it was recognised: [DESCRIPTION].
+Task: write a change request with the following structure:
+title, present situation, proposed change, justification,
+expected benefits, known risks, items to be modified, items to be
+examined, urgency. Where data are missing, mark this as a question;
+do not invent numbers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: configuration management in the development project"}
+Register at least ten work products of your development project (for example the concept of operations, list of requirements, house of quality, FMEA, process model, verification matrix) with version numbers and owners, and record the impact links between them. In the second half of the project, write at least two change requests (for example, to modify a requirement after an interview or a usability trial), carry out the impact analysis with the template, and use the notebook to check whether any affected work product has been left out.
+:::

@@ -1,0 +1,110 @@
+# Control chart (SPC) {#sec-kontrollkartya}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Monitoring the stability of a process characteristic over time: separating random variation from special (assignable) causes, signalling when to intervene, and calculating process capability (Cp, Cpk) for a stable process.
+- **Learning outcome:** after working through this tool page you will be able to select the appropriate control chart, calculate its limits, and use the signal rules to separate special causes from random variation.
+- **V step:** 9. Operation and continuous improvement; the control step of DMAIC; confirming stability during the trial run.
+- **Input:** measurements collected in time order (in subgroups or individually), the specification limits, the sampling plan.
+- **Output:** a control chart with a centre line and control limits, a list of signals, capability indices, rules for intervention.
+- **Time needed:** 1–2 hours to set up the chart; monitoring is continuous, a few minutes per sample.
+- **Handbook:** [Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html), Section 20.4.
+- **Source:** [@goldberg1994toolbox, sec. 7.14].
+:::
+
+## When to use it
+
+- **When a critical characteristic is produced or measured continuously**, and a change has to be recognised before defective products appear [@montgomery2020sqc].
+- **After an improvement**, to make the gains last (the control step of DMAIC) (Tool page [-@sec-pdca-8d-dmaic]).
+- **Before calculating a capability index**: Cp and Cpk are meaningful only for a stable process [@montgomery2020sqc].
+- **For service and management measures too** (daily waiting time, lead time, proportion of faulty orders), with a chart for individual values or for proportions.
+- **Less suitable** if the data are strongly autocorrelated (for example, consecutive cycles in a continuous process) or show a trend by their nature; in such cases modified methods are needed [@montgomery2020sqc].
+
+## Steps
+
+![The steps of setting up and using a control chart.](../abrak/gen/lepesek-kontrollkartya.svg){#fig-lepesek-kontrollkartya width=100%}
+
+1. **Select the characteristic and the type of chart.** Measured values in subgroups: average and range chart (X̄–R); one at a time: individuals and moving range chart (I-MR); proportion defective: p chart; number of defects: c or u chart [@montgomery2020sqc].
+2. **Define the subgroup and the sampling.** Within a subgroup there should be only random variation (for example five consecutive parts); between subgroups, changes in the process should be visible.
+3. **Collect data from a stable period** (Phase I), at least 20–25 subgroups.
+4. **Calculate the limits**: centre line ± 3σ; on an X̄–R chart $\bar{\bar{x}} \pm A_2\bar{R}$, and for the range $D_3\bar{R}$ and $D_4\bar{R}$ [@montgomery2020sqc].
+5. **Check stability.** If there is a signal in Phase I, find and remove its cause, leave out the point, and recalculate the limits.
+6. **Calculate process capability** with the specification limits (Cp, Cpk).
+7. **Monitor the process** (Phase II) with the fixed limits and the signal rules.
+8. **When there is a signal, find the cause and intervene**; record the cause and the action on the chart.
+
+The signal rules (Western Electric rules) [@montgomery2020sqc]: (1) one point outside the ±3σ limits; (2) two out of three consecutive points beyond 2σ on the same side; (3) four out of five consecutive points beyond 1σ on the same side; (4) eight consecutive points on the same side of the centre line.
+
+## Sample task and sample solution: CobotCell torque and TurnTech waiting times
+
+**Sample task.** There are two tasks. Prepare an average and range chart from the hourly torque samples of the CobotCell screwdriving unit, interpret the signals, and calculate process capability. Then use an individuals chart to monitor the waiting time of TurnTech's orders.
+
+**Sample solution.**
+
+**Average and range chart.** The screwdriving unit of CobotCell records the torque of five consecutive joints every hour ([Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html)). From the first 20 subgroups the centre line is 4.020 Nm, $\bar{R} = 0.116$ Nm, $\hat{\sigma} = 0.116/2.326 = 0.050$ Nm, and the limits are 3.953 and 4.087 Nm. There is no signal in Phase I. In Phase II the average begins to fall; rules 2 and 3 signal at subgroup 24, and point 25 falls below the limit (Figure [-@fig-kontrollkartya]). Stratification led to a new batch of screws (Tool page [-@sec-hisztogram-szoras]).
+
+**Capability.** For the tolerance of 4.0 ± 0.2 Nm, $C_p = 1.34$ and $C_{pk} = 1.20$; with the overall standard deviation, $P_p = 1.37$ and $P_{pk} = 1.24$. $C_{pk}$ stays below Montgomery's recommended minimum of 1.33 [@montgomery2020sqc] because the mean is 0.02 Nm above the middle of the tolerance zone; after adjustment, $C_{pk}$ approaches $C_p$.
+
+**Individuals chart.** After the DMAIC project TurnTech monitors the daily waiting time for material. The mean of the first 20 days is 17.2 minutes, the mean moving range is 7.58 minutes, $\hat{\sigma} = 7.58/1.128 = 6.72$ minutes, and the upper limit is 37.4 minutes (the lower limit would be negative, so it is set to 0). The 52 minutes on day 31 are above the limit: the investigation found that they were caused by a supplier's delay, a special cause, not a deterioration of the process.
+
+![The average chart with the signals, the individuals chart, and the process capability of the torque. Drawn with the notebook.](../abrak/gen/nb-kontrollkartya.svg){#fig-kontrollkartya width=100%}
+
+**Lessons:**
+
+- **The run rules signal earlier.** At subgroup 24 every point was still within the limits, but rules 2 and 3 had already signalled the shift.
+- **Phase I has to be stable.** If the limits are calculated from an unstable period, the chart learns the abnormality as “normal”.
+- **The control limit is not the tolerance.** Control limits come from the variation of the process, specification limits from the requirement; the two must not be confused.
+- **The special cause has to be named.** The outlier on day 31 is not a failure of the improvement; recording the cause on the chart helps to avoid unnecessary intervention.
+
+## Template and notebook
+
+- [kontrollkartya_sablon.xlsx](../sablonok/kontrollkartya_sablon.xlsx): “X–R” sheet (up to 50 subgroups, 2–10 measurements, selectable Phase I, automatic check of the four signal rules and the range, average and range charts), “Individuals (I-MR)” sheet (up to 100 values, optional non-negative lower limit), “Capability” sheet (Cp, Cpk, Pp, Ppk, assessment) and “Constants” sheet. Filled in with the CobotCell and TurnTech examples.
+- [kontrollkartya.ipynb](../notebookok/kontrollkartya.ipynb) · [Open in Google Colab]({{< var colab >}}kontrollkartya.ipynb): limits, signal rules, capability with the normal distribution and an estimate of the proportion out of tolerance (this is how Figure [-@fig-kontrollkartya] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| It separates random variation from special causes, and so also prevents unnecessary intervention [@shewhart1931] | It signals only the change, not the cause; the cause has to be found with other tools [@montgomery2020sqc] |
+| The run rules signal even before a limit is crossed | Several rules together also give more false alarms |
+| Simple; it can even be kept by hand on the shop floor | It assumes independent, nearly normally distributed data; with autocorrelation it is misleading [@montgomery2020sqc] |
+| With the capability indices, performance relative to the tolerance can also be measured | A capability index makes sense only for a stable process and an adequate sample; with a small sample it is uncertain |
+
+: Strengths and limitations of the control chart. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Specification limits in place of control limits.** The chart then signals only scrap, not change.
+- **Continuously recalculating the limits.** If the limits are recalculated with every new data point, a slow shift “melts into” them.
+- **Intervening at every outlier without looking for the cause.** “Tampering” with the process in response to random variation increases the spread.
+- **Capability index for an unstable process.** The result does not predict future performance.
+- **The wrong subgroup.** If data from different machines or cavities are mixed within a subgroup, the limits will be too wide.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: chart type and sampling plan"}
+```text
+The process and the characteristic: [DESCRIPTION, METHOD OF
+MEASUREMENT, FREQUENCY, PRODUCTION RATE, IMPORTANT DISTURBING FACTORS].
+Task: suggest a type of control chart, a subgroup size and a sampling
+frequency, with reasons. Describe which disturbing factors might be
+mixed within a subgroup and how this can be avoided. Mark it if the
+data may be autocorrelated. Do not calculate limits.
+```
+:::
+
+::: {.prompt title="Sample prompt: investigating a signal"}
+```text
+The signal on the control chart: [SUBGROUP, RULE, VALUES]; events
+around the signal: [SHIFT CHANGE, MATERIAL BATCH, MAINTENANCE, SETUP].
+Task: list the possible special causes, and for each one the data or
+stratification with which it can be confirmed or rejected.
+Do not state a cause without evidence, and do not suggest an
+intervention until the cause is known.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: control chart"}
+Choose a critical characteristic or an operating measure from your project. Determine the type of chart, the subgroup and the sampling; with real or simulated data (at least 25 subgroups or 30 values), set up the chart with the template, check stability, and calculate the capability indices if there is a tolerance. Describe who reacts to a signal, and how.
+:::

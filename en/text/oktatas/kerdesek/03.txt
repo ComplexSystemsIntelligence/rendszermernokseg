@@ -1,0 +1,131 @@
+# 3. Models and model-based systems engineering
+
+@ sec-mod-miert
+E: What is a model according to the definition used in the book?
++ a deliberately simplified representation of a system that serves to answer a specific question
+- an exact copy of the system covering every detail
+- a computer program
+- a scaled-down physical version of the system
+= Box (1979): all models are wrong, but some are useful; a model is useful because it leaves out what is irrelevant.
+
+E: Why is there no such thing as “the” model of a system?
++ because a model is always built for a question and leaves out what is irrelevant to that question; a different question needs a different model
+- because modelling is too expensive
+- because systems keep changing
+- because standards forbid it
+= HillBike: placing the stations needs a demand model, deciding the number of rebalancing runs needs a simulation.
+
+T: Which modelling purposes from Epstein’s list does the book highlight from the systems engineer’s point of view?
++ thinking in terms of structure and making better-founded decisions
++ fertility (raising new questions)
++ a warning to be cautious (revealing the limits of knowledge)
+- convincing the client at all costs
+= Communication is added to these as the fifth.
+
+@ sec-mod-tipusok
+P: Match the question with the family of models that suits it.
+~ how many docks are needed for a 95% chance of being able to return a bike? :: stochastic analytical model or discrete-event simulation
+~ what shape should the handlebar be to feel comfortable? :: physical model (prototype) with a user trial
+~ how does the tariff affect use over three years? :: system dynamics model
+= The choice of model is determined by the question asked and the knowledge available.
+
+E: What is the difference between a white-box and a black-box model?
++ a white-box model is built on the internal mechanism (physical laws), a black-box model on the measured relationship between input and output
+- the white box is cheaper
+- the black box is always more accurate
+- the white box can be applied only to software
+= Karplus’s spectrum; between the two there are also grey-box models.
+
+@ sec-mod-kontextus
+E: What does a context diagram show?
++ the system as a black box, the external entities in its environment and the labelled interactions with them
+- the internal structure of the system
+- the project schedule
+- the costs of the system
+= Kossiakoff and co-authors regard it as one of the systems engineer’s most important means of communication.
+
+T: Into which categories can the interactions crossing the system boundary be placed according to Kossiakoff?
++ data and signals
++ material and energy
++ activities
+- emotion
+= Every arrow must be labelled with what crosses the boundary.
+
+E: What is wrong with the following context diagram label: “data exchange with the bank”?
++ it is two-way and says nothing; two labelled arrows are needed instead: “payment request” to the bank and “payment confirmation” from the bank
+- it is too short
+- the bank cannot be an external entity
+- data exchange is not an interaction
+= The direction of the arrow shows the direction of the flow.
+
+P: Assign the interface element to its type.
+~ heat-insulating cover :: isolator
+~ USB cable :: connector
+~ microphone :: converter
+= A firewall is an isolator, a shaft coupling a connector, a frequency converter a converter. A large share of faults arises at interfaces.
+
+@ sec-mod-vv
+P: Match the checking task in Sargent’s framework with its content.
+~ conceptual model validity :: the assumptions and theories are correct, the structure is reasonable
+~ computerised model verification :: the conceptual model has been programmed correctly
+~ operational validity :: the output is accurate enough for the intended purpose over the domain of applicability
+~ data validity :: the data used are adequate and correct
+= Sargent (2013).
+
+E: A simulation model reproduces last year’s lead time at TurnTech extremely well. Does that make it valid for a forecast of the period after the MES is introduced?
++ not necessarily: validity applies to a domain of applicability, and the MES changes the information flow and the scheduling, so the model has to be examined again
+- yes, the fit to the past proves it
+- yes, if enough data were used
+- no, because a simulation model can never be validated
+= Validity is always tied to an intended purpose and domain.
+
+@ sec-mod-mbse
+E: What is the essence of model-based systems engineering (MBSE)?
++ the system information lives in a single formalised model, and documents and diagrams are views of it
+- the documents are written on a computer
+- every team builds its own model
+- the models replace the tests
+= INCOSE: the formalised application of modelling to support requirements, design, analysis, verification and validation.
+
+T: What are the expected benefits of MBSE?
++ a single authoritative source
++ impact analysis through the linked elements
++ early checking and better communication
+- making design decisions unnecessary
+= Every stakeholder sees the view that is relevant to them, but from the same model.
+
+E: What is the difference between a viewpoint and a view?
++ a viewpoint is the specification for preparing a view (for whom, answering which question, with which technique); a view is the description prepared according to a given viewpoint
+- the two are the same
+- the viewpoint is the diagram, the view is the document
+- the view is the specification, the viewpoint is the description
+= Similarly: the architecture is the fundamental properties of the system, the architecture description is the work product that expresses it.
+
+@ sec-mod-sysml
+P: Match the SysML diagram with its purpose.
+~ requirement diagram :: requirements and their relationships (derive, satisfy, verify)
+~ block definition diagram :: the elements of the system and their hierarchy
+~ internal block diagram :: the connections and ports between the elements
+~ parametric diagram :: the mathematical relationships between the properties
+= Behaviour diagrams: activity, sequence, state machine and use case diagrams.
+
+E: What is the main novelty of SysML v2 compared with SysML 1.x?
++ formal semantics, textual and graphical notation, a standard API
+- graphical notation only
+- nothing short of complete independence from UML
+- fewer diagram types and the same semantics
+= The OMG formally adopted it in July 2025.
+
+@ sec-mod-iker
+P: Match the term with how far the data link is automated.
+~ digital model :: there is no automatic data link, data are exchanged manually
+~ digital shadow :: the physical state is updated automatically in the digital object, but not in the reverse direction
+~ digital twin :: data flow automatically in both directions
+= After Kritzinger and co-authors; precise wording also matters for the requirements and the costs.
+
+E: A power plant control system updates the simulation model of the boiler from the measured data every minute and, based on the model, automatically changes the setpoint of the fuel feed. What is this?
++ a digital twin, because data flow automatically in both directions
+- a digital model
+- a digital shadow
+- a digital thread
+= If a person carried out the intervention on the basis of the model, we would call it a digital shadow.

@@ -1,0 +1,112 @@
+# Weighted evaluation (trade study) {#sec-trade-study}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Numerical comparison of well-defined alternatives on several criteria with different units: scores brought to a common scale with utility functions, total weighted score, ranking and sensitivity analysis.
+- **Learning outcome:** after working through this tool page you will be able to set up a weighted evaluation with measurable criteria, weights fixed in advance and utility functions, and check the robustness of the ranking with a sensitivity analysis.
+- **V step:** 4. Architecture (concept selection); can also be used in detailed design (make or buy, test method, change proposals).
+- **Input:** the alternatives that have passed the go/no-go screening, measurable criteria, weights set by the decision maker, estimated or measured performance data.
+- **Output:** evaluation table, ranking, the thresholds at which the ranking is reversed, a robustness measure based on Monte Carlo simulation, a recommendation.
+- **Time needed:** 1–2 hours to agree on the criteria and weights; data collection depends on the criteria; the calculation takes minutes with the template.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Sections 10.2 and 10.4.
+- **Source:** [@goldberg1994toolbox, Section 2.1; @nasa2016seh, Section 6.8].
+:::
+
+## When to use it
+
+- **After the Pugh comparison**, when 2–5 alternatives remain and there are quantitative data or well-founded estimates.
+- **When the decision has to be documented** for a review or for the customer.
+- **When both the alternatives and the requirements are well defined**, and the criteria can at least be estimated.
+
+## Steps
+
+![The steps of the weighted evaluation.](../abrak/gen/lepesek-trade-study.svg){#fig-lepesek-trade-study width=100%}
+
+The steps follow the established practice of multi-attribute utility analysis [@edwards1994; @parnell2013].
+
+1. **Record and rank the objectives and requirements.**
+2. **Collect the credible alternatives**, and exclude those that fail a mandatory requirement. An alternative that does not meet a mandatory criterion has to be rejected [@kepner1965].
+3. **Determine the criteria.** They should mean the same to everyone, be measurable, discriminate between the alternatives, be linked to the requirements, and be independent of one another.
+4. **Set the weights (100 in total)** before scoring. The weights are determined by the person or group entitled to make the decision, preferably independently of the evaluators.
+5. **Prepare a utility function for every criterion.** The template uses a linear function: the “poor” level is worth 0 points, the “good” level 10. For a verbal criterion (risk), use a scale with operational definitions; what matters most is that every grade has a measurable, repeatable content [@keeney2005attr].
+6. **Evaluate the alternatives** on each criterion and calculate the total weighted score.
+7. **Carry out a sensitivity analysis.** If the total scores are closer to each other than the reliability of the estimates allows, collect more data, or rethink the criteria and the weights. For qualitative scores, a difference smaller than one step of the scale should be interpreted with caution.
+8. **Make a recommendation, including its robustness.** If the result is close, every alternative near the top has to be presented to the decision maker [@parnell2013].
+
+## Sample task and sample solution: three concepts of the CobotCell
+
+**Sample task.** After the go/no-go screening, three concepts of the CobotCell remained. Carry out a weighted evaluation on six criteria, and use a one-way sensitivity analysis to find out how large a change in weight would overturn first place.
+
+**Sample solution.** After the go/no-go screening three concepts remained (collaborative cell, fixed station, enclosed robot cell). The weights were set by the production manager, the quality manager and the occupational safety officer: cycle time 20, rework rate 20, trunk inclination 15, investment 15, changeover time 15, technical risk 15. The scores and the total scores can be found in the table of Section 10.4 of the Handbook: A 7.16, B 6.50, D 6.22.
+
+According to the one-way sensitivity analysis (template: “Sensitivity” sheet; notebook: threshold table), A would lose first place if
+
+- the weight of changeover time (K5) fell below 7.6 (B would then win);
+- the weight of technical risk (K6) rose above 30.5 (B wins);
+- the weight of cycle time (K1) rose above 43.3, or the weight of trunk inclination (K3) above 49.3 (D wins).
+
+The Monte Carlo simulation with 5,000 weight samples found A in first place in 92% of the cases, B in 7%, and D in less than 1% (Figure [-@fig-trade-montecarlo]).
+
+![The total weighted scores of the CobotCell concepts and the frequency of first place over 5,000 weight samples. Drawn with the notebook.](../abrak/gen/nb-trade-montecarlo.svg){#fig-trade-montecarlo width=100%}
+
+**Lessons learned:**
+
+- **The key to the decision is a single weight.** The ranking hinges on the weight of changeover time, so the team clarified with the production manager how often variant changes were to be expected (two new motor variants within two years). The sensitivity analysis is thus a means of finding the next question, not an “ornament” of the calculation.
+- **Robustness is not probability.** The 92% does not mean that A has a 92% chance of being the right decision. It means that this is how stable the ranking is under reasonable uncertainty in the weights.
+- **The recommendation is conditional.** The recommendation recorded that if the product range had not been going to expand, the fixed station would have been a competitive alternative.
+
+## Template and notebook
+
+- [trade_study_sablon.xlsx](../sablonok/trade_study_sablon.xlsx): criteria with weights and linear utility functions (or a verbal scale), check of the sum of the weights; evaluation sheet for at most 10 criteria and 6 alternatives, with scores of 0–10, total weighted score, rank and distance from first place; sensitivity sheet that varies the weight of the chosen criterion between 0 and 50, with a chart. Filled in with the CobotCell example.
+- [trade_study.ipynb](../notebookok/trade_study.ipynb) · [Open in Google Colab]({{< var colab >}}trade_study.ipynb): scores and total scores, the threshold of rank reversal for every criterion, Monte Carlo simulation with Dirichlet-distributed weights (this is how Figure [-@fig-trade-montecarlo] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Transparent, easy to document and to present at a review | The result depends greatly on the analyst's expertise and the quality of the data |
+| Combines criteria with different units | Badly chosen criteria, weights and utility functions distort the result |
+| The depth of the study can be matched to the significance of the task | The alternatives have to be defined in advance; the method does not produce new ones |
+| The sensitivity analysis shows what the decision hinges on | The weights are subjective and directly influence the conclusion |
+
+: Strengths and limitations of the weighted evaluation [@parnell2013]. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Tuning the weights afterwards.** If the team keeps changing the weights until the desired alternative wins, the evaluation lends a false air of science to a decision made in advance. The weights have to be fixed before scoring.
+- **Overlapping criteria.** “Investment” together with “life cycle cost”, or “cycle time” together with “productivity”, rewards the same thing twice.
+- **A mandatory requirement as a weight.** A mandatory requirement is not to be weighted: it is a condition for exclusion.
+- **A close result with a single winner.** If the difference is within the uncertainty of the estimates, both alternatives have to be presented.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: criteria and utility functions"}
+```text
+Our alternatives: [LIST with short descriptions]. Our requirements:
+[LIST].
+Task: suggest 5–8 criteria for the weighted evaluation.
+For each of them give: unit, direction (smaller or larger is better), a
+suggestion for the “poor” level worth 0 points and the “good” level
+worth 10 points, with a rationale (linked to the requirements), and mark
+it [TBR] if the level does not follow from the data provided. Check that
+the criteria do not overlap. Do NOT suggest weights: those are set by
+the decision maker.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the sensitivity analysis"}
+```text
+The result of our weighted evaluation: [TABLE with total scores].
+The thresholds of the one-way sensitivity analysis: [TABLE].
+Task: describe which weights the decision hinges on, and what questions
+have to be put to the decision maker about these weights.
+Write a paragraph for the recommendation on the robustness of the
+ranking.
+Do not change the weights, and do not choose an alternative.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part two): weighted evaluation"}
+In your own project, evaluate the concepts that have passed the Pugh comparison on at least five criteria. Have a teammate or your customer set the weights before the scoring. Carry out a one-way sensitivity analysis for the two most important criteria, run the Monte Carlo simulation of the notebook, and write the recommendation, including its robustness.
+:::

@@ -1,0 +1,282 @@
+---
+aliases:
+  - 19-folyamatelemzes.html
+---
+
+# Process analysis and efficiency {#sec-folyamatelemzes}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-folyamatelemzes.svg){fig-alt="V-map: the place of the chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- describe a process in terms of flow rate, flow time and inventory, and apply Little's law;
+- determine the capacity of the resources, the bottleneck, the flow rate of the process and the utilisation of the resources;
+- calculate the labour content, the cycle time and the average labour utilisation;
+- calculate the takt time, use a Yamazumi chart to assess how well an assembly line is balanced, and propose a rearrangement;
+- calculate and interpret OEE and OLE, and recognise the six big losses and the limitations of the indicators;
+- describe the five principles of lean thinking, and recognise the eight types of waste and the difference between muda, mura and muri;
+- draw a value stream map of the current state, calculate the process cycle efficiency, and design the future state according to proven guidelines;
+- use the SMED method to reduce setup time, and explain how the time saved is best used.
+:::
+
+Stop for a moment in a busy post office or a fast-food restaurant and watch the queue. Everyone behind the counters is working, many of them are even rushing, and yet the queue moves slowly. For most of its time nothing happens to the parcel or the order: it waits. Once you have learned to see this waiting, you can no longer fail to notice it: you will see the same phenomenon in the parts piling up in front of the production line, in the invoices waiting for approval, and in the bicycles standing on the rack of the repair shop.
+
+At the point of the V-model, plans become reality. If the object of the development is itself a manufacturing or service process (an assembly line, a repair workshop, an order fulfilment chain), the core of implementation is designing and dimensioning the process. The implementation process of ISO/IEC/IEEE 15288 covers the manufacture, procurement or reuse of the system elements and the preparation of production [@iso15288_2023, section 6.4.7; @nasa2016seh, section 5.1]. The basic tool for designing and improving a process is the flowchart: it makes the steps of the process and the links between them visible, and helps to filter out the steps that do not add value [@rother1999; @goldberg1994toolbox, sections 7.15–7.16].
+
+The chapter builds on the basic concepts of operations management [@cachon2013; @hopp2008; @lakatos_termelesi], and answers five questions:
+
+- How many units pass through the process, how long does it take, and how many are in the system at once?
+- Which resource limits performance, and how far do we use the others?
+- Is the process fast enough for customer demand, and is the work evenly distributed?
+- How much is lost on the equipment and in the work?
+- Where does the product wait, and how can the lead time be shortened?
+
+## The basic characteristics of a process and Little's law {#sec-fa-little}
+
+We describe a process with three basic characteristics [@cachon2013, chapter 2]:
+
+- **flow rate** (throughput, $R$): the number of units passing through the process per unit time;
+- **flow time** (lead time, $T$): the average time a unit spends in the process from entry to exit;
+- **inventory** ($I$): the number of units in the process at a given moment.
+
+The flow unit depends on the purpose of the study: it may be a workpiece, an order, a bicycle, a customer or a case file. The three characteristics are linked by **Little's law** (Figure [-@fig-folyamat-little]):
+
+$$
+I = R \cdot T.
+$$ {#eq-little}
+
+![The three basic characteristics of a process and Little's law.](../abrak/gen/folyamat-little.svg){#fig-folyamat-little width=72%}
+
+In 1961 Little proved that in a stable system the relationship holds for long-run averages and does not depend on the distribution of arrivals and services, nor on the order of service [@little1961]. Fifty years later he summarised the practical applications of the law: it is so widely used in operations management because, by measuring two of the three quantities, the third can be calculated [@little2011]. The law depends on the system boundary: the same relationship holds for a machine, a workshop or the entire order fulfilment chain, provided that the three quantities are measured for the same boundary. The units must also match: if the flow rate is in orders per day, the flow time comes out in days.
+
+::: {.eset eset="C" title="TurnTech: why does an order take ten days?"}
+On an average weekday 60 orders are in progress in the TurnTech plant (from production planning to dispatch), and an average of 6 orders are completed per day. According to Little's law, an order spends an average of $60/6 = 10$ working days in the plant. The lead time acceptable to the customer is 5 working days. If the flow rate does not change, the number of orders in progress must be reduced to 30 to achieve this. That calls not for faster machines but for fewer orders waiting at the same time: the release of orders must be matched to capacity (Chapter [-@sec-utemezes]). The calculation also shows why half of the delays arise at setup and material procurement (Chapter [-@sec-problema]): orders spend most of their time waiting, not being machined (Section [-@sec-fa-ertekaram]).
+:::
+
+## Capacity, bottleneck, utilisation {#sec-fa-kapacitas}
+
+The **capacity** of a resource is the flow rate it would deliver if it worked continuously. If a resource consists of $m_i$ parallel units (workers or machines), and processing one flow unit takes a time $p_i$, the capacity is $K_i = m_i / p_i$. The capacity of the process is determined by the resource with the smallest capacity, the **bottleneck**. The actual flow rate of the process is the smaller of demand and process capacity, and the **utilisation** of a resource is the ratio of the actual flow rate to its capacity [@cachon2013, chapter 3]:
+
+$$
+K_i = \frac{m_i}{p_i}, \qquad R = \min\left\{D,\ \min_i K_i\right\}, \qquad u_i = \frac{R}{K_i}.
+$$ {#eq-kapacitas}
+
+If demand exceeds the process capacity, the process is **capacity-constrained**, and the utilisation of the bottleneck is 100%. If demand is smaller, the process is **demand-constrained**, and every resource has spare capacity. The bottleneck view was made well known by Goldratt: the performance of the system is set by the constraining resource, so time lost at the bottleneck is lost to the whole system, whereas time saved at the other resources does not increase output [@goldratt1984]. Improvement must therefore begin at the bottleneck, and after every improvement we must look again to see where the constraint is.
+
+In complex processes, where several product types travel along different routes, the steps of the analysis are as follows [@cachon2013, chapter 3]:
+
+1. drawing the flowchart: how the unit flows through the resources;
+2. determining the capacity of every resource;
+3. tabulating the workload of the units by resource and by product type;
+4. adding up the workloads for each resource;
+5. calculating the implied utilisation: the ratio of the total workload to the capacity; the resource with the highest value is the bottleneck.
+
+::: {.eset eset="B" title="HillBike: the capacity of the repair workshop"}
+An average of 40 bicycles a day arrive at the HillBike repair workshop in one 7.5-hour shift, so the demand is $D = 5.33$ units/h. Every bicycle passes through five steps (Figure [-@fig-kapacitas-szerviz]). Two mechanics work in parallel on brake repair, and one on each of the other steps. The capacities: intake and diagnostics $60/6 = 10$ units/h, washing $60/4 = 15$ units/h, brake repair $2 \cdot 60/14 = 8.6$ units/h, drivetrain $60/9 = 6.7$ units/h, final inspection $60/5 = 12$ units/h. The bottleneck is drivetrain repair, and the process capacity is 6.7 units/h, or 50 bicycles per shift. The process is demand-constrained: the flow rate is 5.33 units/h, the utilisation of the mechanic working on the drivetrain is 80%, and that of the washer only 36%.
+
+The workshop manager planned to install a second washing unit for the summer peak of 55 bicycles a day ($7.33$ units/h). According to the calculation this would not help at all: in the peak period it is the capacity of drivetrain repair (6.7 units/h) that will be insufficient. Instead of buying a second washing unit, they moved part of the drivetrain repair (cleaning and lubricating the chain, 3 minutes) to the washer. The drivetrain time then falls to 6 minutes and its capacity rises to 10 units/h, the washing time rises to 7 minutes and its capacity falls to 8.6 units/h, and the new bottlenecks are brake repair and washing at 8.6 units/h: this covers the peak demand too.
+
+![The capacities of the HillBike repair workshop and the demand. The bottleneck is drivetrain repair.](../abrak/gen/kapacitas-szerviz.svg){#fig-kapacitas-szerviz width=96%}
+:::
+
+Utilisation cannot remain at 100% indefinitely. If arrivals and processing times vary, the waiting time grows faster and faster as utilisation increases, and near full utilisation it grows without bound [@hopp2008, chapter 8]. Chapter [-@sec-utemezes] examines this with the help of queueing models.
+
+## Labour productivity {#sec-fa-munkaero}
+
+The efficiency of labour must be measured as well as that of machines. **Labour content** is the total time of manual work needed to produce one unit; **cycle time** is the time between the completion of two successive units, that is, the reciprocal of the flow rate ($CT = 1/R$). If $m_i$ workers work at a resource and the workload of the resource is $p_i$ per unit, the workers have $m_i \cdot CT - p_i$ of idle time in each cycle. The **average labour utilisation** is the ratio of the labour content to the total working time paid per cycle [@cachon2013, chapter 4]:
+
+$$
+\bar{u} = \frac{\sum_i p_i}{\sum_i p_i + \sum_i \left( m_i \cdot CT - p_i \right)} = \frac{\sum_i p_i}{CT \cdot \sum_i m_i}.
+$$ {#eq-munkaero}
+
+In the HillBike workshop the labour content is $6 + 4 + 14 + 9 + 5 = 38$ minutes, the cycle time is $1/5.33 = 11.25$ minutes, and the number of workers is 6. The average labour utilisation is $38 / (11.25 \cdot 6) = 56.3\%$, so 44% of the paid working time is idle. The direct labour cost of one bicycle is the product of the cycle time, the number of workers and the hourly wage, not of the labour content: idle time has to be paid for too. At first glance labour cost is a small part of the total cost of a product, but added up along the supply chain it can be decisive, so improving labour productivity matters at every level of the supply chain.
+
+## Takt time and line balancing {#sec-fa-utemido}
+
+If the process has to follow customer demand, the starting point of the design is the **takt time**: the ratio of the available production time to the demand, in other words the time available for producing one product if customer demand is to be met [@rother1999]:
+
+$$
+TT = \frac{\text{available production time}}{\text{demand}}.
+$$ {#eq-utemido}
+
+We compare the takt time with the **cycle time**, the time actually needed by an operation or a station. If the cycle time of a station is longer than the takt time, the line cannot serve the demand; if it is much shorter, waiting and idle labour arise at the station. The aim of **line balancing** is to distribute the operations among the stations so that no station time exceeds the takt time and the work is spread as evenly as possible. The theoretical minimum number of stations and the balancing efficiency are:
+
+$$
+N_{\min} = \left\lceil \frac{\sum_j t_j}{TT} \right\rceil, \qquad \eta = \frac{\sum_j t_j}{N \cdot c},
+$$ {#eq-kiegyenlites}
+
+where $t_j$ are the times of the operations, $N$ is the number of stations and $c$ is the longest station time. Because of the precedence constraints between operations (the rotor must be installed before the motor can be tested), the theoretical minimum cannot always be reached. The problem has two basic versions: finding the smallest number of stations for a given takt time, and finding the shortest cycle time for a given number of stations. Both are combinatorial optimisation problems, for which exact and heuristic procedures both exist [@scholl2006].
+
+The **Yamazumi chart** (from the Japanese for “stacked”) is a visual tool for line balancing: it draws a stacked column for each station, in which the individual operations or types of time (manual work, machine time, walking, waiting) are piled on top of one another, and a horizontal line marks the takt time. One glance shows which station exceeds the takt time and where there is slack.
+
+::: {.eset eset="A" title="CobotCell: balancing the assembly line"}
+The CobotCell is the third station of a five-station motor assembly line. The line works two shifts, 3450 hours a year, and has to produce 140 thousand motors a year, so the takt time is 88.7 s. Because of the planned equipment effectiveness of 85%, the cycle time of no station may exceed 75 s (Chapter [-@sec-kovetelmenyek]). Figure [-@fig-yamazumi-kobo] shows the times of the stations; the column of the CobotCell is the 74.1 s measured at the site acceptance test, of which 18 s is the operator's manual work.
+
+![Yamazumi chart of the CobotCell line. The takt time is 88.7 s, and the cycle time limit resulting from the 85% equipment effectiveness is 75 s.](../abrak/gen/yamazumi-kobo.svg){#fig-yamazumi-kobo width=92%}
+
+The labour content is $70 + 62 + 74.1 + 72 + 35 = 313.1$ s, and the theoretical minimum is $\lceil 313.1 / 88.7 \rceil = 4$ stations. The bottleneck is the CobotCell with 74.1 s; the capacity of the line is $3600/74.1 = 48.6$ motors/hour, and the demand is $3600/88.7 = 40.6$ motors/hour. Every station stays below the 75 s limit, but the CobotCell has a margin of only 0.9 s: any deterioration in the cycle time of the cell endangers the output of the whole line, so the cycle time of the cell must be monitored continuously during production too. The balancing efficiency is $313.1 / (5 \cdot 74.1) = 84.5\%$.
+
+By separating manual work from machine time, the chart shows more than the bare station times. The manual work of the operators of the third, fourth and fifth stations adds up to $18 + 12 + 35 = 65$ s, which stays within the takt time, because the cobot and the test equipment also work without the operator. The team therefore examined whether the CobotCell operator could take over the packaging as well: their manual load would then be $18 + 35 = 53$ s per takt, or 60% of the takt time, and the number of workers on the line would fall from five to four. The team introduced the change only after modifying the layout (the packaging table was moved to the output side of the cell) and measuring the workload again (Section [-@sec-ek-meres]). The operator's low workload is not merely slack: supervision and the handling of disturbances require attention, and in degraded operation the operator has to take over some of the cell's tasks (Section [-@sec-automatizalas]).
+:::
+
+## OEE and OLE: the effectiveness of equipment and labour {#sec-fa-oee}
+
+**Overall equipment effectiveness** (OEE) is the metric of Nakajima's concept of total productive maintenance (TPM). It measures how much of the planned operating time is actually spent producing good products at the theoretical speed of the machine. It sorts the losses into six groups, the **six big losses** [@nakajima1988]:
+
+- **downtime losses:** (1) breakdowns and (2) setup and changeover;
+- **speed losses:** (3) idling and minor stoppages, (4) reduced speed;
+- **quality losses:** (5) scrap and rework, (6) start-up losses.
+
+Each of the three groups of losses corresponds to one factor, and OEE is their product:
+
+$$
+\text{OEE} = A \cdot P \cdot Q, \qquad A = \frac{T_\mathrm{op}}{T_\mathrm{pl}}, \qquad P = \frac{t_\mathrm{i} \cdot n}{T_\mathrm{op}}, \qquad Q = \frac{n_\mathrm{g}}{n},
+$$ {#eq-oee}
+
+where $T_\mathrm{pl}$ is the planned operating time, $T_\mathrm{op}$ the actual running time, $t_\mathrm{i}$ the ideal cycle time, $n$ the number of pieces produced and $n_\mathrm{g}$ the number of good pieces. The simplified product is the ratio of the ideal production time of the good pieces to the planned operating time: $\text{OEE} = t_\mathrm{i} \cdot n_\mathrm{g} / T_\mathrm{pl}$. Citing Nakajima, the literature gives the ideal values at which a machine can be regarded as outstandingly effective: availability above 90%, performance above 95% and quality above 99%, which gives an OEE of about 85% [@nakajima1988]. The equipment effectiveness of 85% laid down in the CobotCell requirements (Chapter [-@sec-kovetelmenyek]) aims at this level.
+
+::: {.eset eset="C" title="TurnTech: the OEE waterfall"}
+In the first phase of the M3 concept, TurnTech introduced machine data collection and OEE monitoring (Chapter [-@sec-dontes]). Figure [-@fig-oee-vizeses] shows the average per shift for the first four weeks of one of the multi-axis machining centres. Of the planned operating time of 450 minutes, two changeovers took 96 minutes and breakdowns 20 minutes, so the availability is $334/450 = 0.742$. The machine produced 70 pieces per shift; its ideal cycle time is 4 minutes, so the performance factor is $70 \cdot 4 / 334 = 0.838$. Of the 70 pieces 66 were good, giving a quality factor of $0.943$. The OEE is $0.742 \cdot 0.838 \cdot 0.943 = 0.587$: only 59% of the planned operating time yields good products. The largest loss is the changeover, which Section [-@sec-fa-smed] examines.
+
+![The OEE waterfall of TurnTech's machining centre for one shift (minutes).](../abrak/gen/oee-vizeses.svg){#fig-oee-vizeses width=80%}
+:::
+
+OEE owes its popularity to its simplicity, but its limitations must be known. According to the literature review by Muchiri and Pintelon, the indicator applies to a single machine and does not show how machines affect one another; it treats the three factors with equal weight; its value depends strongly on the accuracy of data collection (minor stoppages recorded by hand, for example, are often left out); and since the goals of plants differ, there is no universally valid benchmark. In small-batch custom manufacturing the indicator is less useful, and in processes divided by buffers it has to be reinterpreted [@muchiri2008]. TurnTech therefore compares OEE with the earlier values of its own machines and not with industry averages, and the OEE of the bottleneck machines matters more than that of the others. If we relate the planned operating time to calendar time, total effective equipment performance (TEEP) also shows how much capacity we leave unused because of the shift pattern [@muchiri2008].
+
+The idea of OEE can be extended to labour. **Overall labour effectiveness** (OLE) is the product of the availability, performance and quality of the workforce: availability is reduced by absences, waiting and organisational losses, performance by working more slowly than the standard time, and quality by rework. Braglia and co-authors criticised the traditional form of the indicator because some of the losses are difficult to measure, and proposed a loss structure that is based on directly measurable quantities and can also be used in batch production [@braglia2021ole]. One of the mechanics in the HillBike workshop was able to work for 405 minutes of a 450-minute shift (the rest of the time went on meetings and waiting for parts), the standard time of the work done in those 405 minutes was 340 minutes, and 95% of the repairs were right first time. The result is $\text{OLE} = 0.90 \cdot 0.84 \cdot 0.95 \approx 0.72$. The point of the indicator is not to rank the workers but to uncover the losses in work organisation: the cause of the 45 minutes of waiting lies in the supply of parts, not in the mechanic.
+
+## Lean thinking: value, flow and waste {#sec-fa-ertekaram}
+
+Toyota's production system was born in Japan after the Second World War, under conditions of scarce resources. Taiichi Ohno, one of its creators, started from the idea that every activity in production either creates value for the customer or is waste, and that the task is to eliminate waste relentlessly [@ohno1988]. Drawing on the experience of Western companies, Womack and Jones summarised this way of thinking in five principles, and gave it the name *lean* [@womack1996]. The five principles build on one another and lead round in a circle (Figure [-@fig-lean-elvek]):
+
+1. **Value:** define what value is through the eyes of the end customer, for each product family. A step creates value if the customer is willing to pay for it and would object if it were left out.
+2. **Value stream:** map every step of a product family from the raw material or the order to the customer and, wherever possible, eliminate the steps that do not create value.
+3. **Flow:** the remaining, value-creating steps should follow one another closely, without interruption or waiting.
+4. **Pull:** where the flow is interrupted, a step should produce only what the next step or the customer has actually requested.
+5. **Perfection:** start the whole thing again, because in every round more waste becomes visible.
+
+![The five principles of lean thinking, after Womack and Jones. The principles build on one another in order, and perfection is not a final state but the restart of the circle: continuous improvement. Author's own figure, based on @womack1996.](../abrak/gen/lean-elvek.svg){#fig-lean-elvek width=100%}
+
+### Types of waste
+
+Ohno distinguished seven types of waste [@ohno1988], and the Western literature, following Liker, adds an eighth to the list: unused human creativity [@liker2004]. Table [-@tbl-vesztesegek] gives one manufacturing example and one service or office example of each. Ohno considered overproduction the most serious, because it conceals the other wastes: surplus pieces require inventory, handling and storage, and hide defects and unevenness.
+
+| Waste | What does it mean? | Manufacturing example | Service or office example |
+|:--|:--|:--|:--|
+| overproduction | we produce more, or earlier, than needed | part made for stock | report that nobody reads |
+| waiting | a person, machine or product waits idly | order standing in front of a machine | invoice waiting for approval |
+| transport | unnecessary movement of material or information | trips back and forth between the warehouse and the machine | copying a document into several systems |
+| overprocessing | we do more than the customer asks for | unjustifiably tight tolerance | form that asks for the same data several times |
+| inventory | more material, semi-finished product or work than necessary | semi-finished products between machines | unfinished cases on the team's board |
+| unnecessary motion | people's needless movements and walking | looking for a tool in the workshop | looking for data in folders and e-mails |
+| defects | scrap, rework, repair, complaints | part sent back for rework | incorrectly issued invoice that has to be sent again |
+| unused creativity | we do not listen to or involve our colleagues | the operator's suggestion gets lost | the idea of a clerk who knows the queue well does not reach management |
+
+: The eight types of waste with examples. The first seven after Ohno, the eighth after Liker. {#tbl-vesztesegek tbl-colwidths="[17,27,28,28]"}
+
+In the Toyota system two further concepts appear alongside waste (*muda* in Japanese) (Figure [-@fig-muda-mura-muri]) [@liker2004]. **Mura** is unevenness: work piles up in one moment and runs out in the next, and this fluctuation itself breeds waste. **Muri** is overburden: a person or machine works at or beyond the limits of its capability, which leads to errors, accidents and breakdowns. The three concepts are connected. Those who only fight muda, without dealing with unevenness and overburden, often merely shift the waste elsewhere: in an unbalanced line, eliminating the “unnecessary” waiting leads to the overburdening of another station. This is why takt time and line balancing (Section [-@sec-fa-utemido]) are closely tied to the elimination of waste.
+
+![Muda, mura and muri. Waste is the part of the effort that creates no value, unevenness is the fluctuation of the load, and overburden is exceeding the limit of capability. The three are connected: the peaks of an uneven load cause overburden, its troughs cause waiting. Author's own figure, based on @liker2004.](../abrak/gen/muda-mura-muri.svg){#fig-muda-mura-muri width=100%}
+
+### The value stream map
+
+**Value stream mapping** (VSM) is the method of Rother and Shook for making waste visible on a single sheet of paper [@rother1999]. The map depicts the path of a product family from the raw material to the customer: the process steps, the inventories between the steps, the flow of material and information and, at the bottom, the waiting times and processing times on a stepped timeline. The map works with a few simple symbols that have become standard (Figure [-@fig-vsm-jelolesek]).
+
+![The most important symbols of the value stream map. Below the process step is the data box with the measured characteristics; the triangle denotes waiting work, the thick dashed arrow push, the circular arrow pull, and the broken line electronic information; the upper level of the timeline is waiting, the lower level is processing time. Author's own figure, based on @rother1999.](../abrak/gen/vsm-jelolesek.svg){#fig-vsm-jelolesek width=100%}
+
+Mapping consists of two main steps. First we draw the **current state**, and we do so on the shop floor or where the administrative work takes place, with data observed and measured with our own eyes, not from the rule book or from memory. Typically we start from the customer and work backwards, because then we are guided all the way by the question of what the next step really needs. From the timeline we can calculate the **process cycle efficiency** (PCE), the ratio of processing time to lead time:
+
+$$
+\text{PCE} = \frac{\sum T_\mathrm{process}}{T_\mathrm{lead}}.
+$$ {#eq-pce}
+
+On most first maps this ratio is surprisingly small: the product or the case spends the overwhelming part of its time waiting. We then design the **future state**. Rother and Shook give guidelines for this: produce to the takt time; develop continuous flow wherever possible; where it is not possible, link the steps with a pull system (for example a controlled intermediate store and kanban); send the customer schedule to only one step, the pacemaker; level both the product mix and the volume at the pacemaker; and develop the ability to make every product frequently, in small batches [@rother1999]. The last guideline leads directly to the reduction of setup time, the topic of the next section. The steps of preparing the map are presented in the flowchart and value stream map tool page of the Practical guide.
+
+::: {.eset eset="C" title="TurnTech: the value stream of an order"}
+The TurnTech team mapped the path of a typical order (Figure [-@fig-ertekaram-forgacs]). The processing times of the six steps add up to 5.8 hours, and the waiting before the steps to 10 working days, which with two shifts is 150 hours. The process cycle efficiency is $5.8/150 = 3.9\%$: the order spends more than 96% of its time waiting. The longest wait (3 days) arises in front of the machining centre and the second longest (2.5 days) before material preparation; this agrees with the finding of the problem analysis that half of the delays arise at setup and material procurement (Chapter [-@sec-problema]). The lead time of 10 days also agrees with the value calculated from Little's law (Section [-@sec-fa-little]). In the future state the team ties the release of orders to the capacity of the machining centre, reserves the material when the order is released, and reduces the setup time.
+
+![Simplified value stream map of a TurnTech order. At the top the process steps and the waiting orders, at the bottom the timeline.](../abrak/gen/ertekaram-forgacs.svg){#fig-ertekaram-forgacs width=100%}
+:::
+
+## Reducing setup time: SMED {#sec-fa-smed}
+
+Setup (changeover) time is the time that passes between the last good piece of one product and the first good piece of the next. If it is long, the manufacturer produces in large batches so that changeovers are rarely needed, and large batches in turn cause large inventories and long lead times. This vicious circle was one of the foundations of traditional mass production: the formula for the economic batch size took the changeover time as given and adjusted the batch to it. SMED turns the question round: instead of adjusting the batch to the changeover, let us shorten the changeover so much that producing in small batches becomes economical too.
+
+::: {.kitekintes title="Where does SMED come from?"}
+**SMED** stands for *single-minute exchange of die*. *Single-minute* does not mean one minute, but that the changeover time can be expressed with a single digit, in other words that it is shorter than ten minutes. The method is associated with the Japanese industrial engineer Shigeo Shingo, who by his own account noticed in 1950 at Toyo Kogyo (today's Mazda) that setup operations can be divided into two groups: those that can be done only when the machine is stopped, and those that can also be done while it is running. In 1957, at the Hiroshima shipyard of Mitsubishi Heavy Industries, a second worktable was used to prepare the next workpiece while the machine was running, and in 1969 he worked at Toyota on the changeover of a large press, where the method took its final form [@shingo1985]. Former Toyota engineers add that from the end of the 1940s the company had also been reducing its changeover times by its own efforts: by 1962 the average changeover had been shortened to 15 minutes, and by 1971 to 3 minutes on the presses, and Shingo's merit was above all the distinction between internal and external operations and the wide dissemination of the method [@kato2006shingo]. The story is therefore also about how a good method is rarely born from the genius of a single person: it comes together from many small experiments in the workshops, and becomes truly effective when someone systematises it and teaches it.
+:::
+
+The starting point of Shingo's method is the division of setup operations into two groups [@shingo1985]:
+
+- **internal** operations: can be done only when the machine is stopped (for example inserting the tool or clamping the workpiece);
+- **external** operations: can also be done while the machine is running (for example preparing the next tool and fixture, loading the program, bringing the measuring instruments to the machine).
+
+The method consists of three stages [@shingo1985]:
+
+1. **separating internal and external operations:** we do the external operations while the machine is running, which in itself gives a large saving, because in practice many external operations are done with the machine stopped;
+2. **converting internal operations to external ones:** for example by presetting the tools off the machine or by using standardised clamping surfaces;
+3. **simplifying every operation:** quick clamps, eliminating screwing and readjustment, working in parallel.
+
+::: {.eset eset="C" title="TurnTech: the changeover of the machining centre"}
+The team filmed the changeovers of the machining centre and classified every step as internal or external. Of the 48-minute changeover, 29 minutes were activities that can also be done while the machine is running: finding the tools and fixtures, loading and checking the program, bringing the measuring instruments to the machine (Figure [-@fig-smed]). In the first stage these were done while the machine was running, so the machine stoppage fell to 19 minutes. In the second stage the tools were set on a presetting device off the machine, which made a further 8 minutes external. In the third stage a zero-point quick-clamping system was introduced for the fixtures, and the machine stoppage fell to 8 minutes.
+
+![Reducing the setup time with the three stages of SMED on TurnTech's machining centre. The first stage, taking the external operations out of the machine stoppage, gives the largest saving without any investment; the second and third stages already require a presetting device and quick clamps.](../abrak/gen/smed.svg){#fig-smed width=92%}
+
+The time saved can be used in two ways. If the number of changeovers stays the same (two per shift), the availability rises to $(450 - 16 - 20)/450 = 0.92$, and with unchanged performance and quality factors the OEE rises to $0.92 \cdot 0.838 \cdot 0.943 = 0.727$. If the team halves the batches and changes over four times per shift, the availability is $0.884$ and the OEE $0.699$, which is still well above the initial 0.587, while the work waiting in front of the machine is halved and, according to Little's law, so is the waiting time in front of the machine. TurnTech chose the second way, because its goals are meeting deadlines and reducing lead time, not maximising machine utilisation.
+:::
+
+::: {.kitekintes title="Process analysis in services"}
+The concepts of this chapter are valid not only in manufacturing. Little's law can be applied in the same way to the patient flow of a hospital ward, to the open cases of a customer service centre or to the tasks in progress of a software development team [@little2011]. Time can be broken down in services too, on the model of OEE: from a doctor's paid working time we can subtract holidays, time not booked, cancelled appointments and the time of activities that do not require a medical qualification, and what remains shows the time that truly creates value. The peculiarity of service processes is that the customer is part of the process, and it is the customer who experiences the waiting. Lead time and waiting are therefore often more important there than utilisation.
+:::
+
+::: {.hiba title="Chasing machine utilisation"}
+A common mistake is for management to want to maximise the utilisation of every machine separately. If a machine that is not a bottleneck produces more than necessary, this does not increase output, only inventory and lead time. A similar mistake is to use OEE to rank machines, shifts or plants: the point of the indicator is to uncover your own losses and to track improvement. The trade-off between utilisation and lead time (near full utilisation, waiting grows rapidly) must be managed deliberately.
+:::
+
+::: {.osszefoglalo}
+- A process is described by its flow rate, flow time and inventory; Little's law ($I = R \cdot T$) holds in a stable system for long-run averages, regardless of the distribution.
+- The capacity of a resource is $m/p$; the capacity of the process is determined by the bottleneck, the flow rate is the smaller of demand and capacity, and utilisation is the ratio of flow rate to capacity.
+- The average labour utilisation is the ratio of the labour content to the working time paid per cycle; idle time has to be paid for too.
+- The takt time is the ratio of the available time to the demand; line balancing brings the station times below the takt time and close to one another. The Yamazumi chart also shows manual time and machine time.
+- OEE is the product of availability, performance and quality and is based on the six big losses; it applies to one machine, and its value depends on the quality of data collection. OLE applies the same idea to labour.
+- The value stream map makes the waiting visible; the process cycle efficiency is often a few per cent.
+- SMED reduces setup time by separating internal and external operations, converting internal ones to external and simplifying them; the time saved can be turned into capacity, or into smaller batches and shorter lead times.
+:::
+
+::: {.onell}
+1. A customer service centre has an average of 45 open cases and closes 15 cases a day. What is the average lead time of a case? Under what conditions is the calculation valid?
+2. The steps of a three-step process are staffed by 1, 2 and 1 workers, and the workloads are 4, 10 and 3 minutes/unit. Which step is the bottleneck, and what is the process capacity in units per hour?
+3. In the previous process the demand is 10 units/hour. What are the utilisation of each step and the average labour utilisation?
+4. An assembly line works two shifts with 7 hours of net time per shift, and the daily demand is 420 products. What is the takt time? The labour content is 230 s; at least how many stations are needed?
+5. What does a Yamazumi chart show that a table of station times does not?
+6. The planned operating time of a machine is 480 minutes, of which 60 minutes is downtime. The ideal cycle time is 1 minute, and the machine produced 380 pieces, of which 361 are good. Calculate the factors A, P and Q and the OEE.
+7. Why is it not advisable to compare the OEE values of two different plants directly?
+8. List Ohno's seven wastes, and give an example of each from a repair workshop.
+9. What is the difference between an internal and an external setup operation? Why does even the first stage of SMED give a large saving?
+
+::: {.megoldas}
+1. $T = I/R = 45/15 = 3$ days. The system must be stable (in the long run as many cases are closed as arrive), and the three quantities must be measured for the same system boundary and period.
+2. Capacities: $60/4 = 15$, $2 \cdot 60/10 = 12$, $60/3 = 20$ units/hour. The bottleneck is the second step, and the process capacity is 12 units/hour.
+3. The flow rate is 10 units/hour (demand-constrained). Utilisations: $10/15 = 67\%$, $10/12 = 83\%$, $10/20 = 50\%$. The cycle time is 6 minutes, the labour content 17 minutes and the number of workers 4, so the average labour utilisation is $17/(6 \cdot 4) = 70.8\%$.
+4. $TT = 2 \cdot 7 \cdot 3600 / 420 = 120$ s; $N_{\min} = \lceil 230/120 \rceil = 2$ stations.
+5. The composition of the station times: the proportions of manual work, machine time, walking and waiting, as well as the slack relative to the takt time. This shows where manual work can be regrouped while the machine time stays unchanged.
+6. $A = 420/480 = 0.875$; $P = 380 \cdot 1 / 420 = 0.905$; $Q = 361/380 = 0.95$; $\text{OEE} = 0.875 \cdot 0.905 \cdot 0.95 = 0.752$ (check: $361/480 = 0.752$).
+7. Because the classification of losses and the accuracy of data collection (for example the recording of minor stoppages), the definition of the ideal cycle time, the product mix and the batch size may all differ. The goals of the plants differ too; the indicator is suitable for tracking one's own progress.
+8. Overproduction: bicycles refurbished in advance that then stand for weeks; waiting: a mechanic waiting for a part; transport: moving the bicycle several times between parts of the workshop; overprocessing: a full inspection even for a fault that diagnostics has already located; inventory: a large stock of parts; unnecessary motion: looking for a tool; defects: a repeated repair because the brake was not right the first time.
+9. An internal operation can be done only when the machine is stopped, an external one also while it is running. In practice many external operations (searching, preparation, transport) are done with the machine stopped, so merely separating them and doing them while the machine is running reduces the stoppage considerably, without any investment.
+:::
+:::
+
+::: {.projekt title="Project step: process analysis"}
+If your own development task also involves a manufacturing or service process (or the manufacture, assembly or repair of the system has to be designed):
+
+1. draw the flowchart, and mark the flow unit, the system boundary and the resources;
+2. estimate or measure the flow rate, the inventory and the flow time, and check them with Little's law;
+3. calculate the capacity and utilisation of the resources, and identify the bottleneck;
+4. if the process is paced, calculate the takt time and draw a Yamazumi chart;
+5. calculate the OEE of a critical piece of equipment, or draw a value stream map of the whole process;
+6. use the flowchart, capacity, line balancing and OEE tool pages of the Practical guide.
+:::

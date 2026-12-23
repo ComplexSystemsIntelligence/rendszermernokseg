@@ -1,0 +1,120 @@
+# Concept of operations and scenarios {#sec-conops}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Describing the use of the future system in the user's language: operating modes and the transitions between them, and scenarios for normal, abnormal and degraded operation, from which requirements and validation tests are derived.
+- **Learning outcome:** after working through this tool page you will be able to write a concept of operations in the user's language, with operating modes and with normal and abnormal scenarios, and derive candidate requirements from it.
+- **V step:** 1–2. Problem and stakeholders; the basis of validation (Tool page [-@sec-hasznalhatosagi-teszt]).
+- **Input:** problem statement, stakeholder register, interviews and observations, context diagram.
+- **Output:** ConOps document, diagram of operating modes, scenario table with identifiers, use cases, coverage check.
+- **Time needed:** 1–2 days of teamwork for the first version; the scenarios grow in number during the project.
+- **Handbook:** [Chapter 4](../../kezikonyv/fejezetek/04-problema.html), Section 4.4.
+- **Source:** [@nasa2016seh, Section 4.1 and Appendix S].
+:::
+
+## When to use it
+
+- **At the concept stage**, before the requirements. The scenarios yield many requirements that are missing from lists drawn up from a technical viewpoint.
+- **When the stakeholders are not engineers.** The ConOps is the document that the user, the customer and the authority can all read and approve.
+- **To plan for abnormal situations.** What happens if something breaks down, runs out or is late, or if the user makes a mistake?
+- **When planning the validation tests.** The acceptance tests play through the scenarios of the ConOps.
+
+## Steps
+
+![The steps of drawing up the concept of operations.](../abrak/gen/lepesek-conops.svg){#fig-lepesek-conops width=100%}
+
+1. **Describe the users and the roles.** Who uses, operates and maintains the system? Do not merge the user groups (Tool page [-@sec-erdekelt-azonositas]).
+2. **Determine the operating modes and the transitions.** What states can the system be in (start-up, normal, restricted, degraded, emergency, maintenance, retirement)? What triggers the transitions? Draw a state diagram.
+3. **Write the normal scenarios.** Use a specific person in a specific situation, and follow the order of events. A scenario should be about the user's goal and experience, not about the details of the user interface.
+4. **Write the abnormal and degraded scenarios.** At every step of every normal scenario, ask: what can go wrong? What happens if the input is wrong, late or missing? What happens if a subsystem fails?
+5. **Organise them into use cases.** Generalise the important scenarios into use cases: primary actor, goal, precondition, main success scenario, extensions, postcondition [@cockburn2001].
+6. **Check the coverage.** Does every operating mode have at least one scenario? Is there an abnormal scenario for normal operation? Are all the situations with high probability or serious consequences included?
+7. **Review it with the stakeholders.** Show the ConOps to the users, the operator and the customer. The stakeholders' expectations and the concept of operations are finalised jointly at the concept review and, once approved, are placed under baseline control (Handbook, [Section 2.5](../../kezikonyv/fejezetek/02-v-modell.html#sec-felulvizsgalatok)).
+8. **Derive requirements.** Every step and every extension of a scenario may give rise to one or more requirements. Enter the identifier of the scenario as the source of the requirement (Tool page [-@sec-kovetelmeny-iras]).
+
+::: {.fogalom title="The contents of the ConOps"}
+The outline of the IEEE 1362 guide, slightly simplified: scope; referenced documents; the current system or situation (operational policies and constraints, operating modes, user groups, support environment); justification for and nature of the changes; the concept of the proposed system (objectives, description of the system, operating modes, user groups, support environment); operational scenarios for normal and abnormal conditions; summary of impacts; analysis of the proposed system [@ieee1362_1998; @iso29148_2018].
+:::
+
+## Sample task and sample solution: the CobotCell's concept of operations
+
+**Sample task.** Develop the concept of operations of the CobotCell in a one-day workshop attended by operators, the shift supervisor, maintenance, occupational safety and the robot integrator. Record the operating modes and the transitions between them, and write at least two scenarios, one of them for an abnormal situation.
+
+**Sample solution.** The CobotCell team developed the concept of operations in a one-day workshop. It was attended by two operators, the shift supervisor, maintenance, the occupational safety specialist and the robot integrator. This is how the workshop went:
+
+**Morning: operating modes.** The team drew the operating modes on a board. The first version contained four states (off, start-up, operation, fault). In response to the maintainer's question (“what about changeover?”) the maintenance and changeover mode was added. The shift supervisor's question (“what if the robot is down for two days?”) led to degraded operation, in which the cell keeps working as a manual workstation (Handbook, Figure 4.4). In the end there were seven operating modes.
+
+**Afternoon: scenarios.** The team started from the normal assembly cycle (FK-01) and asked at every step what could go wrong. This produced, among others, the four abnormal and degraded scenarios of Table [-@tbl-kobo-forgatokonyv]. The priority was given by the product of probability and consequence (1–5 each).
+
+| Identifier | Scenario | Type | Operating mode | P × C | New requirement |
+|:--|:--|:--|:--|:-:|:--|
+| FK-01 | Assembling one motor | normal | UM-3 | 5 × 2 = 10 | – (base case) |
+| FK-04 | Hand in the protective zone during the cycle | abnormal | UM-4 | 4 × 5 = 20 | speed reduction, signal light |
+| FK-09 | Torque out of tolerance | abnormal | UM-3 | 3 × 4 = 12 | separating the defective motor |
+| FK-12 | Screw feeder runs empty | abnormal | UM-3 | 4 × 2 = 8 | level indicator, handling of the half-finished part |
+| FK-15 | Robot out of order for two days | degraded | UM-5 | 2 × 4 = 8 | manual operation with torque checking |
+
+: Extract from the CobotCell's scenarios with their priorities and the new requirements derived from them. {#tbl-kobo-forgatokonyv tbl-colwidths="[10,28,13,10,11,28]"}
+
+![The result: the operating modes and transitions of the CobotCell, including the maintenance and degraded modes uncovered at the workshop.](../abrak/gen/eredmeny-conops.svg){#fig-eredmeny-conops width=100%}
+
+**Lessons learned:**
+
+- **The scenario with the highest priority was an abnormal situation** (FK-04, hand in the protective zone). It became one of the starting points of the safety concept (Tool page [-@sec-pha]).
+- **The coverage check revealed gaps.** The template showed that there was no scenario for the emergency stop, for start-up or for maintenance. The team immediately worked out the restart after an emergency stop (FK-18), because operating errors are frequent there.
+- **The scenarios gave rise to 14 new requirements** that were missing from the first, technically oriented list, such as the level indicator of the screw feeder and the handling of half-finished parts.
+
+## Template
+
+- [forgatokonyv_sablon.xlsx](../sablonok/forgatokonyv_sablon.xlsx): operating modes with entry and exit conditions; scenario table with identifier, type, operating mode, steps, expected result, related requirements and automatic priority; coverage sheet that counts the scenarios for each operating mode and flags the gaps. Filled in with the CobotCell example.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Stakeholders who are not engineers can also understand and approve it | Does not replace the requirements: they have to be derived from it |
+| Abnormal scenarios bring many hidden requirements to the surface | The number of scenarios grows quickly; they have to be prioritised |
+| A direct basis for the validation tests | If it is too detailed, it starts to describe the solution space |
+| The operating modes clarify the boundaries and states of the system early on | Only as good as the participants' knowledge of real operation |
+
+: Strengths and limitations of the concept of operations. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **“Sunny day” scenarios only.** If every scenario succeeds, the ConOps describes the hopes of the designers, not reality.
+- **User interface in the scenario.** The sentence “presses the green button” is part of the solution; what belongs in the ConOps is “approves the hire”.
+- **Missing degraded operation.** What happens if part of the system fails? The answer often gives rise to important requirements.
+- **Scenarios without identifiers.** Without identifiers, requirements and tests cannot be traced back to the scenarios.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: collecting abnormal scenarios"}
+```text
+This is a normal operational scenario: [SCENARIO WITH STEPS].
+The operating modes of the system: [LIST].
+Task: for every step of the scenario, list 2–3 possible deviations
+(wrong or missing input, delay, subsystem failure, operating error,
+environmental disturbance). For each, give an estimated probability and
+consequence on a scale of 1–5, and describe in one sentence what the
+system should do. Mark any deviation that would require a new operating
+mode. Do not write user interface details.
+```
+:::
+
+::: {.prompt title="Sample prompt: deriving requirements from a scenario"}
+```text
+Derive system requirements from the scenario below:
+[SCENARIO WITH IDENTIFIER].
+Rules: “The ‹system› shall …” structure; one “shall” per sentence;
+a measure and a value wherever possible (if unknown, write TBR and a
+rationale); solution-free wording. Next to every requirement, state
+which step of the scenario it comes from. Mark separately those that
+refer not to the system but to its operation or to the user: these stay
+in the ConOps.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 3 (part one): concept of operations"}
+List the operating modes of your own project and draw a state diagram of them. Write at least two normal scenarios, two abnormal ones and one for degraded operation in the template, with priorities. Check the coverage, and derive at least one requirement from every scenario. Turn one scenario into a use case with a main success scenario and at least three extensions.
+:::

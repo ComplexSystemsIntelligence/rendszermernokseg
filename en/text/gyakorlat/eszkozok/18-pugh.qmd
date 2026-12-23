@@ -1,0 +1,122 @@
+# The Pugh method {#sec-pugh}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Quick, qualitative comparison of concepts with a datum, marking each criterion as better (+), same (S) or worse (−); screening out the weak concepts and creating hybrid ones.
+- **Learning outcome:** after working through this tool page you will be able to carry out a Pugh comparison in several rounds, create hybrid concepts from the pattern of the concepts' strengths and weaknesses, and justify which concepts are taken further.
+- **V step:** 4. Architecture (concept selection, early stage).
+- **Input:** 3–8 concepts described at the same level of detail, criteria from the requirements and the expectations of the stakeholders.
+- **Output:** completed comparison table with rationales, the pattern of strengths and weaknesses of the concepts, hybrid ideas, list of the concepts taken further.
+- **Time needed:** 1–2 hours of teamwork per round.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Section 10.3.
+:::
+
+## When to use it
+
+- **Early in the concept stage**, when there are many concepts but few quantitative data.
+- **Before you start a detailed, numerical evaluation:** the Pugh method screens out the weak ones, so fewer alternatives remain for the weighted evaluation.
+- **When the team disagrees:** the table forces out the rationale cell by cell.
+- **It is not suitable** for the final decision if the differences between the concepts are subtle, or if the criteria differ greatly in importance.
+
+## Steps
+
+![The steps of the Pugh method, with two rounds.](../abrak/gen/lepesek-pugh.svg){#fig-lepesek-pugh width=100%}
+
+1. **Choose the criteria** from the basic requirements and the desired objective. Typical criteria: development and life cycle cost, fulfilment of the requirements, technical risk (reliability, safety, quality, human factors, environmental impact), cost and schedule risk, complexity of operation.
+2. **Describe the alternatives** at the same level of detail in as many respects as possible.
+3. **Choose a datum:** the current solution, a competitor's product, or the concept thought to be the most promising.
+4. **Fill in the table.** In every cell decide whether the alternative is better (+) than the datum, the same (S) or worse (−). If a cell cannot be decided, more information is needed.
+5. **Count the signs.** The signed sum is for information only; the pattern is more important: where a concept is strong and where it is weak [@pugh1991].
+6. **Improve the weaknesses.** Look at how the minuses of the best concepts could be offset by the pluses of other concepts. This is how hybrid concepts are born.
+7. **Choose a new datum**, usually the winner of the first round.
+8. **Repeat the comparison.** According to Pugh, the power of the method lies in iteration: round by round, the set of concepts becomes narrower and stronger.
+
+## Sample task and sample solution: the CobotCell concepts
+
+**Sample task.** Use the Pugh method to compare the four concepts of the CobotCell (collaborative cell, fixed station, manual plus, enclosed robot cell) with the current manual assembly as the datum, carry out the go/no-go screening against the mandatory requirements, and run a second round with a new datum.
+
+**Sample solution.**
+
+**First round.** Datum: the current manual assembly.
+
+| Criterion | A: collaborative cell | B: fixed station | C: manual plus | D: enclosed robot cell |
+|:--|:-:|:-:|:-:|:-:|
+| cycle time capability | + | + | + | + |
+| joint quality, rework | + | + | + | + |
+| ergonomics | + | + | S | + |
+| investment cost | − | − | S | − |
+| changeover flexibility | S | − | S | − |
+| floor space | S | − | S | − |
+| technical risk | − | S | S | − |
+| expandability to 140,000 units/year | + | + | S | + |
+| **pluses / S / minuses** | **4 / 2 / 2** | **4 / 1 / 3** | **2 / 6 / 0** | **4 / 0 / 4** |
+| **signed sum** | **+2** | **+1** | **+2** | **0** |
+
+: First round of the CobotCell's Pugh comparison. {tbl-colwidths="[32,17,17,17,17]"}
+
+“Manual plus” received the same score as the collaborative cell, without a single minus. The pattern is telling, however: concept C was given six S marks, which means that it hardly differs from the current solution. According to the more detailed ergonomic analysis, its maximum trunk inclination would be 25°, whereas R-05 allows at most 20°; C therefore violated a mandatory requirement and dropped out. The team built its elements (automatic screw feeding, torque-measuring screwdriver) into the degraded operating mode of concept A.
+
+**Second round.** Datum: the collaborative cell (A). The fixed station (B) received three pluses, two S marks and three minuses (sum: 0), the enclosed robot cell (D) three pluses, one S and four minuses (sum: −1). Both are better than A in cycle time and quality, and worse in flexibility, floor space and investment. The Pugh method therefore did not give a clear winner, but it showed exactly what the decision hinges on: the trade-off between cycle time and flexibility. To quantify this, the team carried out a weighted evaluation (Tool page [-@sec-trade-study]).
+
+![The result: the two rounds of the CobotCell's Pugh comparison. The concept that violates a mandatory requirement drops out, one of its good elements lives on in the hybrid, and the second round is followed by a weighted evaluation.](../abrak/gen/eredmeny-pugh.svg){#fig-eredmeny-pugh width=100%}
+
+**Lessons learned:**
+
+- **A lot of S marks are suspicious.** A concept that is the same as the datum in everything probably solves nothing, or its description is too sketchy.
+- **Do not skip the go/no-go screening.** The Pugh table does not show if a concept violates a mandatory requirement; this has to be checked separately.
+- **A losing concept can also provide ideas.** Elements of “manual plus” live on as a fallback solution.
+
+## Template
+
+- [pugh_sablon.xlsx](../sablonok/pugh_sablon.xlsx): two rounds, with at most 14 criteria and 6 alternatives per round; drop-down +, S, − marks; number of pluses, S marks and minuses, the signed sum and, with optional weighting, the weighted sum; a field for hybrid ideas. Filled in with the two rounds of the CobotCell.
+
+There is no notebook for the Pugh method: the calculation in the table is simple, and the value of the method lies in the cell-by-cell discussion. For the weighted, numerical continuation you can use the [trade_study notebook](../notebookok/trade_study.ipynb).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Quick; works even with few data | The numbers are for information only; they must not be treated algebraically as a final result |
+| Gives structure to teamwork and forces out the rationale | The +/S/− scale hides the size of the differences |
+| Screens out the weak concepts and yields hybrid ideas | The result depends on the choice of the datum |
+| Iteration strengthens the concepts as well as screening them | Does not handle the differing importance of the criteria (only with optional weighting) |
+
+: Strengths and limitations of the Pugh method. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Deciding from the sum.** The matrix does not decide for us: the signed sum is for information only [@pugh1991].
+- **Concepts described at different levels of detail.** When a fully developed concept is compared with a one-line one, the latter receives an unjustified number of S marks.
+- **A single round.** Without the hybrid ideas and the new datum after the first round, the power of the method is lost.
+- **Cells without a rationale.** If there is no short rationale behind a + or −, the table cannot be checked afterwards.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: list of criteria for the Pugh table"}
+```text
+Our requirements: [LIST]. The main expectations of our stakeholders:
+[LIST].
+Short description of our concepts: [LIST].
+Task: suggest 6–10 criteria for the Pugh comparison.
+Every criterion should discriminate (the concepts may differ in it) and
+should not overlap with another. Mark the criteria that have a
+mandatory requirement behind them: these also have to be checked
+separately in a go/no-go screening. Do not fill in the table.
+```
+:::
+
+::: {.prompt title="Sample prompt: looking for a hybrid concept"}
+```text
+The first round of our Pugh table (criteria, concepts, +/S/− marks with
+rationales): [TABLE].
+Task: for every minus of the two strongest concepts, find which element
+of which other concept could provide an answer, and suggest at most two
+hybrid concepts, each described in one paragraph. Point out what new
+risk the hybridisation brings.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part one): Pugh comparison"}
+Compare at least three concepts of your own project with the Pugh method on at least six criteria. Write a one-sentence rationale for every cell. Carry out a go/no-go screening against the mandatory requirements, word at least one hybrid idea, and carry out a second round with a new datum.
+:::

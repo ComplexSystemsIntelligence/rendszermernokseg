@@ -1,0 +1,104 @@
+# Quality function deployment (QFD) {#sec-qfd}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Translating customer expectations into measurable technical characteristics; determining the order of importance, the conflicts and the target values of the technical characteristics with the house of quality.
+- **Learning outcome:** after working through this tool page you will be able to build a house of quality, calculate the absolute and relative importance of the technical characteristics, and identify conflicting characteristics from the roof.
+- **V step:** 2–3. From the needs of the stakeholders to the system requirements; at part level, an input to step 4 (architecture).
+- **Input:** customer expectations with their importance (survey, interviews, Kano analysis), knowledge of the competitors, candidate technical characteristics.
+- **Output:** completed house of quality, importance and ranking of the technical characteristics, conflicts in the roof, target values that become requirements.
+- **Time needed:** 4–8 hours of teamwork for a house of quality with 6–10 expectations and characteristics.
+- **Handbook:** [Chapter 7](../../kezikonyv/fejezetek/07-qfd.html).
+:::
+
+## When to use it
+
+- **When there are many competing customer expectations** and you have to decide which technical characteristics the development should concentrate on.
+- **When marketing (or the customer) and the engineers do not understand each other.** The house of quality gives them a common language and a common map.
+- **For a product positioned against competitors**: where are we behind, and where can we stand out?
+- **When technical characteristics conflict with one another**, and the trade-offs have to be made deliberately.
+
+## Steps
+
+![The steps of building a house of quality.](../abrak/gen/lepesek-qfd.svg){#fig-lepesek-qfd width=100%}
+
+1. **Customer expectations and their importance.** 5–15 expectations in the customer's language, arranged in a hierarchy, with importance ratings (1–5). The importance should preferably come from a survey; take the result of the Kano analysis (Tool page [-@sec-kano]) into account as well [@matzler1998].
+2. **Measurable technical characteristics.** Solution-independent, measurable characteristics with a unit and a direction (larger or smaller is better). Every expectation should be strongly influenced by at least one characteristic; if it is not, a characteristic is missing.
+3. **Relationship matrix.** At every cell ask: if we improve this characteristic significantly, how much better will the expectation be fulfilled? 9 strong, 3 medium, 1 weak, blank = none. Record the rationale for the disputed cells.
+4. **Evaluating the competitors.** Through the customers' eyes, on a scale of 1–5: how do our own (planned) solution and 1–2 competitors perform on each expectation?
+5. **Roof.** The interaction of the technical characteristics: ++ they support each other strongly, + support, − weaken, −− weaken strongly.
+6. **Technical importance.** $F_j = \sum_i w_i r_{ij}$; the relative importance is its percentage share (Handbook, Section 7.2). The template and the notebook calculate it automatically.
+7. **Sensitivity and indirect effects.** How stable is the ranking if the weights and the strengths of the relationships change slightly? How does the roof modify the picture? If the ranking is uncertain, or the roof shows a strong conflict, return to the disputed cells (step 3).
+8. **Target values and transfer.** Determine target values from the importance, the competitors and the roof; these become system requirements (Tool page [-@sec-kovetelmeny-iras]).
+
+## Sample task and sample solution: HillBike's house of quality
+
+**Sample task.** HillBike's house of quality links six expectations with nine technical characteristics. Examine how sensitive the order of importance of the technical characteristics is to the uncertainty of the weights and the relationship values.
+
+**Sample solution.** The house of quality of the HillBike team (6 expectations, 9 technical characteristics) is presented in detail in Section 7.3 of the Handbook; the “Example –” sheets of the template contain the same. Here we present the additional analysis carried out with the notebook.
+
+**Sensitivity analysis.** In 2,000 runs, the notebook randomly changed the importance weights by ±1 and shifted about 30% of the non-zero relationships by one grade (9 ↔ 3 ↔ 1). M1 (station density) stayed among the three most important characteristics in about 80% of the runs, and M4 (range) in about 71%. The positions of M2 (bikes per station, 55%) and M6 (rebalancing, 44%), on the other hand, are uncertain, and they often swapped places. The team's conclusion: the priority of the first two characteristics is reliable; in the middle of the field, costs should also have a say.
+
+**Indirect effects.** The importance corrected with the roof (Figure [-@fig-qfd-kozvetett]) showed two things. The importance of M8 (mass) fell considerably, because it is in strong conflict with the important M4 (range) and M5 (assistance). It is therefore worth conceding some mass, up to an upper limit. M1 and M6 reinforce each other, so making the network denser and rebalancing became even more important together.
+
+![Simple and roof-corrected importance of HillBike's technical characteristics, calculated with the notebook (α = 0.3).](../abrak/gen/nb-qfd-fontossag.svg){#fig-qfd-kozvetett width=90%}
+
+::: {.kitekintes title="Network-based QFD"}
+The roof-corrected importance is a simple extension for illustration. Abonyi and Czvetkó have also formulated QFD as a network flow problem and as a hypergraph: the former uses optimisation to select measures that satisfy customer needs or minimise costs, while the latter uses centrality measures to uncover the indirect interactions of the relationship and correlation matrices [@abonyi2022qfd]. Details of the method can be found in Section 7.7 of the Handbook.
+:::
+
+## Template and notebook
+
+- [qfd_sablon.xlsx](../sablonok/qfd_sablon.xlsx): house of quality with at most 10 expectations and 10 technical characteristics; drop-down lists (9/3/1, direction); gap to the competitors; automatically calculated absolute and relative importance, ranking and chart; separate roof sheet. The “Example –” sheets contain the Handbook's HillBike house of quality (the numbers agree with Section 7.3 of the Handbook).
+- [qfd_minoseghaz.ipynb](../notebookok/qfd_minoseghaz.ipynb) · [Open in Google Colab]({{< var colab >}}qfd_minoseghaz.ipynb): calculation of the importance, heat map of the relationship matrix, Monte Carlo sensitivity analysis of the stability of the ranking, and the roof-corrected importance (this is how Figure [-@fig-qfd-kozvetett] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Carries the voice of the customer systematically into the technical characteristics | The strengths of the relationships and the weights are subjective team estimates |
+| A common map for marketing, design and production | Becomes hard to follow with many expectations and characteristics |
+| The roof makes technical conflicts visible early on | Simple summation does not take indirect effects into account |
+| Documents the reasons for the decisions | Does not take the cost of improvements into account |
+
+: Strengths and limitations of QFD. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A solution on the ceiling.** “Lithium-ion battery” is not a technical characteristic but a solution; the characteristic is the range (km) or the energy density (Wh/kg).
+- **Nothing but 9s.** If every relationship is strong, the matrix does not discriminate. Ask at every cell whether the expectation really would be fulfilled significantly better.
+- **A neglected roof.** The negative relationships of the roof are among the most valuable pieces of information: this is where a compromise or an innovative solution has to be sought (Tool page [-@sec-triz]).
+- **Overinterpreting the ranking.** Two characteristics whose importance differs by a few points are practically equally important. The sensitivity analysis shows how stable the order is.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: suggesting technical characteristics"}
+```text
+Product or service: [description].
+Customer expectations with their importance: [LIST].
+Task: suggest 6–10 measurable, solution-independent technical
+characteristics. For each: unit, direction (larger or smaller is
+better), and which expectations it influences strongly. Point out if
+you cannot find a strongly related characteristic for an expectation.
+Do not name a specific technology or component.
+```
+:::
+
+::: {.prompt title="Sample prompt: a critical review of the relationship matrix"}
+```text
+Here is the relationship matrix of our house of quality (rows:
+expectations, columns: technical characteristics, values:
+9/3/1/blank): [TABLE].
+Play devil's advocate: find at most 6 cells where you think the
+relationship is over- or underestimated, and give a one-sentence
+technical rationale for each. Do not suggest a new value; the decision
+belongs to the team.
+Finally, point out if a characteristic is strongly related to too many
+expectations (its definition may be too broad).
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 3 (part five): house of quality"}
+Build the house of quality of your own project in the template with 5–8 expectations and 5–8 technical characteristics, with the roof and the evaluation of at least one competitor. Run the sensitivity analysis of the notebook. Describe which two characteristics are the most important, how stable the order is, which is the strongest conflict in the roof, and how you would resolve it. Set target values and transfer them to the requirements register.
+:::

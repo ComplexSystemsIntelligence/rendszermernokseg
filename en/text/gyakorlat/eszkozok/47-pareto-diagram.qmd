@@ -1,0 +1,114 @@
+# Pareto chart {#sec-pareto-diagram}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Ranking problems, faults or causes by frequency, duration or cost; selecting the “vital few” causes that account for most of the effect; showing the effect of an improvement.
+- **Learning outcome:** after working through this tool page you will be able to prepare a Pareto chart, select the “vital few” causes, and separate the effects of different sources by stratification.
+- **V step:** 9. Operation and continuous improvement; it can also be used to analyse discrepancies found in verification and validation.
+- **Input:** an event log or check sheet (what, when, where, with how large an effect), consistent categories, the chosen measure (count, minutes, HUF).
+- **Output:** ranked causes with shares and cumulative shares, a Pareto chart, a stratified summary, the target selected for improvement.
+- **Time needed:** 30–60 minutes from an existing log; a few days to weeks if data have to be collected.
+- **Handbook:** [Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html), Section 20.3.
+- **Source:** [@goldberg1994toolbox, secs. 5.5 and 5.6].
+:::
+
+## When to use it
+
+- **When there are many different problems or causes**, and you have to decide which to deal with first [@montgomery2020sqc].
+- **When most of the effect probably comes from a few causes**: experience shows that this is often the case (“the vital few and the trivial many”) [@montgomery2020sqc].
+- **Before and after an improvement**, with the same measure and period: the change and the new leading cause become visible.
+- **Together with stratification** (by machine, shift, product or supplier), if the differences point to the source [@montgomery2020sqc].
+- **Less suitable** if the categories overlap or are poorly defined, or if a rare but severe event (such as an accident hazard) is what matters: severity has to be assessed separately (Tool page [-@sec-kockazati-matrix]).
+
+## Steps
+
+![The steps of Pareto analysis.](../abrak/gen/lepesek-pareto-diagram.svg){#fig-lepesek-pareto-diagram width=100%}
+
+1. **State the problem and the goal, and choose the measure.** Use duration if the goal is availability, frequency if the issue is disruption, and cost for an economic decision.
+2. **Define the categories** clearly and without overlaps; the “other” category should be small.
+3. **Collect the data** for a specified period, with a check sheet or from an IT log [@ishikawa1982].
+4. **Add up the categories and sort them** in descending order of the measure.
+5. **Calculate the shares and the cumulative share.**
+6. **Draw the chart**: bars for the effect, a line for the cumulative share; mark the “vital few” causes.
+7. **Stratify, and check** whether the ranking is the same with another measure or in other strata.
+8. **Start the improvement**, and repeat the analysis after the change.
+
+## Sample task and sample solution: downtime at TurnTech
+
+**Sample task.** TurnTech's MES recorded 135 downtime events in one month, 3,600 minutes in total. Carry out a Pareto analysis by duration and by frequency, and decide which cause to deal with first.
+
+**Sample solution.** The MES recorded 135 downtime events in one month, 3,600 minutes in total ([Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html)). Table [-@tbl-pareto-forgacs] and Figure [-@fig-pareto] show the Pareto analysis by duration.
+
+| Rank | Cause | Minutes | Share | Cumulative | Events |
+|--:|:--|--:|--:|--:|--:|
+| 1 | waiting for material | 1120 | 31.1% | 31.1% | 38 |
+| 2 | changeover | 860 | 23.9% | 55.0% | 22 |
+| 3 | tool change | 500 | 13.9% | 68.9% | 25 |
+| 4 | program error | 340 | 9.4% | 78.3% | 12 |
+| 5 | machine breakdown | 300 | 8.3% | 86.7% | 6 |
+| 6 | waiting for operator | 230 | 6.4% | 93.1% | 14 |
+| 7 | waiting for quality inspection | 150 | 4.2% | 97.2% | 10 |
+| 8 | other | 100 | 2.8% | 100.0% | 8 |
+
+: TurnTech's monthly downtime by cause. {#tbl-pareto-forgacs tbl-colwidths="[8,34,12,12,16,18]"}
+
+![Pareto chart, stratification by machine, and the situation before and after the improvement. Drawn with the notebook.](../abrak/gen/nb-pareto.svg){#fig-pareto width=100%}
+
+**Lessons:**
+
+- **Three causes account for 69% of downtime.** It takes five causes to reach the 80% limit; the end of the list (waiting for operator, quality inspection, other) adds up to only 13%.
+- **Changing the measure changes the order.** By frequency, tool change comes second and machine breakdown last: the rare but long breakdowns matter in terms of duration, while the frequent short disruptions burden the operators.
+- **Stratification points to the source.** 83% of the waiting for material arose at the machining centres (MK1–MK3), where orders are often resequenced; changeover is significant mainly on the lathes. This already sets the direction for analysing the causes (Tool page [-@sec-halszalka]).
+- **After an improvement a new leading cause emerges.** Once waiting for material had been cut to 380 minutes, changeover moved to the top; Pareto analysis has to be repeated regularly.
+
+## Template and notebook
+
+- [pareto_sablon.xlsx](../sablonok/pareto_sablon.xlsx): “Log” (check sheet for up to 400 events, with a drop-down list of causes), “Causes” (up to 15 causes with optional weights and automatic ranking), “Pareto” (ranked causes, shares, cumulative share, class A, combined bar and line chart) and “Stratification” sheet (effect by stratum and cause, stacked chart). Filled in with one month of TurnTech's log.
+- [pareto.ipynb](../notebookok/pareto.ipynb) · [Open in Google Colab]({{< var colab >}}pareto.ipynb): Pareto analysis by duration, frequency and weighted effect, stratification with a heat map, before-and-after comparison (this is how Figure [-@fig-pareto] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple and easy to understand; directs improvement resources to the most important causes [@montgomery2020sqc] | The ranking depends on how the categories are defined and on the measure |
+| It can be prepared quickly from existing logs | Frequency is not the same as severity; rare, severe events have to be handled separately |
+| A before-and-after comparison makes the effect of the improvement visible | It does not prove a cause: it only shows where to look; the root cause is found with other tools |
+| With stratification the sources can also be separated [@montgomery2020sqc] | Over a short period random variation may distort the order |
+
+: Strengths and limitations of the Pareto chart. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A large “other” category.** If “other” is among the tallest bars, the categories are poorly defined.
+- **Overlapping categories.** An event fits into two categories (“machine breakdown” and “tool breakage”), and operators classify it differently; the categories have to be fixed with definitions and examples.
+- **The wrong measure.** A Pareto chart by count may be misleading when the goal is availability.
+- **One-off analysis.** The order changes after the improvement; Pareto analysis is a recurring step of continuous improvement.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: developing a set of categories"}
+```text
+Free-text fault descriptions from the log: [DESCRIPTIONS, AT LEAST 50].
+Task: suggest 6–10 mutually exclusive categories, each with a
+one-sentence definition and two examples from the descriptions above.
+Mark the descriptions that would fit into more than one category, and
+suggest a rule for classifying them. No more than 10% of the
+descriptions should go into the “other” category.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the Pareto results"}
+```text
+Pareto table: [CAUSE, EFFECT, SHARE, CUMULATIVE SHARE]; stratification:
+[STRATUM × CAUSE TABLE]; the measure: [MINUTES / COUNT / HUF].
+Task: write a short interpretation for the management meeting: which
+causes should we concentrate on, what does the stratification show, and
+what further data are needed to find the root cause? Do not claim
+causes beyond the data; do not change the numbers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: Pareto analysis"}
+If your project includes a process or service with faults, complaints or downtime, collect or estimate data for at least six categories, prepare Pareto charts with two different measures, and stratify the data by one characteristic. State which cause you would deal with first, and why.
+:::

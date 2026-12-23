@@ -1,0 +1,142 @@
+---
+aliases:
+  - 22-integracio.html
+---
+
+# Integration and interface management {#sec-integracio}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-integracio.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain the purpose of integration and its place on the right-hand side of the V-model;
+- compare integration strategies and make a reasoned choice between them;
+- identify and document the interfaces of the system, and distinguish the interface requirements document (IRD) from the interface control document (ICD);
+- draw up an integration plan that gives, for each step, the elements to be integrated, the enabling tools, the people responsible and the check that closes the step;
+- recognise typical integration risks and plan how to treat them.
+:::
+
+In an orchestra every musician may play their own part perfectly, and the performance can still fall apart if they do not start at the same tempo, in the same key and on the same cue. The same happens in engineered systems: subassemblies that work faultlessly on their own often surprise us when they are put together. Integration is the moment when it turns out how well the teams understood one another.
+
+The left-hand side of the V-model breaks the system down; the right-hand side puts it together. Putting it together is not simply assembly. Elements that work well separately often do not work together, because faults hidden in the interfaces, in the interactions between them, appear only at this point. ISO/IEC/IEEE 15288 describes integration as a technical process in its own right: its purpose is to assemble the system elements into a realised system that satisfies the system requirements, and to prepare for verification and transition [@iso15288_2023, sec. 6.4.8; @nasa2016seh, sec. 5.2]. Integration is needed at every level of the system hierarchy: components become a subsystem, and subsystems become a system.
+
+Two things are worth establishing at the outset. Integration is not a one-off event at the end of manufacturing: it begins with analysis and simulation, and reaches the end product through assemblies that are more and more realistic and contain more and more functions. And the planning of integration has to begin while the concept is being developed, because the architectural decisions (the module boundaries, for example) determine the order in which the system can later be put together (Chapter [-@sec-architektura]).
+
+## Integration strategies {#sec-integ-strategiak}
+
+The **integration strategy** states in what order and in what groups the elements are brought together, and what checks each step. According to the standard, the aim of the strategy is to minimise the time, cost and risk of integration [@iso15288_2023, sec. 6.4.8]. The larger, more complex or more delicate the system, the more important the right order is. The order has to be reviewed regularly, because changes in the manufacturing and delivery schedules can invalidate the grounds of earlier decisions. Figure [-@fig-integracios-strategiak] shows the most common strategies [@incose2023seh].
+
+![Integration strategies on a three-level system.](../abrak/gen/integracios-strategiak.svg){#fig-integracios-strategiak width=100%}
+
+- **All at once (big bang):** every element is connected in a single step. This is quick for a small, well-known system, but if something does not work, it is hard to find out which element or interface is at fault.
+- **Bottom-up:** first the elements are integrated, then the subsystems, and finally the system. Only checked building blocks are put together at each level, but the behaviour of the system as a whole is seen only at the end; test drivers stand in for the missing upper level.
+- **Top-down:** the control logic of the system is completed first, and simple substitutes (stubs, simulators) replace the missing elements. System-level operation can be tried out early, but the substitutes take work to make, and their inaccuracy may mask faults.
+- **Incremental, thread by thread:** first the “thread” of one complete function is integrated from input to output, and then the others. There is a working part of the system to demonstrate early on, and the most important functions receive the most testing.
+
+The choice is determined by the structure of the system, the order in which the elements are completed, the risks and the enabling tools available. In practice the strategies are mixed: mechanical subsystems are integrated bottom-up, software top-down, and the critical function thread by thread.
+
+## Interface management {#sec-integ-interfesz}
+
+An **interface** is a connection between two system elements, or between the system and its environment, across which material, energy, information or force passes. The types of interface are mechanical (fit, fastening, mass), energy (electrical, pneumatic), data and signal, human–machine and environmental (heat, vibration, electromagnetic effects). We identify the interfaces with the help of functional analysis and the N-squared diagram (Chapter [-@sec-architektura]).
+
+In the practice of large projects three types of document have become established for documenting interfaces [@dau2001; @nasa2016seh, sec. 5.2 and app. L]:
+
+- the **interface requirements document** (IRD) records the requirements on the interface and, as far as possible, does not prescribe the solution;
+- the **interface control document** (ICD) in its final form describes the detailed implementation of the IRD's requirements (dimensions, connectors, signals, data formats, timing);
+- the **interface control plan** defines the process for managing the IRDs and ICDs: how incompatibilities are found and resolved, and how the impact of design changes affecting the interface is evaluated.
+
+Interface management spans the whole life cycle: interfaces have to be identified and documented, and changes to them controlled, from beginning to end [@incose2023seh]. Compatibility analysis demonstrates that the interface definition is complete and that changes are traceable; without it, an element fitted into the system may not work as intended.
+
+::: {.eset eset="A" title="CobotCell: the interface register"}
+On the basis of the N-squared diagram (Chapter [-@sec-architektura]) the team identified eight interfaces and assigned an owner and an ICD to each (Table [-@tbl-interfesz-kobo]). The two riskiest are the interface between the operator and the user interface (I-06), because here the intended operation depends on a human being (Section [-@sec-emberkozpontu]), and the one between the screwdriver controller and the MES (I-07), because the two sides are developed by two different suppliers.
+
+| ID | Interface | Type | What passes across? | Owner |
+|:--|:--|:--|:--|:--|
+| I-01 | cobot – screwdriving spindle | mechanical, energy, signal | fastening, mass, 24 V, start/done | robot integrator |
+| I-02 | screwdriving spindle – screw feeder | mechanical, pneumatic | screw, compressed air | robot integrator |
+| I-03 | cobot – cell controller (PLC) | signal, data | start, done, fault code | robot integrator |
+| I-04 | laser scanner – safety controller | safety signal | protective field violation, stop | safety engineer |
+| I-05 | clamping fixture – motor housing | mechanical | positioning, clamping | manufacturing engineer |
+| I-06 | operator – user interface | human–machine | instruction, fault indication, acknowledgement | ergonomist, systems engineer |
+| I-07 | screwdriver controller – MES | data | torque, angle, pass/fail, cycle time | IT, supplier |
+| I-08 | cell – plant | energy, environmental | 400 V, compressed air, floor, temperature | maintenance |
+
+: The interface register of the CobotCell. {#tbl-interfesz-kobo tbl-colwidths="[10,26,18,30,16]"}
+:::
+
+## The integration plan {#sec-integ-terv}
+
+The integration plan breaks the strategy down into steps. It justifies the chosen strategy (if necessary with an analysis of the alternatives), and for each step it gives the location of the activities, the elements to be integrated, the enabling tools required (special software, test equipment, stubs and drivers to simulate elements still missing), the integration activities after installation, the verification that follows the step, the people responsible and the schedule. The strategy is also the basis of the build plan, the verification plan and the installation plan.
+
+Every integration step is closed by a check: we move on only if the part assembled so far works. A fault is then always to be sought in the most recently added element or its interface. Two typical milestones of integration are the **factory acceptance test** (FAT), held at the supplier or the integrator, and the **site acceptance test** (SAT), held at the place of use. Between the two, the environment of the system changes: the power supply, the floor, the network and the operators are all different.
+
+::: {.eset eset="A" title="CobotCell: integration step by step"}
+The team chose a mixed strategy, bottom-up and thread by thread (Figure [-@fig-integracio-kobo]). The controller and the safety circuit were put together first, because every further step can be carried out safely only with working safety functions. Then came the cobot, the screwdriving spindle and the feeder, the clamping fixture, the user interface and finally the MES connection, each step closed by a test. It was in the sixth step that they discovered that the screwdriver controller sends the torque in a different unit and with a different number of decimal places from what the MES expects (I-07). The problem was solved by making the ICD more precise and modifying the receiving side, and test T6 was repeated. At the factory acceptance test the cycle time was 77.4 s; after the cobot's path had been optimised, it was 74.1 s at the site acceptance test (Chapter [-@sec-kovetelmenyek]).
+
+![The integration steps of the CobotCell, the tests closing the steps, and the acceptance tests.](../abrak/gen/integracio-kobo.svg){#fig-integracio-kobo width=92%}
+:::
+
+## Integration risks and lessons {#sec-integ-kockazatok}
+
+Integration is one of the riskiest phases of a project, because this is where everything that was not thought through during design comes to light. The most common risks are:
+
+- **interfaces fixed late or ambiguously:** if the ICD is completed only after manufacture, the two sides interpret it differently;
+- **unknown behaviour of supplier elements:** the documentation of commercial products rarely describes the boundary cases;
+- **differences between the test and the operational environment:** what works in the integrator's hall may behave differently in the plant;
+- **software and firmware versions:** software updated during integration shows different behaviour;
+- **missing enabling tools:** without a simulator or a stub, the step can be carried out only when every element has arrived, and the strategy imperceptibly turns into a “big bang”.
+
+An often quoted engineering rule says that a system should be tested the way it will be used, and used the way it was tested. This is true of integration too: the tests that close the steps must approximate real operating conditions.
+
+::: {.eset eset="C" title="TurnTech: integration without voiding the machine controllers' warranty"}
+TurnTech's problem statement recorded as a constraint that the manufacturer's warranty on the machine controllers must not be put at risk (Chapter [-@sec-problema]). The interface between the MES and the machines was therefore defined as a read-only data connection: the MES reads the machine status and the part count from the controllers' standard data interface, but does not write to the controller. On the older lathes, which have no such interface, external sensors (current draw, door switch) provide the signal. Integration was carried out thread by thread: first the complete data path of a single machining centre was connected, from machine status to the OEE display, and the other machines followed only once this thread was working.
+:::
+
+::: {.kitekintes title="Continuous integration"}
+In software development, continuous integration means that the developers' changes are merged into a common version several times a day, and automated tests run after every merge. The idea carries over to mechatronic systems: the digital twin and hardware-in-the-loop testing allow the control software to be integrated and tested in a simulated environment before the real hardware is complete (Chapter [-@sec-modellek]). Virtual commissioning can thus reveal most of the interface and logic faults before the FAT.
+:::
+
+::: {.hiba title="Integration without an interface register"}
+A common mistake is not to identify and document the interfaces separately, because “it's on the drawings anyway”. A drawing, however, shows only one side; nobody records the agreement between the two sides, the units, the tolerances, the timing and the handling of fault conditions. During integration these gaps all appear at once, when they are most expensive to fix.
+:::
+
+::: {.osszefoglalo}
+- Integration assembles the elements into the higher-level product and demonstrates that they work together; it is needed at every level of the system hierarchy, and its planning has to begin at the concept stage.
+- The strategies are all at once, bottom-up, top-down and thread by thread; in practice they are mixed, and technical and business considerations together determine the order.
+- Interfaces have to be identified, documented and changed in a controlled way; the IRD records the requirements, the ICD the implementation and the interface control plan the process of managing them.
+- For each step the integration plan gives the elements, the enabling tools, the people responsible, the schedule and the check that closes the step.
+- The greatest risks are interfaces fixed late, unknown supplier elements and differences between the test and the operational environment.
+:::
+
+::: {.onell}
+1. Why is integration not a one-off event?
+2. Compare bottom-up and top-down integration. When would you choose each?
+3. What is the difference between the IRD and the ICD? Why should the IRD not prescribe a solution?
+4. List five types of interface, and give an example of each from a household robot vacuum cleaner.
+5. What does the description of one step of the integration plan contain?
+6. Why is it useful for every integration step to be closed by a check?
+7. What are the FAT and the SAT, and why does neither replace the other?
+
+::: {.megoldas}
+1. Because it begins with analysis and simulation, and reaches the end product through assemblies that are more and more realistic and contain more and more functions; moreover, it is repeated at every level of the system hierarchy, and its planning already starts at the concept stage.
+2. Bottom-up: checked elements are put together at each level, but system-level operation is seen late; it is a good choice if the elements are completed early and the physical fit is critical. Top-down: the control logic and system-level operation can be tried out early, but substitutes are needed; it is a good choice if control is the riskiest part and the substitutes can be made cheaply.
+3. The IRD records the requirements on the interface (what it has to satisfy), the ICD the detailed implementation (how). If the IRD prescribes a solution, it narrows the design space unnecessarily, and a better solution found later can be introduced only through a requirements change.
+4. Mechanical: the fastening of the brush; energy: the contacts of the charging station; data and signal: the connection between the mobile app and the robot; human–machine: the buttons and the audible signals; environmental: the floor, the thresholds, dust and heat.
+5. The location of the activities, the elements to be integrated, the enabling tools (software, test equipment, stub, driver), the integration activities after installation, the verification that follows the step, the people responsible and the schedule.
+6. Because a fault is then to be sought in the most recently added element or its interface, and troubleshooting is quick; without this, faults accumulate and are hard to localise.
+7. The FAT is the acceptance test held at the manufacturer or the integrator, the SAT the one held at the place of use. Neither replaces the other, because the environment (power supply, floor, network, operators, materials) differs, and faults may appear on site that did not appear in the factory.
+:::
+:::
+
+::: {.projekt title="Project step: integration plan"}
+For your own development project:
+
+1. draw up an interface register from the N-squared diagram (ID, interface, type, what passes across, owner);
+2. choose an integration strategy, and justify it by the structure of the system and the risks;
+3. break the strategy down into at least five integration steps: what is put together, what enabling tools are needed, what closes the step, who is responsible;
+4. identify the three greatest integration risks, and plan how to treat them;
+5. use the integration plan tool page of the Practical guide.
+:::

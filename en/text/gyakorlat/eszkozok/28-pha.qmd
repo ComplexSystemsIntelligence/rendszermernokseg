@@ -1,0 +1,111 @@
+# Preliminary hazard analysis (PHA) {#sec-pha}
+
+::: {.cel title="Tool card"}
+- **What is it for?** An early inventory of the system's hazards: energy sources, hazards, targets, initial risk, countermeasures and residual risk, before detailed design begins.
+- **Learning outcome:** after working through this tool page you will be able to carry out a preliminary hazard analysis starting from the energy sources and the user tasks, assign countermeasures to the hazards, and assess the residual risk.
+- **V step:** 3–4. Concept and architecture (for the selected concept); updated at the start of detailed design.
+- **Input:** the description of the concept and its operating modes, the functional hierarchy and the function allocation, the operator tasks (HTA), the risk matrix.
+- **Output:** PHA worksheet, ranking of the hazards, list of measures by type, residual risk with an ALARP justification, verification methods; the targets of the detailed analyses (FMEA, fault tree, STPA).
+- **Time needed:** 3–5 hours for a system the size of a cell, together with the team.
+- **Handbook:** [Section 12.1](../../kezikonyv/fejezetek/12-kockazat.html#sec-kockazat), Sections 12.1.4–12.1.5.
+- **Source:** [@goldberg1994toolbox, sections 3.2 and 3.3].
+:::
+
+## When to use it
+
+- **Early**, as soon as the concept is known. The PHA gives an inventory of hazards and countermeasures; as it requires little detail, it can be carried out even before the detailed designs exist [@ericson2015].
+- **When comparing concepts**: the hazard inventory of a concept can be an important selection criterion (concept C of the CobotCell was dropped for ergonomic reasons).
+- **To target the detailed analyses**: the PHA shows which hazards need an FMEA (Tool page [-@sec-fmea]), a fault tree (Tool page [-@sec-hibafa]) or a system-theoretic analysis (Tool page [-@sec-stpa]).
+- **Limitation**: the PHA does not examine combinations of simultaneous failures [@ericson2015].
+
+## Steps
+
+![The steps of preliminary hazard analysis.](../abrak/gen/lepesek-pha.svg){#fig-lepesek-pha width=100%}
+
+1. **Describe the system and its operating modes**: normal operation, start-up, shutdown, maintenance, degraded operation, cleaning. Hazards often do not arise in normal operation.
+2. **Draw up the list of energy sources.** According to Haddon, most injuries result from an unwanted transfer of energy [@haddon1973]; the template's checklist names eleven types of energy (kinetic, potential, pressure, electrical, thermal, chemical, radiation, acoustic, ergonomic load, control, environmental). Examining the energy sources, the targets and the barriers is also known as a method in its own right (barrier analysis) [@haddon1973; @ericson2015].
+3. **Identify the hazards and the targets.** For each energy source: what event can deliver the energy to the target (people, equipment, product, environment)? Use the steps of the HTA too: where is the operator close to the hazard zone?
+4. **Assess the initial risk** with the risk matrix (Tool page [-@sec-kockazati-matrix]), for the worst credible consequence.
+5. **Determine the countermeasures** in the order of ISO 12100: 1. inherently safe design, 2. safeguarding, 3. information for use [@iso12100_2010]. Always start with the first type.
+6. **Assess the residual risk.** If it remains in the tolerable (ALARP) region, write down why further reduction is not reasonable [@hse2001].
+7. **Assign a verification method** to every measure (measurement, functional test, inspection, audit); these are the inputs of the verification plan.
+8. **Hand over the hazards to the detailed analyses**, and update the PHA if the trials or the detailed analyses uncover a new hazard.
+
+## Sample task and sample solution: the preliminary hazard analysis of the CobotCell
+
+**Sample task.** Carry out a preliminary hazard analysis for the CobotCell: identify the hazards from the list of energy sources, assess their risk before and after the measures, and mark the type of each measure according to the hierarchy of risk reduction.
+
+**Sample solution.** The CobotCell team recorded eight hazards for six types of energy ([Section 12.1](../../kezikonyv/fejezetek/12-kockazat.html#sec-kockazat) of the Handbook contains the extract). Figure [-@fig-pha-csokkentes] shows the risk reduction and the type of measure for each hazard.
+
+![Risk reduction for the hazards of the CobotCell: the circle marks the position of the initial risk, the other marker that of the residual risk, and its shape the type of measure. Drawn with the notebook.](../abrak/gen/nb-pha-csokkentes.svg){#fig-pha-csokkentes width=100%}
+
+| Hazard | Energy | Initial zone | Measure (type) | Residual zone |
+|:--|:--|:--|:--|:--|
+| H5 repeated trunk inclination | ergonomic load | unacceptable | adjustable working height, ≤ 20° (1) | acceptable |
+| H1 collision of the cobot arm | kinetic | ALARP | force limiting, scanner, ≤ 250 mm/s (2) | acceptable |
+| H4 electric shock during maintenance | electrical | ALARP | protection against electric shock, lockout, trained electrician (2) | ALARP, justified |
+| H7 falling motor housing | potential | acceptable | non-slip tray, safety shoes (3) | acceptable |
+
+: Some rows from the PHA of the CobotCell. Type of measure: 1 design, 2 safeguarding, 3 information, personal protective equipment. {#tbl-pha-pelda tbl-colwidths="[26,16,14,30,14]"}
+
+**Lessons learned:**
+
+- **The greatest initial risk came not from the robot** but from the ergonomic load of the present manual work. It is dealt with by a design measure (adjustable working height), not by information.
+- **The great majority of the measures are design or safeguarding measures.** The team relies on information and personal protective equipment only for H7, whose severity is low; for a severe hazard the notebook would flag this as a deficiency.
+- **One hazard remained in the tolerable region, with justification.** The severity of electric shock cannot be reduced; the team justified in writing why further reduction would be disproportionate, and management accepted it.
+- **The PHA also designates the targets of the detailed analyses.** H1 and H6 (unexpected start-up due to a software fault) depend on the interaction of the control and the safety functions: the team carried out an STPA for these (Tool page [-@sec-stpa]); the failure modes of the screwdriving unit are analysed in the FMEA (Tool page [-@sec-fmea]).
+
+## Template and notebook
+
+- [pha_sablon.xlsx](../sablonok/pha_sablon.xlsx): a checklist of energy sources with eleven types of energy; a PHA worksheet for up to 40 hazards with drop-down lists for the type of energy, the target and the type of measure, with automatic zones and flags (unacceptable residual risk, missing ALARP justification, severe hazard treated only with information, missing verification); summary matrices and indicators. Filled in with the CobotCell example; it uses the same scale as the risk matrix template.
+- [pha.ipynb](../notebookok/pha.ipynb) · [Open in Google Colab]({{< var colab >}}pha.ipynb): zones and flags, a cross-table of the initial and residual zones, a summary by type of energy, and a chart of the risk reduction for each hazard (this is how Figure [-@fig-pha-csokkentes] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Can be carried out early, with little detail | Does not examine combinations of simultaneous failures |
+| Gives a complete inventory of hazards and countermeasures | The energy view does not cover every hazard (for example lack of oxygen in a confined space) |
+| The type of measure also shows a ranking by effectiveness | Its completeness depends on the experience of the team |
+| Input to the verification plan and the detailed analyses | The risk estimate is subjective (with the limitations of the matrix) |
+
+: Strengths and limitations of preliminary hazard analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Normal operation only.** Maintenance, cleaning, start-up and troubleshooting are often more hazardous than normal operation.
+- **A warning as the first solution.** The sign “Caution, moving parts!” is third in the order; first you have to examine whether the hazard can be eliminated or fenced off.
+- **Ignoring new hazards.** Every measure can bring a new hazard (for example, a guard gets in the way of maintenance and is therefore removed).
+- **The PHA as a one-off document.** It has to be updated as the concept changes and with the experience of the trials.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: energy sources and hazards"}
+```text
+Our system: [DESCRIPTION], its operating modes: [LIST]. The
+operator's tasks (HTA): [STEPS].
+Task: based on the energy–barrier view, list the energy sources of
+the system (kinetic, potential, pressure, electrical, thermal,
+chemical, radiation, acoustic, ergonomic load, control), and for
+each the possible hazardous events and targets, by operating mode.
+Do not estimate risk, and do not suggest measures: the team will
+do that.
+```
+:::
+
+::: {.prompt title="Sample prompt: ranking the countermeasures"}
+```text
+Our proposed measures for the hazards below: [TABLE].
+Task: classify every measure according to the order of ISO 12100
+(inherently safe design, safeguarding, information for use). Where
+there is only information or personal protective equipment, examine
+whether there is a design or safeguarding option, and state what
+new hazard the measure itself may bring.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part five): preliminary hazard analysis"}
+In your own project, carry out a preliminary hazard analysis with at least six hazards, based on the checklist of energy sources and the user tasks. For every hazard give a measure with its type, the residual risk and a verification method; if the residual risk is tolerable, justify it.
+:::

@@ -1,0 +1,96 @@
+# 13. Robust design and tolerances
+
+@ sec-rob-erzekenyseg
+S: The output of a system is y = x₁ · x₂². What is the relative sensitivity (elasticity) with respect to x₂?
+> 2 ± 0
+= Eₓ = (∂y/∂x) · (x/y): 1 with respect to x₁, 2 with respect to x₂; a 1% change in x₂ causes a relative change twice as large.
+
+S: The serial cycle time of the CobotCell is 58.6 s, of which tightening the eight screws takes 25.6 s. What is the elasticity of the cycle time with respect to the tightening time? (two decimal places)
+> 0.44 ± 0.01
+= 25.6/58.6 ≈ 0.44; the elasticity with respect to the operator’s time (18 s) is 0.31.
+
+I+: One-at-a-time sensitivity analysis does not show the interaction of the parameters.
+= This is revealed by design of experiments and Monte Carlo simulation.
+
+@ sec-rob-turesek
+S: The tolerances of a linear stack-up with three members are ±0.1, ±0.2 and ±0.2 mm. What is the resulting tolerance in the worst case?
+> 0.5 ± 0.001 mm
+= T_Z = 0.1 + 0.2 + 0.2 = ±0.5 mm; always safe but expensive.
+
+S: For the same stack-up, what is the resulting tolerance by root sum square (RSS)?
+> 0.3 ± 0.001 mm
+= √(0.01 + 0.04 + 0.04) = √0.09 = ±0.3 mm.
+
+T: On which assumptions is the RSS calculation built?
++ the members are independent
++ they are normally distributed
++ they scatter around the centre of the tolerance zone (a centred process)
+- the members are always at the edge of the tolerance zone
+= If the assumptions are violated (shifted mean, non-normal distribution, non-linear stack-up), Monte Carlo simulation is needed.
+
+@ sec-rob-taguchi
+E: What is the difference between the “goalpost view” and Taguchi’s loss function?
++ in the goalpost view a product inside the tolerance zone is good and one outside it is bad; according to Taguchi every deviation from the target causes a loss that grows quadratically
+- the two are the same
+- according to Taguchi only a product outside tolerance causes a loss
+- the goalpost view is quadratic, Taguchi’s is linear
+= L(y) = k(y − m)², k = A₀/Δ₀².
+
+S: The target value of a characteristic is 10, the functional limit ±1, and the loss at the limit is HUF 500. What is the expected loss per unit if μ = 10.2 and σ = 0.3?
+> 65 ± 0.5 HUF
+= k = 500/1² = 500; E[L] = 500 · (0.3² + 0.2²) = 500 · 0.13 = HUF 65 per unit.
+
+E: Which two directions does the expected loss formula, E[L] = k[σ² + (μ − m)²], point to?
++ the mean has to be set on the target, and the variation has to be reduced
+- the tolerance has to be widened
+- the target has to be adjusted to the mean
+- the value of k has to be reduced
+= Both can be expressed in money, so they can be compared with the cost of the actions.
+
+@ sec-rob-doe
+E: What is the difference between a main effect and an interaction?
++ a main effect is the average effect of a factor; an interaction shows that the effect of one factor depends on the level of another
+- the main effect is always larger
+- the interaction is the measurement error
+- the two are the same
+= An experiment that changes one factor at a time does not see the interaction, because it holds the other factors at a fixed level.
+
+S: How many experimental runs does a full factorial experiment with three factors at two levels consist of?
+> 8 ± 0
+= 2³ = 8 combinations; every factor appears at levels −1 and +1.
+
+S: The mean of the responses is 54 at the upper level of a factor and 46 at the lower level. What is its main effect?
+> 8 ± 0
+= Main effect = mean at the upper level − mean at the lower level = 54 − 46 = 8.
+
+P: Match the term with the washing machine example.
+~ control factor :: the drum speed or the programme time
+~ noise factor :: water hardness, the amount of laundry, mains voltage
+~ robust setting :: the design setting at which the effect of the noise is smallest
+= Taguchi’s parameter design exploits the interaction between control factors and noise factors.
+
+T: What are the basic principles of design of experiments?
++ randomisation
++ replication
++ blocking
+- picking out the favourable results
+= Montgomery (2017).
+
+@ sec-rob-valoszinusegi
+S: The strength of a part is μ_S = 100, σ_S = 5, and the load μ_L = 70, σ_L = 10. What is the z value in the stress–strength interference? (two decimal places)
+> 2.68 ± 0.01
+= z = (100 − 70)/√(25 + 100) = 30/11.18 ≈ 2.68; the probability of failure is Φ(−2.68) ≈ 0.0037, the safety factor 1.43.
+
+E: The safety factor of the HillBike locking pin is 2. What does the interference calculation show?
++ that owing to the variation a high-load event still causes failure with a non-negligible probability (z ≈ 3.53)
+- that the pin will never fail
+- that the safety factor is too large
+- that the load does not fluctuate
+= Strength 12 ± 0.8 kN, load 6 ± 1.5 kN; z = 6/√(0.64 + 2.25) ≈ 3.53.
+
+E: Why does the safety factor not characterise the risk by itself?
++ because the same factor may mean a negligible probability of failure when the variation is small and a considerable one when it is large
+- because the safety factor is always 1
+- because the load cannot be measured
+- because the standard does not recognise it
+= The risk is determined by the difference of the means and the variations together.

@@ -1,0 +1,133 @@
+# 6. Defining requirements
+
+@ sec-kov-fogalom
+E: Into which two parts is it worth splitting a quantitative requirement, following Gilb?
++ into a measure (what we measure) and a value (what the measure has to satisfy)
+- into function and form
+- into end and means
+- into cost and benefit
+= For example: the measure is the cycle time, the value is at most 75 s.
+
+P: Match the ISO/IEC/IEEE 29148 modal verb with its meaning.
+~ shall :: a mandatory requirement to be verified
+~ should :: a desirable but not mandatory goal
+~ may :: a suggestion or permission
+~ will :: a fact, a future state or an intention, not a requirement
+= A requirement has to be distinguished from a goal, a statement of fact and a constraint.
+
+E: “The HillBike app shall approve a rental within 2 seconds in 99% of cases.” What form does the measure take?
++ probabilistic: approval time of at most 2 s in at least 99% of cases
+- a single deterministic value
+- qualitative, not measurable
+- cost-related
+= Measure: the approval time; value: ≤ 2 s, with a frequency of 99%.
+
+@ sec-kov-tipusok
+P: Match the type of requirement with its example.
+~ functional :: the cell shall record the tightening torque of every screw
+~ performance :: the torque shall be measured with an accuracy of ±2%
+~ environmental :: the docking station shall operate between −20 and +40 °C
+~ interface :: the cell sends data to the MES using the existing protocol
+= A functional requirement by itself does not say how well the function has to be performed.
+
+I+: For software-intensive systems the quality characteristics of ISO/IEC 25010 give a good checklist for non-functional requirements.
+= According to the book, the standard distinguishes nine quality characteristics.
+
+@ sec-kov-jo
+T: What are the characteristics of a well-formed individual requirement according to ISO/IEC/IEEE 29148 and INCOSE?
++ necessary and appropriate to the level
++ unambiguous and complete
++ singular and feasible
++ verifiable
+- as long as possible
+= Also correct and conforming (to the writing rules).
+
+E: What is wrong with the following requirement: “The app shall display the map and the fees, and shall enable payment.”?
++ it is not singular: it states three separate capabilities, so it has to be split into three requirements
+- it is too short
+- it contains no function
+- it does not refer to the app
+= Each separate requirement can be given its own performance characteristic.
+
+E: What is wrong with the requirement “The docking station shall be of an appropriate size”?
++ it is neither unambiguous nor verifiable; it has to be rewritten with a measurable value (for example “the extent perpendicular to the pavement shall be at most 0.8 m”)
+- it does not contain the verb “shall”
+- it is too detailed
+- it is not feasible
+= Words such as “appropriate” are to be avoided.
+
+P: Match the EARS pattern with its structure.
+~ event-driven :: When ‹trigger›, the ‹system› shall ‹response›.
+~ state-driven :: While ‹state›, the ‹system› shall ‹response›.
+~ unwanted behaviour :: If ‹unwanted condition›, then the ‹system› shall ‹response›.
+~ optional feature :: Where ‹feature is included›, the ‹system› shall ‹response›.
+= Mavin and co-authors (2009) developed the patterns at Rolls-Royce.
+
+E: Which EARS pattern would you use to say that the cobot has to stop if it detects a human hand in the screwdriving zone?
++ the unwanted behaviour pattern (“If … is detected, then the cobot shall stop within … ms.”)
+- the ubiquitous pattern
+- the optional feature pattern
+- the event-driven pattern for an advertisement
+= The value of the reaction time is determined by the risk assessment.
+
+T: Which attributes belong to every requirement?
++ identifier and rationale
++ source and priority
++ verification method, owner and status
+- the author’s salary
+= Attributes make a requirement manageable and traceable.
+
+@ sec-kov-mertekek
+P: Match the measure with its viewpoint.
+~ MOE (measure of effectiveness) :: the stakeholder’s viewpoint: is the system successful in its operational environment
+~ MOP (measure of performance) :: the supplier’s viewpoint: the performance of a characteristic or subsystem
+~ TPM (technical performance measure) :: tracking the critical characteristics during development
+= Roedler and Jones (2005); a TPM leaving its tolerance band is an early warning.
+
+E: Which is one of TurnTech’s MOEs?
++ at least 95% of orders are delivered on time
+- machine status data appear with a delay of at most 1 minute
+- the average set-up time is at most 35 minutes
+- the MES server has 64 GB of memory
+= The delay of the machine status data and the set-up time are MOPs that contribute to achieving the MOE.
+
+@ sec-kov-lebontas
+S: The cycle time budget of a cell is 61 s, the requirement is 70 s. What percentage of the requirement is the margin? (one decimal place)
+> 12.9 ± 0.1 per cent
+= (70 − 61)/70 ≈ 0.129; if the estimate at the CDR is 68 s, the margin shrinks to ≈ 3%, which is an early warning.
+
+E: What is a derived requirement?
++ a requirement that follows not directly from a stakeholder expectation but from a design decision or a higher-level requirement
+- a rejected requirement
+- a requirement stated directly by the client
+- a copy of a requirement
+= Allocation is distributing the fulfilment of a system-level requirement among the subsystems, with a margin.
+
+E: What does a systems engineer do with a requirement that has no parent in the traceability matrix?
++ examines whether it is an acceptable derived requirement; if so, documents it, if not, adds the missing trace or deletes it as gold plating
+- deletes it automatically
+- approves it, because every requirement is useful
+- gives it the highest priority
+= Whatever cannot be traced back to a stakeholder expectation is gold plating.
+
+P: Match the verification method with its example.
+~ inspection :: are the emergency stop and the labels in place
+~ analysis :: reliability calculation or cycle time simulation
+~ demonstration :: can the operator carry out the product changeover
+~ test :: cycle time measurement during trial operation
+= The verification method has to be decided when the requirement is written.
+
+@ sec-kov-valtozas
+E: What is requirements creep, and what is the remedy?
++ the gradual, uncontrolled growth of requirements; the remedy is an approved baseline, impact analysis of change requests and demanding a source and rationale for every new requirement
+- a fall in the number of requirements; the remedy is brainstorming
+- requirements becoming obsolete; the remedy is deletion
+- translating the requirements into English
+= Each addition seems small on its own, but together they upset the budget and the schedule.
+
+E: Why is a requirement change more expensive after detailed design than at the concept stage?
++ because it affects finished designs, procured parts, software and interfaces, which have to be redesigned, verified and documented
+- because engineers become more expensive
+- because the standard imposes a fine
+- it is not more expensive
+= After the SRR, requirement changes are controlled by configuration management (CCB).

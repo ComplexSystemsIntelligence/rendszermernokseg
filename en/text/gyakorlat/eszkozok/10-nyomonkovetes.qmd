@@ -1,0 +1,107 @@
+# Traceability {#sec-nyomonkovetes}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Recording bidirectional traceability between the stakeholders' expectations, the system and subsystem requirements, the design elements and the verifications; filtering out orphan elements and requirements that have not been decomposed or verified; impact analysis when something changes.
+- **Learning outcome:** after working through this tool page you will be able to build a bidirectional traceability matrix, find the orphan and uncovered elements in it, and follow the impact of a change along the chain.
+- **V step:** 3–5. Requirements and decomposition; verification and validation on the right side of the V.
+- **Input:** stakeholder needs, requirements register, architecture and design elements, verification plan.
+- **Output:** traceability matrix (RTM), checking report, coverage indicators, graph of the chain.
+- **Time needed:** a few minutes per requirement to build; maintenance is continuous.
+- **Handbook:** [Chapter 6](../../kezikonyv/fejezetek/06-kovetelmenyek.html), Section 6.5.
+- **Source:** [@nasa2016seh, Section 6.2].
+:::
+
+## When to use it
+
+- **From the very first requirements.** Building traceability afterwards is often more expensive than writing the requirements.
+- **During decomposition and allocation:** has every higher-level requirement been decomposed, and does every lower-level one have a source?
+- **When a change is requested:** which requirements, designs and tests does the change affect?
+- **Before reviews and transition:** does every requirement have a verification?
+
+## Steps
+
+![The steps of building and checking traceability.](../abrak/gen/lepesek-nyomonkovetes.svg){#fig-lepesek-nyomonkovetes width=100%}
+
+1. **Record the elements with an identifier and a type.** Expectation, system requirement, subsystem requirement, design element, verification. The identifier should be unique and unchanging.
+2. **Enter the parent–child relationships.** One row is one relationship: what gave rise to what (for example EF-01 → R-01, R-01 → CS-01, R-01 → V-01).
+3. **Find the orphan elements.** Every requirement and design element should have a source. If a requirement has no parent and is not a documented derived requirement either, then either the tracing is wrong, or the requirement is unnecessary “gold plating” that has to be deleted.
+4. **Check the coverage.** Has every expectation been decomposed into a requirement? Has every requirement been decomposed or realised in a design element? Does every requirement have a verification, either its own or through its descendants?
+5. **Fill the gaps, or delete.** A gap may be real (a missing requirement or verification), or it may show that an element is unnecessary.
+6. **Impact analysis when something changes.** For a change request, follow the chain upwards (why is this here?) and downwards (what does it affect?). The impact of every change also has to be assessed on the cost, the schedule, the architecture, the design, the interfaces, the ConOps and the higher- and lower-level requirements [@iso10007_2017].
+7. **Maintain it throughout the life cycle.** Traceability is worth something only if it is up to date.
+
+## Sample task and sample solution: the CobotCell's traceability chain
+
+**Sample task.** Enter part of the CobotCell's traceability chain, from the three main stakeholder expectations through the requirements and the design elements to verification, and check whether the chain contains an orphan element or one that has not been decomposed or verified.
+
+**Sample solution.** The CobotCell's systems engineer entered part of the chain from the three main stakeholder expectations to verification: 18 elements and 16 relationships. The notebook drew a graph from this and ran the checks (Figure [-@fig-nyomonkovetes-pelda]).
+
+![Part of the CobotCell's traceability chain, drawn with the notebook. Elements flagged by the check have a red frame.](../abrak/gen/nb-nyomonkovetes.svg){#fig-nyomonkovetes-pelda width=100%}
+
+| Flag | Element | Interpretation and decision |
+|:--|:--|:--|
+| orphan (no source) | R-40 decorative lighting | a designer's idea, not requested by any stakeholder: gold plating, deleted |
+| not decomposed, not verified | R-02 availability ≥ 95% | a real gap: the reliability allocation has not been done yet (Handbook, Section 12.3), added to the to-do list |
+| not decomposed | RB-01 cobot cycle ≤ 9 s | the robot integrator's design element has not been recorded yet; needed for the supplier specification |
+| subsystem requirement not verified | CS-01, CS-04, RB-01 | the system-level tests of the parents R-01 and R-09 (V-01, V-09) cover them indirectly, but acceptance from the supplier requires separate subsystem tests: V-21–V-23 added |
+
+: Result of the CobotCell's traceability check and the team's decisions. {#tbl-kobo-rtm tbl-colwidths="[24,24,52]"}
+
+**Lessons learned:**
+
+- **The check looks in two directions.** The orphan R-40 indicated unnecessary work, and R-02, which had not been decomposed, indicated missing work.
+- **“Indirect” verification is a deliberate decision.** In principle the system-level test may cover the subsystem requirements, but if the subsystem comes from a supplier, its acceptance requires separate verification.
+- **The verification coverage indicator became one of the inputs to the reviews.** The team set 100% coverage as the target for the CDR.
+
+## Template and notebook
+
+- [nyomonkovetes_sablon.xlsx](../sablonok/nyomonkovetes_sablon.xlsx): elements with identifier, type and description; parent–child relationships on a separate sheet; automatic check (number of parents and children, element that is an orphan, not decomposed or not verified). The “Example –” sheets contain part of the CobotCell's chain.
+- [nyomonkovetes.ipynb](../notebookok/nyomonkovetes.ipynb) · [Open in Google Colab]({{< var colab >}}nyomonkovetes.ipynb): builds a directed graph, performs the complete check, including verification coverage through the descendants, and draws the chain level by level (this is how Figure [-@fig-nyomonkovetes-pelda] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Makes missing and unnecessary elements visible | Laborious to maintain; an outdated matrix is misleading |
+| Quick, well-founded impact analysis when something changes | Becomes unmanageable in a spreadsheet for large systems; a tool is needed |
+| At transition it can be demonstrated that every requirement has been met | The existence of a relationship does not guarantee that the child really fulfils the parent |
+| A basis for the factual evaluation of reviews and audits | “Indirect” coverage must always be confirmed by a human decision |
+
+: Strengths and limitations of traceability. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Filling it in afterwards.** If the matrix is completed only just before transition, the relationships are made to fit the existing design and do not reflect the real derivation.
+- **Tracing in one direction.** If we trace only downwards, gold plating stays hidden; if only upwards, the missing requirements do.
+- **A formal relationship without real coverage.** It is worth having the tracing reviewed by an independent person as well, to see whether the child requirements really do cover the parent requirement completely.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: checking parent–child coverage"}
+```text
+Parent requirement: [IDENTIFIER, TEXT].
+Child requirements: [LIST WITH IDENTIFIERS].
+Task: examine whether the children together cover the parent
+completely. If not, describe which part of the parent remains uncovered
+and what type of child requirement may be missing (do not word it).
+If a child goes beyond the parent, point it out: it may be a derived
+requirement (design decision) or gold plating.
+```
+:::
+
+::: {.prompt title="Sample prompt: impact analysis of a change"}
+```text
+Change request: [DESCRIPTION, identifier of the requirement affected].
+Traceability relationships (parent → child): [LIST].
+Task: list the elements affected upwards and downwards along the chain,
+and for each of them describe in one sentence what has to be checked
+(is the goal still met; do the design, the interface or the
+verification change). Sort the result by type.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 3 (part four): traceability matrix"}
+In your own project, enter in the template at least 5 expectations, 10 system requirements, 5 subsystem requirements or design elements and 5 verification activities, together with their relationships. Run the check in the template and in the notebook. For every flag, decide whether it is a real gap, gold plating or a deliberately accepted case, and record the decision. Give the verification coverage as a percentage.
+:::

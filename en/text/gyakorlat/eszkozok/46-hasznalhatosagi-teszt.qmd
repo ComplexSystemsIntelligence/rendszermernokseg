@@ -1,0 +1,115 @@
+# Usability test {#sec-hasznalhatosagi-teszt}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Examining how effectively, how efficiently and with what satisfaction specified users can use the system to achieve their goals; uncovering usability problems; one of the main tools of validation.
+- **Learning outcome:** after working through this tool page you will be able to plan and run a usability test, evaluate success, time and errors, and take the limits of the sample size into account.
+- **V step:** 9. Validation; its formative version can already be used in detailed design (with a mock-up or a prototype).
+- **Input:** the operational scenarios, a description of the user groups and of the context of use, the targets (for example success rate, target time), the mock-up, prototype or product to be tested.
+- **Output:** success rate for each task with an interval, task times, SUS score, the problems found with their severity, recommendations, and the justification of the number of participants.
+- **Time needed:** half a day to a day for planning; 30–60 minutes per participant; half a day to a day for evaluation.
+- **Handbook:** [Chapter 19](../../kezikonyv/fejezetek/19-validacio.html), Section 19.3; [Section 11.1](../../kezikonyv/fejezetek/11-ember.html#sec-emberkozpontu).
+- **Source:** [@nasa2016seh, sec. 5.4].
+:::
+
+## When to use it
+
+- **When the system has human users**, and success depends on whether they can complete their tasks without help, without errors and in an acceptable time [@iso9241_11_2018].
+- **During design (formative test)**: with a mock-up or a prototype, so that problems can be corrected while this is still cheap [@iso9241_210_2019].
+- **In validation (summative test)**: to evaluate whether an MOE or a target is met (for example, that at least 85% of first rentals by people over 65 should succeed without help).
+- **To compare two versions**: with the same tasks and the same measures.
+- **Less suitable** for examining rare, dangerous situations; these need a simulator, task analysis or human reliability analysis (Tool page [-@sec-hta]).
+
+## Steps
+
+![The steps of a usability test.](../abrak/gen/lepesek-hasznalhatosagi-teszt.svg){#fig-lepesek-hasznalhatosagi-teszt width=100%}
+
+1. **Decide the purpose of the test.** A formative test uncovers problems; a summative test demonstrates that targets are met. The two call for different numbers of participants and different measures.
+2. **Define the user groups**, and select participants from each group. The participants should represent the user population, not the development team [@rubin2008; @iso9241_210_2019].
+3. **Write the tasks** from the operational scenarios, with a success criterion and a target time. A task states the goal, not the steps (“rent a bicycle as a guest”, not “press the Guest button”) [@rubin2008].
+4. **Choose the measures, and plan the number of participants.** Effectiveness: success rate, errors; efficiency: time; satisfaction: SUS [@brooke1996]. For a formative test the number of participants comes from the problem discovery model [@nielsen1993], for a summative test from the interval of the success rate [@agresti1998].
+5. **Run a pilot test**, and prepare the environment: equipment, recording, the moderator's script, the consent form.
+6. **Test and observe the participants.** Record success, time and the points where they get stuck; thinking aloud reveals the reasons. The moderator should not help unless the participant is completely stuck (in which case the task has failed).
+7. **Evaluate the results.** Success rate for each task with an interval, geometric mean time, mean SUS score; a list of problems with their severity and the participants who encountered them.
+8. **Correct and test again.** A new test of the corrected version confirms that the correction works and has not caused a new problem.
+
+## Sample task and sample solution: the HillBike app prototypes
+
+**Sample task.** Test the first prototype of the HillBike rental app with twelve participants from the four user groups and four tasks. Calculate the SUS score and task success, collect the problems and sort them by severity, and estimate whether the number of participants was sufficient.
+
+**Sample solution.** The HillBike team tested the first prototype of the rental app with 12 participants: three university students, three older residents, three tourists and three users with low vision ([Section 11.1](../../kezikonyv/fejezetek/11-ember.html#sec-emberkozpontu)). The four tasks came from the scenarios in the concept of operations; the target time for renting as a guest followed from the requirement (at most 3 minutes). Table [-@tbl-hasznalhatosag-bringa] shows the results.
+
+| Task | Success | 95% interval | Time (geometric mean) | Target time |
+|:--|--:|:--|--:|--:|
+| F1 renting as a registered user | 11/12 | 62–100% | 77 s | 90 s |
+| F2 finding a dock with a free space | 9/12 | 46–92% | 48 s | 60 s |
+| F3 renting as a guest | 5/12 | 19–68% | 161 s | 180 s |
+| F4 returning | 11/12 | 62–100% | 44 s | 60 s |
+| total | 36/48 | 61–85% | | |
+
+: Task success and task times for the first prototype (intervals of the success rate from the adjusted Wald method). {#tbl-hasznalhatosag-bringa tbl-colwidths="[38,10,20,18,14]"}
+
+The mean SUS score was 64.0 (95% interval 55.2–72.7), below the value of 68 that is regarded as average [@sauro2016]. The test uncovered eight problems. The two serious ones were that the next step in guest payment was impossible to understand (six participants) and that free docking spaces were marked by colour alone (all three participants with low vision). The average probability of detection is $p = 29/96 = 0.30$; according to the model, 12 participants would have uncovered about 99% of the problems and five participants 83% (Figure [-@fig-hasznalhatosag]). With the corrected second prototype the same participants completed 46/48 tasks, and the mean SUS score rose to 79.0 (74.2–83.7); the mean difference per participant was +15.0 points.
+
+![Task success for the two prototypes, the observed and modelled problem discovery curves, and the number of participants required for a summative test as a function of the expected success rate. Drawn with the notebook.](../abrak/gen/nb-hasznalhatosagi-teszt.svg){#fig-hasznalhatosag width=100%}
+
+**Lessons:**
+
+- **A small sample can uncover problems, but it cannot demonstrate rates.** The test with 12 people found almost every problem, but the interval for the success rate of guest rental is 19–68%: enough to show that the task clearly performs badly, not enough to demonstrate that a target of 90% is met.
+- **The groups matter.** The problem with marking the free spaces occurred only among participants with low vision; without them the test would not have found it.
+- **A summative test is expensive.** If the expected success rate is 89%, about 300 participants are needed to demonstrate the target of 85%; HillBike therefore validated objective C3 from its operating log ([Chapter 19](../../kezikonyv/fejezetek/19-validacio.html)).
+- **The geometric mean and the target time have to be interpreted together.** The geometric mean time of guest rental is below the target time, but it refers only to the successful participants; the proportion of participants who succeeded within the target time is only 33%.
+
+## Template and notebook
+
+- [hasznalhatosagi_teszt_sablon.xlsx](../sablonok/hasznalhatosagi_teszt_sablon.xlsx): “Participants” (up to 30, with group and SUS score), “Tasks” (up to 8, with success criterion and target time), “Results” (success and time by participant and task), “Problems” (up to 30 problems with severity and a participant matrix) and “Summary” sheet (success rate with an adjusted Wald interval, geometric mean time, proportion within the target time, mean SUS score with a *t* interval, estimates of the probability of detection and of the proportion of problems found). Filled in with the data of the first prototype. To calculate the SUS scores, you can use the NASA-TLX and SUS template (Tool page [-@sec-tlx-sus]).
+- [hasznalhatosagi_teszt.ipynb](../notebookok/hasznalhatosagi_teszt.ipynb) · [Open in Google Colab]({{< var colab >}}hasznalhatosagi_teszt.ipynb): the measures with intervals, observed and modelled problem discovery, planning the number of participants for formative and summative tests, comparison of two prototypes (this is how Figure [-@fig-hasznalhatosag] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Real users doing realistic tasks: the causes of the problems are visible too [@rubin2008] | The laboratory situation differs from real use (noise, haste, weather, motivation) |
+| It uncovers frequent problems even with few participants [@nielsen1993; @virzi1992] | Rare problems and the problems of rare user groups may be missed |
+| Standard measures: versions and targets can be compared [@iso9241_11_2018] | Demonstrating rates needs a large sample; with a small one the intervals are wide [@sauro2016] |
+| SUS is short and reliable, and rests on a large database for comparison [@sauro2016] | SUS measures the user's perception, not their performance; the two may differ |
+
+: Strengths and limitations of the usability test. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Developers or colleagues as participants.** They know the system, so they do not get stuck where a real user does.
+- **A task description that gives the steps.** If the task says what to press, the test does not examine navigation.
+- **The moderator helps.** A task completed with help is a failure; if this is not recorded, the success rate will be too favourable.
+- **Five participants as a law.** Five participants uncover most of the problems only if the probability of detection is high enough and the user groups are similar; participants have to be recruited from each group.
+- **Percentages without an interval.** With a small sample, a “92% success rate” may mean anything from 62 to 100%; the interval always has to be reported.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: writing the tasks"}
+```text
+The system and the user groups: [DESCRIPTION]. Operational scenarios:
+[SCENARIOS].
+Task: write 4–6 test tasks for a usability test. Every task should
+describe the user's goal, not the steps; add a success criterion and a
+target time, and mark which scenario it comes from and for which user
+group it is important. Mark the target times as assumptions if the
+requirements do not specify them.
+```
+:::
+
+::: {.prompt title="Sample prompt: turning observations into a problem list"}
+```text
+Observation notes by participant: [NOTES].
+Task: organise the observations into problems. For every problem give a
+short description, the task affected and a suggested severity
+(critical, serious, moderate, minor) with reasons, and list the
+participants who encountered it. Do not merge problems with different
+causes, and do not invent observations that are not in the notes.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 9: validation plan"}
+Prepare a validation plan for a trial with the main stakeholder groups: how the MOEs will be measured, at least four test tasks with success criteria and target times, and the planned participants from each user group. Justify the number of participants with the problem discovery model, and use the notebook to show how many participants would be needed to demonstrate a target with a summative test. If you have a mock-up or a prototype, run a formative test with at least five participants, and evaluate it with the template.
+:::

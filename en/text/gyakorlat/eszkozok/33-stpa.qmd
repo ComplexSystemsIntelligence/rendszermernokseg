@@ -1,0 +1,111 @@
+# STPA: system-theoretic hazard analysis {#sec-stpa}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Analysing safety as a control problem: which control actions can be hazardous, and why a controller (software, human, organisation) might issue them; uncovering hazardous interactions between elements that are not faulty.
+- **Learning outcome:** after working through this tool page you will be able to draw the control structure of a system, identify the unsafe control actions and their causes, and derive safety requirements.
+- **V step:** 3–4. Concept and architecture (it can be carried out before the details exist), 5. Detailed design (requirements for the control, the user interface and the procedures), 8. Verification (scenario-based tests).
+- **Input:** the hazards of the PHA, the function allocation, the control architecture, the operator tasks (HTA), the user interface.
+- **Output:** losses, hazards and safety constraints; control structure; unsafe control actions (UCAs); loss scenarios; requirements and measures.
+- **Time needed:** 4–8 hours of teamwork for one control loop.
+- **Handbook:** [Section 12.4](../../kezikonyv/fejezetek/12-kockazat.html#sec-biztonsag), Section 12.4.4.
+:::
+
+## When to use it
+
+- **For software-controlled systems with many actors**, where accidents can stem not only from component failure but also from deficiencies of control (wrong process model, missing feedback, bad timing) [@leveson2011].
+- **For collaboration between humans and automation**: the operator's control actions can be analysed in the same way as those of the controller; the operator's process model corresponds to situation awareness.
+- **Early**: STPA can be carried out at the concept stage, and provides requirements for detailed design [@leveson2018].
+- **As a complement**: the FMEA and the fault tree uncover failure chains, STPA uncovers interactions; together they give a more complete picture (Tool pages [-@sec-fmea] and [-@sec-hibafa]).
+
+## Steps
+
+![The steps of STPA according to the handbook by Leveson and Thomas.](../abrak/gen/lepesek-stpa.svg){#fig-lepesek-stpa width=100%}
+
+1. **Losses**: what can we not allow to happen (injury, product defect, lost production, environmental damage)? The losses stem from the values of the stakeholders [@leveson2018].
+2. **System-level hazards**: states of the system that lead to a loss under certain environmental conditions. A hazard is a state of the system, not the failure of a component (“the cobot moves too fast near the operator”, not “the scanner breaks down”).
+3. **Safety constraints**: for every hazard, a constraint that the system has to observe.
+4. **Control structure**: the controllers (organisation, human, software), with the control actions pointing downwards and the feedback upwards.
+5. **The list of control actions to be examined**, taken from the downward arrows of the control structure.
+6. **Unsafe control actions**: four questions for every control action. Is it hazardous if it is not provided; if it is provided; if it is provided too early, too late or in the wrong order; if it lasts too long or stops too soon? The context (when it is hazardous) is part of the wording.
+7. **Scenarios**: why might the controller issue the unsafe control action (wrong process model, missing or faulty feedback, wrong algorithm or procedure), and why might a correct control action not be carried out (delay, communication fault, failure of the actuator)?
+8. **Requirements and measures** for every scenario; these are the inputs of the verification plan and the test cases.
+
+## Sample task and sample solution: the control of the CobotCell
+
+**Sample task.** Carry out an STPA for the two hazards of the CobotCell that depend on control (collision, unexpected start-up): determine the losses and the hazards, draw the control structure, find the unsafe control actions, and write scenarios for them.
+
+**Sample solution.** The CobotCell team carried out an STPA for the two hazards of the PHA that depend on control (collision, unexpected start-up) (Handbook, [Section 12.4](../../kezikonyv/fejezetek/12-kockazat.html#sec-biztonsag)). The basis was three losses (L1 injury, L2 defective motor at the customer, L3 lost production), three hazards and a control structure of six elements. The four control actions examined yielded nine unsafe control actions and eight scenarios (Figure [-@fig-stpa]).
+
+| UCA | Control action and type | Context | Hazard | Scenario → measure |
+|:--|:--|:--|:-:|:--|
+| U1 | full speed, provided | the operator is in the shared space | H1 | the scanner field is wrong after maintenance → field check, daily test |
+| U2 | full speed, too early | the operator has not yet left the zone | H1 | the reaction time and the stopping distance are greater than planned → measurement during verification |
+| U5 | cycle start, provided | the cover is not in place | H2 | only the operator checks the cover → fixture sensor |
+| U7 | acknowledgement, provided | the defective part is not yet in the reject bin | H2 | acknowledgement has become a routine movement → physical action, sensor |
+| U8 | emergency stop, not provided | emergency | H1 | the button cannot be reached from the workplace → second emergency stop |
+
+: Extract from the STPA of the CobotCell. {#tbl-stpa-kobo tbl-colwidths="[6,22,24,8,40]"}
+
+![The control structure of the CobotCell and the coverage of the unsafe control actions. Drawn with the notebook.](../abrak/gen/nb-stpa.svg){#fig-stpa width=100%}
+
+**Lessons learned:**
+
+- **Most of the causes are not component failures.** The wrongly reset scanner field, the approach direction hidden from the scanner and the acknowledgement that has become routine are all scenarios in which every element works to its specification, and yet a hazardous state arises.
+- **The process model is the key concept.** In the scenario of U1 the safety controller “believes” that the zone is empty; in U7 the operator “believes” that the part is all right. In both cases the controller's model differs from reality.
+- **The coverage matrix also shows the gaps.** Two UCAs (U3, U4) have no scenario yet, and for several types there is no UCA; where a type is not hazardous, the justification has to be recorded too.
+- **The results are built into other tools.** The measure for U1 appears in row F7 of the FMEA, the measure for U2 in the verification plan, and the measure for U7 in the requirements of the user interface.
+
+## Template and notebook
+
+- [stpa_sablon.xlsx](../sablonok/stpa_sablon.xlsx): losses, hazards and safety constraints with a check of the cross-references; control structure with elements (type, level) and connections; control actions; a UCA sheet with a drop-down list of the four types and checks (unknown control action or hazard, missing scenario); scenarios with categories of causes; coverage matrix and indicators. Filled in with the CobotCell example.
+- [stpa.ipynb](../notebookok/stpa.ipynb) · [Open in Google Colab]({{< var colab >}}stpa.ipynb): a drawing of the control structure, coverage matrix, traceability check (loss ← hazard ← UCA ← scenario ← measure), and a summary by category of cause (this is how Figure [-@fig-stpa] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Uncovers hazardous interactions between elements that are not faulty [@leveson2011] | The result depends on the completeness of the structure and the scenarios |
+| Examines software, humans and the organisation within one framework | Primarily qualitative; it gives no probabilities |
+| Can be used early, even before the details exist [@leveson2018] | A large system produces many control actions and UCAs; tool support is needed |
+| Leads directly to requirements and test cases | It takes practice to word the hazards and the UCAs correctly |
+
+: Strengths and limitations of STPA. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A component failure in place of the hazard.** “The scanner breaks down” is not a system-level hazard but a possible cause; a hazard is a state of the system.
+- **A UCA without context.** “The cobot moves at full speed” is not hazardous in itself, only if the operator is in the shared space.
+- **Software controllers only.** The control actions of the operator and the organisation (maintenance, shift management) can also be UCAs.
+- **Neglecting the feedback.** A considerable part of the scenarios stems from the controller receiving no information, late information or wrong information.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: control structure"}
+```text
+Our system: [DESCRIPTION], its actors and control units: [LIST].
+Task: outline the STPA control structure: controllers
+(organisation, human, software), the controlled process, the
+control actions (downwards) and the feedback (upwards), with
+names. Mark where a controller receives no feedback about the
+effect of its control action.
+```
+:::
+
+::: {.prompt title="Sample prompt: unsafe control actions"}
+```text
+Our hazards: [H1…]. The control action under study: [CONTROL ACTION],
+controller: [CONTROLLER], purpose: [PURPOSE].
+Task: examine the four STPA types (not provided; provided; too
+early / too late / in the wrong order; lasts too long / stops too
+soon). For each, state with its context when it is hazardous and
+which hazard it leads to; if it is not hazardous, justify this.
+Then give at least one scenario for each UCA explaining why the
+controller might issue it.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (optional): STPA"}
+In your own project, carry out an STPA for one control loop: at least two losses and two system-level hazards, a control structure, an examination of at least two control actions by the four types, and at least three scenarios with a measure. Show which scenario cannot be described by the failure of a single component.
+:::

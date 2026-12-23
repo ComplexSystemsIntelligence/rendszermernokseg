@@ -1,0 +1,114 @@
+# FMEA {#sec-fmea}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Finding the possible failure modes of the elements of a system or the steps of a process, with their effects and causes; assessing the risk by severity, occurrence and detection; assigning and tracking actions.
+- **Learning outcome:** after working through this tool page you will be able to carry out a design or process FMEA with failure chains, rate the failure modes by severity, occurrence and detection, and propose actions based on the priority.
+- **V step:** 4–5. Architecture and detailed design (design FMEA), production preparation (process FMEA); as a living document, up to verification and operation.
+- **Input:** the structure (physical architecture, process steps, HTA), the functions and requirements, the PHA, past failures, complaints, FMEAs of similar products.
+- **Output:** FMEA worksheet with failure chains, S/O/D ratings, priority, actions with a responsible person and a deadline, and a new rating after the actions.
+- **Time needed:** 4–8 hours of teamwork per subsystem; updating is continuous.
+- **Handbook:** [Section 12.2](../../kezikonyv/fejezetek/12-kockazat.html#sec-fmea).
+- **Source:** [@goldberg1994toolbox, section 3.4].
+:::
+
+## When to use it
+
+- When designing a **new product, technology or process**, in full; **for a modification**, focusing on the change and its effects; **in a new environment or application**, for the changed conditions [@aiagvda2019].
+- **When the PHA or the risk register** has marked a subsystem or process as risky (Tool page [-@sec-pha]).
+- To uncover **single point failures**: FMEA is a thorough method for this, but it does not examine combinations of simultaneous failures; those need a fault tree (Tool page [-@sec-hibafa]) [@iec60812_2018].
+
+## Steps
+
+![The steps of FMEA, based on the seven steps of AIAG–VDA.](../abrak/gen/lepesek-fmea.svg){#fig-lepesek-fmea width=100%}
+
+1. **Planning:** define the scope (what we analyse and what we do not), the team (design, manufacturing, quality, maintenance, operator), the schedule and the scales [@aiagvda2019].
+2. **Structure analysis:** break the system down into elements (system, subsystem, component), or the process into steps and work elements. For a process FMEA, the steps of the HTA are a good starting point (Tool page [-@sec-hta]).
+3. **Function analysis:** assign the functions and requirements to the elements, in measurable form (for example “torque 4.0 ± 0.2 Nm”).
+4. **Failure chains:** for every function write down the failure modes (in physical terms), the failure effects (as the customer perceives them) and the failure causes. The failure mode at one level is the failure cause at the level above.
+5. **Rating:** record the existing prevention and detection controls, then rate severity ($S$), occurrence ($O$) and detection ($D$) from 1 to 10. The severity belongs to the most severe effect.
+6. **Priority:** calculate the value $\text{RPN} = S \cdot O \cdot D$, but do not rank by this alone. The simplified rule of the template: for a severity of 9–10, the priority is always high if the occurrence is at least 2; otherwise it is high above 100 and medium between 40 and 100. This follows the principle of the AIAG–VDA action priority (severity first, then occurrence, finally detection), but does not replace its table.
+7. **Actions:** assign an action with a responsible person and a deadline to the high- and medium-priority rows. The order is: reducing severity by a design change, reducing occurrence (prevention, mistake-proof design), and finally improving detection.
+8. **New rating and documentation:** rate the row again after the action has been carried out, and keep the FMEA up to date with the changes and with the experience of trials and complaints.
+
+## Sample task and sample solution: the FMEA of the CobotCell
+
+**Sample task.** Build the process FMEA of the CobotCell from the operator's task analysis and the machine functions of the cell. Rate the failure modes by severity, occurrence and detection, assign actions to them, and examine how the risk changes after the actions.
+
+**Sample solution.** The CobotCell team built the process FMEA from the operator's HTA and the machine functions of the cell; [Section 12.2](../../kezikonyv/fejezetek/12-kockazat.html#sec-fmea) of the Handbook contains an extract. The template includes nine failure modes, among them one of a safety function:
+
+| ID | Failure mode | $S$ | $O$ | $D$ | RPN | Priority | Action | RPN’ |
+|:--|:--|:-:|:-:|:-:|:-:|:--|:--|:-:|
+| F1 | cover reversed | 8 | 5 | 7 | 280 | high | asymmetric locating pins | 8 |
+| F2 | defective part goes to the output | 8 | 3 | 8 | 192 | high | interlock on the output | 48 |
+| F7 | the laser scanner does not detect the operator | 10 | 2 | 6 | 120 | high (severity) | daily start-up test, self-test | 20 |
+| F3 | wrong type program | 7 | 3 | 5 | 105 | high | the HMI loads the program | 35 |
+| F4 | missing screw | 8 | 5 | 2 | 80 | medium | fill-level sensor | 48 |
+| F6 | the motor housing is not fully seated | 4 | 6 | 2 | 48 | medium | – | 48 |
+
+: Extract from the FMEA of the CobotCell in the template. RPN’: the value after the action. {#tbl-fmea-pelda tbl-colwidths="[6,30,5,5,5,7,14,22,6]"}
+
+After the actions not a single high-priority row was left; the highest RPN fell from 280 to 48 (Figure [-@fig-fmea-elemzes]).
+
+![The RPN of the CobotCell's failure modes before and after the actions, the severity–occurrence plane, and the 120 possible values of the RPN scale. Drawn with the notebook.](../abrak/gen/nb-fmea-elemzes.svg){#fig-fmea-elemzes width=100%}
+
+**Lessons learned:**
+
+- **The best action eliminates the failure.** For the reversed cover, mistake-proof design brought both occurrence and detection to the best value, because the failure cannot arise (on the template's scale a detection rating of 1 also stands for this case).
+- **Severity calls for attention in its own right.** The failure mode of the scanner (F7) has a severity of 10; the rule would give it high priority even if its RPN were below 100. The action does not change the severity, only the occurrence and the detection.
+- **The same RPN, different risks.** After the actions, the missing screw (F4, $S = 8$) and the insertion of the motor housing (F6, $S = 4$) both stand at 48: the RPN does not distinguish an unsealed motor at the customer from lost time [@bowles2003].
+- **The RPN scale is uneven and full of holes.** The 1000 combinations give only 120 different values, and the median of the combinations is 105; a threshold of 100 therefore classifies half of the possible cases as high.
+
+## Template and notebook
+
+- [fmea_sablon.xlsx](../sablonok/fmea_sablon.xlsx): a header with the identification data; S/O/D scales from 1 to 10 based on the classic automotive scales; an FMEA worksheet for up to 60 failure modes (RPN, priority by the simplified rule with adjustable thresholds, proposed and completed actions, new rating, coloured priority); a summary before and after the actions. Filled in with the CobotCell example.
+- [fmea.ipynb](../notebookok/fmea.ipynb) · [Open in Google Colab]({{< var colab >}}fmea.ipynb): RPN and priority before and after the actions, a search for rows with the same RPN but different severity, an analysis of the RPN scale, and a chart (this is how Figure [-@fig-fmea-elemzes] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A systematic review element by element; uncovers single point failures thoroughly [@iec60812_2018] | Labour-intensive; can become unmanageably long for a large system |
+| Collects the knowledge of the team and past experience in one document | Does not examine combinations of simultaneous failures |
+| Leads directly to actions and to the verification plan | The S, O and D ratings are subjective; the scales are ordinal |
+| As a living document it accompanies the whole life cycle | The RPN distorts: different risks lie behind the same value [@bowles2003; @liu2013fmea] |
+
+: Strengths and limitations of FMEA. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A symptom instead of the failure mode.** Write “the torque is low”, not “the motor is no good”: it is the physical failure mode that leads to the cause.
+- **Deciding by the RPN alone.** Rows with a severity of 9–10 need attention even if their RPN is low.
+- **Improving detection instead of prevention.** Yet another inspection lowers the RPN, but the failure still arises and still costs money.
+- **“Training” as an action.** For human failure modes, training is the weakest action (Tool page [-@sec-pha], the order of ISO 12100).
+- **A table filled in once.** The FMEA has to be updated with the changes and the experience of the trials.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: failure chains"}
+```text
+Element under study: [ELEMENT], its functions and requirements: [LIST].
+The element is part of [SYSTEM ABOVE IT]; its parts are: [COMPONENTS].
+Task: for every function list possible failure modes in physical,
+technical terms (not as symptoms), and for each give the failure
+effect at the level above and at the customer, and the possible
+causes at the level below. Mark any safety or regulatory effects.
+Do not give S, O or D values.
+```
+:::
+
+::: {.prompt title="Sample prompt: reviewing the actions"}
+```text
+The high-priority rows of the FMEA with the proposed actions: [TABLE].
+Task: for every action establish whether it improves severity,
+occurrence or detection. Where we only improve detection or
+propose training, look for a preventive or mistake-proof solution.
+Indicate if an action may create a new failure mode. Do not change
+the ratings.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part six): FMEA"}
+In your own project, prepare an FMEA for the riskiest subsystem or process with at least eight failure modes, with failure chains, existing controls and S, O and D ratings. For the high-priority rows propose an action with a responsible person, give the expected new rating, and point out at least one case where the RPN would be misleading.
+:::

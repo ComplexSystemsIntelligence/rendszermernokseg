@@ -1,0 +1,197 @@
+# The voice of the customer in design: QFD and the house of quality {#sec-qfd}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-qfd.svg){fig-alt="V-map: QFD links the stakeholders' expectations to the system requirements" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain what quality function deployment (QFD) is for, and where it belongs in the V-model;
+- build a house of quality: customer expectations and their importance, technical characteristics, relationship matrix, roof, competitor evaluation, technical importance and target values;
+- calculate the absolute and relative importance of the technical characteristics, and interpret the result;
+- use the roof matrix to recognise conflicts between technical characteristics, and look for a compromise or an innovative solution;
+- build the results of the Kano model into the house of quality;
+- describe four-phase QFD, and name the limitations of the method and its more recent, network-based extensions.
+:::
+
+If a guest in a pizzeria says “I'd like the crust to be crispy”, the chef has to work out from this the temperature of the oven, the water content of the dough and the baking time. The guest will not say how many degrees to bake it at, nor is it their job. In engineering the same translation, from the customer's words to measurable technical characteristics, takes place with many more participants and for much higher stakes. The purpose of the house of quality is that this translation should not happen in someone's head, or by chance.
+
+The stakeholders' expectations (Chapter [-@sec-erdekelt-felek]) speak the language of the customer: “there should always be a bike nearby”, “no more bending down all the time”. The requirements (Chapter [-@sec-kovetelmenyek]) speak the language of the engineer: station density, cycle time, working height. Translating between the two is not self-evident. Which technical characteristic has the greatest effect on customer satisfaction? Which one deserves the most development resources? What target value will make us competitive? Where do the technical characteristics clash with one another?
+
+Quality function deployment (QFD) offers a systematic procedure for this translation. In a single table it links the expectations of the market, the technical characteristics that influence how they are met, and the standard of competitors' products. It helps to determine the technical parameters of the new product, and it is a documentation tool as well: even in retrospect it shows how and why the design decisions were made.
+
+The chapter is built around three questions:
+
+- What is the structure of the house of quality, and how is it made?
+- How do we interpret its result, and how do we get from it to the target values?
+- What are the limitations of the method, and how can it be extended?
+
+## The origin and purpose of QFD {#sec-qfd-eredet}
+
+According to Yoji Akao, one of the creators of the method, QFD is a method for developing a design quality aimed at satisfying the customer, and for translating the customer's demands into design targets and into the major quality assurance points to be used throughout production [@akao1990]. The method was born in Japan in the early 1970s. The influential article by Hauser and Clausing dates the first application of the house of quality to 1972, at Mitsubishi's Kobe shipyard, and notes that Toyota and its suppliers then developed it further in many directions [@hauser1988]. The article also gives a telling figure: at Toyota's car body manufacturing company, the start-up and pre-production costs of new models fell to 39% of their earlier level between January 1977 and April 1984, in parallel with the introduction of QFD [@hauser1988].
+
+At the centre of QFD stands the **house of quality**. Hauser and Clausing see it as a means of communication between marketing and engineering design: a shared map on which professionals with different responsibilities can discuss design priorities with reference to patterns of evidence [@hauser1988].
+
+According to Chan and Wu's literature review, the advantages and disadvantages of the method can be summarised as follows [@chan2002qfd]:
+
+- **Advantages:** a systematic structure that can be used by every part of the company with an interest in quality planning; the properties of the product cover the customer's requirements well; development resources are concentrated on the characteristics that matter to the customer; communication between departments improves.
+- **Disadvantages:** the discussions of the expert team take time and money; the house of quality can become complicated even for a relatively simple product; the weights and the relationship strengths are subjective estimates.
+
+## The structure of the house of quality {#sec-qfd-haz}
+
+The house of quality consists of seven “rooms” (Figure [-@fig-minoseg-haza]). The numbering is also the order in which they are filled in.
+
+![The structure of the house of quality. The numbers mark the recommended order of completion.](../abrak/gen/minoseg-haza.svg){#fig-minoseg-haza width=80%}
+
+1. **Customer expectations (WHAT?) and their importance.** The left side of the house. We list the expectations in the customer's language but already organised, typically 5–15 items. Each has an importance weight, which we determine from a survey, interviews or the Kano analysis (Section [-@sec-ef-kano]).
+2. **Technical characteristics (HOW?).** The “ceiling” of the house. Measurable characteristics, as independent of the solution as possible, with their unit and direction of improvement (larger or smaller is better). These are the future MOPs (Section [-@sec-kov-mertekek]).
+3. **Relationship matrix.** The centre of the house. For every pair of expectation and characteristic we establish how strongly the technical characteristic affects the fulfilment of the expectation. The usual scale is strong (9), medium (3), weak (1) or no relationship (blank).
+4. **Customer evaluation of competitors.** The right side of the house. How do customers rate our own (or planned) product and those of the competitors on each expectation, on a scale of 1 to 5? This shows where we lag behind and where we can stand out.
+5. **Roof: interactions between the technical characteristics.** The roof matrix shows whether improving one technical characteristic helps (+) or hinders (−) the fulfilment of another.
+6. **Technical importance and technical comparison.** The bottom of the house. The importance of the technical characteristics can be calculated from the relationship matrix. A comparison of the measured technical values of our own and the competitors' products can also be placed here.
+7. **Target values.** The outcome of the analysis: a target value for every technical characteristic, which becomes a requirement for development.
+
+### Calculating technical importance
+
+The **absolute importance** of the $j$-th technical characteristic is the sum of the relationship strengths weighted by the importance of the expectations:
+
+$$
+F_j = \sum_{i=1}^{n} w_i \, r_{ij},
+$$ {#eq-qfd-fontossag}
+
+where $w_i$ is the importance of the $i$-th customer expectation and $r_{ij} \in \{0, 1, 3, 9\}$ is the strength of the relationship. The **relative importance** is the ratio of the absolute importance to the total:
+
+$$
+F_j^{\mathrm{rel}} = \frac{F_j}{\sum_{k=1}^{m} F_k} \cdot 100\%.
+$$ {#eq-qfd-relativ}
+
+The 9–3–1 scale is deliberately asymmetrical: it emphasises strong relationships more than a 3–2–1 scale would, so the technical characteristics that really matter stand out more sharply.
+
+## Worked example: HillBike's house of quality {#sec-qfd-pelda}
+
+On the basis of the Kano survey and the focus groups, the HillBike team selected six customer expectations and assigned nine technical characteristics to them. The finished house of quality is shown in Figure [-@fig-qfd-bringa].
+
+![HillBike's house of quality. The competitors: A – the conventional (non-electric) bike-sharing system of the neighbouring city; B – a free-floating electric scooter service.](../abrak/gen/qfd-bringa.svg){#fig-qfd-bringa width=100%}
+
+::: {.pelda title="The calculation step by step"}
+**The importance of the expectations.** The team rounded the importance ratings, given on a scale of 1 to 5, from the survey of 120 people. The most important are availability (E1) and coping with the hilly terrain (E4), both rated 5. The Kano analysis confirmed this: availability is a one-dimensional attribute, the lock a must-be one.
+
+**The relationship matrix.** The team went row by row and asked at every cell: if we improve this technical characteristic significantly, how much better will the expectation be fulfilled? Availability (E1) is strongly affected (9) by station density (M1), the number of bikes per station (M2) and the number of rebalancing rounds (M6). Battery range (M4) has a medium effect (3), because a bike with a flat battery cannot be hired.
+
+**Technical importance.** The absolute importance of station density (M1) according to Equation ([-@eq-qfd-fontossag]) is:
+
+$$
+F_{M1} = 5 \cdot 9 + 4 \cdot 3 + 3 \cdot 1 = 45 + 12 + 3 = 60.
+$$
+
+Similarly, $F_{M4} = 5 \cdot 3 + 5 \cdot 9 = 60$, $F_{M2} = F_{M6} = 54$, $F_{M5} = 45$, $F_{M3} = F_{M7} = 40$, $F_{M9} = 36$ and $F_{M8} = 27$. The total is 416, so the relative importance is, for example, $F_{M1}^{\mathrm{rel}} = 60/416 \approx 14.4\%$.
+
+**Interpretation.** The two most important technical characteristics are station density and battery range (14.4% each), followed by the number of bikes per station and rebalancing (13.0% each). The success of the system is thus determined primarily by the network and the energy supply of the bikes, not by the mass of the bike or the break-in resistance of the lock. This does not mean that the lock is unimportant. As a must-be attribute it has to meet an acceptable level, but developing it beyond that does not increase satisfaction appreciably.
+
+**Evaluation of the competitors.** Customers rate the planned system lower than both competitors on availability (2), but higher on price and on the lock. In coping with the hill, the electric scooter (B) sets the standard (5). The strategic conclusion: the opening network has to be dense enough, and the performance of the assistance has to reach the level of the scooter.
+
+**The roof.** The roof matrix shows two significant conflicts. Increasing the range means a larger battery and therefore a larger mass (M4–M8, strongly negative). Stronger assistance increases consumption and so reduces the range (M5–M4), and the mass of the motor grows too (M5–M8). These are the trade-offs discussed in Section [-@sec-qfd-teto].
+
+**The target values.** On the basis of the analysis the team set nine target values (the bottom row of the house), which were included among the system requirements. For example: city-centre station density of at least 3 stations/km², battery range of at least 50 km, assistance torque of at least 50 Nm, mass of at most 25 kg.
+:::
+
+## The roof: conflicts and compromises {#sec-qfd-teto}
+
+The roof matrix is perhaps the most valuable part of the house of quality, yet it is often neglected. It shows that the technical characteristics are not independent of one another: which parameters weaken and which reinforce each other.
+
+There are three ways to deal with negative relationships:
+
+1. **Compromise.** We give priority to the more important of the two characteristics and set an acceptable target value for the other. For HillBike the relative importance of the range (14.4%) is much greater than that of the mass (6.5%), so the team opted for the larger battery and set an upper limit of 25 kg on the mass.
+2. **System-level solution.** We resolve the conflict at another level of the system. The conflict between range and mass can also be eased by not sizing the battery large, because the docking stations charge it. The requirement can then be “50 km between two dockings” instead of “50 km a day”.
+3. **Innovative solution.** The conflict can be eliminated with a new technical principle. The TRIZ methodology (Chapter [-@sec-kreativitas]) is designed precisely for resolving such technical contradictions systematically. The negative relationships in the roof matrix are therefore direct inputs to concept generation.
+
+The positive relationships matter too, because they indicate effects that reinforce each other. For HillBike, a denser station network (M1) means shorter rebalancing routes, so more rounds can be completed with the same rebalancing capacity (M6).
+
+## The Kano model and QFD {#sec-qfd-kano}
+
+On the left side of the house of quality we find the importance of the customer expectations. In simpler cases we take this directly from the importance ratings of a survey. The Kano model (Section [-@sec-ef-kano]), however, points out that importance and effect on satisfaction are not the same thing. The absence of must-be attributes causes strong dissatisfaction, but improving them beyond fulfilment hardly increases satisfaction. Attractive attributes, by contrast, are opportunities that the customer does not explicitly ask for but that cause great satisfaction.
+
+Matzler and Hinterhuber proposed building the results of the Kano model into QFD [@matzler1998]. In practice this means three things:
+
+- **For must-be attributes**, it is enough to aim for a competitive, acceptable level. It is not worth over-developing them on the basis of their importance weights.
+- **For one-dimensional attributes**, it is worth aiming above the competitors, because here performance increases satisfaction proportionally.
+- **Attractive attributes** are opportunities for differentiation. It is worth including them in the house of quality even if their stated importance in the survey is low.
+
+This is how the joint season ticket (E5) came to be one of HillBike's customer expectations. Its importance measured in the survey was medium (3), but the Kano analysis identified it as an attractive attribute, and an agreement with the local public transport company made it cheap to implement.
+
+## Four-phase QFD {#sec-qfd-fazisok}
+
+The house of quality is only the first step. As Hauser and Clausing describe, the houses can be linked: the “hows” of one house become the “whats” of the next. In this way the voice of the customer reaches all the way to production (Figure [-@fig-qfd-negy-fazis]) [@hauser1988]:
+
+1. **product planning:** customer expectations → technical characteristics (the house of quality);
+2. **parts deployment:** technical characteristics → characteristics of the parts;
+3. **process planning:** part characteristics → critical process steps and their parameters;
+4. **production planning:** process steps → production instructions, control plans.
+
+![Four-phase QFD: the linked houses lead the customer expectations step by step to the production instructions.](../abrak/gen/qfd-negy-fazis.svg){#fig-qfd-negy-fazis width=100%}
+
+The four phases fit the left-hand side of the V-model well. The first house is the level of the system requirements, the second the allocation to subsystems and components (Section [-@sec-kov-lebontas]), and the third and fourth are the tip of the V, implementation and production. In practice all four houses are rarely prepared in full detail. More often, a part- or process-level breakdown is made alongside the house of quality only for the critical technical characteristics.
+
+::: {.eset eset="A" title="CobotCell: the second house"}
+In the CobotCell's house of quality, the quality of the screw joint (the accuracy of the torque) became the most important technical characteristic, because it strongly affects both the customer's quality expectation and the reduction of scrap. The team prepared the second house for this one characteristic. In it, torque accuracy is the “what”, and the part characteristics of the screwdriving unit (the speed control of the spindle, the accuracy of the torque sensor, the wear resistance of the bit, the reliability of the screw feed) are the “hows”. It turned out that the accuracy of the torque sensor and the wear of the bit together determine the torque scatter. The frequency of bit replacement therefore became a critical element of the maintenance plan. A connection like this would not have been visible from the system-level house of quality.
+:::
+
+## Limitations and recent extensions {#sec-qfd-korlatok}
+
+QFD is in widespread use, but several limitations are known from practice:
+
+- **Subjectivity.** The relationship strengths and the importance weights are team estimates. Small differences can change the ranking, so a sensitivity analysis is worthwhile. The ranking of characteristics with equal importance should be interpreted with caution.
+- **Size.** With many expectations and characteristics the matrix soon becomes impossible to survey, even for a relatively simple product. In such cases the expectations should be arranged in a hierarchy, and only the most important ones used.
+- **The unused roof.** Simple summation (Equation ([-@eq-qfd-fontossag])) does not take into account the interactions between the technical characteristics, so indirect effects remain hidden.
+- **Cost blindness.** Technical importance says nothing about how much it costs to improve a characteristic. Improving a less important characteristic cheaply may bring more satisfaction per unit of expenditure than improving an important one at great expense.
+
+::: {.kitekintes title="Network-based QFD"}
+Network science and optimisation offer answers to the last two limitations. A study by Abonyi and Czvetkó proposed two new formulations of QFD [@abonyi2022qfd]. The first writes QFD as a network flow problem with two aims: by linear optimisation it maximises the benefit of satisfying customer needs, and as a minimum cost flow it minimises the total cost of the measures needed to fulfil the customer requirements. The second represents QFD as a hypergraph, which can describe the interactions of the relationship matrix and the correlation (roof) matrix at the same time, and identifies the most influential factors with centrality measures. According to the authors' results, the hypergraph-based representation also revealed the indirect interactions between development parameters and customer requirements.
+
+To link organisational sustainability with Industry 5.0 solutions, the same research group developed a framework based on networks and QFD. It helps to decide which Industry 5.0 solutions contribute most to improving sustainability performance [@czvetko2025]. The QFD notebook of the Practical guide presents a simple extension that also takes the roof matrix into account and calculates indirect effects.
+:::
+
+::: {.hiba title="The house of quality as a form to fill in"}
+The value of the house of quality is not the completed table but the discussion that takes place while it is being filled in. If one person completes it alone in an afternoon, the house records that person's preconceptions and lends them a false air of science. The relationship matrix and the roof should always be filled in by a mixed team (marketing, design, production, service), and the rationale should be recorded for every disputed cell.
+:::
+
+::: {.osszefoglalo}
+- QFD translates the voice of the customer into technical characteristics and target values. Its central tool is the house of quality, the shared map of marketing and engineering design.
+- The house of quality has seven parts: customer expectations and their importance, technical characteristics, relationship matrix (9–3–1), competitor evaluation, roof, technical importance and target values.
+- The absolute importance of a technical characteristic is the sum of the relationship strengths weighted by importance; the relative importance is its percentage share. The result shows where it is worth concentrating development resources.
+- The negative relationships in the roof signal conflicts. These can be resolved by a compromise, a system-level solution or innovation (TRIZ).
+- The Kano model helps with choosing the target values: for must-be attributes an acceptable level is enough, for one-dimensional ones we should aim above the competitors, and attractive ones are opportunities for differentiation.
+- Four-phase QFD leads the voice of the customer to the production instructions. The limitations of the method are subjectivity, size, disregard of indirect effects and cost blindness. Network-based extensions answer some of these.
+:::
+
+::: {.onell}
+1. What is the difference between a customer expectation and a technical characteristic? Which goes on the left side of the house of quality, and which on its ceiling?
+2. Calculate the absolute importance of M5 (assistance torque) and M8 (mass) from HillBike's house of quality.
+3. If we raised the importance of E3 (reliable lock) from 4 to 5, how would the absolute and relative importance of M7 change?
+4. In the roof matrix there is a negative relationship between M3 (hire time) and M7 (break-in resistance of the lock). What could be the technical reason for this, and how would you resolve it?
+5. Why is it not worth over-developing a must-be attribute on the basis of its importance weight in the house of quality?
+6. What is the role of the second, part-level house? Give an example from the TurnTech case.
+
+::: {.megoldas}
+1. A customer expectation is a wish phrased in the customer's language (for example “quick hire”) and goes on the left side. A technical characteristic is a measurable quantity with a unit and a direction (for example “hire lead time, s, smaller is better”) and goes on the ceiling.
+2. $F_{M5} = 5 \cdot 9 = 45$ (it has a strong relationship only with E4). $F_{M8} = 5 \cdot 3 + 4 \cdot 3 = 27$ (medium relationships with E4 and E6).
+3. It would be $F_{M7} = 4 \cdot 1 + 5 \cdot 9 = 49$ (instead of the earlier 40). The total rises from 416 to 426 (M7 by 9, and M3 by 1, to 41), so the relative importance of M7 would be $49/426 \approx 11.5\%$ instead of the earlier 9.6%.
+4. A stronger, more complex lock (for example with several locking points, or electronic identification in addition to a mechanical key) may mean slower opening and more things that can go wrong. One way to resolve this is to separate the fast-opening electromechanical release from the resistance to physical break-in: the lock mechanism is hardened, the release is electronic and fast. The system-level solution is to trace stolen bikes afterwards (positioning), so that less depends on the lock.
+5. Because the effect of must-be attributes on satisfaction saturates: their absence causes great dissatisfaction, but improving them beyond the acceptable level hardly increases satisfaction. The effort is better spent on one-dimensional or attractive attributes.
+6. The second house breaks the system-level technical characteristics down into the characteristics of parts or subsystems, and shows which part characteristic is critical. At TurnTech, for example, the technical characteristic “delay of machine status data” could be broken down into the characteristics of the machine controller's data connection, the network infrastructure and the MES data collection module.
+:::
+:::
+
+::: {.projekt title="Project step: the house of quality"}
+Prepare a house of quality for your own development project:
+
+1. select 5–8 customer expectations and assign importance weights to them (preferably on the basis of a survey or a Kano analysis);
+2. define 5–8 measurable technical characteristics with their unit and direction;
+3. fill in the relationship matrix and the roof, and record the rationale for the disputed cells;
+4. evaluate your own concept and at least one competing solution through the customer's eyes;
+5. calculate the technical importance and set target values;
+6. describe the two most important lessons and a proposal for resolving one of the conflicts in the roof.
+
+The template and the notebook can be found on the QFD tool page of the Practical guide.
+:::

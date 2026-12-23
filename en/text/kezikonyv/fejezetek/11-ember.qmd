@@ -1,0 +1,546 @@
+---
+aliases:
+  - 11-emberkozpontu.html
+  - 12-automatizalas.html
+  - 13-emberi-hiba.html
+---
+
+# The human in the system {#sec-ember}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-ember.svg){fig-alt="V-map: this chapter deals with the human aspects that run through the whole of development" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- explain why the human is one of the elements of the system, and what human systems integration (HSI) means at each step of the V-model;
+- apply the human-centred design cycle (ISO 9241-210), and define usability according to ISO 9241-11;
+- take human capabilities and limitations into account (perception, attention, situation awareness, body dimensions), prepare a hierarchical task analysis (HTA), and plan the measurement of usability and workload (SUS, NASA-TLX);
+- decide which functions should be performed by the human and which by the machine, and determine the level and type of automation on the scales of Sheridan and Verplank and of Parasuraman, Sheridan and Wickens;
+- recognise the ironies of automation, and design static, dynamic and degraded-mode function allocation, including human–robot collaboration;
+- classify human errors by type and by level of behaviour, identify the factors that influence performance, and compare design variants with a simple HEART calculation;
+- design error-proof solutions, and build the analysis of human error into risk analysis and organisational learning.
+:::
+
+Imagine a perfectly designed manufacturing cell. The robot works to a thousandth of a millimetre, the control system reports every fault, and the cycle time is even better than required. Then comes the night shift. The operator is tired, the alarm goes off for the hundredth time over the same trifle, and by reflex they acknowledge the one that is now signalling real trouble as well. The system failed not because of the robot, but because its designers forgot that a human works in the cell too, and that a human is not a machine.
+
+This chapter is about the human, who in most systems is an operator, maintainer, user or decision maker, and whose capabilities, limitations and errors determine the behaviour of the system just as much as those of the machine. It is organised around three big questions that build on each other. The first section shows how the human comes to the centre of design: what people can and cannot do, how we analyse their tasks, and how we measure whether the system is easy to use. The second is about how to divide the work between human and machine, and why it is not true that the more automation, the better. The third deals with human error: why we make errors, how the probability of error can be estimated, and how we can design so that errors do not lead to harm. The three topics together make up the practice of **human systems integration** (HSI), which is one of the fastest developing areas of systems engineering today, and also one of the foundations of Industry 5.0, with its focus on people and society [@incose2023seh; @breque2021].
+
+![The human in the system: the three sections of the chapter and how they are connected. Human-centred design provides knowledge of human capabilities and tasks, function allocation builds on this to decide what the human and what the machine should do, and the analysis of human error reveals and reduces the risks of the allocation. Author's own figure.](../abrak/gen/ember-attekintes.svg){#fig-ember-attekintes width=100%}
+
+## Human-centred design and human systems integration (HSI) {#sec-emberkozpontu}
+
+Let us begin with an uncomfortable experience. In the traditional systems engineering process, operational requirements are recorded as technical performance measures, and although many of these concern people as well, human considerations are often given low priority. The consequence is familiar. The machine works well, but its operator cannot run it well; the software has every function, but the user cannot find them; the cell meets the cycle time, but by the end of the shift the operator is exhausted and makes mistakes. This section is about how the human comes to the centre of system design; the next two sections build on it.
+
+The section seeks answers to four questions:
+
+- Why is the human part of the system, and what does this mean in systems engineering work?
+- What process ensures that the system is also easy to use for its users?
+- What human capabilities and limitations do we have to design for?
+- How do we analyse tasks, and how do we measure usability and workload?
+
+### The human as a system element {#sec-ek-ember}
+
+Systems thinking has to be applied to every element of the system, the human included. The definition of a system in the ISO/IEC/IEEE 15288 standard makes this clear: alongside hardware, software, data, processes, procedures and facilities, the elements of a system also include **humans** [@iso15288_2023]. The systems engineering approach must therefore treat and integrate hardware, software and the human as equals: the system creates the capability needed through the cooperation of the three.
+
+Attention to people is also an economic matter. We saw in Section [-@sec-eletciklus] that the decisions of the concept and design stages already commit most of the life cycle cost [@incose2015seh]. A considerable part of the cost of operation, in turn, is human [@booher2003]: the work of operators, maintainers and trainers, the training itself, and the consequences of errors. If the design does not reckon with people, these costs appear in the later stages of the life cycle, where they are the most expensive.
+
+The European Commission's concept of Industry 5.0 has made human-centricity one of the pillars of industrial transformation: technology serves people, and not the other way round [@breque2021]. For the systems engineer this is a design task as well as a value. Human capabilities, limitations and needs have to be modelled, translated into requirements and verified with the same care as the characteristics of the machine.
+
+### Human systems integration (HSI) {#sec-ek-hsi}
+
+INCOSE defines **human systems integration** (HSI) as an interdisciplinary technical and management process that integrates human considerations with and across all elements of the system, and that is an essential part of systems engineering practice [@incose2023seh; @nasa2015hsi]. In Booher's summary, HSI has a threefold aim [@booher2003]:
+
+- the human elements of the system should fit well with the hardware and software elements, and the system as a whole should perform as well as possible;
+- the human resources needed for development and operation should appear in life cycle cost planning, and the cost should be as low as possible;
+- the system should suit the characteristics of the users who operate, maintain and support it.
+
+HSI is usually described as the coordination of the disciplines (domains) concerned with people. HSI handbooks divide up the domains in different ways, but they typically include manpower, the skills required (personnel), training, human factors engineering (ergonomics, user interfaces), occupational safety and health, and the working environment [@booher2003]. A good starting point is to collect the experience of earlier, similar systems: to find out where manpower, skills, training, operator time, maintenance or safety risks exceeded expectations.
+
+#### The HSI plan
+
+In larger projects it is worth recording the strategy and planned implementation of human systems integration in a separate HSI plan. The plan contains the roles and responsibilities for integration across the HSI domains, the objectives and work products of HSI for each life cycle stage, the entry and exit criteria of the reviews with measures, the planned methods and tools, the way HSI risks are identified and managed, and the alignment with the systems engineering plan. NASA's systems engineering handbook devotes an entire appendix to the structure of the HSI plan, which is a good starting point for a plan of your own [@nasa2016seh, Appendix R]. HSI relies largely on the existing tools of systems engineering: the concept of operations, the clear allocation of functions between hardware, software and the human, and performance measures tracked through the life cycle. The aim of the plan is therefore not to repeat the other plans, but to ensure that the human element receives as much attention as the hardware and the software.
+
+#### HSI in the V-model
+
+The classic process of human factors engineering, which was also laid down in US defence standardisation, can be summed up in six steps (Figure [-@fig-hse-folyamat]) [@milstd46855a]: mission and scenario analysis, function analysis, function allocation, task analysis, system design, and test and evaluation. These steps do not form a new, separate process; they are the human perspective on the already familiar steps of the V-model. The scenarios come from the concept of operations (Section [-@sec-pr-conops]), function analysis is part of the architecture (Section [-@sec-arch-funkcioelemzes]), function allocation is the subject of Section [-@sec-automatizalas], and test and evaluation belong to verification and validation.
+
+![Simplified process of human factors engineering, after MIL-STD-46855A [@milstd46855a], mapped to the chapters of this book.](../abrak/gen/hse-folyamat.svg){#fig-hse-folyamat width=100%}
+
+It is also worth thinking through in more detail which human-centred activities accompany each stage of development. In preliminary design, these are needs and task analysis, scenarios and storyboards, performance and usability requirements, and manpower and cost planning. In detailed design, they are the designs and prototypes of the user interface, workflow analysis, help and documentation. During implementation and integration, they are the usability evaluation of prototypes and heuristic review. At transition, they are training, user support and on-site evaluation, the experience of which feeds back into the concept of the next version.
+
+### The process of human-centred design {#sec-ek-hcd}
+
+The international standard for the human-centred design of interactive systems is ISO 9241-210 [@iso9241_210_2019]. The standard sets out six principles:
+
+1. design rests on an explicit understanding of the users, the tasks and the environment;
+2. users are involved throughout design and development;
+3. user-centred evaluation drives and refines the design;
+4. the process is iterative;
+5. the design takes the whole user experience into account;
+6. the design team brings together multidisciplinary skills and perspectives.
+
+The standard prescribes four activities that build on each other (Figure [-@fig-hcd-ciklus]): understanding and specifying the context of use, specifying the user requirements, producing design solutions, and evaluating the design. If the evaluation shows that the solution does not meet the requirements, the cycle is repeated: we have to go back to understanding the context, to the requirements or to the design.
+
+![The activities of human-centred design and their iteration, based on ISO 9241-210.](../abrak/gen/hcd-ciklus.svg){#fig-hcd-ciklus width=84%}
+
+The key concept of the cycle is the **context of use**: who the users are, what goals and tasks they have, with what resources they work, and in what physical, social and organisational environment. The same product may be usable to a different degree in a different environment: a bicycle rental app is easy to handle at home, in peace and quiet, but in the rain, with gloves on, at a busy bus stop, it has to work under entirely different conditions.
+
+According to ISO 9241-11, **usability** is the extent to which specified users can use a system, product or service to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use [@iso9241_11_2018]. The definition has three measurable components:
+
+- **effectiveness:** whether users achieve their goals, and with what accuracy and completeness (for example, what percentage of the tasks they complete without error);
+- **efficiency:** with what resources (time, number of steps, effort) they achieve them;
+- **satisfaction:** how they experience the use (measured, for example, with a questionnaire).
+
+The most important message of the definition is the word “specified”, which occurs three times. Usability is not a property of the product in itself, but a relationship between the product, the user, the goal and the environment. A usability requirement can therefore be verified only if it specifies all four.
+
+::: {.eset eset="B" title="HillBike: the context of use"}
+The HillBike team originally wrote the rental use case (Section [-@sec-pr-conops]) for a single user group: university students who are at home with a smartphone. The analysis of the context of use identified four further groups: older residents who rent only occasionally, tourists visiting the city (different language, no registration), users with low vision, and winter users wearing gloves. The requirements were extended accordingly. For example: “A user who has not registered before shall also be able to complete a rental within at most 3 minutes, for at least 90% of users, without assistance.” This requirement specifies the user (not registered), the goal (rental), the effectiveness (90%), the efficiency (3 minutes) and the context (without assistance).
+:::
+
+### Human capabilities and limitations {#sec-ek-kepessegek}
+
+#### Perception, attention, memory
+
+The human capacity to process information is limited. The capacity of short-term memory was already mentioned in Section [-@sec-arch-funkcioelemzes]: instead of the classic “seven plus or minus two” [@miller1956], today's research tends to reckon with three to five units [@cowan2001]. In designing a user interface this means that operators should not have to keep a lot of information in their heads at once: whatever they need to know to carry out a step should be on the screen, and should not depend on their memory.
+
+Attention is a scarce resource too. According to Fitts's classic comparison [@fitts1951], the human is primarily a single-channel information processor, whose performance is also affected by learning and fatigue (Section [-@sec-automatizalas]). An operator who has to watch the machine, the screen and a colleague at the same time can easily miss a signal.
+
+#### Situation awareness
+
+In complex, dynamic systems (shop floor control, traffic control, process control) the key to the operator's performance is **situation awareness**. In Endsley's definition, this means perceiving the elements of the environment within a given span of time and space, understanding what they mean, and projecting their state into the near future [@endsley1995]. The three levels build on each other:
+
+1. **perception:** does the operator see the relevant data (for example, that a machine has stopped)?
+2. **comprehension:** do they understand what the data mean (for example, that the stoppage affects an urgent order)?
+3. **projection:** can they estimate what is going to happen (for example, that the order will be two days late unless it is rescheduled)?
+
+Situation awareness is one of the most important yardsticks in designing user interfaces. A good shop floor control interface shows not only data (the first level), but also their meaning (the second level) and their expected consequences (the third level).
+
+::: {.eset eset="C" title="TurnTech: the shift supervisor's situation awareness"}
+In TurnTech's current way of working, the shift supervisor found out the state of the machines by walking round the shop floor, the status of the orders from a spreadsheet, and the urgent requests by telephone. The information was in three places, and each was only partly up to date. The team evaluated the interface design of the MES concept against Endsley's three levels. The first version showed the state of the machines (first level). The second used colour to mark the machines whose stoppage affected an order with a deadline (second level). The third also displayed how many hours of delay the stoppage would cause in the subsequent orders if nothing was rescheduled (third level). The shift supervisors chose the third version, because it “doesn't just tell me what has happened, it tells me what I have to do”.
+:::
+
+#### Body dimensions and posture
+
+The basis for designing the physical working environment is **anthropometry**: knowledge of the body dimensions of the user population. According to usual design practice, the workplace should be laid out to suit the great majority of users (typically those whose body dimensions fall between the 5th and the 95th percentile). Where this cannot be achieved with a single set of dimensions, adjustability is needed: a worktable, seat or display of adjustable height.
+
+Standard methods are available for evaluating posture. ISO 11226 assesses the acceptability of static working postures on the basis of body angles and holding time [@iso11226_2000]. For forward inclination of the trunk, the 0–20° range is acceptable, the acceptability of the 20–60° range depends on the holding time and on support, and forward inclination above 60° is not acceptable (Figure [-@fig-testtartas]). For quick, observation-based evaluation, the RULA method (for the load on the upper limbs) and the REBA method (for the whole body) are widely used [@mcatamney1993; @hignett2000].
+
+![The evaluation zones of forward trunk inclination, and the estimated maximum trunk inclination of two CobotCell concepts.](../abrak/gen/testtartas.svg){#fig-testtartas width=92%}
+
+::: {.eset eset="A" title="CobotCell: where does the 20° come from?"}
+According to requirement R-05 of CobotCell, every operation performed at the workbench must be possible with a trunk inclination of at most 20° (Chapter [-@sec-kovetelmenyek]). The 20° is not an arbitrary number: it is the upper limit of the acceptable zone in ISO 11226. The requirement can therefore be checked, and it is professionally well founded. When evaluating the concepts (Section [-@sec-dont-pugh]), the team estimated the maximum trunk inclination with video motion analysis: it came to 15° in the collaborative cell, and to 25° at the lower screwing positions in the manual plus concept. The latter falls in the conditionally acceptable zone but violates the requirement, so the concept dropped out. In the verification plan (Chapter [-@sec-verifikacio]) the team recorded that R-05 has to be checked with operators of 5th and 95th percentile height, because despite the adjustable table the posture of the tallest and the shortest operators may differ.
+:::
+
+### Task analysis {#sec-ek-feladatelemzes}
+
+Function analysis describes what the system has to do (Section [-@sec-arch-funkcioelemzes]). **Task analysis** describes what the human has to do in order to perform the functions assigned to them. The most frequently used method is **hierarchical task analysis** (HTA), developed by Annett and Duncan in the 1960s, originally for the design of training [@annett1967]. According to Stanton's review, HTA has since become one of the most widely used methods in ergonomics, from training through interface design and manpower planning to the analysis of human error [@stanton2006].
+
+HTA describes the task as a hierarchy of goals and subgoals. Each level has a **plan**, which states in what order and under what conditions the subgoals have to be carried out: one after another, by choice, repeatedly, or until a condition is met [@stanton2006]. The breakdown stops where going further no longer provides useful information for the purpose of the analysis. In an analysis for training purposes, for example, this is where the operation certainly causes the operator no difficulty any more.
+
+![The HTA of the operator's tasks in CobotCell. The plans give the order and conditions of execution.](../abrak/gen/hta-kobo.svg){#fig-hta-kobo width=100%}
+
+::: {.eset eset="A" title="CobotCell: the operator's tasks"}
+The CobotCell team analysed the operator's work over one shift (Figure [-@fig-hta-kobo]). The most important subgoal is number 2, the assembly of one motor, which is repeated in every cycle. The estimated time of its five operations is 18 s in total, which matches the operator's share of the cycle time budget (Table [-@tbl-ciklusido-kv]). The analysis led to three design conclusions. First, the cobot must not start without step 2.4 (leaving the zone), so the safety subsystem has to detect that the zone has been vacated, not just the acknowledgement. Second, steps 2.2 and 2.3 are the most likely places for incorrect insertion, so they need an error-proof design (Section [-@sec-emberi-hiba]). Third, subgoal 3 (fault handling) is rare, so the operator does not practise it regularly; the HMI has to guide them through it step by step.
+:::
+
+### Measuring usability and workload {#sec-ek-meres}
+
+Of the three components of usability, effectiveness and efficiency are measured by observation (proportion of tasks completed, number of errors, task time), and satisfaction with a questionnaire. The two most widespread standardised questionnaires are the System Usability Scale (SUS) and the NASA Task Load Index (NASA-TLX).
+
+The **SUS** is Brooke's “quick and dirty” usability scale of ten items. The odd-numbered items are positive statements and the even-numbered ones negative, each rated on a five-point scale. The result is a score between 0 and 100 [@brooke1996]. The score is not a percentage, so a basis for comparison is needed to interpret it. From the analysis of more than two thousand questionnaires, Bangor, Kortum and Miller found scores above 70 to be acceptable and those below 50 unacceptable [@bangor2008]. In a later study they linked SUS scores to adjective ratings: the mean score was 50.9 for the rating “OK”, 71.4 for “good” and 85.5 for “excellent” [@bangor2009]. According to the large database of Sauro and Lewis, the average SUS score is 68 [@sauro2016].
+
+The **NASA-TLX** is Hart and Staveland's method for measuring subjective workload [@hart1988]. The participant gives a value between 0 and 100 on six subscales (mental demand, physical demand, temporal demand, performance, effort, frustration). In the original procedure the weights of the subscales come from 15 pairwise comparisons; according to Hart's twenty-year review, simple averaging without weighting (raw TLX) is also widespread in practice [@hart2006].
+
+Both questionnaires are simple and quick, and give results that are easy to compare, but neither is a substitute for observation. The SUS measures how users *experience* the use, not *how well* they use the system. It can happen that a user is satisfied and yet makes errors, or the reverse. A usability test must therefore always measure the effectiveness and efficiency of the tasks as well (Chapter [-@sec-validacio]).
+
+::: {.eset eset="B" title="HillBike: two prototypes, two SUS scores"}
+The HillBike team tested two prototypes of the rental app with twelve participants, among whom all four user groups were represented. The average SUS score of the first prototype was 64, below the average (68). Observation showed that half of the unregistered users got stuck at the payment step, and that the participants with low vision could not find the indication of free places at the docking stations on the map. In the improved prototype the team simplified guest payment, and also displayed the number of free places as text next to the map. The average SUS score of the second test was 79, and the task completion rate rose from 75% to 96%. The detailed calculation is presented on the NASA-TLX and SUS tool page of the Practical guide.
+:::
+
+::: {.kitekintes title="Accessibility"}
+Human-centred design includes users with disabilities. For digital services, accessibility directives and legislation also prescribe this as a requirement. In systems engineering practice, accessibility is cheapest to achieve if it appears as early as the analysis of the context of use, and not as a later modification of the finished product. The same solution often helps everyone: displaying information as text helps not only users with low vision but also anyone looking at their phone in bright sunshine.
+:::
+
+::: {.hiba title="The user as the average person"}
+A common mistake is that the team designs for a single “average user”, who is usually the designers themselves. But there is no such thing as an average user: a worktable that is comfortable for an operator of average height may be bad for the tallest and the shortest. In the analysis of the context of use, the user groups and the extreme cases (size, experience, language, abilities) must be listed explicitly, and the requirements must be checked for each of them.
+:::
+
+::: {.osszefoglalo}
+- A system is hardware, software and people together; the systems engineering approach has to treat the three as equals. Design fixes most of the life cycle costs, and a considerable part of these is human.
+- Human systems integration (HSI) builds human considerations into the whole of development. The HSI plan records the responsibilities, the objectives, the methods, the measures and the risk management.
+- The human-centred design cycle of ISO 9241-210 consists of four activities, carried out iteratively: understanding the context of use, specifying the user requirements, producing design solutions, and evaluation.
+- According to ISO 9241-11, usability means effectiveness, efficiency and satisfaction for specified users, goals and context of use.
+- The human capacity to process information is limited. In dynamic systems, situation awareness (perception, comprehension, projection) is the key yardstick of user interfaces. The physical workplace has to be designed on the basis of anthropometric data and standard posture evaluation (ISO 11226, RULA, REBA).
+- Hierarchical task analysis describes what the human has to do as a hierarchy of goals, subgoals and plans. The satisfaction component of usability is measured by the SUS, and subjective workload by the NASA-TLX; neither replaces observation.
+:::
+
+## Function allocation and automation {#sec-automatizalas}
+
+When we developed the architecture, we assigned the functions to the elements of form (Section [-@sec-arch-allokacio]). The human is there among these elements too: the operator, the maintainer, the user. One of the basic tools of human systems integration is precisely the clear allocation of functions between the elements of the system, that is, hardware, software and the human (Section [-@sec-ek-hsi]). Which function should be performed by the human, which by the machine, and which by the two together? This question is at the centre of every automation project, from the cobot of CobotCell to TurnTech's scheduler.
+
+It is tempting to give a simple answer: “let's automate whatever we can”. Experience shows, however, that automation does not simply take over human tasks but also changes them. It creates new tasks (supervision, intervention, troubleshooting), and these are often harder than the old ones were. This section discusses the methods of function allocation and the human consequences of automation.
+
+The section seeks answers to four questions:
+
+- On what principles should we divide functions between human and machine?
+- How can the level and type of automation be described?
+- What are the pitfalls of automation?
+- How can human and robot work together safely?
+
+### The task of function allocation {#sec-auto-feladat}
+
+There is no mechanical procedure for function allocation, and the designer's judgement plays a particularly large part in it. The steps of the work are:
+
+1. identify the functions (from the function analysis, the use cases, interviews and customer expectations);
+2. identify who is best suited to each function: a human, automation, or the two together;
+3. decide whether the allocation should be static (fixed at design time) or dynamic, adaptive (changing with the workload and the situation).
+
+Function allocation builds on the functional hierarchy (Section [-@sec-arch-funkcioelemzes]), and its result appears in the allocation table (Section [-@sec-arch-allokacio]). The difference is that here we examine explicitly what each decision means for the human: what tasks they are left with, how heavily they are loaded, whether they understand what the machine is doing, and whether they can intervene if necessary.
+
+#### The Fitts list
+
+The classic tool of function allocation is the **Fitts list**, which comes from Fitts's 1951 report on human factors in air traffic control [@fitts1951]. The list compares what the human is better at with what the machine is better at. Table [-@tbl-fitts] summarises the comparison in the spirit of the list, supplemented with present-day examples.
+
+| Property | Machine | Human |
+|:--|:--|:--|
+| speed | excellent | relatively slow |
+| power output | excellent, constant | relatively weak |
+| consistency | ideal for repetitive events | unreliable; affected by learning and fatigue |
+| information capacity | multichannel | primarily single-channel |
+| memory | accurate, literal recall, restricted access | better recall of principles and strategies, versatile access, innovation |
+| logical computation | deductive, complicated program, fast and thorough, poor error correction | inductive, simpler program, slow, accurate, good error correction |
+| sensing | good quantitative assessment, poor pattern recognition | wide range, versatility, judgement |
+| perception | copes poorly with variation, sensitive to noise | copes better with change, sensitive to noise |
+
+: The strengths of human and machine in the spirit of the Fitts list [@fitts1951], compiled by the author. {#tbl-fitts tbl-colwidths="[20,38,42]"}
+
+Many have criticised the Fitts list. The most common objections are that it treats human and machine as substitutes for each other, whereas in good systems they are complementary, and that the capabilities of machines have changed considerably since then. De Winter and Dodou nevertheless argue that the list has survived for seven decades because its essential statements still largely hold: for example, that the machine is stronger in speed, accuracy and repetitive tasks, and the human in judgement, adaptation and handling unexpected situations. In their view it remains a good starting point for the designer's thinking [@dewinter2014].
+
+#### Allocation criteria
+
+Price distinguishes six cases according to the relative capabilities of human and machine [@price1985]:
+
+1. there is no difference between human and machine capabilities;
+2. human performance is better;
+3. machine performance is better;
+4. machine performance is so poor that the function must be allocated to the human;
+5. human performance is so poor that the function must be allocated to the machine;
+6. neither human nor machine performance is acceptable.
+
+Cases 4 and 5 are clear. In case 6 the function or the system has to be reconsidered (starting from the solution-neutral formulation of the function, Section [-@sec-arch-alapfogalmak]). In cases 1–3 the decision does not depend on capabilities alone. Price therefore names further considerations for allocation as well [@price1985]: **balance of value** (what is good for the quality of human work), **utilitarian and cost-based** allocation (what is economical), and allocation for affective or cognitive support (what those concerned accept and understand). In practice all three count: even a technically and economically justified automation project can fail if those concerned do not accept it, or if it leaves the human with meaningless, monotonous leftover tasks.
+
+::: {.eset eset="A" title="CobotCell: who does what?"}
+The CobotCell team went through the thirteen subfunctions of the functional hierarchy using the Fitts list and the allocation criteria. Tightening the screws and measuring the torque clearly became machine functions (cases 3 and 5: consistency, accuracy, loggability). Clamping the motor housing remained with the human: handling the different variants and recognising a damaged part require judgement, and a machine solution would have been disproportionately expensive (case 2, cost-based consideration). Marking the defective part became a shared function: the machine signals a torque outside the tolerance, and the human decides what to do next (repair or scrap). The team also examined the affective side separately: in interviews, the operators said they were afraid of being “just feeders next to the robot”. For this reason, quality inspection and variant changeover were included among the tasks of the cell operator, and the HMI gives the operator feedback on the quality of the joint in every cycle.
+:::
+
+### Levels and types of automation {#sec-auto-szintek}
+
+Automation is not a two-position switch (human or machine) but a matter of degree. Sheridan and Verplank's ten-point scale describes the automation of decision and action selection (Table [-@tbl-loa]) [@sheridan1978].
+
+| Level | The role of the automation |
+|:-:|:--|
+| 1 | the computer gives no help: the human makes every decision and takes every action |
+| 2 | the computer presents the full set of decision or action alternatives, or |
+| 3 | narrows the choice down to a few options, or |
+| 4 | recommends one alternative, and |
+| 5 | carries out the recommendation if the human approves it, or |
+| 6 | gives the human a limited time for a veto before carrying it out automatically, or |
+| 7 | carries it out automatically, then necessarily informs the human, and |
+| 8 | informs the human only when asked, or |
+| 9 | informs the human only if the automation so decides, |
+| 10 | the computer decides everything, acts on its own and disregards the human |
+
+: The ten levels of automation, based on Sheridan and Verplank [@sheridan1978], in the author's wording. {#tbl-loa tbl-colwidths="[10,90]"}
+
+Parasuraman, Sheridan and Wickens developed this idea further. In their view automation can be described not by a single level but along four stages of information processing: **information acquisition** (sensing, data collection), **information analysis** (processing, inference, prediction), **decision selection**, and **action implementation**. The level of automation can vary independently in the four stages [@parasuraman2000]. A system can thus be characterised by a four-element **automation profile**. The authors also suggest that the appropriate level for each stage should be chosen on the basis of its effect on human performance (workload, situation awareness, complacency, skill degradation), and of reliability and the cost of decision errors [@parasuraman2000].
+
+![The automation profile of one key function from each of the three running cases, in the four stages of information processing.](../abrak/gen/loa-profil.svg){#fig-loa-profil width=90%}
+
+Figure [-@fig-loa-profil] shows the profile of one function from each of the three cases. Screwdriving in CobotCell is at a high level in all four stages: the machine collects the data, evaluates the torque, decides on conformity and also carries out the operation (informing the operator). TurnTech's scheduling is at a high level in information acquisition and analysis, but deliberately lower in the decision (4: it gives one recommendation), and in implementation the shift supervisor has the say. Rebalancing at HillBike is similar: the rebalancing planner recommends the next route, but the physical execution is entirely human.
+
+::: {.eset eset="C" title="TurnTech: why doesn't the scheduler decide?"}
+TurnTech's MES scheduling module would be technically capable of rescheduling the orders on its own after a machine stoppage (level 7). The team nevertheless decided on level 4: the scheduler gives one rescheduling recommendation with the expected delays, and the shift supervisor approves or modifies it. There were three reasons. First, the shift supervisor also knows things that are not in the system (for example, whether a customer will accept a partial delivery). Second, the cost of decision errors is high: a bad rescheduling may affect one of the two largest customers. Third, according to the nominal group analysis (Section [-@sec-kre-csoport]), the number one cause of the delays was reprioritisation by word of mouth; if the scheduler decided fully automatically, the shift supervisors would go round the system and carry on with the old practice. The approval step makes rescheduling visible and logged. The team recorded that after a year of operating experience it will look again at raising the level.
+:::
+
+### The ironies and pitfalls of automation {#sec-auto-buktatok}
+
+Bainbridge's highly influential paper described the **ironies** of automation [@bainbridge1983]. The first irony is that the designers, who consider humans unreliable and therefore automate, are human themselves, and their design errors show up in the automation. The second is that after automation the human is left with the tasks that the designers could not automate: handling rare, unexpected, difficult situations. This, however, would take practice and an up-to-date picture of the situation, which is exactly what the human loses because of the automation. The manual skills of someone who only supervises the machine deteriorate, and at the moment of intervention they do not understand exactly what is happening.
+
+Parasuraman and Riley distinguished four problematic ways of using automation [@parasuraman1997]:
+
+- **use:** the human relies on the automation when they should;
+- **misuse** (overreliance): the human relies on the automation even when they should not, for example by failing to notice its errors (automation bias, complacency);
+- **disuse:** the human does not use the automation, for example ignoring its signals because of too many false alarms;
+- **abuse:** designers or managers automate without considering the consequences for human performance.
+
+At the centre of it all is **trust**. According to Lee and See's review, the aim is not to maximise trust but to achieve **calibrated trust**: human trust should match the actual capabilities of the automation. Too much trust leads to misuse, too little to disuse. Calibrated trust is helped if the automation is transparent: the operator can see what it is doing, why, and how certain it is [@lee2004].
+
+Design principles against the pitfalls:
+
+- **keep the human in the loop:** they should have active tasks besides supervision, and the displays should support all three levels of situation awareness (Section [-@sec-ek-kepessegek]);
+- **make the automation transparent:** the operator should be able to see its state, its intention and its uncertainty;
+- **deal with false alarms:** too many false alarms lead to disuse; alarm thresholds should be set by balancing the costs of false and missed alarms;
+- **have manual operation practised:** if the automation can fail, the human has to stay in practice at operating by hand.
+
+::: {.eset eset="A" title="CobotCell: the acknowledgement trap"}
+In the first HMI design of CobotCell, the operator had to acknowledge the error signal by pressing a button after every torque outside the tolerance. In the trial run it turned out that after the second or third day the operators were pressing the button as a matter of routine, without reading the message: acknowledgement had become part of the sequence of movements (misuse, in Parasuraman and Riley's terms). The team introduced two changes. The defective part cannot reach the output until the operator has moved it to the scrap bin, which is checked by a sensor (a physical action in place of acknowledgement). And the HMI also shows the location of the error (which screw), so the operator can actually check the part. For the degraded mode (UM-7), the team prescribed manual practice every quarter, so that the skill of manual assembly is not lost.
+:::
+
+### Human–robot collaboration {#sec-auto-kobot}
+
+Collaborative robots (cobots) make a special form of function allocation possible: human and robot work in a shared workspace, without a guard fence. The safety requirements for industrial robots are laid down in the ISO 10218 series of standards: Part 1 applies to robots, and Part 2 to robot applications and robot cells [@iso10218_1_2025; @iso10218_2_2025]. The 2025 edition also incorporated the safety requirements for collaborative applications that had previously been set out in a separate technical specification (ISO/TS 15066).
+
+There are four basic modes of collaborative operation:
+
+- **safety-rated monitored stop:** the robot stops when the human enters the shared workspace, and resumes only when they have left it;
+- **hand guiding:** the human guides the robot directly, by hand (for example during teaching);
+- **speed and separation monitoring:** the speed of the robot is reduced according to its distance from the human, and the robot stops before the distance falls below a critical value;
+- **power and force limiting:** the design and control of the robot limit the forces and pressures that arise on contact, so that contact does not cause injury.
+
+The choice of mode is the result of the risk assessment (Section [-@sec-biztonsag]), and several modes can be used within one cell.
+
+::: {.eset eset="A" title="CobotCell: the collaborative mode chosen"}
+In the CobotCell concept the protected zone is monitored by a laser scanner, with speed limitation (Section [-@sec-kre-morfologia]). This is the speed and separation monitoring mode: when the operator enters the shared zone, the cobot switches to reduced speed (R-11: at most 250 mm/s), and if the operator comes within the critical distance, it stops. The team did not choose power and force limiting as the only protection, because the sharp bit of the screwdriving head moves close to the operator's hands, and with this tool contact could cause injury even at limited force. The choice is justified by the risk assessment, which is presented in Section [-@sec-biztonsag].
+:::
+
+### Static and dynamic allocation {#sec-auto-dinamikus}
+
+**Static allocation** fixes at design time who does what. It is simple, predictable and easy to teach, but it does not adapt to changing situations. **Dynamic** or **adaptive allocation** changes the distribution of tasks depending on the situation: under heavy load the automation takes over more tasks, while under light load, or when the automation fails, more is left to the human.
+
+The most important practical form of dynamic allocation is the **degraded mode**: if an automatic function fails, the system carries on with reduced capability and greater human involvement. This has to be planned in the concept of operations (Section [-@sec-pr-conops]), because every degraded mode creates new requirements: the human must be able to take over the function, the user interface must support the takeover, and the takeover must be practised.
+
+The risk of dynamic allocation is **mode confusion**: the operator does not know exactly which mode the system is in, and acts wrongly as a result. Every change of mode must therefore be clearly signalled, and the transitions have to be thought through in the scenarios.
+
+::: {.eset eset="B" title="HillBike: when the rebalancing planner is wrong"}
+HillBike's rebalancing planner uses the rental data to predict which station will run empty or fill up, and recommends a route for the rebalancing van. When analysing the scenarios, the team realised that the prediction is unreliable during events and road closures or when the weather suddenly changes. They therefore designed two modes: in normal operation the driver follows the recommended route (level 5: the system recommends, the human approves), while in exceptional situations the dispatcher can switch to manual mode, in which the system shows only the current state of the stations and the dispatcher puts the route together (level 2–3). The mode is always visible on the driver's display, and every change is logged, so that it can be analysed later when and why the human departed from the recommendation.
+:::
+
+::: {.kitekintes title="Artificial intelligence in the decision stage"}
+Decision support systems based on machine learning and language models appear more and more often in the stages of information analysis and decision: they diagnose faults, recommend schedules and plan maintenance. The Parasuraman–Sheridan–Wickens model applies well here too. Calibrated trust is especially important: the errors of the models are often not conspicuous, and users are inclined to accept a convincingly worded recommendation without checking it. The design principles are the same: transparency (why it recommends this, how certain it is), a clear assignment of decision authority, and a plan for what happens if the recommendation is wrong.
+:::
+
+::: {.hiba title="Let's automate everything we can"}
+The “technological imperative” is the attitude that everything that can technically be automated should be, and that the human gets what is left. This leads to Bainbridge's irony: the human's tasks consist of fragmented, monotonous work and rarely practised emergency interventions. Function allocation has to be designed from the human point of view as well: together, the remaining tasks must make up meaningful, manageable work that can be practised.
+:::
+
+::: {.osszefoglalo}
+- Function allocation decides what the human should do, what the machine, and what the two together. Its steps are identifying the functions, selecting the most suitable performer, and deciding between static and dynamic allocation.
+- The Fitts list compares the relative strengths of human and machine. Its critics say that it treats the two as substitutes, yet it is still a useful starting point. Besides capabilities, balance of value, cost and acceptance are also allocation criteria.
+- Sheridan and Verplank's ten levels describe the degree to which decision and action are automated. According to Parasuraman, Sheridan and Wickens, automation can be at different levels in four stages (information acquisition, information analysis, decision, implementation).
+- The irony of automation is that the human is left with the hardest and rarest tasks while their skills and situation awareness deteriorate. The key to avoiding misuse, disuse and abuse is calibrated trust and transparent automation.
+- The safety of collaborative robots is governed by the ISO 10218 series of standards; the four collaborative modes are safety-rated monitored stop, hand guiding, speed and separation monitoring, and power and force limiting.
+- The most important form of dynamic allocation is the degraded mode, which has to be planned in the concept of operations. Modes must be clearly signalled to avoid mode confusion.
+:::
+
+## Human performance and human error {#sec-emberi-hiba}
+
+Even after human-centred design (Section [-@sec-emberkozpontu]) and function allocation (Section [-@sec-automatizalas]), one question remains: what happens if the human makes an error? The human will make errors: this is not a flaw of character but a natural part of the way people function. The task of the systems engineer is not to assume a flawless human, but to design a system in which errors are rare, can be noticed in time, and do not lead to serious consequences.
+
+The section seeks answers to four questions:
+
+- How should we think about human error: is it a cause or a symptom?
+- What types of error do we make, and why?
+- How can the probability of human error be estimated, and what is the estimate good for?
+- How can we design against errors?
+
+### Two views of human error {#sec-hiba-szemlelet}
+
+Reason distinguishes two approaches to human error [@reason2000]. The **person approach** explains the error by the individual's inattention, carelessness or lack of motivation, and its response is a warning, disciplinary action or yet another instruction. The **system approach** starts from the premise that humans are fallible, and that errors occur even in the best organisations. Errors are therefore consequences rather than causes: they stem from hidden deficiencies in the workplace and the organisation. The response here is to change not the human but the conditions in which they work.
+
+According to Reason's famous **Swiss cheese model**, the defences of a system against hazards consist of several layers (technical solutions, procedures, training, supervision), and every layer has its “holes” (Figure [-@fig-svajci-sajt]). Some of the holes are **active failures**: a mistake or lapse by someone working on the front line. Others are **latent conditions**: deficiencies in the design, the procedures or the organisation that can remain hidden for a long time. Trouble comes when the holes momentarily line up [@reason2000].
+
+![The Swiss cheese model, on the example of a possible chain of errors in CobotCell.](../abrak/gen/svajci-sajt.svg){#fig-svajci-sajt width=92%}
+
+Dekker's field guide represents the same view: “human error” is not an explanation but the starting point of an investigation. What has to be understood is why it seemed reasonable to that person, in that situation, to do what they did [@dekker2014]. For the systems engineer this is a decisive difference. If an accident investigation stops at the finding of “human error”, the system does not change, and the next person in the same situation will make the same error.
+
+### Types of error {#sec-hiba-tipusok}
+
+Reason's classification groups unsafe acts according to whether they were intentional and where the process went wrong [@reason1990] (Figure [-@fig-hibatipusok]):
+
+- **slip:** the intention is right but the execution is wrong, typically because of a failure of attention (for example, pressing the wrong button because it is where the usual one is);
+- **lapse:** a step is left out or forgotten because of a failure of memory (for example, not resuming at the right place after an interruption);
+- **mistake:** the plan itself is wrong. In a rule-based mistake, a good rule is applied in the wrong situation, or a bad rule is applied; in a knowledge-based mistake, a decision is made in a new situation on the basis of incomplete knowledge or a wrong assessment of the situation;
+- **violation:** a deliberate departure from the prescribed procedure, typically with no intention to harm, but because the rule is awkward or time-consuming to follow or does not fit the situation. It may be routine (everyone does it this way) or exceptional (in an extraordinary situation).
+
+![Reason's classification and its relationship to Rasmussen's levels of behaviour.](../abrak/gen/hibatipusok.svg){#fig-hibatipusok width=100%}
+
+Rasmussen's model distinguishes three levels of human behaviour [@rasmussen1983]. **Skill-based** behaviour is a practised sequence of movements that runs without conscious attention (for example, inserting a part). **Rule-based** behaviour applies stored rules in a familiar situation (“if the light is red, then…”). **Knowledge-based** behaviour requires conscious analysis and problem solving in a new, unknown situation. Slips and lapses are typical of the skill-based level, mistakes of the rule-based and knowledge-based levels.
+
+The classification has practical significance, because different tools are effective against different types of error. Against slips, it is design (clear layout, controls that can be told apart, error-proof design); against lapses, reminders and checklists; against mistakes, training, better information and decision support; against violations, more sensible procedures and organisational culture.
+
+### Performance shaping factors {#sec-hiba-tenyezok}
+
+Many features of the situation influence human performance: time pressure, fatigue, noise, lighting, the quality of feedback, familiarity with the task, training, the quality of procedures, the atmosphere at work. The methods of human reliability analysis take these into account as performance shaping factors or as error-producing conditions.
+
+The designer directly influences the most important of them. Norman uses a few principles of design to describe how the environment can help the right action [@norman2013]:
+
+- **signifiers:** the object or interface should show what can be done with it, and how;
+- **mapping:** the layout of the controls should correspond to the layout of the things controlled;
+- **feedback:** the result of the action should be visible immediately and understandably;
+- **constraints:** physical, logical or cultural constraints should limit the possible (and thus the wrong) actions;
+- **forcing functions:** it should be physically impossible to carry out the wrong action.
+
+### Human reliability analysis {#sec-hiba-hra}
+
+The aim of **human reliability analysis** (HRA) is to identify human errors, estimate their probability and find ways of reducing them. According to Kirwan's practical guide, HRA consists of three main steps: identifying the possible human errors, quantifying them, and making recommendations for reducing them [@kirwan1994]. The quantitative result can be fed into the reliability and risk analysis, for example as an event in a fault tree (Section [-@sec-megbizhatosag]).
+
+Among the best known methods, THERP is the procedure developed by Swain and Guttmann for nuclear power plant applications, based on a detailed breakdown of tasks [@swain1983]. **HEART** is Williams's simpler method, which can be applied quickly [@williams1988]. HEART makes its estimate in three steps:
+
+1. we assign the task to a **generic task type**, which has a nominal error probability. For example, that of a completely familiar, well-designed, highly practised routine task repeated several times an hour is 0.0004; that of restoring a system by following a prescribed procedure, with some checking, is 0.003;
+2. we identify the **error-producing conditions**, each with a multiplier representing its maximum effect. A shortage of time, for example, can increase the error probability by a factor of at most 11, and poor, ambiguous or ill-matched feedback by a factor of at most four;
+3. for each condition we estimate the proportion of its effect that applies in the situation (0–1), and calculate the error probability as follows:
+
+$$
+\mathrm{HEP} = \mathrm{GTT} \cdot \prod_{i} \left[ (\mathrm{EPC}_i - 1) \cdot \mathrm{APOA}_i + 1 \right] ,
+$$ {#eq-heart}
+
+where GTT is the nominal probability of the generic task type, $\mathrm{EPC}_i$ is the multiplier of the $i$-th condition, and $\mathrm{APOA}_i$ is its assessed proportion of affect.
+
+The quantitative results of HRA have to be treated with caution. The estimates depend largely on the judgement of the analyst, and the uncertainty of the absolute values can be as much as an order of magnitude. The strength of the method lies rather in **comparison**: it shows which design variant or intervention reduces the error probability most, and which condition contributes most to it [@kirwan1994].
+
+::: {.eset eset="A" title="CobotCell: the cover put on the wrong way round"}
+According to the HTA of CobotCell (Section [-@sec-ek-feladatelemzes]), putting the cover on (2.3) is one of the most likely places for incorrect insertion. The cover can be put on in two directions, and when it is the wrong way round some of the screws can still be tightened, but the gasket does not seal. The team used HEART to compare three variants.
+
+**Base variant.** The task is a practised routine task repeated many times an hour (GTT = 0.0004). Two error-producing conditions apply: time pressure (multiplier 11, applying at 10% by the team's estimate: $10 \cdot 0.1 + 1 = 2.0$) and poor feedback, because a reversed cover looks hardly any different from a correct one (multiplier 4, at 50%: $3 \cdot 0.5 + 1 = 2.5$). The estimated error probability is $0.0004 \cdot 2.0 \cdot 2.5 = 0.002$. With about 610 motors a day this means 1.2 reversed covers a day on average.
+
+**With feedback.** An optical sensor checks the position of the cover, and the HMI signals immediately. The condition of poor feedback disappears: $0.0004 \cdot 2.0 = 0.0008$, or 0.5 cases a day, but the operator corrects these before the screwdriving begins.
+
+**Error-proof design.** Asymmetric locating pins are fitted in the fixture, so the cover physically cannot be inserted the wrong way round. This error mode disappears.
+
+The team chose the error-proof design, because it does not just detect this error but makes it impossible, and it cost less than the sensor. The absolute values of the calculation are uncertain, but the order was clear, and that is enough for the decision.
+:::
+
+### Designing against errors {#sec-hiba-megelozes}
+
+There are several levels of defence against errors, and they are not equally effective:
+
+1. **making the error impossible:** forcing functions and error-proof design. The wrong action physically cannot be carried out;
+2. **detecting the error immediately:** feedback, sensors and automatic checking before the consequence of the error develops;
+3. **limiting the consequence:** making the error reversible (undo, confirmation), tolerant design;
+4. **preparing the human:** training, procedures, checklists.
+
+The order matters: the solutions at the top of the list are built into the system and do not depend on whether the human happens to be paying attention. Those at the bottom of the list are necessary, but not sufficient on their own.
+
+#### Error-proof design
+
+**Poka-yoke** (Japanese for, roughly, “avoiding inadvertent errors”) is associated with Shingo, who made it one of the basic tools of zero-defect manufacturing [@shingo1986]. Poka-yoke solutions either prevent the error (for example, a part that fits in only one direction) or signal it immediately (for example, if a part is left on the tray after assembly, the operation cannot be completed). Shingo also stressed the place of inspection: the error has to be detected at its source, at the moment it arises, and not at final inspection [@shingo1986].
+
+Norman describes three types of **forcing function** [@norman2013]:
+
+- **interlock:** the operations can be carried out only in the correct order (for example, a microwave oven does not start with its door open);
+- **lock-in:** the system does not allow an operation to be ended prematurely (for example, software asks for confirmation when you exit without saving);
+- **lockout:** the system prevents entry to a dangerous place or state (for example, an energy source padlocked for the duration of maintenance).
+
+::: {.eset eset="C" title="TurnTech: lapses at shift handover"}
+In the analysis of the causes of TurnTech's delays (Section [-@sec-kre-csoport]), incomplete shift handover came fifth. In the verbal handover some of the urgent information regularly got lost: a typical lapse, made worse by fatigue at the end of the shift and by interruptions. The team did not issue yet another instruction (“handovers must be more careful”), but built a short, structured handover sheet into the MES. On the sheet the scheduler automatically displays the open deviations and the next shift's orders with deadlines, and the outgoing shift supervisor only has to add their comments. The shift cannot be closed without completing the handover sheet (lock-in), and the next shift supervisor acknowledges having read it.
+:::
+
+::: {.eset eset="B" title="HillBike: when the lock didn't lock"}
+In HillBike's first trial run, some of the users left the bicycle without it being secured in the dock: they had not pushed it in all the way. The rental stayed open, the user was charged, and the bicycle stood unattended. This is a slip: the user's intention was right, the execution inaccurate, and the cause of the error was poor feedback. The remedy was stronger feedback: the dock signals successful locking with a green light and a sound, and unsuccessful locking with a flashing yellow light, while the app sends a notification if the bicycle has not been secured within five seconds. By the following month the problem had fallen to a fraction of what it had been.
+:::
+
+### Human error in risk analysis and in the organisation {#sec-hiba-szervezet}
+
+Human errors have to be built into the risk analysis in the same way as technical failures. In the FMEA (Section [-@sec-fmea]), the operations of the HTA are the process steps, and the failure modes are the possible human errors (omission, wrong order, wrong execution, delay). In fault trees (Section [-@sec-megbizhatosag]), human errors can appear as basic events. System-theoretic safety analysis (Section [-@sec-biztonsag]), in turn, explicitly examines what control decisions can lead to a hazardous state, whether the controller is a human or a machine.
+
+An organisation can learn from errors if it hears about the errors and about the near misses. For this, reporting must not automatically bring punishment. According to Reason, one characteristic of organisations that follow the system approach is that they deliberately build a reporting culture, and distinguish punishable, deliberate violations from human errors that do not deserve punishment [@reason2000]. This distinction is usually called a just culture.
+
+::: {.kitekintes title="Human performance as a resource"}
+Newer schools of thought in safety science also point out that the human is not only a source of error but also a source of the system's resilience. Most days pass without trouble because people continuously notice and correct the small deficiencies of the system, and adapt to unexpected situations. If a development project aims only at eliminating human error, and in doing so removes the possibility of human intervention, it may lose this resilience as well. The design goal is therefore twofold: to protect against errors, and to preserve what works in people for the benefit of the system.
+:::
+
+::: {.hiba title="“The operator made an error”"}
+One of the most common, and least useful, findings of accident investigation reports. If the investigation stops here, and the response is to warn the operator or issue yet another instruction, the system does not change. The right question is this: why did the action seem reasonable in that situation, and what latent conditions (design, procedure, time pressure, training) made it possible for the error to have consequences?
+:::
+
+::: {.osszefoglalo}
+- According to the system approach, human error is a consequence rather than a cause: it stems from hidden deficiencies in the workplace and the organisation. In the Swiss cheese model, trouble occurs when the holes in the layers of defence line up.
+- In Reason's classification, an unsafe act can be a slip, a lapse, a mistake or a violation. According to Rasmussen, behaviour is skill-based, rule-based or knowledge-based. Different tools are effective against the different types.
+- Performance is influenced by time pressure, feedback, fatigue, familiarity with the task and many other factors. Norman's design principles (signifiers, mapping, feedback, constraints, forcing functions) help the right action.
+- Human reliability analysis identifies, quantifies and reduces human errors. HEART modifies the nominal probability of the task type with the error-producing conditions. The absolute values are uncertain; the method is for comparing variants.
+- The defences against errors in order of effectiveness: making them impossible (poka-yoke, forcing functions), immediate detection, limiting the consequence, preparation. Human errors are part of the FMEA, the fault tree and the safety analysis; organisational learning needs a just reporting culture.
+:::
+
+::: {.onell}
+1. Why does systems engineering have to treat hardware, software and the human as equals? What is the economic argument for it?
+2. List at least five elements of the content of an HSI plan.
+3. Formulate a verifiable usability requirement for the interface of TurnTech's shift supervisors, with every element of the ISO 9241-11 definition.
+4. What is the difference between the second and the third level of situation awareness? Give an example from the user interface of CobotCell.
+5. In a work process the forward inclination of the trunk is 35° for a short time. How would you evaluate this using the zones of ISO 11226, and what would you do?
+6. What is the role of the plan in an HTA? Write down a two-level HTA with plans for the task “making coffee with a coffee maker”.
+7. The SUS score of an app is 72. What can we say about it, and what can we not?
+8. Why is function allocation said to be “more an art than a science”?
+9. How would you allocate two functions of warehouse order picking on the basis of the Fitts list: (a) selecting the right item from a shelf, (b) checking the quantity picked?
+10. At which Sheridan–Verplank level does a navigation app operate that recommends a route and starts only if the user approves it? And a car's emergency brake assist?
+11. Write down the automation profile of an automatic laboratory sample analyser in the four stages.
+12. What is Bainbridge's second irony? How can its effect be reduced?
+13. What is the difference between misuse and disuse? What can cause the latter in an alarm system?
+14. Why is power and force limiting not enough in CobotCell?
+15. What is the difference between the person approach and the system approach? Which one leads to lasting improvement, and why?
+16. Classify the following cases according to Reason's categories: (a) the operator presses the button in the usual place, but on the new interface that is where “delete” is; (b) after a telephone call, the maintainer forgets to refit the protective cover; (c) the shift supervisor applies the usual restart to an unusual fault, but it does not help here; (d) the workers regularly bypass the slow safety check.
+17. The nominal error probability of a task is 0.003. Two error-producing conditions apply: a multiplier of 11 at 20% and a multiplier of 3 at 50%. What is the estimated error probability?
+18. Why is HEART valuable even if its absolute values are uncertain?
+19. Give examples of an interlock, a lock-in and a lockout from an industrial environment.
+20. Why is an error-proof design better than a warning sign?
+21. How would you build the steps of CobotCell's HTA into a process FMEA?
+
+::: {.megoldas}
+1. Because the system creates the capability needed through the cooperation of the three elements; if the human is left out, the system will not provide the desired capability. The economic argument: design fixes most of the life cycle costs (according to Section [-@sec-eletciklus], about 85% of them by the end of design), and a considerable part of the operating costs is human (manpower, training, errors).
+2. Roles and responsibilities for integrating the HSI domains; HSI objectives and work products for each life cycle stage; entry and exit criteria of the reviews with measures; planned methods, tools and standards; identification and management of the HSI risks; alignment with the systems engineering plan.
+3. For example: “After one week of practice following the introduction of the interface (context), shift supervisors (user) shall identify the orders affected by a machine stoppage (goal) without error in at least 95% of the trials (effectiveness), within at most 30 s (efficiency), and the SUS score of the interface shall be at least 70 (satisfaction).”
+4. The second level is understanding the situation: for example, the interface signals that the torque error keeps recurring at screw 3. The third level is projection: for example, it signals that if the error continues like this, the bit will need replacing in 40 cycles, or that 12 scrapped parts can be expected by the end of the shift.
+5. The 35° falls in the conditionally acceptable zone; acceptability depends on the holding time and on support. For a short time and with support it may be acceptable, but it is worth modifying the workplace (height, placement of parts) so that the inclination falls below 20°.
+6. The plan gives the order and conditions in which the subgoals are carried out. Example: 0 make coffee; plan 0: 1 > 2 > 3 > 4. 1 fill with water; 2 add the coffee (2.1 insert the filter, 2.2 put ground coffee in the filter; plan 2: 2.1 > 2.2); 3 switch on; 4 serve when it has brewed (plan 4: wait until the indicator light goes out, then pour).
+7. The 72 is above the average (68), and is close to the rating “good” on the adjective scale of Bangor and co-authors. It does not tell us whether users use the app effectively and efficiently, nor which function is causing trouble: for that, observation and task measurement are needed.
+8. Because the decision depends on many considerations that are hard to compare with each other: capabilities, cost, acceptance by those concerned, the quality of work and the handling of rare situations, and there is no single rule for these that can be applied mechanically.
+9. (a) Recognising and gripping varied items requires pattern recognition and dexterity; this is traditionally a human strength (although machine vision is developing). (b) Checking the quantity requires accuracy and consistency; this belongs to the machine (scales or barcode reading).
+10. The navigation app operates at level 5 (it carries out the recommendation if the human approves). Emergency brake assist is at around level 7 (it acts automatically, then informs), because the reaction time leaves no room for human approval.
+11. For example: information acquisition 9 (automatic identification and measurement of the samples), analysis 8 (automatic evaluation of the results against the reference ranges), decision 4 (the system flags the abnormal result, the specialist decides), implementation 7 (the approved result is forwarded automatically, and the system informs the user).
+12. After automation the human is left to handle the rare, unexpected, difficult situations, while the practice and situational knowledge needed for this deteriorate precisely because of the automation. It can be reduced with regular practice (simulation, manual operation), active tasks alongside supervision, and transparent displays.
+13. In misuse the human relies on the automation even when they should not (they do not notice its errors); in disuse they do not use it when they should. In an alarm system a common cause of disuse is the large number of false alarms: the operator learns to ignore the signals.
+14. Because the sharp bit of the screwdriving head moves close to the operator's hands, and with this tool contact can cause injury even at limited force. Speed and separation monitoring is therefore needed, which prevents contact.
+15. The person approach blames the individual and tries to change the individual (warning, disciplinary action); the system approach regards the error as a consequence of the conditions, and changes the conditions. The latter leads to lasting improvement, because the next person in the same situation no longer falls into the same trap.
+16. (a) slip (attention, the usual movement in the wrong place); (b) lapse (memory, after an interruption); (c) rule-based mistake (a good rule in the wrong situation); (d) routine violation.
+17. $(11 - 1) \cdot 0.2 + 1 = 3.0$; $(3 - 1) \cdot 0.5 + 1 = 2.0$; $\mathrm{HEP} = 0.003 \cdot 3.0 \cdot 2.0 = 0.018$.
+18. Because the relative differences are enough to compare variants, and these are less sensitive to the uncertainty of the estimates. The method also shows which condition contributes most to the error, that is, where it is worth intervening.
+19. Interlock: the press starts only when the guard door is closed. Lock-in: the machine controller does not allow the tool change to be ended until every fixing screw has been tightened. Lockout: a main electrical switch padlocked for the duration of maintenance.
+20. Because a sign relies on human attention, which lapses under fatigue, time pressure and routine; an error-proof design makes the wrong action physically impossible, whether or not the human is paying attention.
+21. Every operation of the HTA (for example 2.2, 2.3) becomes a process step. For each step we list the possible human error modes (omission, wrong order, wrong execution, for example a reversed cover), their effect (leakage), their cause (poor feedback, time pressure) and the existing control, and then we rate severity, occurrence and detection.
+:::
+:::
+
+::: {.projekt title="Project step"}
+**Project step: the human in the system**
+
+For your own development project:
+
+1. list the user groups (operators, maintainers, end users, extreme cases), and describe their context of use;
+2. formulate at least two verifiable usability or ergonomic requirements with the elements of ISO 9241-11;
+3. prepare an HTA for the most important operator or user task, with plans and time estimates;
+4. plan how you will measure usability (SUS, task measurement) and workload (NASA-TLX) during validation.
+
+Templates and notebooks for HTA and NASA-TLX/SUS can be found in the Practical guide.
+
+**Project step: function allocation**
+
+For your own development project:
+
+1. select at least six functions from the functional hierarchy, and allocate them to a human, a machine or joint execution on the basis of the Fitts list and the allocation criteria, giving reasons;
+2. for the two most important automated functions, determine the automation profile in the four stages;
+3. describe what tasks are left for the human, and whether they make up meaningful work that can be practised;
+4. design at least one degraded mode, and describe what requirements it creates.
+
+The template and notebook for function allocation can be found in the Practical guide.
+
+**Project step: human errors**
+
+For your own development project:
+
+1. for at least five operations of the HTA, list the possible human errors according to Reason's categories;
+2. for the two with the most serious consequences, identify the error-producing conditions, and use HEART to estimate the error probability in at least two design variants;
+3. propose at least one error-proof (poka-yoke) solution or forcing function;
+4. transfer the human error modes to the project's FMEA (Section [-@sec-fmea]).
+
+:::

@@ -1,0 +1,128 @@
+# Context diagram and interface list {#sec-kontextusdiagram}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Drawing the boundary of the system: which external entities it is connected to and by what flows (data, signals, material, energy, activity), and what is not part of the development.
+- **Learning outcome:** after working through this tool page you will be able to define the boundary of a system, draw its context diagram, classify the interactions that cross the boundary by type, and arrange them in an interface list.
+- **V step:** 1. Problem; input to the requirements (interface requirements) and to integration.
+- **Input:** description of the development task, first list of stakeholders, knowledge of the existing processes and systems.
+- **Output:** context diagram, interface list with owners, a record of “what is not part of the system”.
+- **Time needed:** 1–2 hours of teamwork for the first version; refining it with the stakeholders is a continuous activity.
+- **Handbook:** [Chapter 3](../../kezikonyv/fejezetek/03-modellek.html), Section 3.3.
+:::
+
+## When to use it
+
+- **At the very beginning of the project**, while the task is still being formulated. The context diagram is one of the quickest ways to make sure that the team and the customer mean the same thing by “the system”.
+- **When there is disagreement about what belongs to the development.** On the diagram, everything outside the central shape is part of the environment. We do not design it, but we have to fit in with it.
+- **In discussions with suppliers** and in requests for quotation. The diagram and the interface list make it clear what the supplier has to deliver and what it has to connect to.
+- **Before integration and transition.** Every row of the interface list is a connection to be checked.
+
+## Steps
+
+![The steps of drawing up a context diagram.](../abrak/gen/lepesek-kontextusdiagram.svg){#fig-lepesek-kontextus width=100%}
+
+1. **Name the system after its task.** Do not name the solution (“MES”, “mobile app”) but what the system has to do (“order fulfilment system”, “bike-sharing service”). That way the name does not rule out possible solutions too early.
+2. **Collect the external entities.** Your sources are the list of stakeholders (Tool page [-@sec-erdekelt-azonositas]), the elements of the containing system, the life cycle stages (who delivers, who services, who scraps it) and the existing IT systems. An entity may be an organisation, a person in a role, another system or the natural environment.
+3. **Record the interactions.** For every entity ask: what crosses the boundary, in which direction, and of what type is it? The types are **data** (information to be processed), **signal** (a state or event that calls for a reaction), **material**, **energy** and **activity** (work done on the system by an external party) [@kossiakoff2011, Section 3.4].
+4. **Use specific labels and one-way arrows.** Instead of “data exchange with the bank”, draw two arrows: “payment request” outwards and “payment confirmation” inwards. Labels such as “data” or “communication” say nothing.
+5. **Check it with a table.** Count the inputs and outputs of each entity in the interface list. Where an entity has only inputs or only outputs, consider whether a flow in the opposite direction has been missed (confirmation, order, settlement). Check too whether any environmental effect has been left out: waste, emissions, noise. If you find a gap, go back to step 2.
+6. **Discuss it with the stakeholders.** Show the diagram to the customer and to the most important stakeholders. The answers to the question “Is anything missing?” are often the most valuable information in the project.
+7. **Develop the interface list further.** Assign an owner to every row (who is responsible for it) and, later, a related requirement (Tool page [-@sec-kovetelmeny-iras]). Internal interfaces are uncovered by the N-squared diagram (Tool page [-@sec-n2-dsm]).
+
+::: {.fogalom title="Interface elements"}
+In the interface list you can also record what kind of element implements the connection. According to Kossiakoff and co-authors, a **connector** transmits the interaction (cable, coupling, control panel), an **isolator** inhibits it (shielding, seal, protective cover), and a **converter** changes the form of the medium (A/D converter, gear train, keyboard) [@kossiakoff2011, Section 3.5]. For external interfaces this field is often still empty at the concept stage; in that case enter “–”.
+:::
+
+## Sample task and sample solution: the context diagram of HillBike
+
+**Sample task.** Define the system boundary of the HillBike bike-sharing service. Decide what belongs to the system (fleet, docking stations, app, back-end system, servicing, rebalancing), collect the external entities, and list the interactions crossing the boundary by type (data, signal, material, energy, activity).
+
+**Sample solution.** The project team named the system the *HillBike bike-sharing service*. The service includes the fleet, the docking stations, the app, the back-end system, servicing and the rebalancing team. The most important decision in drawing the boundary was that rebalancing and servicing are *part* of the system, even if the consortium later hands them over to a subcontractor. These are, after all, what determine the quality of the service.
+
+The team identified nine external entities and eighteen interactions (Table [-@tbl-vb-interfesz]; the full list is on the “Example –” sheets of the template).
+
+| External entity | Interaction | Direction | Type |
+|:--|:--|:-:|:--|
+| Users | hire request (app or card) | in | data |
+| Users | hire confirmation, fee information | out | data |
+| Users | charged electric bike | out | material |
+| Users | returned bike | in | material |
+| Users | fault report | in | data |
+| Payment provider | payment request / payment confirmation | out / in | data |
+| Public transport company | list of valid season tickets / settlement of hires made with joint season tickets | in / out | data |
+| Municipality | permit for the use of public space / usage and emissions report | in / out | data |
+| Energy supplier | electricity for the docking stations | in | energy |
+| Navigation providers | location of stations, number of available bikes | out | data |
+| Police | report of theft and vandalism | out | data |
+| Bike supplier | spare parts order / spare parts, warranty repair | out / in | data / material |
+| Battery recycler | spent batteries | out | material |
+
+: The interface list of HillBike (condensed view; in the template every direction has its own row). {#tbl-vb-interfesz tbl-colwidths="[26,50,10,14]"}
+
+![The context diagram of HillBike, drawn by the notebook from the interface list. Interactions of the same direction and type share one arrow.](../abrak/gen/kontextus-varosibringa.svg){#fig-kontextus-vb width=100%}
+
+**Lessons learned:**
+
+- **The check found a gap.** In the first version the bike supplier appeared only as an input (“spare parts, warranty repair”). Prompted by the table's “input only – is this right?” flag, the team realised that ordering spare parts and reporting warranty claims had been left out. Servicing cannot work without them, and both are tasks of the back-end system.
+- **Not every flag is an error.** Nothing does in fact go to the energy supplier, and nothing arrives from the navigation providers. The team approved these deliberately.
+- **An environmental effect is an interface too.** The battery recycler was not on the original list. The interview with the environmental NGOs revealed that what happens to spent batteries was a key question for them. The interface also entails a statutory record-keeping obligation.
+- **What is not on the diagram is not part of the system.** HillBike does not redesign the bus timetable, the city's parking system or the navigation apps, but it does design its connection to them.
+
+## Template and notebook
+
+- [kontextusdiagram_sablon.xlsx](../sablonok/kontextusdiagram_sablon.xlsx): the “Interface list” sheet has drop-down lists (direction, type, interface element) and automatic checks (missing data, label too general, row without an owner). The “Entities” sheet counts the inputs, outputs and types for each entity and flags the suspicious cases. The “Example –” sheets contain the completed lists of HillBike.
+- [kontextusdiagram.ipynb](../notebookok/kontextusdiagram.ipynb) · [Open in Google Colab]({{< var colab >}}kontextusdiagram.ipynb): draws the context diagram automatically from the interface list (this is how Figure [-@fig-kontextus-vb] was made) and performs the tabular checks. It runs straight away with the built-in example. To upload your own completed template, set the `OWN_TEMPLATE` variable to `True`.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple, quick to prepare, understandable to anyone | Shows neither the inside of the system nor the order of the flows in time |
+| Settles boundary disputes early and cheaply | Becomes crowded with many entities and interactions; split it into several views in that case |
+| Requirements and integration tests can be derived directly from the interface list | Qualitative characteristics (frequency, latency, data format) appear only in the interface list |
+| Brings missing stakeholders and environmental effects to the surface | Only as complete as the team's knowledge; consulting the stakeholders cannot be skipped |
+
+: Strengths and limitations of the context diagram. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A solution in the middle.** If the central shape is called “MES software”, the diagram already fixes the solution, and people and procedures are left out.
+- **Internal details in the black box.** If you draw subsystems inside the central shape, it is already architecture, not context.
+- **Two-way, meaningless arrows.** A “data exchange” arrow does not say what is passed on, or in which direction.
+- **Leaving out the “silent” entities.** The waste handler, the authority, the energy supplier or the maintainer is easily forgotten, although each of them has an interface to the system.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: draft interface list from a textual description"}
+```text
+Below is the description of a system to be developed.
+[PASTE THE DESCRIPTION HERE]
+
+Task: draft an interface list as a table with the following columns:
+external entity | interaction (what crosses the boundary) |
+direction (in/out from the system's point of view) | type (data,
+signal, material, energy, activity).
+Rules: every row has a single direction; labels must be specific
+(not “data” or “communication”); internal elements of the system must
+NOT appear as external entities. Mark with an asterisk the rows that do
+not follow from the description but are your own assumptions.
+```
+:::
+
+::: {.prompt title="Sample prompt: looking for missing entities and flows"}
+```text
+This is the interface list of our context diagram: [TABLE].
+Examine the whole life cycle of the system (procurement, installation,
+operation, maintenance, disposal) and its environmental effects (waste,
+emissions, noise, energy). List the external entities or interactions
+that may be missing, and for each of them state in which life cycle
+stage or for which effect it arises. Do not add to the table; the
+decision belongs to the team.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 1 (part two): context diagram"}
+Prepare the interface list of your own project in the template (at least six external entities and at least twelve interactions), and draw the context diagram by hand or with the notebook. For every flag on the checking sheet, write one sentence on why it is all right or what you have added. Show the diagram to at least one stakeholder and record what they suggested.
+:::

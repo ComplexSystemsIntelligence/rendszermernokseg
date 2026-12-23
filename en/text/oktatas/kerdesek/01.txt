@@ -1,0 +1,147 @@
+# 1. Systems and systems thinking
+
+@ sec-rsz-fogalom
+T: Which building blocks do Blanchard and Fabrycky use to describe a system?
++ components (elements)
++ attributes
++ relationships
+- costs
+= To these we add the boundary, which separates the system from its environment.
+
+E: Why does it matter that the standard definition of a system counts people and procedures among its elements?
++ because system performance depends on the interaction between the technical elements and people; if we treat the operator as environment, the design may leave out, say, loading time and ergonomics
+- because people are the most expensive elements
+- because procedures are required by law
+- because no drawing can be made without it
+= In the CobotCell the operator, the work instruction and the maintenance procedure are just as much part of the system as the servo motor.
+
+E: What is an emergent property?
++ a property that appears only in the whole, from the interaction of the elements, and cannot be derived from any single element
+- a property that appears in an emergency
+- the property of the most important element
+- the sum of the properties of the elements
+= Examples: the cycle time of the CobotCell, the availability of HillBike, safety.
+
+I+: Safety is an emergent property: a dangerous system can be built even from reliable components.
+= A hazard can also arise from the interaction of the elements; the desired properties cannot be “designed onto” individual elements one by one.
+
+E: What does it mean that a system is separated from its environment by its boundary?
++ the environment is what the system acts on and what acts on it, but which we do not design during development; it is we who draw the boundary
+- the boundary is always a physical wall or fence
+- the environment does not affect the system
+- the boundary is the cost ceiling fixed in the contract
+= The TurnTech team included in the system the flow of information and material from order intake to delivery.
+
+@ sec-rsz-hierarchia
+E: What is the containing system?
++ the larger system of which our system is an element
+- the smallest part of the system, not broken down any further
+- the organisation of the developing company
+- the test environment of the system
+= The containing system of the CobotCell is the plant’s production system.
+
+E: Why do we need to know the containing system?
++ because it determines the inputs and outputs; for the CobotCell it turned out that material handling delivers once an hour, in bins of 120 pieces
+- because we also have to pay the cost of the containing system
+- because the containing system has to be redesigned as well
+- because the standard prescribes its name
+= The containing system is often “discovered” only at the design review, which is expensive.
+
+P: Match the hierarchy level with the CobotCell example.
+~ containing system :: the plant’s production system
+~ system :: the CobotCell
+~ subsystem :: the screwdriving unit
+~ part :: an elementary item that is not broken down any further
+= We record the hierarchy as a product breakdown structure (PBS); the WBS also builds on it.
+
+E: What characterises a system of systems (SoS)?
++ its elements are themselves independently owned and independently operating systems
+- it has only one owner
+- all its elements are of the same type
+- it has no environment
+= HillBike creates its real value together with the bus network, the card system and the navigation apps.
+
+@ sec-rsz-muszaki-gazdasagi
+E: Where is TurnTech’s control loop broken?
++ in the information subsystem: the production manager hands out the work on Monday but learns only on Friday afternoon what has been completed, so the loop closes with a delay of one week
+- in the technical subsystem, because the machines are obsolete
+- in the economic subsystem, because the company is loss-making
+- at the customers
+= A techno-economic system consists of technical, economic and information subsystems, or of a controlling and a controlled subsystem.
+
+@ sec-rsz-komplexitas
+E: What characterises a complex situation in the Cynefin framework?
++ cause and effect can be recognised only in retrospect; we have to proceed with safe-to-fail experiments and fast feedback
+- cause and effect are obvious to everyone
+- cause and effect can be established in advance by expert analysis
+- no cause and effect can be recognised, so we must act first
+= Snowden and Boone (2007); expert analysis works in a complicated situation, not in a complex one.
+
+E: What is the typical mistake when a complex problem is treated as a complicated one?
++ a “perfect” plan is prepared over several months and collapses after the first real use, because the users behave differently
+- too many prototypes are built
+- the system turns out too simple
+- the documentation is not produced
+= The opposite mistake: a task that could be analysed well is solved by expensive trial and error.
+
+P: Match the basic task with what is unknown.
+~ systems analysis (direct problem) :: the output
+~ systems design (first inverse problem) :: the system itself
+~ systems control (second inverse problem) :: the input
+= Design is at the heart of systems engineering; inverse problems usually have many solutions.
+
+E: What kind of task is this: “How many stations and how large a fleet are needed for 95% of rentals to be successful?”
++ design, because what we are looking for is the system itself
+- analysis, because we are looking for the output
+- control, because we are looking for the input
+- none of these
+= By contrast, “how many bikes will be at a station at 8 in the morning” is analysis, and choosing how often the rebalancing van runs is control.
+
+@ sec-rsz-visszacsatolas
+E: Schedule slip → overtime → fatigue → scrap → schedule slip. What kind of loop is this?
++ reinforcing, because every link is positive; in the longer term overtime makes the situation worse
+- balancing, because overtime solves the slip
+- not a loop, because there is no feedback
+- neutral
+= A typical case of the trap of treating symptoms.
+
+E: What is balancing (negative) feedback?
++ the change limits itself and steers the system towards a goal or an equilibrium
+- the change strengthens itself
+- the system output always decreases
+- the system returns to its initial state whatever happens
+= Loop B1 of HillBike: because of the hilly terrain, use itself degrades availability.
+
+@ sec-rsz-harom-fogalom
+E: What is the difference between systems thinking and systems engineering?
++ systems thinking is a general way of thinking; systems engineering is its engineering application throughout the life cycle of a specific system, with its own processes and responsibilities
+- the two are the same
+- systems thinking applies only to software
+- systems engineering is a school of philosophy
+= The term engineering systems refers to large sociotechnical systems.
+
+E: What does Boehm’s classic pair of questions express?
++ it is not enough to build the product well (it fulfils the requirements); we also have to make sure that we build the right product (it serves the real need)
+- the product should be cheap and quick
+- the product has to be tested twice
+- the product has to be developed by two teams
+= This is the difference between verification and validation.
+
+@ sec-rsz-rendszermernok
+I+: Sheard’s systems engineering roles are not job positions: in a small project a single engineer may fill all of them.
+= In a large project the roles are filled by different people; in a small one by a single engineer or the project manager.
+
+@ sec-rsz-ipar50
+T: Which values does Industry 5.0 make the starting point of design?
++ human-centricity
++ sustainability
++ resilience
+- minimising headcount
+= Industry 5.0 is not a list of new technologies but a choice of values.
+
+E: Why is it not enough if the objective of a collaborative robot cell is to halve the headcount?
++ because it focuses solely on cost and ignores the workers as stakeholders; according to human-centricity, technology should support people’s abilities
+- because cutting headcount is prohibited
+- because a robot is more expensive than a person
+- because the cell would then be slower
+= A typical Industry 4.0 objective, which the Industry 5.0 approach complements.

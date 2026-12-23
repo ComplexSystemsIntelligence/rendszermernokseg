@@ -1,0 +1,113 @@
+# TRIZ: contradictions and inventive principles {#sec-triz}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Formulating a technical or physical contradiction and looking for ways to resolve it instead of settling for a compromise, with the help of the 39 general parameters, the 40 inventive principles, the separation principles and the ideal final result.
+- **Learning outcome:** after working through this tool page you will be able to formulate an engineering problem as a technical or physical contradiction, and find directions for resolving it with the contradiction matrix, the inventive principles and the separation principles.
+- **V step:** 4. Architecture (concept generation); can also be used in detailed design.
+- **Input:** the negative relationships in the roof matrix of the house of quality, conflicting requirements, a known weakness of a concept.
+- **Output:** a formulated contradiction, chosen principles, specific solution ideas with an evaluation.
+- **Time needed:** 1–2 hours of teamwork per contradiction.
+- **Handbook:** [Chapter 9](../../kezikonyv/fejezetek/09-kreativitas.html), Section 9.5.
+:::
+
+## When to use it
+
+- **When there is a negative relationship in the roof matrix of the house of quality** and the team is about to compromise.
+- **When two requirements conflict** and neither can be given up (for example quick operation and safety).
+- **When a concept gets stuck at one point** and the usual solutions do not work.
+- **It is not suitable** for a problem that has a known, proven solution: the literature or a standard is enough there.
+
+## Steps
+
+![The steps of resolving a contradiction with TRIZ.](../abrak/gen/lepesek-triz.svg){#fig-lepesek-triz width=100%}
+
+1. **Describe the specific problem** in one or two sentences, including the environment and the constraints.
+2. **Formulate the ideal final result:** the imaginary system that performs the function but costs nothing, has no harmful effects and takes up no space. This helps you to break away from existing solutions.
+3. **Formulate the technical contradiction:** improving which parameter makes which other parameter worse. Translate the specific characteristics into the language of Altshuller's 39 general parameters [@altshuller1984].
+4. **Look for a physical contradiction:** the same characteristic would have to take two opposite values. This is often the real problem behind the technical contradiction.
+5. **Choose a direction for the solution.** For a physical contradiction choose a separation principle: in time, in space, on condition or between system levels. For a technical contradiction choose inventive principles; the contradiction matrix, available in the literature and in TRIZ software, helps with the selection.
+6. **Write a specific idea for every principle chosen.** The principle only gives a direction; the specific solution requires professional knowledge.
+7. **Evaluate the ideas** for feasibility and expected effect.
+8. **Take the best ones further**, as new concepts or as modifications of a concept.
+
+## Sample task and sample solution: HillBike's lock
+
+**Sample task.** In HillBike's house of quality, the speed of hiring conflicts with the lock's resistance to forcing. Formulate the contradiction with the parameters of TRIZ, find the inventive principles suggested by the contradiction matrix, and develop solution ideas from them.
+
+**Sample solution.** In HillBike's house of quality there was a negative relationship between the speed of hiring and the lock's resistance to forcing. On the “Contradiction” sheet of the template the team worked as follows:
+
+| Step | Content |
+|:--|:--|
+| specific problem | the lock should open quickly when a bike is hired but be hard to force |
+| ideal final result | the bicycle stays where it is by itself until the authorised user takes it away |
+| technical contradiction | to be improved: ease of operation; gets worse: strength |
+| physical contradiction | the latch has to be both rigid and easy to move |
+| separation principle | on condition: rigid against unauthorised force, moves easily in response to an authorised request |
+| principles chosen | dynamics; preliminary action; replacement of the mechanical system |
+
+: TRIZ analysis of HillBike's lock. {tbl-colwidths="[28,72]"}
+
+The three principles gave rise to three ideas: a mechanically self-locking latch that is released only by a small actuator responding to an authenticated signal (dynamics); preparing the release as soon as the hire is approved (preliminary action); and replacing part of the physical resistance with positioning and an alarm (replacement of the mechanical system). According to the evaluation, the first is the most feasible and the most effective; the third is closest to the ideal final result, because less depends on the strength of the lock if the location of a stolen bicycle is always known.
+
+![The result: TRIZ analysis of HillBike's lock, from the contradiction through the inventive principles to the solution ideas.](../abrak/gen/eredmeny-triz.svg){#fig-eredmeny-triz width=100%}
+
+**Lessons learned:**
+
+- **The physical contradiction is often more fruitful.** The technical contradiction (“ease of operation versus strength”) tempts us to compromise; the physical contradiction (“rigid and movable”) steers us towards separation.
+- **The principles do not give ready-made solutions.** On its own, the principle of “dynamics” says nothing about the lock; the specific idea took knowledge of lock mechanisms.
+
+## Template
+
+- [triz_sablon.xlsx](../sablonok/triz_sablon.xlsx): the 39 general parameters in Hungarian and English; the 40 inventive principles with a short description and a general (industrial or everyday) example; contradiction worksheet with drop-down lists (parameters, separation principles, inventive principles), automatic display of the descriptions of the principles, and evaluation of the ideas. Filled in with the HillBike example.
+
+There is no notebook for TRIZ: the essence of the method is the thinking of the team, which calculation cannot replace. Language models can help to produce ideas for the specific application of the 40 principles (see the sample prompts).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Directs you towards resolving the contradiction instead of compromising | Takes a long time to learn; the methodology is complex [@ilevbare2013] |
+| A systematic “source of ideas”: the 40 principles widen the solution space | The principles are general; a specific solution requires professional knowledge |
+| The ideal final result helps you to break away from existing solutions | The suggestions of the contradiction matrix are not relevant in every field |
+| Connects well with the roof matrix of QFD | Successful application depends greatly on the organisational culture [@ilevbare2013] |
+
+: Strengths and limitations of TRIZ. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A badly formulated contradiction.** If the improving and the worsening parameter are not a real contradiction (for example, both are manifestations of cost), the principles do not help.
+- **Applying the principles mechanically.** The principles are guidelines, not recipes: for every principle you have to write at least one specific idea tailored to the problem.
+- **The contradiction matrix only.** The TRIZ toolkit is much richer; the physical contradiction and the separation principles often lead to a result faster.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: formulating the contradiction"}
+```text
+Our problem: [DESCRIPTION]. Two conflicting requirements: [A] and [B].
+Task: (1) formulate it as a technical contradiction (improving which
+parameter makes which other parameter worse), using the names of
+Altshuller's 39 general parameters; (2) formulate it as a physical
+contradiction (which characteristic would have to take two opposite
+values); (3) describe which separation principle (time, space,
+condition, system level) seems applicable, and why.
+Do not give a specific technical solution yet.
+```
+:::
+
+::: {.prompt title="Sample prompt: ideas for inventive principles"}
+```text
+Our contradiction: [wording]. Environment and constraints:
+[DESCRIPTION].
+Inventive principles chosen: [names of 3–5 principles].
+Task: for every principle, write two specific solution ideas tailored
+to the problem, in one sentence each. Mark any idea that brings in a
+new risk (safety, cost, maintenance).
+Do not rank the ideas; the evaluation is done by the team.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 4 (part four): resolving a contradiction"}
+Find at least one contradiction in your own project (for example from the roof matrix of the house of quality, or from two conflicting requirements). Formulate it as a technical and as a physical contradiction, choose a separation principle and at least three inventive principles, write a specific idea for each principle, and evaluate them with the template.
+:::

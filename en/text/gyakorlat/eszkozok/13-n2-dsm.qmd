@@ -1,0 +1,110 @@
+# N-squared diagram and DSM {#sec-n2-dsm}
+
+::: {.cel title="Tool card"}
+- **What is it for?** The N-squared diagram identifies and describes the interfaces between the elements of the system; the design structure matrix (DSM) records the relationships in a matrix, in a form that can be analysed algorithmically, and suggests modules by clustering.
+- **Learning outcome:** after working through this tool page you will be able to identify and describe the interfaces between the elements of a system with an N-squared diagram, and suggest modules by clustering the DSM.
+- **V step:** 4. Architecture; the interfaces return in step 7 (integration).
+- **Input:** the elements of the architecture (subsystems, components or functions), the allocation table, the concept of operations.
+- **Output:** N-squared diagram with a description of the interfaces, DSM, suggested modules, list of module interfaces with interface owners.
+- **Time needed:** 1–2 hours for an N-squared diagram with 6–10 elements; 1–2 hours to fill in a DSM with 10–20 elements, a few minutes for the analysis with the notebook.
+- **Handbook:** [Chapter 8](../../kezikonyv/fejezetek/08-architektura.html), Sections 8.6 and 8.7.
+- **Source:** [@nasa2016seh, Section 6.3].
+:::
+
+## When to use it
+
+- **After the allocation**, when you already know what elements the system consists of and have to find out what they pass to one another.
+- **Before dividing the work among suppliers or teams:** the module boundaries should run along the weak relationships, and every module interface has to have an owner.
+- **When preparing the integration plan:** the list of interfaces is the basis of the integration and interface verification steps.
+- **In change management:** the DSM shows which other elements may be affected by a change to one element.
+
+## Steps
+
+![The steps of preparing the N-squared diagram and the DSM.](../abrak/gen/lepesek-n2-dsm.svg){#fig-lepesek-n2-dsm width=100%}
+
+1. **Choose the elements on one level.** Do not mix levels (for example a subsystem with a screw of another subsystem). An N-squared diagram can handle 5–10 elements, a DSM even several dozen.
+2. **Draw up the N-squared diagram.** The elements go on the diagonal. In the usual reading, the cell in row i and column j is the output of element i, which becomes an input of element j [@lano1977]. An empty cell means that there is no direct interface.
+3. **Describe the interfaces.** Write a short description in every cell: what is passed on (signal, data, material, energy, force) and, if already known, in what form. The source and purpose of the interface and the characteristics of the material, energy or information transferred have to be documented too [@kossiakoff2011, Section 3.5].
+4. **Draw up the DSM.** The same elements appear in the rows and the columns; 1 marks a relationship. In a component-based DSM the relationships are generally mutual, so the matrix is symmetric [@eppinger2012].
+5. **Check symmetry and completeness.** The template flags the asymmetric pairs of cells; look at the isolated elements (those without a relationship) as well.
+6. **Cluster.** Rearrange the rows and columns so that the relationships are concentrated in blocks around the diagonal [@browning2001]. The notebook suggests modules by hierarchical clustering and evaluates them with Newman's modularity measure [@newman2006].
+7. **Assign an owner to the module interfaces.** The relationships outside the blocks are the interfaces between the modules: these need a documented interface description and a person responsible.
+8. **Compare it with the organisation.** If the modules are developed by different teams or suppliers, check whether there is regular communication between the two sides of the module interfaces [@sosa2004].
+
+## Sample task and sample solution: CobotCell interfaces and HillBike modules
+
+**Sample task.** There are two tasks. Draw up the N-squared diagram of the CobotCell's six subsystems and interpret the density of the interfaces. Then cluster the design structure matrix (DSM) of HillBike's twelve elements and suggest modules based on it.
+
+**Sample solution.**
+
+**N-squared diagram.** The N-squared diagram of the CobotCell's six subsystems (Section 8.6 of the Handbook) contains 15 interfaces. The row and column of the cell control are the densest (typical of a centrally controlled architecture), and the row and column of the operator show four human–machine interfaces (inserting the part, acknowledgement, entering the zone, receiving the fault code and instruction). The “N2” sheet of the template contains this diagram and counts the interfaces by row and by column.
+
+**DSM.** The DSM of HillBike's 12 elements has 19 mutual relationships (the density of the matrix is 29%). The notebook carried out average-linkage hierarchical clustering based on the similarity of the neighbourhood patterns (Jaccard distance) (Figure [-@fig-dsm-klaszter]).
+
+![HillBike's DSM in the original and the clustered order, with the dendrogram. Drawn with the notebook.](../abrak/gen/nb-dsm-klaszter.svg){#fig-dsm-klaszter width=100%}
+
+Cut at three modules, the dendrogram gives the platform (rebalancing planner, back-end system, mobile app, payment module), the dock (mechanics, charging unit, controller) and the bike (frame and drive, lock, telematics, battery, motor). Of the 19 relationships, 14 fall within the modules and 5 between them. The Newman modularity is $Q = 0.374$, and greedy modularity maximisation from network science found the same three modules, which supports this division.
+
+**Lessons learned:**
+
+- **The five module interfaces** (lock–dock mechanics, frame–dock mechanics, battery–charging unit, telematics–back-end system, dock controller–back-end system) became the subject of the interface contracts between the three supplier packages.
+- **The back-end system is a central element:** it has five relationships and takes part in two module interfaces. Changes to it have to be handled with particular care.
+- **The algorithm makes a suggestion, not a decision.** Cut at two modules, the dock and the bike end up in one module; at four, the rebalancing planner becomes a module of its own. Which division is better also depends on the supplier market, the teams and the changes to be expected.
+
+## Template and notebook
+
+- [n2_dsm_sablon.xlsx](../sablonok/n2_dsm_sablon.xlsx): N-squared diagram for at most 8 elements, with the number of interfaces by row and by column; DSM for at most 20 elements with module assignment, degree, asymmetry check, and the number of relationships within and between the modules. Filled in with the CobotCell's N-squared diagram and HillBike's DSM.
+- [n2_dsm.ipynb](../notebookok/n2_dsm.ipynb) · [Open in Google Colab]({{< var colab >}}n2_dsm.ipynb): hierarchical clustering, dendrogram, original and clustered matrix (this is how Figure [-@fig-dsm-klaszter] was made), Newman modularity and comparison with a community detection algorithm.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Uncovers all pairwise interfaces systematically | Represents only pairwise relationships; interactions involving several elements remain hidden |
+| Empty cells are informative too: no interface has to be designed there | For large N the cells of the N-squared diagram become impossible to survey |
+| The DSM can be analysed algorithmically: clustering, sequencing, change propagation | The strength and type of a relationship are lost when condensed into a single number |
+| Provides a basis for the integration plan and for dividing work among suppliers | The result depends on how well it is filled in; missing relationships do not reveal themselves |
+
+: Strengths and limitations of the N-squared diagram and the DSM. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Mixed levels.** If the elements include both subsystems and parts, the matrix will be misleading.
+- **Only the “main” interfaces.** Power supply, earthing, cooling and mechanical fastening are often left out, although a considerable share of integration errors appear here.
+- **Leaving out the human.** The operator, the maintainer and the user are elements too: the human–machine interfaces also have to be shown.
+- **An interface without an owner.** If two teams develop the two sides of an interface and each believes that the other is responsible for it, the discrepancy comes to light only at integration.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: draft N-squared diagram"}
+```text
+The subsystems of our system: [LIST, with short descriptions].
+The main scenario of our concept of operations: [DESCRIPTION].
+Task: prepare an N-squared diagram as a table (row = output, column =
+input). In every non-empty cell, write what one subsystem passes to the
+other (signal, data, material, energy, force).
+Mark with [?] the cells where it is not certain that there is an
+interface, and word a clarifying question for each of them.
+Do not forget the human (operator, maintainer) as an element.
+```
+:::
+
+::: {.prompt title="Sample prompt: evaluating the division into modules"}
+```text
+Clustering our DSM gave the following modules: [MODULES].
+The relationships between the modules: [LIST].
+In our organisation, development is carried out by these
+teams/suppliers: [LIST].
+Task: (1) evaluate whether the division into modules fits the division
+of the organisation; (2) list the module interfaces that lie on the
+boundary between two different teams; (3) for each of them, suggest
+the contents of the interface description (what has to be recorded).
+Do not suggest a new division into modules, only identify the risks.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 4 (part two): interfaces and modules"}
+Prepare an N-squared diagram with at least five subsystems for the chosen concept of your own project, and describe the content of every interface. If you have at least eight elements, prepare a DSM, run the notebook, and evaluate the suggested modules. List the module interfaces and name a person responsible for each.
+:::

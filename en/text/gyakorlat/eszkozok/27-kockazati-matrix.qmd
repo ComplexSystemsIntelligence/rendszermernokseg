@@ -1,0 +1,116 @@
+# Risk matrix {#sec-kockazati-matrix}
+
+::: {.cel title="Tool card"}
+- **What is it for?** A consistent, subjective rating of risks by probability and severity; establishing how urgent their treatment is, and tracking the risks in a risk register.
+- **Learning outcome:** after working through this tool page you will be able to construct a calibrated risk matrix tailored to the project, and to rate and rank risks in it consistently.
+- **V step:** a cross-cutting activity over the whole life cycle; first when the concept is selected and in the hazard analysis, then at every review.
+- **Input:** identified hazards or project risks, the risk criteria approved by management.
+- **Output:** a calibrated risk matrix; a risk register with condition–consequence statements, form of treatment, responsible person and threshold; monthly tracking.
+- **Time needed:** 1–2 hours to construct and calibrate the matrix; 2–3 hours to fill in the register for the first time, half an hour for each monthly update.
+- **Handbook:** [Section 12.1](../../kezikonyv/fejezetek/12-kockazat.html#sec-kockazat), Sections 12.1.2–12.1.3 and 12.1.6.
+- **Source:** [@goldberg1994toolbox, section 3.1].
+:::
+
+## When to use it
+
+- **In hazard analysis**, to rank the hazards (Tool page [-@sec-pha]): which have to be dealt with immediately and which later. The matrix makes subjective risk assessment consistent, but does not itself identify hazards [@ericson2015].
+- **To track project risks** (technical, cost, schedule): a register updated monthly shows which risks are not falling as planned.
+- **For communication**: management, the team and the stakeholders all understand the same scale and the same zones.
+- It is **not** suitable for a fine decision between two design variants of similar risk; that calls for quantitative analysis (reliability block diagram, fault tree, event tree: Tool pages [-@sec-rbd]–[-@sec-esemenyfa]).
+
+## Steps
+
+![The steps of constructing and using a risk matrix.](../abrak/gen/lepesek-kockazati-matrix.svg){#fig-lepesek-kockazati-matrix width=100%}
+
+1. **Define the targets and the categories.** What is exposed to risk (people, equipment, production, product, environment, project objective)? Each target needs its own description of severity, but the levels must be common [@milstd882e].
+2. **Construct the probability scale.** Adjacent levels should differ by an order of magnitude, and every level should have an exposure time (per year, over the lifetime, during the project).
+3. **Construct the severity scale** for each target, with concrete, recognisable descriptions (for example “injury requiring medical treatment”, “delay of 1–3 months”).
+4. **Mark out the zones.** There should be only as many zones as there are different forms of treatment (unacceptable, tolerable, acceptable), and one step in the matrix should cross at most one zone boundary. If both scales consist of order-of-magnitude steps, the sum of the levels ($S + P$) is proportional to the logarithm of the risk, so cells with the same sum lie along the iso-risk curves; this is why the template bases the zones on the sum.
+5. **Calibrate the matrix** with a scenario everyone knows: place it, and check whether its classification agrees with the shared judgement.
+6. **Have the zone boundaries approved by management.** It is not the analyst who decides how much risk to take.
+7. **Classify the risks** by the worst credible consequence, before the treatment and after the planned measures.
+8. **Treat and track the risks**: record the form of treatment, the responsible person and the threshold that triggers action, and update the scores every month.
+
+## Sample task and sample solution: the risks of introducing the MES at TurnTech
+
+**Sample task.** Record the project risks of introducing the MES at TurnTech in the risk register with their severity and probability, place them on the risk matrix, and track over six months how the risk profile changes as a result of the planned treatment.
+
+**Sample solution.** When it launched the first phase, the TurnTech team recorded eight project risks in the register (Handbook, Section 12.1.6). Some entries:
+
+| ID | Risk (abridged) | $S$/$P$ before | Treatment | $S$/$P$ after |
+|:--|:--|:-:|:--|:-:|
+| K1 | missing machine interfaces → delay of 2–3 months | 3/4 (ALARP) | survey before the contract is signed, hardware reserve | 3/2 (acceptable) |
+| K2 | the scheduler is bypassed → on-time delivery does not improve | 4/3 (ALARP) | involving the shift supervisors, logged reprioritisation | 3/2 (acceptable) |
+| K3 | dependence on the supplier → price of the later phases | 4/2 (ALARP) | sharing: price fixed in the framework contract | 3/2 (acceptable) |
+| K4 | outdated standard times → inaccurate proposals | 3/4 (ALARP) | reviewing the standard times with machine data | 2/2 (acceptable) |
+| K7 | cyberattack → production stops | 4/2 (ALARP) | network segmentation, backup procedure | 4/1 (acceptable) |
+
+: Extract from TurnTech's risk register. {#tbl-km-forgacs tbl-colwidths="[6,38,14,28,14]"}
+
+Seven of the eight risks started in the tolerable region; after the planned treatment all of them are acceptable. The total score ($\sum S \cdot P$) fell from 76 to 40 in six months (Figure [-@fig-kockazati-matrix]).
+
+![TurnTech's risks before and after treatment, and the monthly development of the risk scores against the plan. Drawn with the notebook.](../abrak/gen/nb-kockazati-matrix.svg){#fig-kockazati-matrix width=100%}
+
+**Lessons learned:**
+
+- **The condition–consequence statement shows where to intervene.** The condition of K1 (“there is no digital interface”) is already true today; the measure reduces the probability by surveying the condition early, and the consequence with the reserve.
+- **Tracking reveals the risks that fall slowly.** In the third month K2 and K8 were still at their initial level. For K2 the action threshold (the proportion of reprioritisations made outside the system) was reached in the trial run, and the team launched the planned contingency measure.
+- **Severity often cannot be reduced.** The consequence of a cyberattack (K7) remained severe even after segmentation; only its probability fell. Such risks have to be watched at the residual level too.
+- **The resolution of the matrix is limited.** According to the notebook's simulation, the matrix puts about a third of all pairs of random risks in the same zone, although their true risks may differ several-fold [@cox2008].
+
+## Template and notebook
+
+- [kockazati_matrix_sablon.xlsx](../sablonok/kockazati_matrix_sablon.xlsx): a scale for personal, equipment and project risk, with two probability scales and adjustable zone boundaries; a risk register for up to 30 risks (zone and score before and after treatment, forms of treatment and statuses from drop-down lists); two 5 × 5 matrices with the number of risks; monthly tracking with an actual–plan chart. Filled in with the TurnTech example.
+- [kockazati_matrix.ipynb](../notebookok/kockazati_matrix.ipynb) · [Open in Google Colab]({{< var colab >}}kockazati_matrix.ipynb): placing the risks on the matrix, checking the continuity of the zones, simulating the resolution of the matrix following Cox's reasoning, and tracking the scores (this is how Figure [-@fig-kockazati-matrix] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple, quick to apply, easy to communicate | Subjective; the classification depends on the experience of the assessors |
+| Makes risk assessment consistent across the organisation | Poor resolution: different risks may end up in one cell [@cox2008] |
+| Shows the status before and after treatment in one figure | Near the cell boundaries a small difference in the estimate gives a different zone |
+| Together with the register it is the basis of continuous risk management | Does not identify hazards; does not deal with dependencies between risks |
+
+: Strengths and limitations of the risk matrix. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Probability without an exposure time.** “Rare”, but compared with what: in a shift, in a year or over the whole lifetime?
+- **Too fine a scale.** A 10 × 10 matrix creates an illusion of precision, although the classification is subjective.
+- **The worst imaginable case.** If we assess every risk by the worst imaginable consequence, everything will be red, and the matrix loses its power to discriminate; what is needed is the worst credible case.
+- **Deciding by colour.** Green does not mean that there is nothing to do, nor red that the risk must be reduced at any price; the decision requires a justification (ALARP).
+- **The forgotten register.** A register that is not updated after it was first filled in preserves the picture that was valid at the start of the project.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: formulating risk statements"}
+```text
+Our project: [DESCRIPTION]. We collected the following concerns at
+the team meeting: [LIST].
+Task: turn each of them into a risk statement in the form “Given
+that [condition that is true today], there is a possibility that
+[event], resulting in [consequence for the project objectives]”.
+If a concern is in fact a problem that has already occurred, or
+only a condition, say so. Do not give probability or severity:
+the team will estimate those.
+```
+:::
+
+::: {.prompt title="Sample prompt: checking the matrix"}
+```text
+The scales and zones of our risk matrix: [SCALES, ZONES].
+Task: check the matrix against the rules in the literature:
+order-of-magnitude probability steps, exposure time, number of
+cells and zones, continuity of the zones (at most one boundary per
+step). Suggest a calibration scenario that every member of the
+team knows. Do not change the zone boundaries: those are approved
+by management.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part four): risk matrix and register"}
+In your own project, construct a risk matrix with scales that suit the project, and calibrate it with a known scenario. Open a risk register with at least five project risks in condition–consequence form, with the form of treatment, a responsible person and an action threshold, and mark the expected residual risk.
+:::

@@ -1,0 +1,112 @@
+# Design of experiments (DoE) {#sec-doe}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Uncovering the effects and interactions of a few factors efficiently with designed experiments; finding a robust setting at which the effect of the noise factors is smallest.
+- **Learning outcome:** after working through this tool page you will be able to plan a full or fractional factorial experiment, calculate the main effects and interactions, and choose the robust setting.
+- **V step:** 5. Detailed design (setting parameters, robust design), 6. Implementation (process set-up), operation (process improvement).
+- **Input:** the response under study (a measurable characteristic), the factors and their levels, the distinction between design and noise factors, the measurement method.
+- **Output:** estimates of the main effects and interactions with their significance, interaction plots, a robust setting, the plan of a confirmation experiment.
+- **Time needed:** 1–2 hours for the planning; the execution depends on the nature of the experiment (a $2^3$ design with two replicates is 16 runs).
+- **Handbook:** [Chapter 13](../../kezikonyv/fejezetek/13-robusztus.html), Section 13.4.
+- **Source:** [@goldberg1994toolbox, section 7.5].
+:::
+
+## When to use it
+
+- **When several factors may influence a characteristic**, and we do not know which of them matters and how they act together. The purpose of the design of experiments is to determine the effects and interactions of the factors with as few experiments as possible [@montgomery2017].
+- **In robust design**: when we want to neutralise, through a design setting, the effect of noise factors that vary in manufacturing or in use (wear, temperature, material) [@phadke1989].
+- **In process improvement** (the analyse and improve phases of DMAIC, Tool page [-@sec-pdca-8d-dmaic]).
+- It does **not** replace physical understanding: choosing the factors and levels takes expert knowledge.
+
+## Steps
+
+![The steps of the design of experiments.](../abrak/gen/lepesek-doe.svg){#fig-lepesek-doe width=100%}
+
+1. **Fix the objective and the response**: what we want to achieve (target value, smaller spread), and what we measure (unit, measurement accuracy).
+2. **Select the factors**, and separate the **design factors** (which can be set freely) from the **noise factors** (which vary, and cannot be controlled or only at great expense) [@taguchi2005].
+3. **Determine the levels and the design**: with two levels, a $2^k$ full factorial design; with many factors, a fractional factorial design [@montgomery2017].
+4. **Plan the order and the replicates**: random order against disturbances that change over time, replication to estimate the experimental error, blocking against known nuisance factors [@montgomery2017].
+5. **Carry out the experiments** according to the plan, and record any deviations.
+6. **Estimate the effects**: main effect = mean at the high level − mean at the low level; the interactions are obtained in the same way from the product columns. The standard error of the effects is $2s/\sqrt{N}$, where $s$ is the standard deviation of the experimental error and $N$ the number of measurements.
+7. **Interpret the interactions, and choose a robust setting**: the interaction between a design factor and a noise factor shows at which setting the effect of the noise is smallest; the mean can be tuned to the target with another design factor.
+8. **Carry out a confirmation experiment** at the chosen setting.
+
+## Sample task and sample solution: the screwdriving torque of the CobotCell
+
+**Sample task.** Plan a $2^3$ full factorial experiment for the screwdriving torque of the CobotCell with the factors final rotational speed, screwdriving strategy and condition of the bit (a noise factor), with two replicates, and determine the main effects and the interactions.
+
+**Sample solution.** The team carried out a $2^3$ full factorial experiment with two replicates: A final rotational speed (low, high), B screwdriving strategy (one-stage, two-stage), C condition of the bit (new, worn; noise factor). The response is the measured torque, with a target value of 4.0 Nm (Handbook, [Chapter 13](../../kezikonyv/fejezetek/13-robusztus.html)).
+
+| Effect | Estimate [Nm] | t-value | Significant (5%)? |
+|:--|--:|--:|:-:|
+| A rotational speed | +0.086 | 5.98 | yes |
+| B strategy | −0.011 | −0.77 | no |
+| C bit (noise) | −0.092 | −6.41 | yes |
+| A×B | +0.025 | 1.71 | no |
+| B×C | +0.065 | 4.50 | yes |
+| A×C, A×B×C | < 0.01 | < 0.5 | no |
+
+: The effects in the $2^3$ experiment ($s = 0.029$ Nm, 8 degrees of freedom, standard error of the effects 0.014 Nm). {#tbl-doe-kobo tbl-colwidths="[30,22,22,26]"}
+
+![The Pareto chart of the effects, the interaction of the strategy and the bit, and the mean and robustness of the design settings. Drawn with the notebook.](../abrak/gen/nb-doe.svg){#fig-doe width=100%}
+
+**Lessons learned:**
+
+- **The effect of the noise factor can be neutralised.** With the one-stage strategy a worn bit reduces the torque by 0.157 Nm, with the two-stage strategy by only 0.028 Nm: the B×C interaction is significant, while the strategy by itself has no effect on the mean.
+- **Two design factors, two roles.** The strategy sets the sensitivity to noise, the rotational speed sets the mean. The means of the two two-stage settings lie on either side of the target (3.95 and 4.06 Nm), so the team chose an intermediate rotational speed and checked it with a confirmation experiment.
+- **Changing one factor at a time would have been misleading.** Had the team compared the strategies only with a new bit, it would have concluded that the difference (4.09 and 4.02 Nm) could be evened out with the rotational speed, and that the choice of strategy was of secondary importance. Only the interaction showed that the two-stage strategy is almost insensitive to wear.
+- **Replication made it possible to judge significance.** Without replicates the experimental error could not have been estimated.
+
+## Template and notebook
+
+- [doe_sablon.xlsx](../sablonok/doe_sablon.xlsx): factors and levels (design or noise), the $2^3$ design with its coded levels, random order and up to three replicates; effects, experimental error, standard error, t-value and significance; two-level interaction tables; a chart. Filled in with the CobotCell example.
+- [doe.ipynb](../notebookok/doe.ipynb) · [Open in Google Colab]({{< var colab >}}doe.ipynb): effects and p-values, Pareto chart, interaction plot, and a comparison of the design settings by mean and sensitivity to noise (this is how Figure [-@fig-doe] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A lot of information from few experiments [@montgomery2017] | A poor choice of factors and levels is misleading |
+| Uncovers the interactions | Two levels show only linear effects, not curvature |
+| By dealing with the noise factors, a robust setting can be designed [@phadke1989] | With many factors a full design is costly; a fractional design confounds the effects |
+| A statistically sound decision | Requires careful control of the experimental conditions |
+
+: Strengths and limitations of the design of experiments. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **One factor at a time.** The interactions remain hidden, and the number of experiments is no smaller either.
+- **Running in table order.** If we run the settings in the order of the table, an effect that changes over time (warming up, wear) is confounded with the effect of one of the factors.
+- **An experiment without replicates** followed by a significance test: the error cannot be estimated (or only with assumptions).
+- **Leaving out the noise factor.** If we do not include wear or temperature as a factor, the optimum found in the laboratory will not be robust in the plant.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: experimental design"}
+```text
+Characteristic under study: [RESPONSE, target value, method of
+measurement]. Possible influencing factors: [LIST].
+Task: help to select 3–4 factors, and separate the design factors
+from the noise factors with justification. Suggest two levels for
+each, the design (full or fractional factorial), the number of
+replicates, the random order and possible blocking. Do not invent
+numerical results.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the results"}
+```text
+The effects of the 2^k experiment, their t-values and the interaction tables: [TABLE].
+Design factors: [..], noise factors: [..], target value: [..].
+Task: interpret the significant effects and interactions, and
+suggest a robust setting: which design factor reduces the effect
+of the noise, and which can be used to tune the mean. Suggest a
+confirmation experiment. Do not recalculate.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (optional): design of experiments"}
+In your own project, plan a factorial experiment with at least three factors for the most important performance characteristic: response, factors (design and noise), levels, design, replicates, random order. If the experiment can be carried out (even with a simulation model), evaluate it with the template or the notebook, and propose a robust setting.
+:::

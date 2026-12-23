@@ -1,0 +1,114 @@
+# Histogram, scatter plot and stratified chart {#sec-hisztogram-szoras}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Displaying the distribution of a measured characteristic and assessing it against the tolerance zone (histogram), grouping the data to reveal differences (stratification), and examining the relationship between two variables (scatter plot, correlation, regression).
+- **Learning outcome:** after working through this tool page you will be able to assess the distribution of a characteristic within the tolerance zone with a histogram, calculate process capability indices, and examine causes with scatter plots and stratification.
+- **V step:** 9. Operation and continuous improvement; also for examining measurement data from verification and incoming materials.
+- **Input:** measurement data (at least 50–100 values for a histogram), the stratifying characteristic (batch, machine, shift), one or more possible explanatory variables, the specification limits.
+- **Output:** a histogram, descriptive statistics and capability indices for all data and for each stratum, a scatter plot with correlation and regression line, conclusions.
+- **Time needed:** 30–60 minutes from existing data.
+- **Handbook:** [Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html), Sections 20.3–20.4.
+- **Source:** [@goldberg1994toolbox, secs. 5.1, 5.5 and 5.7].
+:::
+
+## When to use it
+
+- **When you want to know the distribution of a characteristic or its position relative to the tolerance**: whether it is centred, how large its spread is, whether there are outliers or several peaks [@montgomery2020sqc].
+- **When the data come from several sources** (batches, machines, shifts, suppliers): stratification shows where the difference comes from [@ishikawa1982].
+- **When the relationship between a possible cause and the effect has to be examined**: scatter plot, correlation, regression [@montgomery2020sqc].
+- **After a signal on a control chart**, to look for the cause (Tool page [-@sec-kontrollkartya]).
+- **Less suitable** for detecting change over time (a control chart is the tool for that), and correlation does not prove a cause-and-effect relationship [@montgomery2020sqc].
+
+## Steps
+
+![The steps of using a histogram, stratification and a scatter plot.](../abrak/gen/lepesek-hisztogram-szoras.svg){#fig-lepesek-hisztogram-szoras width=100%}
+
+1. **State the question, and choose the variables**: what is the characteristic examined (Y), what is the stratifying characteristic, and what is the possible explanatory variable (X)?
+2. **Collect data with the strata marked.** The stratum has to be recorded when the data are collected; it can rarely be added afterwards.
+3. **Calculate the descriptive statistics**: mean, standard deviation, median, minimum, maximum.
+4. **Draw the histogram.** As a rule of thumb, the number of classes should be around the square root of the sample size; the classes should have equal width.
+5. **Compare it with the tolerance**: where is the mean, and how much margin is there to the specification limits (Pp, Ppk)?
+6. **Stratify**: draw a histogram for each stratum, and compare the means and standard deviations of the strata.
+7. **Examine the relationship with a scatter plot**, for all data and for each stratum: correlation, the slope and its confidence interval.
+8. **Interpret the result**, and mark what still has to be confirmed (the correlation, by an experiment or an engineering investigation).
+
+## Sample task and sample solution: two batches of screws at CobotCell
+
+**Sample task.** After the signal on the control chart, 60 trial joints were made with each of two batches of screws, and the number of uses of the driver bit was recorded. Use a histogram, a scatter plot and a stratified chart to examine what causes the change in torque.
+
+**Sample solution.** After the signal on the control chart, the team made 60 trial joints with each of two batches of screws (A: from the previous manufacturing site, B: from the new one), and recorded how many joints had already been made with the driver bit in use (Tool page [-@sec-kontrollkartya]). The results are shown in Table [-@tbl-hisztogram-kobo] and Figure [-@fig-hisztogram-szoras].
+
+| | All data | Batch A | Batch B |
+|:--|--:|--:|--:|
+| n | 120 | 60 | 60 |
+| mean [Nm] | 3.969 | 4.003 | 3.935 |
+| standard deviation [Nm] | 0.055 | 0.043 | 0.045 |
+| Pp | 1.20 | 1.55 | 1.49 |
+| Ppk | 1.02 | 1.53 | 1.01 |
+| correlation with driver bit use (r) | −0.06 | −0.25 | 0.06 |
+
+: The torque of the two batches of screws and its relationship with driver bit use. {#tbl-hisztogram-kobo tbl-colwidths="[46,18,18,18]"}
+
+![The combined and the stratified histogram, and the scatter plot of torque against driver bit use. Drawn with the notebook.](../abrak/gen/nb-hisztogram-szoras.svg){#fig-hisztogram-szoras width=100%}
+
+**Lessons:**
+
+- **Stratification revealed two narrow distributions.** The combined histogram is wide but has a single peak; only stratification shows that the mean of batch B is 0.068 Nm lower (Welch's t-test, p < 0.001).
+- **The combined capability index is misleading.** Ppk is 1.02 for all data and 1.53 for batch A: the poor combined value comes from the difference between the batches, not from the spread of the process.
+- **The effect of wear is small.** For batch A, torque falls by about 0.002 Nm per thousand joints (borderline p-value), which agrees with the experiment on the two-stage tightening strategy (Handbook, [Chapter 13](../../kezikonyv/fejezetek/13-robusztus.html)); the effect of the batch is many times larger.
+- **Correlation is not a cause.** The link between batch and torque was confirmed by an investigation of the coating carried out together with the supplier.
+
+## Template and notebook
+
+- [hisztogram_szoras_sablon.xlsx](../sablonok/hisztogram_szoras_sablon.xlsx): “Data” (up to 300 rows: stratum, X, Y), “Statistics” (descriptive statistics and Pp, Ppk for all data and for up to three strata), “Histogram” (selectable class limits, combined and stratified histograms, marking of the classes out of tolerance) and “Scatter plot” sheet (correlation, slope, intercept, r², p-value of the correlation for all data and for each stratum). Filled in with the CobotCell example.
+- [hisztogram_szoras.ipynb](../notebookok/hisztogram_szoras.ipynb) · [Open in Google Colab]({{< var colab >}}hisztogram_szoras.ipynb): histogram with a fitted normal curve and a normality test, statistics for each stratum and comparison of the strata, regression with a confidence interval for the slope (this is how Figure [-@fig-hisztogram-szoras] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| A histogram shows at a glance the shape and position of the distribution and the margin relative to the tolerance [@montgomery2020sqc] | With a small sample or a poor choice of classes it may show a misleading shape |
+| Stratification is a simple way to separate the effects of the sources [@ishikawa1982] | Only strata recorded during data collection can be examined |
+| A scatter plot also shows the shape of the relationship and the outliers [@montgomery2020sqc] | Correlation does not prove causation; a third variable may produce an apparent relationship [@montgomery2020sqc] |
+| It needs few tools and can be done in a spreadsheet | It does not show change over time; a histogram describes a stable process |
+
+: Strengths and limitations of the histogram, stratification and the scatter plot. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Mixed strata.** A joint histogram of data from several sources may hide the differences or show a false “wide” distribution.
+- **Histogram of an unstable process.** If the process shifted in the meantime, the histogram shows a mixture of the two states; look at the control chart first.
+- **Correlation as a cause.** Correlation has to be confirmed by an experiment or an engineering investigation.
+- **Too few or too many classes.** The former blurs the shape, the latter makes it noisy.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: stratification plan"}
+```text
+The characteristic examined and the problem: [DESCRIPTION]. Possible
+sources in the process: [MACHINES, SHIFTS, BATCHES, SUPPLIERS, OPERATORS].
+Task: suggest stratifying characteristics and possible explanatory
+variables, and for each one describe what difference or relationship we
+would expect if it were the cause, and how it has to be recorded during
+data collection. Mark which question needs an experiment instead of
+observation.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the results"}
+```text
+Descriptive statistics and capability indices for each stratum:
+[TABLE]; correlation and regression: [TABLE].
+Task: write a short interpretation: what is the difference between the
+strata, how certain is it, how large is the effect of the explanatory
+variable compared with the difference between the strata, and what still
+has to be confirmed? Do not claim cause and effect on the basis of
+correlation alone; do not change the numbers.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: distribution and stratification"}
+Collect or simulate at least 60 measurements of a characteristic from your project, with at least two strata and one possible explanatory variable. Prepare combined and stratified histograms, calculate the capability indices, and examine the relationship with a scatter plot. State what the data prove, and what they do not.
+:::

@@ -1,0 +1,115 @@
+# Capacity and bottleneck {#sec-kapacitas}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Calculating the capacity of the resources of a process, the bottleneck, the flow rate, the utilisation of the resources and of labour, and the labour cost per unit; comparing variants (peak period, reallocation of tasks, expansion).
+- **Learning outcome:** after working through this tool page you will be able to calculate the capacity and utilisation of the resources of a process, identify the bottleneck, and make a proposal for expanding capacity.
+- **V step:** 6. Implementation (sizing the process); 4. Architecture (comparing concepts for the manufacturing or service system); 9. Operation (decisions on expansion).
+- **Input:** flowchart, the number of parallel units and the workload per unit for each resource, the demand, the working time, and the product mix if there are several product types.
+- **Output:** capacity by resource, bottleneck, flow rate, utilisation, cycle time, labour content, average labour utilisation, labour cost per unit.
+- **Time needed:** 1–2 hours after data collection for a process with five to ten resources.
+- **Handbook:** [Chapter 14](../../kezikonyv/fejezetek/14-folyamatelemzes.html), Sections 14.2–14.3.
+:::
+
+## When to use it
+
+- **When you have to decide whether the capacity of the process is sufficient** for an expected demand and, if not, where it has to be expanded.
+- **When you have to decide on an investment proposal** (new machine, new colleague): an expansion anywhere other than the bottleneck does not increase the output [@goldratt1984].
+- **When labour cost or staffing has to be planned**: idle time has to be paid for too [@cachon2013, chapter 4].
+- **When several product types share the resources**: the bottleneck depends on the product mix [@cachon2013, chapter 3].
+- **Less suitable** for estimating waiting and lead time when arrivals vary strongly; that takes a queueing model (Tool page [-@sec-sorbanallas]).
+
+## Steps
+
+![The steps of capacity analysis.](../abrak/gen/lepesek-kapacitas.svg){#fig-lepesek-kapacitas width=100%}
+
+1. **Define the flow unit, and draw the flowchart** (Tool page [-@sec-folyamatabra-vsm]).
+2. **List the resources**, and give the number of units (workers or machines) working in parallel at each ($m_i$).
+3. **Measure or estimate the workload**: how long it takes to process one unit at the resource ($p_i$). If there are several product types, do this for each type.
+4. **Calculate the capacity**: $K_i = m_i/p_i$ [@cachon2013, chapter 3].
+5. **Compare demand and capacity**: the flow rate is $R = \min\{D, \min_i K_i\}$; if demand is greater, the process is capacity-constrained.
+6. **Identify the bottleneck, and calculate the utilisation**: $u_i = R/K_i$. With several product types, the implied utilisation is the ratio of the total workload to the available time [@cachon2013, chapter 3].
+7. **Calculate the labour indicators**: cycle time $CT = 1/R$, labour content $\sum p_i$, average labour utilisation $\sum p_i / (CT \cdot \sum m_i)$, direct labour cost per unit $\sum m_i \cdot \text{hourly wage} / R$ [@cachon2013, chapter 4].
+8. **Examine variants**: peak period, reallocation of tasks, expansion of one resource, a different product mix. After every change, look for the bottleneck again.
+
+## Sample task and sample solution: HillBike's repair workshop
+
+**Sample task.** An average of 40 bicycles a day arrive at HillBike's repair workshop in one 7.5-hour shift. Calculate the capacity of the resources, find the bottleneck, and determine the flow rate, the cycle time and the average labour utilisation.
+
+**Sample solution.** An average of 40 bicycles a day arrive at the workshop in one 7.5-hour shift. Table [-@tbl-kapacitas-bringa] shows the base case.
+
+| Resource | $m$ | $p$ [min] | Capacity [units/h] | Utilisation |
+|:--|--:|--:|--:|--:|
+| intake, diagnostics | 1 | 6 | 10.0 | 53% |
+| washing | 1 | 4 | 15.0 | 36% |
+| brake repair | 2 | 14 | 8.6 | 62% |
+| **drivetrain repair** | 1 | 9 | **6.7** | **80%** |
+| final inspection | 1 | 5 | 12.0 | 44% |
+
+: The capacity of the repair workshop at 40 bicycles a day. {#tbl-kapacitas-bringa tbl-colwidths="[34,10,14,20,22]"}
+
+The bottleneck is drivetrain repair (50 bicycles a day). The process is demand-constrained, the flow rate is 5.33 units/h and the cycle time 11.25 minutes. The labour content is 38 minutes, the number of workers 6, and the average labour utilisation $38/(11.25 \cdot 6) = 56.3\%$. With a labour cost of HUF 4000 per hour (an example value), the direct labour cost of one bicycle is HUF 4500, of which only HUF 2533 is actual labour content.
+
+In the summer peak 55 bicycles a day are expected. In the base case the workshop would be capacity-constrained (50 a day), and a second washer would not help. If cleaning the chain (3 minutes) is moved to washing, the bottlenecks are washing and brake repair at 8.6 units/h; the peak demand can be served, labour utilisation rises to 77%, and the labour cost per unit falls to HUF 3273 (Figure [-@fig-kapacitas]). In reality the workshop repairs two kinds of bicycle: according to the “Multi-product” sheet, with 30 conventional and 10 electric bicycles the implied utilisation of drivetrain repair is 80%, and if the share of electric bicycles rose above 80%, even 40 bicycles a day could not be served.
+
+![Utilisation in the base case and the peak variant, the flow rate as a function of demand, and the maximum output as a function of the product mix. Drawn with the notebook.](../abrak/gen/nb-kapacitas.svg){#fig-kapacitas width=100%}
+
+**Lessons learned:**
+
+- **The bottleneck determines the output.** Expanding the washer would be worth nothing at the peak; reallocating the tasks solves the problem without any investment.
+- **Idle time is a cost.** The labour cost per unit depends not on the labour content but on the cycle time and the number of workers.
+- **High utilisation has a price.** In the peak variant the two bottlenecks work at 86%; with varying arrivals, waiting may already be significant here (Tool page [-@sec-sorbanallas]).
+- **The product mix is part of the capacity.** If the share of the more labour-intensive products rises, the capacity falls, even if the number of pieces does not change.
+
+## Template and notebook
+
+- [kapacitas_sablon.xlsx](../sablonok/kapacitas_sablon.xlsx): a “Baseline” and a “Variant” sheet with up to 12 resources (type: worker or machine), capacity, bottleneck, utilisation, idle time, labour utilisation, labour cost per unit and a utilisation chart; a “Multi-product” sheet for up to 4 product types with the implied utilisation and the maximum output. Filled in with the HillBike example.
+- [kapacitas.ipynb](../notebookok/kapacitas.ipynb) · [Open in Google Colab]({{< var colab >}}kapacitas.ipynb): an analysis of the two variants and of the “peak without reallocation” case, the implied utilisation, and the maximum output as a function of the product mix (this is how Figure [-@fig-kapacitas] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple, quick, requires little data | Works with averages; does not show the waiting caused by variation |
+| Shows clearly where expansion is worthwhile [@goldratt1984] | Assumes that the workloads are known and stable |
+| Links labour cost with the cycle time [@cachon2013, chapter 4] | Setup time and batch size have to be handled separately |
+| Can be extended to several product types | Flexible reallocation between workers can be examined only through variants |
+
+: Strengths and limitations of capacity analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Expanding where there is no bottleneck.** Expanding the most conspicuous resource, or the one that complains the most, often does not increase the output.
+- **Planning for 100% utilisation.** With varying arrivals, waiting grows quickly as full utilisation is approached [@hopp2008].
+- **Confusing workload with capacity.** Two parallel workers do not halve the workload but double the capacity; the labour content is unchanged.
+- **Forgotten setup time.** If the machine is changed over between batches, the capacity also depends on the batch size (Tool page [-@sec-oee]).
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: collecting the resources and workloads"}
+```text
+The steps of our process and the people working there: [DESCRIPTION].
+Task: prepare a list of resources for the capacity analysis:
+resource, type (worker or machine), number of parallel units, and
+the measurement by which we determine the workload per unit. Mark
+if a worker works at several steps, because the assignment of
+resources then has to be specified more precisely. Do not estimate
+figures.
+```
+:::
+
+::: {.prompt title="Sample prompt: variants of expansion"}
+```text
+The result of our capacity analysis: [TABLE: resource, m, p,
+capacity, utilisation]; the demand is now [D], at the peak [D2].
+Task: suggest at most four variants for serving the peak demand
+(reallocation, number of workers, shift length, machine), and for
+each indicate which resource will be the new bottleneck and what
+risk it carries. We will check the numbers with the template.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (part two): capacity and bottleneck"}
+Determine the resources, the capacity and the bottleneck of the process that implements your project, at the expected demand and at a peak demand. Calculate the labour utilisation, and examine at least two variants for relieving the bottleneck.
+:::

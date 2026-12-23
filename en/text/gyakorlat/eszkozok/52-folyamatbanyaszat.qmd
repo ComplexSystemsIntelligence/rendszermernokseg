@@ -1,0 +1,114 @@
+# Process mining basics {#sec-folyamatbanyaszat}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Discovering the process that actually runs from the event logs of IT systems (ERP, MES, administrative systems): variants, direct successions, deviations from the process model, waiting times and lead times.
+- **Learning outcome:** after working through this tool page you will be able to discover a process model from an event log, and to compare the actual process with the prescribed model.
+- **V step:** 9. Operation and continuous improvement; it provides input for in-service validation and for redesigning the process.
+- **Input:** an event log with case identifier, activity and timestamp (preferably also resource), the process model (for example BPMN), the attributes of the cases (due date, type).
+- **Output:** a data quality report, variants, a directly-follows graph, cases that deviate from the model, performance measures by case group, suggestions for improvement.
+- **Time needed:** extracting and cleaning the log often takes days; with a log that is ready, the analysis takes a few hours.
+- **Handbook:** [Chapter 15](../../kezikonyv/fejezetek/15-bpmn.html), Section 15.6; [Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html), Section 20.6.
+:::
+
+## When to use it
+
+- **When a process is supported by an IT system** and its steps are logged: the log gives an objective picture of how the process really works [@vanderaalst2016].
+- **After introduction**, to compare the planned (BPMN) model with reality (Tool page [-@sec-bpmn]).
+- **When performance falls short of the target**, and you have to find which variants, steps or resources cause the delay.
+- **In in-service validation**: unspoken expectations and workarounds show up in the log (Handbook, [Chapter 19](../../kezikonyv/fejezetek/19-validacio.html)).
+- **Less suitable** if the steps of the process are not logged, or if the notion of a case cannot be defined clearly; observation and interviews are the better tools then (Tool page [-@sec-folyamatabra-vsm]).
+
+## Steps
+
+![The steps of a process mining analysis.](../abrak/gen/lepesek-folyamatbanyaszat.svg){#fig-lepesek-folyamatbanyaszat width=100%}
+
+1. **State the question, and define the case.** What is a case (order, customer, product)? What are we trying to find out (delay, deviation, bottleneck)?
+2. **Extract the log**: case identifier, activity, timestamp, resource; if it comes from several systems, link them by the case identifier.
+3. **Check data quality**: missing timestamps and timestamps out of order, inconsistent activity names, incomplete cases [@vanderaalst2016].
+4. **Discover the variants and their frequencies**: how many different paths there are, and which are the most frequent.
+5. **Draw the directly-follows graph** with frequencies and waiting times (discovery).
+6. **Compare it with the model** (conformance checking): which cases deviate, and where.
+7. **Analyse performance**: lead time, waiting, due date performance by case group and by resource (enhancement).
+8. **Draw conclusions**: whether the model, the rules or the process has to be changed, and what has to be measured after the change.
+
+## Sample task and sample solution: TurnTech's MES log
+
+**Sample task.** Analyse the three-month event log (300 orders) of TurnTech's MES: check data quality, discover the real process, compare it with the to-be BPMN model, and find the cause of the deviations.
+
+**Sample solution.** The log of the first three months of the MES contains 300 orders and 2,499 events (simulated data in this example; Handbook, [Chapter 15](../../kezikonyv/fejezetek/15-bpmn.html)). Data quality is satisfactory: there are no missing timestamps or timestamps out of order, and all activity names are consistent. 89.3% of the orders were completed by their due date.
+
+**Discovery and conformance.** The directly-follows graph contains two paths that are not in the to-be model (Figure [-@fig-folyamatbanyaszat]): in 17.3% of the orders (52 cases) scheduling is followed by “order resequencing”, and in 11 cases measurement is skipped after machining, and the order goes straight to packing. The proportion of cases that deviate from the model is 20.3%.
+
+**Performance and the resource perspective.** From the resource perspective, the team examined which orders had been overtaken by resequenced orders on the same machine (Table [-@tbl-folyamatbanyaszat]).
+
+| Case group | Cases | Average lead time [days] | On time |
+|:--|--:|--:|--:|
+| resequenced | 52 | 6.0 | 100% |
+| overtaken (a resequenced order was processed earlier on the same machine) | 65 | 13.2 | 63% |
+| other | 183 | 8.8 | 96% |
+| total | 300 | 9.3 | 89% |
+
+: Lead time and due date performance of TurnTech's orders by case group. {#tbl-folyamatbanyaszat tbl-colwidths="[52,12,20,16]"}
+
+![The directly-follows graph with the successions that are not in the model, and lead time by case group. Drawn with the notebook.](../abrak/gen/nb-folyamatbanyaszat.svg){#fig-folyamatbanyaszat width=100%}
+
+**Lessons:**
+
+- **The log shows the real process.** Resequencing was not in the to-be model, yet in practice it happened to every sixth order.
+- **Resequencing does not remove the delay, it only moves it.** The resequenced orders were all completed on time, but the lead time of the overtaken orders was more than four days longer, and more than a third of them were late; on average, an overtaken order was preceded by nearly two working days of resequenced machining.
+- **Skipped measurement is a quality risk.** This is a question of conformance, not of efficiency: the 11 cases have to be investigated one by one.
+- **The conclusion applies to the model too.** The team built resequencing into the model and tied it to a rule; it made skipping the measurement impossible in the MES.
+
+## Template and notebook
+
+- [folyamatbanyaszat_sablon.xlsx](../sablonok/folyamatbanyaszat_sablon.xlsx): “Log” (event log with the mandatory columns and data quality flags: unknown activity name, time order error, the next activity and its conformance with the model), “Cases” (due date, lead time, delay, resequencing and deviation for each case), “Activities” (frequency, average duration, share of cases), “Model” (the permitted direct successions), “Successions” (directly-follows matrix, with successions not in the model in red) and “Summary” sheet. Filled in with TurnTech's simulated log.
+- [folyamatbanyaszat.ipynb](../notebookok/folyamatbanyaszat.ipynb) · [Open in Google Colab]({{< var colab >}}folyamatbanyaszat.ipynb): data quality, variants, directly-follows graph with waiting times, conformance checking, performance by case group and analysis from the resource perspective (this is how Figure [-@fig-folyamatbanyaszat] was made). For advanced algorithms (automatic discovery of a process model, token-based replay, alignments) we recommend the `pm4py` library [@berti2019pm4py].
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| It gives an objective, complete picture of the real process, not just of a sample or of what interviewees remember [@vanderaalst2016] | It sees only the steps that are logged; work outside the system (telephone, paper) stays hidden |
+| It shows the variants, the workarounds and the deviations from the model | The result depends on the quality of the log and on the right notion of a case [@vanderaalst2016] |
+| Performance can be analysed by case group and by resource | The log may contain personal data; the purpose and the data handling have to be laid down in advance |
+| After a change, the effect can be measured with the same method | It does not explain the causes; to interpret the deviations, the people involved in the process have to be asked as well |
+
+: Strengths and limitations of process mining. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **The wrong notion of a case.** If an order consists of several items and the log records each item, taking the order as the case may mix up the parallel items.
+- **Uncleaned log.** The same activity recorded under different names (“Measurement”, “3D measurement”, “Inspection”) creates false variants.
+- **Deviation as an error.** A case that deviates from the model is not necessarily wrong; the model may be incomplete. Both directions have to be examined.
+- **The spaghetti model.** With many variants the directly-follows graph becomes unreadable; it has to be filtered by frequency, period or case group.
+- **Handling personal data.** The resource column may refer to names; the purpose of the analysis and the way the data are handled have to be laid down in advance (Handbook, [Chapter 15](../../kezikonyv/fejezetek/15-bpmn.html)).
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: standardising activity names"}
+```text
+The activity names in the log and their frequencies: [LIST].
+Task: suggest consistent activity names (no more than 15), and give the
+old → new mapping in a table. Mark the names that may stand for two
+different activities, and those you cannot classify with certainty. Do
+not merge names that belong to different resources without asking.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting deviations"}
+```text
+The direct successions not in the model, with frequencies: [TABLE];
+performance by case group: [TABLE]; short description of the process:
+[DESCRIPTION].
+Task: for every deviation, give two or three possible explanations
+(incomplete model, workaround, data quality error), and for each one
+say what further data or question could settle it. Make suggestions
+only after the explanation has been confirmed.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: process mining"}
+If the process in your project is supported by an IT system, extract or compile an event log of at least 50 cases (a simulated log is also acceptable if you describe how it was made). Check data quality with the template, draw the directly-follows graph with the notebook, compare it with your BPMN model, and draw at least two conclusions about the model or the process.
+:::

@@ -1,0 +1,182 @@
+---
+aliases:
+  - 21-utemezes.html
+---
+
+# Scheduling, inventory and queueing {#sec-utemezes}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-utemezes.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- place the tasks of manufacturing operations management on the levels of enterprise–control integration (ISA-95);
+- formulate a scheduling problem (jobs, operations, resources, constraints, objective function) and represent it in a Gantt chart;
+- apply SPT, EDD and Johnson sequencing, and interpret which objective function each is optimal for;
+- describe a discrete-event system and decide when it has to be studied by simulation;
+- classify a queueing system in Kendall's notation, calculate the characteristics of the M/M/1 system and estimate the effect of variability;
+- calculate inventory turnover and inventory efficiency, and plan differentiated inventory management with ABC analysis.
+:::
+
+If you have ever sat in a doctor's waiting room, you have seen how a single late patient or one examination that drags on can stretch the wait by hours. The surgery was not overloaded; on average the work fitted comfortably into the day. Yet a queue built up. This is one of the most important lessons of queueing: the closer a system operates to full utilisation, the more sensitive it is to every fluctuation, and waiting does not grow steadily but explosively.
+
+Chapter [-@sec-folyamatelemzes] described the process in averages: flow, capacity, utilisation. Chapter [-@sec-bpmn] modelled the logic of the steps. This chapter examines three further questions that always arise when the realisation process is designed:
+
+- **Who should work on what, and when?** This is the question of scheduling.
+- **How long is the wait?** Queueing models and simulation give the answer.
+- **How much material and work in progress should we hold?** This is the question of inventory management.
+
+The three questions are linked by Little's law (Chapter [-@sec-folyamatelemzes]): work that is waiting is inventory, and inventory is lead time. The chapter builds on Béla Lakatos's university lecture notes [@lakatos_termelesi; @lakatos_rendszerek] and on the international textbooks [@pinedo2022; @hopp2008; @silver2016].
+
+## Levels of manufacturing control {#sec-utem-szintek}
+
+The decisions of a manufacturing company are made over different time horizons. The IEC 62264 standard (the international version of the American ISA-95) defines a functional hierarchy for integrating enterprise and control systems (Figure [-@fig-isa95-szintek]) [@iec62264_2013]. Level 4 is business planning and logistics (typically the ERP system). Level 3 is manufacturing operations management (MOM, in practice the MES): detailed scheduling, the release of production orders and performance tracking. Level 2 is supervision and process control, level 1 is sensing and actuation, and level 0 is the physical process itself. The lower levels decide over shorter horizons: level 4 thinks in months and weeks, level 3 in days, shifts and hours, the lower levels in minutes and seconds.
+
+![The levels of enterprise–control integration [after @iec62264_2013], with TurnTech as the example.](../abrak/gen/isa95-szintek.svg){#fig-isa95-szintek width=92%}
+
+Lakatos describes the same hierarchy from the planning side: over the longer horizon the coordination level draws up an aggregate plan, and over the short horizon the local level draws up operation plans; together the two already combine system planning and system control [@lakatos_rendszerek, sec. 8.1]. TurnTech's problem (Chapter [-@sec-problema]) lay precisely at level 3. The ERP knew the orders and the machine controllers knew the operations, but between them the weekly paper schedule closed the control loop with a delay of one week. The MES fills this gap.
+
+## Scheduling {#sec-utem-utemezes}
+
+The elements of a scheduling problem are the **jobs** (what has to be made), the **operations** (what steps they consist of), the **processing units** (on what resources) and the **constraints**. Assigning operations to processing units is called allocation. Constraints may concern time (start and finish times, whether a job can be interrupted), exclusion (jobs share a resource) and precedence (a job needs material or information that another one produces) [@lakatos_termelesi, sec. 6.1]. Two classes of problem can be distinguished. **Scheduling** determines the allocation and the sequence so that the constraints are satisfied and the objective function is optimal. A **feasibility analysis** decides, for a given allocation, whether the constraints can be satisfied [@lakatos_termelesi, sec. 6.1].
+
+We classify scheduling problems by machine environment: single machine, parallel machines, **flow shop** (every job passes through the machines in the same order) and **job shop** (every job has its own route) [@pinedo2022, chap. 2]. TurnTech's one-off orders form a job shop; the CobotCell line is a flow shop.
+
+The time characteristics of the jobs are the processing time $t_{p,i}$, the due date $d_i$, the flow time $t_{f,i}$ (the time that elapses until the job is completed), the lateness $L_i = t_{f,i} - d_i$ (which may be negative) and the tardiness $T_i = \max\{L_i, 0\}$ [@lakatos_termelesi, sec. 6.3]. The most common objective functions are the mean flow time, the maximum tardiness, the number of tardy jobs, the makespan (the completion of the last job) and the changeover loss. The schedule is represented by a **Gantt chart**: each row is a resource, and each rectangle is an operation whose length is its processing time. The chart has been a basic tool of production control for more than a hundred years [@wilson2003].
+
+The simplest scheduling rules for a single machine are the **sequencing rules** [@lakatos_termelesi, sec. 6.3]:
+
+- **FCFS** (first come, first served): in order of arrival;
+- **SPT** (shortest processing time): the shortest processing time first; on a single machine this minimises the mean flow time, the mean waiting time and the mean lateness;
+- **EDD** (earliest due date): the earliest due date first; on a single machine this minimises the maximum tardiness;
+- **CR** (critical ratio): by the ratio of the time remaining until the due date to the processing time, for dynamic situations.
+
+::: {.eset eset="C" title="TurnTech: six orders on one machine"}
+In the morning six orders are waiting for the machining centre (Table [-@tbl-sorolas-forgacs]). In order of arrival, four orders are late and the maximum tardiness is 12 hours. With SPT sequencing the mean flow time falls from 16.8 hours to 13.0 hours, and only one order is late, by 2 hours. With EDD sequencing no order is late, and the mean flow time is 13.5 hours. Since meeting due dates is its primary objective, the MES scheduler therefore starts with EDD and arranges orders with the same due date by SPT.
+
+| Order | R1 | R2 | R3 | R4 | R5 | R6 |
+|:--|--:|--:|--:|--:|--:|--:|
+| processing time [hours] | 6 | 2 | 8 | 3 | 5 | 4 |
+| due date [hours from now] | 20 | 6 | 30 | 10 | 12 | 24 |
+
+: Orders waiting for the machining centre. {#tbl-sorolas-forgacs tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+| Rule | Sequence | Mean flow time [hours] | Late orders | Maximum tardiness [hours] |
+|:--|:--|--:|--:|--:|
+| FCFS | R1, R2, R3, R4, R5, R6 | 16.8 | 4 | 12 |
+| SPT | R2, R4, R6, R5, R1, R3 | 13.0 | 1 | 2 |
+| EDD | R2, R4, R5, R1, R6, R3 | 13.5 | 0 | 0 |
+
+: Comparison of the sequencing rules. {#tbl-sorolas-eredmeny tbl-colwidths="[12,34,18,16,20]"}
+:::
+
+In a two-machine flow shop, where every job passes first through machine one and then through machine two, the makespan is minimised by **Johnson's algorithm** [@johnson1954]. Find the smallest processing time among the jobs not yet sequenced; if it is on the first machine, the job goes to the front of the sequence, if on the second, to the end; repeat for the remaining jobs [@lakatos_termelesi, sec. 6.3]. For three or more machines and for job shops the problem is in general NP-hard, so heuristics, integer programming or constraint programming are used [@pinedo2022].
+
+::: {.eset eset="C" title="TurnTech: machining and 3D measurement"}
+Five orders pass first through the machining centre and then through the 3D measuring machine (Figure [-@fig-gantt-johnson]). In order of arrival the makespan is 20 hours, because the measuring machine stands idle at the beginning and also before order C. The Johnson sequence (B, E, C, A, D) starts with order B, which has the shortest time on the first machine, so that the measuring machine gets work soon, and finishes with order D, which has the shortest time on the second machine. The makespan is 16 hours. This is also the lower bound (the 15 hours of the first machine plus the shortest measurement), so the schedule is optimal.
+
+![Scheduling two machines in order of arrival and with Johnson's algorithm.](../abrak/gen/gantt-johnson.svg){#fig-gantt-johnson width=96%}
+:::
+
+## Discrete-event systems and simulation {#sec-utem-des}
+
+Batch manufacturing systems, workshops and services are **discrete-event systems**: a finite number of events occur in a finite time, and the state of the system changes only at these moments [@lakatos_rendszerek, sec. 8.1]. An event may be the arrival of a job, the start or end of an operation, or the breakdown of a machine. The state may be discrete (how many jobs are waiting in front of the machine) or continuous (the liquid level in a tank). The elements of the system description are the state, the system time and the event list [@lakatos_termelesi, sec. 8.1].
+
+**Discrete-event simulation** executes this description: the simulation clock always jumps to the time of the next event, applies the event's effect to the state, and adds the newly generated events to the event list [@law2015]. It draws random arrival and processing times from probability distributions, so one run is a single possible course of events: drawing conclusions requires several independent runs and a confidence interval [@law2015]. Simulation is needed when the system is too complex for analytical models: products sharing several resources, breakdowns, changeovers, priorities, shift patterns. The validity of the simulation model must be demonstrated against the real system (Chapter [-@sec-modellek]).
+
+## Queueing {#sec-utem-sorbanallas}
+
+If jobs arrive at random and their service times also fluctuate, queues form even when capacity is sufficient on average. The elements of a queueing system are the customer population, the arrival process, the number of servers and their service time, the capacity of the system and the behaviour of the queue [@lakatos_termelesi, sec. 8.3]. Kendall's notation describes the system by the triple *arrival process / service time distribution / number of servers* [@kendall1953]: M stands for the Markov property (Poisson arrivals, exponential service times), D for deterministic and G for a general distribution. In the M/M/1 system there is one server, the arrival rate is $\lambda$, the service rate is $\mu$, and the utilisation is $\rho = \lambda/\mu < 1$. The characteristics of the steady state are:
+
+$$
+L = \frac{\rho}{1-\rho}, \qquad W = \frac{1}{\mu - \lambda}, \qquad W_q = \frac{\rho}{\mu-\lambda}, \qquad L_q = \frac{\rho^2}{1-\rho},
+$$ {#eq-mm1}
+
+where $L$ is the expected number of jobs in the system and $L_q$ in the queue, and $W$ is the expected time spent in the system and $W_q$ in the queue. The characteristics are linked by Little's law: $L = \lambda W$, $L_q = \lambda W_q$ [@lakatos_termelesi, sec. 8.3; @little1961].
+
+The M/M/1 model assumes random arrivals and highly variable service. For general distributions Kingman's approximation estimates the time spent in the queue for a single server at high utilisation [@kingman1961]. Hopp and Spearman express it as the product of variability (V), utilisation (U) and time (T) [@hopp2008, chap. 8]:
+
+$$
+W_q \approx \underbrace{\frac{c_a^2 + c_s^2}{2}}_{V} \cdot \underbrace{\frac{\rho}{1-\rho}}_{U} \cdot \underbrace{t_s}_{T},
+$$ {#eq-kingman}
+
+where $c_a$ and $c_s$ are the coefficients of variation of the interarrival time and the service time, and $t_s$ is the mean service time. For exponential distributions ($c_a = c_s = 1$) the approximation reproduces the exact M/M/1 formula. The two lessons of the formula are ground rules of system design: waiting grows without limit as utilisation approaches one, and reducing variability shortens waiting just as expanding capacity does (Figure [-@fig-sorbanallas-gorbe]).
+
+::: {.eset eset="B" title="HillBike: how long does a bicycle wait for its drivetrain?"}
+The bottleneck of the repair workshop is drivetrain repair (Chapter [-@sec-folyamatelemzes]): on average $\lambda = 5.33$ bicycles arrive per hour, the mechanic repairs $\mu = 6.67$ bicycles per hour, and the utilisation is $\rho = 0.8$. If arrivals are random and repair times exponential, a bicycle waits on average $W_q = 0.8 / (6.67 - 5.33) = 0.6$ hours, that is 36 minutes, and there are on average $L = 4$ bicycles in the system. When the repair times were checked by measurement, their coefficient of variation turned out to be only 0.5, because the mechanic follows standard work instructions. By Kingman's approximation the wait is $\frac{1 + 0.25}{2} \cdot 4 \cdot 9 = 22.5$ minutes. In the summer peak, after the tasks have been regrouped, the utilisation of the washing station rises to 0.86. There the wait may be as much as six times the service time, so the team introduced appointment booking for the peak season, which also reduces the variability of arrivals.
+
+![Average waiting time as a function of utilisation, for random and for more regular service (Kingman's approximation).](../abrak/gen/sorbanallas-gorbe.svg){#fig-sorbanallas-gorbe width=78%}
+:::
+
+For several parallel servers (M/M/c) the Erlang formulas give an exact result; these, along with changes over time, are calculated by the queueing tool page and notebook of the Practical guide.
+
+## Inventory and inventory efficiency {#sec-utem-keszlet}
+
+Inventory is the buffer of the production system, in the form of raw materials, components, work in progress and finished goods. Among the motives for holding inventory Lakatos lists economy, the reduction of uncertainty, transport and logistics reasons, the smoothing of production and the reduction of control costs; an inventory system is characterised by the nature of demand, the delivery time, the inventory review period and the change in the value of the stock [@lakatos_termelesi, sec. 10.1]. Inventory, however, ties up money, takes up space, becomes obsolete and, by Little's law, lengthens the lead time.
+
+We relate the size of the inventory to turnover:
+
+$$
+\text{inventory turnover} = \frac{\text{throughput (annual usage)}}{\text{average inventory}}, \qquad \text{days of inventory} = \frac{\text{number of days}}{\text{inventory turnover}},
+$$ {#eq-keszletforgas}
+
+where throughput and inventory must be measured on the same value basis (at cost, for example) [@silver2016]. **Inventory efficiency** is the ratio of average inventory to throughput: it shows how much inventory is needed for every thousand forints of throughput. Expressing inventory in days is an application of Little's law: it is the average time that a unit of material spends in the warehouse.
+
+The resources of inventory management are best distributed according to the importance of the items. **ABC analysis** ranks the items in descending order of annual usage value and divides them into three groups: the few high-value A items, the medium B items and the many low-value C items [@silver2016]. The group boundaries vary from company to company; the examples in this book work with a 20–40–40% split of the items. Different control policies belong to the groups: accurate records, frequent review and forecasting for A items; simple records, larger order quantities and safety stock for C items.
+
+::: {.eset eset="C" title="TurnTech: ABC analysis of the material inventory"}
+TurnTech's annual usage of materials and tools is HUF 185 million, and the average value of its inventory is HUF 31 million. The inventory turnover is 6, and the inventory corresponds to 38 working days of usage, counting 230 working days a year. According to the ABC analysis of the 20 most frequently used items, 20% of the items (three bar materials and the carbide end mill) account for 70% of the usage value, the next 40% for 27%, and the last 40% for a mere 3%. For the A items the team introduced a weekly inventory review and order-specific material reservation in the MES; this is what eliminated waiting for material in the future value stream (Chapter [-@sec-folyamatelemzes]). For the C items they switched to quarterly blanket orders, which reduced purchasing administration.
+:::
+
+The classic model of order size, the economic order quantity (EOQ), seeks the balance between ordering (changeover) cost and inventory holding cost: $Q^* = \sqrt{2DS/H}$, where $D$ is the annual demand, $S$ the fixed cost per order and $H$ the annual holding cost per unit [@silver2016]. According to the formula, reducing the fixed cost gives a smaller optimal quantity: the same idea lies behind SMED (Chapter [-@sec-folyamatelemzes]). Shorter changeovers allow smaller batches, smaller inventories and shorter lead times.
+
+::: {.kitekintes title="Scheduling and large language models"}
+Most scheduling problems are combinatorial optimisation problems, solved by dedicated algorithms (heuristics, integer and constraint programming) [@pinedo2022]. Here large language models can help mainly in formulating the problem: they turn textual needs (due dates, priorities, exclusions) into constraints and an objective function, or explain the decisions in a schedule. The schedule itself, however, must be produced by a verifiable algorithm, and compliance with the constraints must be checked automatically.
+:::
+
+::: {.hiba title="A system sized for the average"}
+A common mistake is to size capacity for average demand and to plan for 95–100% utilisation. According to queueing models, waiting is then many times the service time, and the slightest disturbance causes long queues. At the bottlenecks, spare capacity must be planned, or the variability of arrivals and service must be reduced (appointment booking, standardised work, smaller batches).
+:::
+
+::: {.osszefoglalo}
+- IEC 62264 (ISA-95) describes the integration of the enterprise level (4) and the manufacturing operations level (3); the MES performs detailed scheduling and performance tracking at level 3.
+- The elements of a scheduling problem are the jobs, the operations, the resources, the constraints and the objective function; the schedule is represented by a Gantt chart.
+- On a single machine SPT minimises the mean flow time and EDD the maximum tardiness; in a two-machine flow shop Johnson's algorithm minimises the makespan.
+- The state of a discrete-event system changes only at events; simulation advances to the time of the next event and draws its conclusions from several runs.
+- The waiting time of the M/M/1 system is $\rho/(\mu - \lambda)$; by Kingman's approximation, waiting is the product of variability, utilisation and service time.
+- Inventory turnover and days of inventory are applications of Little's law; ABC analysis directs the attention of inventory management to the high-value items.
+:::
+
+::: {.onell}
+1. To which ISA-95 level do the weekly production plan, the sequence of orders within a shift and the speed control of a drive belong?
+2. The processing times of four jobs are 5, 2, 7 and 3 hours, and their due dates are 9, 4, 20 and 6 hours. Sequence them by SPT and by EDD, and calculate the mean flow time and the maximum tardiness.
+3. The times of four jobs on the first and second machines are: A (3, 6), B (5, 2), C (1, 2), D (6, 6). Give the Johnson sequence and the makespan.
+4. Why are several independent simulation runs needed to study a stochastic system?
+5. Eight customers an hour arrive at a server, and service takes 6 minutes on average. What is the utilisation and, assuming M/M/1, what are the time spent in the queue and the number of customers in the system?
+6. In the previous system the coefficient of variation of the service time falls to 0.3. What is the time spent in the queue by Kingman's approximation?
+7. A company's annual material usage is HUF 120 million, and its average inventory is HUF 20 million. What are the inventory turnover and the days of inventory (with 365 days)?
+8. Why is ABC analysis not enough in itself to design inventory control?
+
+::: {.megoldas}
+1. The weekly plan belongs to level 4 (business planning), the sequence within the shift to level 3 (manufacturing operations management), and speed control to levels 2 and 1.
+2. SPT: 2, 3, 5, 7 (the second, fourth, first and third jobs); completion times 2, 5, 10, 17, mean flow time 8.5 hours; tardiness: 0, 0, 1 (the first job, 10 > 9), 0, maximum 1 hour. EDD: by due date 4, 6, 9, 20 (second, fourth, first, third): the same sequence, mean flow time 8.5 hours, maximum tardiness 1 hour.
+3. The smallest time is C on the first machine (1) → to the front; then B on the second machine (2) → to the end; then A on the first machine (3) → after C; finally D. Sequence: C, A, D, B. First machine: C 0–1, A 1–4, D 4–10, B 10–15; second machine: C 1–3, A 4–10, D 10–16, B 16–18. The makespan is 18 hours.
+4. Because one run is a single possible outcome of the random draws; estimating the performance characteristics and quantifying the uncertainty (confidence interval) requires the distribution of the results of several independent runs.
+5. $\mu = 10$/hour, $\rho = 0.8$; $W_q = 0.8/(10 - 8) = 0.4$ hours = 24 minutes; $L = 0.8/0.2 = 4$ customers.
+6. $W_q \approx \frac{1 + 0.09}{2} \cdot 4 \cdot 6 = 13.1$ minutes.
+7. Inventory turnover $120/20 = 6$, days of inventory $365/6 \approx 61$ days.
+8. Because it looks only at usage value, and not at the variability of demand, the procurement time, the criticality of the item (for example a cheap but irreplaceable part) or obsolescence. It is therefore often supplemented by a classification by demand variability (XYZ) or by criticality.
+:::
+:::
+
+::: {.projekt title="Project step: scheduling, queueing, inventory"}
+For your own development project, where relevant to the realisation process:
+
+1. place the control functions of the system on the ISA-95 levels, and indicate which level makes decisions over which time horizon;
+2. draw a Gantt chart for a typical day or shift, and compare at least two sequencing rules;
+3. at the bottleneck, estimate the waiting time with a queueing model, and examine the effect of utilisation and variability;
+4. if there is inventory in the process, calculate the inventory turnover and carry out an ABC analysis;
+5. use the Gantt, ABC and queueing tool pages of the Practical guide.
+:::

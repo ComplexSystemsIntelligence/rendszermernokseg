@@ -1,0 +1,91 @@
+# 16. Scheduling, inventory and queueing
+
+@ sec-utem-szintek
+P: Match the decision with its ISA-95 (IEC 62264) level.
+~ weekly production plan :: level 4, business planning and logistics
+~ the sequence of orders within a shift :: level 3, manufacturing operations management (MES)
+~ speed control of a drive :: levels 1–2, sensing and control
+= The MES does the detailed scheduling and performance tracking at level 3.
+
+@ sec-utem-utemezes
+P: Match the machine environment with its description.
+~ single machine :: every job on the same one resource
+~ parallel machines :: any of several identical machines can do the job
+~ flow shop :: every job passes through the machines in the same order
+~ job shop :: every job has its own route
+= Following the classification of Pinedo (2022).
+
+P: Match the dispatching rule with what it minimises.
+~ SPT (shortest processing time first) :: the average flow time on a single machine
+~ EDD (earliest due date first) :: the maximum tardiness on a single machine
+~ Johnson’s rule :: the makespan in a two-machine flow shop
+= FCFS serves in order of arrival and is optimal for none of these objectives.
+
+S: The processing times of four jobs are 5, 2, 7 and 3 hours. What is the average flow time in SPT order?
+> 8.5 ± 0.01 hours
+= SPT: 2, 3, 5, 7; completions 2, 5, 10, 17; average 34/4 = 8.5 hours.
+
+S: The due dates of the jobs are 9, 4, 20 and 6 hours respectively (processing times 5, 2, 7, 3). What is the maximum tardiness in EDD order?
+> 1 ± 0 hours
+= EDD: jobs with due dates 4, 6, 9, 20; completions 2, 5, 10, 17; for the first job listed 10 > 9, so its tardiness is 1 hour.
+
+S: The times of four jobs on the first and second machine are: A (3, 6), B (5, 2), C (1, 2), D (6, 6). What is the makespan in Johnson order?
+> 18 ± 0 hours
+= Order: C, A, D, B. First machine: 0–1, 1–4, 4–10, 10–15; second machine: 1–3, 4–10, 10–16, 16–18.
+
+E: What is the difference between tardiness and lateness?
++ lateness is L = completion − due date (it may be negative), tardiness is T = max{L, 0}
+- the two are the same
+- tardiness may be negative
+- lateness is always positive
+= According to Lakatos’s lecture notes.
+
+@ sec-utem-des
+E: How does the clock of a discrete-event simulation advance?
++ it always jumps to the time of the next event, carries out the effect of the event and adds the new events to the event list
+- in uniform steps of one second
+- it jumps about at random
+- it runs backwards
+= The state of the system changes only at events (Law, 2015).
+
+E: Why are several independent simulation runs needed to study a stochastic system?
++ because one run is a single outcome of the random draws; estimating the characteristics and quantifying the uncertainty needs the distribution of the results of several runs
+- because the first run is always wrong
+- because the simulation program is then faster
+- because the standard prescribes ten runs
+= A confidence interval can be calculated from the runs.
+
+@ sec-utem-sorbanallas
+S: Customers arrive at a single server at 8 per hour, and service takes 6 minutes on average (M/M/1). How many minutes does a customer spend in the queue on average?
+> 24 ± 0 minutes
+= μ = 10 per hour, ρ = 0.8; W_q = ρ/(μ − λ) = 0.8/2 hours = 24 minutes.
+
+S: In the same system, how many customers are in the system on average?
+> 4 ± 0
+= L = ρ/(1 − ρ) = 0.8/0.2 = 4.
+
+S: Kingman approximation: c_a = 1, c_s = 0.3, ρ = 0.8, service time 6 minutes. How many minutes is the time spent in the queue? (one decimal place)
+> 13.1 ± 0.1 minutes
+= W_q ≈ (1 + 0.09)/2 · 0.8/0.2 · 6 ≈ 13.1 minutes; less variability reduces waiting.
+
+E: What does Kendall’s notation M/M/1 denote?
++ Markovian (Poisson) arrivals, exponential service times and one server
+- one machine and one engineer
+- minimum waiting and maximum utilisation
+- two servers and one queue
+= M/M/1 assumes random arrivals and highly variable service.
+
+@ sec-utem-keszlet
+S: A company’s annual material consumption is HUF 120 million, its average inventory HUF 20 million. What is the inventory turnover?
+> 6 ± 0
+= 120/20 = 6; inventory in days is 365/6 ≈ 61 days.
+
+E: Why is ABC analysis alone not enough for designing inventory control?
++ because it looks only at the value of consumption; not at the variability of demand, the procurement lead time, criticality or obsolescence
+- because it gives too many groups
+- because it can be applied only to cheap items
+- because it does not take turnover into account
+= It is often supplemented with an XYZ (variability) or criticality classification.
+
+I+: Inventory turnover and inventory days are applications of Little’s law.
+= Inventory in days is the “flow time”, turnover the ratio of “flow rate” to “inventory”.

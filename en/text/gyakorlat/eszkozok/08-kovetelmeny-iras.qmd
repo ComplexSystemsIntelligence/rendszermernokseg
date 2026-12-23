@@ -1,0 +1,130 @@
+# Writing and checking requirements {#sec-kovetelmeny-iras}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Writing unambiguous, singular, verifiable system requirements with attributes, and systematically filtering out errors of wording.
+- **Learning outcome:** after working through this tool page you will be able to write unambiguous, singular, verifiable requirements with EARS patterns and attributes, and check a set of requirements against the writing rules.
+- **V step:** 3. System requirements; the basis of verification (Tool page [-@sec-rvm]).
+- **Input:** stakeholder needs, ConOps scenarios, interface list, MOE–MOP hierarchy, standards and constraints.
+- **Output:** requirements register with attributes, checking report, a set of requirements ready to be baselined.
+- **Time needed:** 5–15 minutes per requirement for the first wording; checking takes minutes with the template or the notebook.
+- **Handbook:** [Chapter 6](../../kezikonyv/fejezetek/06-kovetelmenyek.html), Section 6.3.
+- **Source:** [@nasa2016seh, Appendix C].
+:::
+
+## When to use it
+
+- **For every statement that is binding on the system.** If something has to be verified, it must be worded as a requirement.
+- **Before a supplier specification or a request for quotation.** Nothing leads more surely to a dispute with a supplier than an ambiguous requirement.
+- **Before a review** (SRR, PDR): to check the quality of the set of requirements.
+- **When taking over an existing specification.** The automatic check quickly shows the weak points.
+
+## Steps
+
+![The steps of writing and checking requirements.](../abrak/gen/lepesek-kovetelmeny-iras.svg){#fig-lepesek-kovetelmeny width=100%}
+
+1. **Start from the source.** Every requirement should have a source: a stakeholder need, a step of a scenario, an interface, a standard or a higher-level requirement. If there is no source, ask why it is needed.
+2. **Determine the measure and the value.** What do we measure, in what unit, with what limit and tolerance? Under what conditions does it apply? If the value is not yet known, give a best estimate and mark it TBR (to be resolved), together with the person responsible and the deadline.
+3. **Word it with a pattern.** Use the “The ‹system› shall …” structure, with a single “shall” per sentence. For conditional behaviour use the EARS patterns (Table [-@tbl-ears-gyak]) [@mavin2009].
+4. **Fill in the attributes.** Identifier, type, rationale, source, priority, verification method, owner, status, KDR.
+5. **Run the automatic check.** The “Check” column of the template or the notebook flags the typical errors. A flag is a warning: decide whether it really is an error.
+6. **Peer checking and validation.** Another team member should read the requirements against INCOSE's writing rules [@incose2023gtwr]. The stakeholders should confirm that the requirement expresses their need. If you find an error, correct it and repeat the check.
+7. **Baseline.** The approved requirements are baselined; from then on they can be modified only through controlled change management (Tool page [-@sec-konfiguracio]).
+
+| Pattern | Structure | When? |
+|:--|:--|:--|
+| ubiquitous | The ‹system› shall ‹response›. | a characteristic or function that always applies |
+| event-driven | When ‹trigger›, the ‹system› shall ‹response›. | a response to the occurrence of an event |
+| state-driven | While ‹state›, the ‹system› shall ‹response›. | behaviour that applies as long as a state persists |
+| unwanted behaviour | If ‹unwanted condition›, then the ‹system› shall ‹response›. | fault handling, abnormal situation |
+| optional feature | Where ‹feature is included›, the ‹system› shall ‹response›. | applies only to certain variants or configurations |
+
+: The EARS patterns in practice. {#tbl-ears-gyak tbl-colwidths="[20,46,34]"}
+
+::: {.fogalom title="Checklist for a requirement"}
+According to ISO/IEC/IEEE 29148:2018 and INCOSE's guide to writing requirements, a good requirement is **necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct and conforming** [@iso29148_2018; @incose2023gtwr]. INCOSE's writing rules turn this into practical questions: active voice; one subject, one predicate; a tolerance on quantitative values; implementation-free; appropriate subject (not an operational statement); positive wording; a rationale; no “as required”, “etc.” or “and/or” [@incose2023gtwr]. A useful addition is to give a best estimate marked TBR, instead of TBD, for values that are not yet known.
+:::
+
+## Sample task and sample solution: checking the CobotCell's requirements
+
+**Sample task.** The CobotCell's first list of requirements contains 34 requirements. Check it against INCOSE's writing rules (using the automatic check of the template as well), find the faulty wordings and correct them.
+
+**Sample solution.** The systems engineer loaded the CobotCell's first list of requirements into the template and ran the automatic check. Of the 34 requirements, 11 were flagged. Some typical cases and their corrections:
+
+| Original | Flag | Corrected |
+|:--|:--|:--|
+| R-30: The cell shall be fast and user-friendly. | ambiguous expression; no number; rationale, source and verification missing | two requirements: R-01 (cycle time ≤ 75 s) and R-16 (a trained operator starts and acknowledges the cycle with 2 touches of the control panel) |
+| R-31: The cell shall display the faults and shall log the events, etc. | more than one “shall”; “etc.” | R-17: display of the fault code and the action to take within 1 s; R-18: logging of every event with a timestamp; the event types listed instead of “etc.” |
+| R-32: The operator checks the finished motor. | no “shall”; the subject is not the system | an operational statement, moved to the ConOps; the part that refers to the system: R-19 (illumination of the motor at the output station suitable for visual inspection, at least 500 lux) |
+| R-33: The accuracy of the screwdriving unit is TBD. | no “shall”; TBD | CS-05: the torque measurement accuracy of the screwdriving unit shall be ±2% (TBR, to be confirmed from the supplier's data sheet, owner: quality department, deadline: PDR) |
+
+: Some faulty requirements of the CobotCell and their corrections. {#tbl-kobo-kov-javitas tbl-colwidths="[30,24,46]"}
+
+![The result: the path of four faulty requirements from the flag to the corrected version. A compound or unverifiable wording becomes one or more measurable, singular requirements.](../abrak/gen/eredmeny-kovetelmeny.svg){#fig-eredmeny-kovetelmeny width=100%}
+
+**Lessons learned:**
+
+- **Most of the errors were unverifiable wordings.** “Fast”, “user-friendly”, “reliable”: these are stakeholder expectations that have to be turned into MOEs and MOPs (Tool page [-@sec-moe-mop-tpm]).
+- **Compound sentences have to be split.** One requirement is one statement; otherwise the verification becomes compound too, and in the case of partial fulfilment it cannot be decided whether the requirement has been met.
+- **The “no numerical value” flag is not always an error.** R-07 (“if the torque of a screw is out of tolerance, then the cell shall mark the motor as defective”) is a functional requirement whose performance characteristic (the tolerance) is given in R-03. The team approved this deliberately.
+
+## Template and notebook
+
+- [kovetelmeny_sablon.xlsx](../sablonok/kovetelmeny_sablon.xlsx): requirements register with attributes and drop-down lists; automatic check (number of “shall”s, ambiguous expressions from an extendable dictionary, TBD, numerical value, the system as subject, missing attributes); summary by type and verification method. The “Example – CobotCell” sheet contains both good and deliberately faulty requirements.
+- [kovetelmeny_ellenorzes.ipynb](../notebookok/kovetelmeny_ellenorzes.ipynb) · [Open in Google Colab]({{< var colab >}}kovetelmeny_ellenorzes.ipynb): the same rules in Python, using regular expressions, with a chart of the frequency of the error types. It is easy to extend with rules of your own, and is also suitable for the quick screening of larger specifications.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Unambiguous, verifiable requirements that can also be handed over to a supplier | The automatic check examines only the wording, not the correctness |
+| Thanks to the attributes, a set that can be managed, traced and prioritised | The language rules are heuristics: false alarms and missed errors both occur |
+| The sentence patterns reduce ambiguity | Too much formalisation can lead to text that is hard to read |
+| Quick, repeatable quality check | The content of a good requirement still has to be worked out by the team |
+
+: Strengths and limitations of the requirement writing rules and the automatic check. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A solution in the requirement.** Instead of “The cell shall use a cobot to…”, describe what has to be achieved. The solution is the outcome of concept selection (Tool page [-@sec-pugh]).
+- **Passive voice, hidden subject.** “Faults shall be indicated”: by whom? The system, the operator or the maintainer?
+- **A negative requirement without a measure.** Instead of “The docking station shall not be loud”: at most 60 dB(A) at 1 m.
+- **TBD for ever.** Every TBD is a risk. Give an estimate, mark it TBR, and record who will resolve it and by when.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: rewording requirements"}
+```text
+The requirements below refer to a system [description of the system]:
+[LIST WITH IDENTIFIERS]
+For every requirement:
+1. point out which characteristic of a good requirement it violates
+   (necessary, appropriate, unambiguous, complete, singular, feasible,
+   verifiable, correct, conforming);
+2. suggest a rewording in the “The ‹system› shall …” structure, with a
+   single “shall”, a measure and a value; if a value does not follow
+   from the text, write [TBR: rationale], do not invent a number;
+3. point out if the requirement is an operational statement or
+   prescribes a solution.
+Do not add any new requirements.
+```
+:::
+
+::: {.prompt title="Sample prompt: looking for missing types of requirement"}
+```text
+Here is a set of requirements with their types: [TABLE].
+The concept of operations and the environment of the system:
+[SHORT DESCRIPTION].
+Examine which types of requirement are missing or poorly covered
+(functional, performance, interface, environmental – production,
+transport, storage, operation –, human factors, reliability,
+maintainability, safety, security, constraints).
+For each type, list 1–3 questions that the team should answer. Do not
+write finished requirements.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 3 (part two): requirements specification"}
+Enter at least 15 system requirements of your own project in the template, with all the attributes. Word at least five of them with an EARS pattern. Run the check, and for every flag decide whether it is an error; correct the errors. Write a short report: how many requirements you corrected, what types of error were the most frequent, and which flag you deliberately approved and why.
+:::

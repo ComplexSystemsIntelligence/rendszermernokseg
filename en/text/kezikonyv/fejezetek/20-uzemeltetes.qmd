@@ -1,0 +1,202 @@
+---
+aliases:
+  - 25-uzemeltetes.html
+---
+
+# Transition, operation and continuous improvement {#sec-uzemeltetes}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-uzemeltetes.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- plan the transition and commissioning of a system, and name the conditions for closing the transition;
+- distinguish the main types of maintenance, and choose a maintenance strategy that suits the characteristics of the system;
+- apply the basic tools of quality (Pareto chart, cause-and-effect diagram, histogram, control chart) to analyse operational problems;
+- construct and interpret a control chart, and calculate process capability indices;
+- lead an improvement in a PDCA, 8D or DMAIC cycle, and recognise trends in operational data;
+- take the end of the system's life cycle into account as early as the design stage.
+:::
+
+We do not really judge a car in the showroom but after years of use: how reliable it is, how much it costs to run and how easy it is to repair. The life of a system does not end with its handover; that is when it truly begins. This is when we find out what we forgot to ask the maintenance staff, and when the work begins from which the ideas for the next development are born.
+
+The right-hand side of the V-model does not end with validation. The system has to be handed over, commissioned, operated and maintained, its performance has to be monitored and improved, and finally it has to be withdrawn from use. The purpose of operation is that the system should satisfy the need for which it was created, and go on doing so. Further development also belongs here, but only as long as it does not require a significant change to the architecture: a change of that size already means a new need, and starts a new development cycle. ISO/IEC/IEEE 15288 describes these activities in four technical processes: transition, operation, maintenance and disposal [@iso15288_2023, sec. 6.4.10, 6.4.12–6.4.14].
+
+## Transition and commissioning {#sec-uz-atadas}
+
+According to ISO/IEC/IEEE 15288, the purpose of transition is that the system should be able to provide the services specified in the stakeholder requirements in its intended operational environment [@iso15288_2023, sec. 6.4.10; @nasa2016seh, sec. 5.5]. Transition takes two forms: the handover of a lower-level product for integration at the next level of the system structure, and the handover of the end product to the user, who uses it in the intended operational environment. It is the systems engineer's responsibility that only a properly tested, verified and validated product passes to the next level.
+
+The main activities of transition are [@iso15288_2023, sec. 6.4.10]:
+
+- **preparation:** assessing the readiness of the product, the staff and the enabling tools; the documentation to be handed over with the product (operating, installation and maintenance instructions, the configuration baseline, the evidence of verification and validation); the necessary training of staff;
+- **preparing the site:** a site survey, any necessary modification of the facilities, logistics support, and training for users, operators and maintainers; the site survey is best done in an early phase of the life cycle, because the conditions of the site also influence the design;
+- **preparing and delivering the product:** packaging, handling, storage, protection against damage;
+- **handover and installation:** with an approved installation procedure, followed by a functional and acceptance test which demonstrates that delivery caused no damage and that the product is ready to be supported;
+- **recording the work products:** site plans, operating procedures, training materials, lessons learned.
+
+Transition to the user is closed when the product has been installed on site, the acceptance and certification activities have been completed, the users, operators and maintainers have been trained, and an acceptance document concludes the handover.
+
+::: {.eset eset="C" title="TurnTech: introduction without stopping production"}
+TurnTech's problem statement recorded as a constraint that production must not stop for more than a week during the introduction (Chapter [-@sec-problema]). The team therefore planned a phased introduction. In the first two weeks the MES ran in parallel with the weekly paper schedule: the shift supervisors worked in the usual way but also recorded every resequencing in the MES, and the two schedules were compared daily. The machines were connected in groups, at weekends. In the third week the paper schedule was discontinued. The transition also included training for the shift supervisors and operators, the user guide, the troubleshooting procedure (what to do if the MES is unavailable), and the appointment of the people responsible for the first three months of operation.
+:::
+
+## Operation and maintenance {#sec-uz-karbantartas}
+
+Typical activities of operation and maintenance are [@iso15288_2023, sec. 6.4.12–6.4.13]: implementing the spare parts plan, collecting technical data, training replacement operators and maintainers, keeping the operation and maintenance logs, maintaining and upgrading the system, identifying and updating risks, handling fault and problem reports, recording lessons learned, and preparing for disposal.
+
+According to the EN 13306 standard, **maintenance** divides into two main branches (Figure [-@fig-karbantartas-tipusok]) [@en13306_2017]. **Preventive maintenance** is carried out before a failure occurs: at predetermined intervals or after a number of units, or on the basis of measuring and assessing the condition (condition-based maintenance). One form of condition-based maintenance is **predictive** maintenance, which also forecasts how the condition will develop. **Corrective** maintenance restores the ability to function after a fault has been recognised, either immediately or deferred.
+
+![Types of maintenance according to EN 13306 [based on @en13306_2017], with CobotCell examples.](../abrak/gen/karbantartas-tipusok.svg){#fig-karbantartas-tipusok width=92%}
+
+The choice depends on the nature and consequences of the failure. If the failure rate does not increase with time (Section [-@sec-megbizhatosag]), time-based replacement does not reduce the number of failures; it merely replaces good parts. If deterioration can be measured (wear, vibration, temperature, the spread of the torque), condition-based maintenance intervenes before failures occur, but only where it is needed. Maintenance directly influences availability and OEE (Chapter [-@sec-folyamatelemzes]), so the maintenance strategy is part of the performance requirements of the system.
+
+**Performance monitoring** of the system in operation continues the measures used during development: the MOEs and the TPMs (Chapter [-@sec-kovetelmenyek]) become operational indicators. For the CobotCell these are the cycle time, availability and torque, for HillBike the occupancy of the stations and the number of rentals, and for TurnTech on-time delivery and OEE.
+
+## The basic tools of quality {#sec-uz-eszkozok}
+
+Most operational problems can be analysed with simple tools. Ishikawa proposed seven basic tools which, in his view, can solve the overwhelming majority of quality problems in the plant [@ishikawa1982]; Montgomery calls them the “magnificent seven” of statistical process control (Table [-@tbl-hetek]) [@montgomery2020sqc].
+
+| Tool | What is it good for? |
+|:--|:--|
+| check sheet | simple, uniform collection of data (where, when, what fault) |
+| histogram | showing the distribution of a characteristic; illustrating capability relative to the tolerance band |
+| Pareto chart | ranking problems or causes by importance; selecting the “vital few” |
+| cause-and-effect (fishbone) diagram | organising the possible causes of a problem |
+| stratification | grouping the data (machine, shift, material) to uncover differences |
+| scatter diagram | examining the relationship between two variables |
+| control chart | monitoring the stability of the process over time; signalling special causes |
+
+: The seven basic tools of quality [@ishikawa1982; @montgomery2020sqc]. {#tbl-hetek tbl-colwidths="[30,70]"}
+
+The **Pareto chart** shows the causes in descending order of their frequency or impact, together with the cumulative proportion. Experience shows that a small part of the causes is responsible for most of the impact; this is the principle of the “vital few and the trivial many” [@montgomery2020sqc]. The Pareto chart thus serves to rank problems and to focus improvement efforts. The **cause-and-effect diagram** arranges the possible causes of a problem in main groups (often people, machine, method, material, measurement, environment). It helps teamwork, but which of the possible causes is the real one has to be confirmed with data [@ishikawa1982].
+
+::: {.eset eset="C" title="TurnTech: what causes the downtime?"}
+After the introduction of the MES, the overwhelming majority of machine downtime was recorded with a cause assigned, which was one of the success criteria (Chapter [-@sec-problema]). From one month's data the team drew a Pareto chart (Figure [-@fig-pareto-forgacs]): of 3,600 minutes of downtime, 31% was waiting for material, 24% changeover and 14% tool change; the three causes together accounted for 69% of the downtime. Work on reducing changeovers was already under way (Chapter [-@sec-folyamatelemzes]), so waiting for material was examined further with a cause-and-effect diagram (Figure [-@fig-halszalka-forgacs]). From the six groups of causes the team considered two possible root causes likely, and checked them against the MES log. It found that 64% of the waits arose after an order had been resequenced: material was issued only at the start of the shift, so none had been set out for the resequenced order.
+
+![Monthly downtime of TurnTech's machines by cause (Pareto chart).](../abrak/gen/pareto-forgacs.svg){#fig-pareto-forgacs width=88%}
+
+![Possible causes of waiting for material (cause-and-effect diagram); the root cause confirmed by data is shown in red.](../abrak/gen/halszalka-forgacs.svg){#fig-halszalka-forgacs width=100%}
+:::
+
+## Statistical process control {#sec-uz-spc}
+
+Every process varies. Shewhart distinguished **chance** (common) causes, which produce the natural variation of the process, from **special** (assignable) causes, which indicate that the process has changed [@shewhart1931]. A process is “in control” if only chance variation is present; the aim of statistical process control is to recognise special causes before defective products are made [@montgomery2020sqc].
+
+The **control chart** plots the measurement results (or subgroup means) in time order, with the centre line and the control limits drawn at ±3σ. With subgroups, the standard deviation is estimated from the average range:
+
+$$
+\hat{\sigma} = \frac{\bar{R}}{d_2}, \qquad \mathrm{UCL},\,\mathrm{LCL} = \bar{\bar{x}} \pm 3\,\frac{\hat{\sigma}}{\sqrt{n}} = \bar{\bar{x}} \pm A_2 \bar{R},
+$$ {#eq-kontrollhatar}
+
+where UCL and LCL are the upper and lower control limits, $\bar{R}$ is the mean of the subgroup ranges, $n$ is the subgroup size, and $d_2$ and $A_2 = 3/(d_2\sqrt{n})$ are tabulated constants (for $n = 5$, $d_2 = 2.326$ and $A_2 = 0.577$) [@montgomery2020sqc]. The limits are calculated from the data of a stable period (phase I) and then used to monitor the process (phase II).
+
+According to the so-called Western Electric rules, the signs of a special cause are [@montgomery2020sqc; @goldberg1994toolbox, sec. 7.14]: (1) one point outside the ±3σ limits; (2) two out of three consecutive points beyond 2σ on the same side; (3) four out of five consecutive points beyond 1σ on the same side; (4) eight consecutive points on the same side of the centre line. The rules can signal a shift in the process even before a point falls outside the limits.
+
+The control chart is about the stability of the process, not about whether the product meets the tolerance. That is shown by the **process capability indices**:
+
+$$
+C_p = \frac{\mathrm{USL} - \mathrm{LSL}}{6\sigma}, \qquad C_{pk} = \frac{\min(\mathrm{USL} - \mu,\; \mu - \mathrm{LSL})}{3\sigma},
+$$ {#eq-kepesseg}
+
+where USL and LSL are the upper and lower specification limits. $C_p$ is the relation between the tolerance band and the spread of the process, while $C_{pk}$ also takes the location of the process mean into account [@montgomery2020sqc]. A capability index can be interpreted only for a stable process.
+
+::: {.eset eset="A" title="CobotCell: the control chart of the torque"}
+Every hour the screwdriving unit records the torque of five consecutive joints. From the first twenty subgroups the centre line is 4.020 Nm and the average range 0.116 Nm, so $\hat{\sigma} = 0.116/2.326 = 0.050$ Nm, and the control limits are 3.953 and 4.087 Nm (Figure [-@fig-kontrollkartya-kobo]). The process is stable, and the capability indices for the tolerance of 4.0 ± 0.2 Nm are $C_p = 0.4/(6 \cdot 0.050) = 1.33$ and $C_{pk} = 0.18/(3 \cdot 0.050) = 1.20$. $C_{pk}$ is smaller than $C_p$ because the mean is 0.02 Nm above the target; by adjusting the mean, $C_{pk}$ can be raised to the value of $C_p$ (Chapter [-@sec-robusztus]). From the 21st subgroup the mean began to fall. At the 24th subgroup two rules signalled (two out of three points beyond 2σ, four out of five beyond 1σ), and the 25th point already fell below the control limit. The first suspicion was wear of the screwdriver bit. According to the design of experiments, however, with the chosen two-stage strategy wear reduces the torque by only a few hundredths of a Nm (Chapter [-@sec-robusztus]), and the observed shift was much larger. Stratification showed that the shift began with the use of a new batch of screws: the supplier had moved production to another site, and the surface coating of the screws differed from the earlier ones. The team quarantined the batch, extended the supplier specification to the coating, and introduced a sample screwdriving test for incoming batches; the signal of the control chart also became one of the conditions for the condition-based replacement of the bit.
+
+![The X-bar control chart of the CobotCell's screwdriving torque (UCL and LCL: upper and lower control limits, CL: centre line).](../abrak/gen/kontrollkartya-kobo.svg){#fig-kontrollkartya-kobo width=100%}
+:::
+
+## Improvement cycles: PDCA, 8D, DMAIC {#sec-uz-ciklusok}
+
+Continuous improvement proceeds in organised cycles (Figure [-@fig-fejlesztesi-ciklusok]). The **PDCA** cycle (plan, do, check, act) builds on Shewhart's work and was made widely known by Deming [@deming1986]: the improvement starts with a plan and a measurable goal, is implemented on a small scale, its effect is measured, and a change that works is standardised while one that does not is discarded.
+
+![The PDCA cycle, and the steps of DMAIC and 8D mapped to the phases of PDCA.](../abrak/gen/fejlesztesi-ciklusok.svg){#fig-fejlesztesi-ciklusok width=100%}
+
+**8D** (eight disciplines) serves the systematic, team-based handling of complaints and serious faults, particularly in the automotive industry [@vda2018_8d]. Its steps are D1 forming the team, D2 describing the problem, D3 immediate (containment) actions, D4 finding and confirming the root cause, D5 selecting the corrective actions, D6 implementing them and demonstrating their effectiveness, D7 preventing recurrence, and D8 recognising the team and closing the case. The distinctive feature of 8D is that it separates the immediate action that protects the customer from the permanent action that eliminates the root cause.
+
+**DMAIC** (define, measure, analyse, improve, control) is the project cycle of the Six Sigma methodology. According to Schroeder and his co-authors, the essence of Six Sigma is a parallel organisational structure (trained project leaders), a structured improvement procedure and goals based on measures [@schroeder2008]. DMAIC is data-driven: after the problem has been defined, current performance is measured, the root causes are confirmed with statistical tools, the solution is tried out experimentally, and finally the improvement is sustained by control (for example with a control chart) [@montgomery2020sqc].
+
+| | PDCA | 8D | DMAIC |
+|:--|:--|:--|:--|
+| typical trigger | any opportunity for improvement | complaint, serious fault | chronic performance gap measurable with data |
+| scale | small, quickly repeatable | one problem, a team, weeks | a project, months |
+| main tools | simple measurement, experiment | cause-and-effect diagram, 5 whys, immediate action | statistics, design of experiments, control chart |
+| condition for closing | the change has been standardised | prevention of recurrence demonstrated | the improvement is controlled and sustained |
+
+: Comparison of the three improvement cycles [based on @deming1986; @vda2018_8d; @schroeder2008; @montgomery2020sqc]. {#tbl-ciklusok tbl-colwidths="[22,22,28,28]"}
+
+::: {.eset eset="B" title="HillBike: 8D for the winter lock faults"}
+In the first winter, 12 reports arrived within three weeks that the docking station had not locked after a bicycle was returned; all four stations affected were in shady places (D2). As an immediate action, the app also checked the state of the lock after the return and, if locking had failed, directed the user to the neighbouring dock, and the dispatcher checked the stations affected every morning (D3). The team collected the possible causes in a cause-and-effect diagram and confirmed the root cause with a cold chamber test: below −5 °C the lubricant of the latch thickened, and the locking pin did not snap fully into place (D4). The corrective action was a lubricant that also works at low temperatures and a stronger latch spring (D5), confirmed in the cold chamber and at two stations (D6). Prevention consisted of updating the docking station's FMEA (Section [-@sec-fmea]), modifying the lubricant specification and introducing a winter checklist (D7).
+:::
+
+::: {.eset eset="C" title="TurnTech: DMAIC for waiting for material"}
+After the Pareto analysis the team launched a DMAIC project. *Define:* waiting for material amounts to 1,120 minutes a month; the goal is at most 400 minutes. *Measure:* the MES log records the waits by machine and by cause. *Analyse:* according to the cause-and-effect diagram and the log, 64% of the waits arose after resequencing. *Improve:* the MES scheduler checks the availability of material before resequencing, and material is issued every two hours according to the schedule instead of at the start of the shift; this was tried out on two machines for a month. *Control:* the daily minutes of waiting are followed on an individuals control chart at the shift supervisors' meeting. After three months, monthly waiting for material was 380 minutes.
+:::
+
+## Trend analysis and operational feedback {#sec-uz-trend}
+
+The control chart signals sudden change, **trend analysis** slow, gradual deterioration. Trend analysis may cover several areas: trends in performance (how an operating characteristic develops), problems (the frequency and nature of fault reports), programme management (cost, schedule, resources), supportability (spare parts, maintenance) and reliability. Its purpose is to recognise deterioration before a requirement is violated or a failure occurs, and to allow time for intervention.
+
+Operational data are valuable for development too. Process mining uncovers the real process from the event logs (Chapter [-@sec-bpmn]), fault reports and maintenance logs refine the parameters of the reliability models (Section [-@sec-megbizhatosag]), and validation during operation (Chapter [-@sec-validacio]) brings unspoken expectations to the surface. Lessons learned therefore have to be recorded in every phase of operation and closure; the next development starts from these.
+
+## The end of the life cycle and circular thinking {#sec-uz-eletciklus-vege}
+
+Every system goes out of use one day. ISO/IEC/IEEE 15288 treats disposal as a process in its own right: its purpose is to end the operation of the system or element, to handle the retired elements properly and to satisfy critical disposal needs, such as environmental regulations [@iso15288_2023, sec. 6.4.14]. It is the systems engineer's task to see that the technical information is identified and archived. Disposal activities can be long and complex and react back on the design, so the options and their costs have to be weighed up in the earlier phases.
+
+The **circular economy** extends this approach to the whole product chain. On the basis of an analysis of 114 definitions, Kirchherr and his co-authors describe the circular economy as an economic system that replaces the end of the product life cycle with reduction, reuse, recycling and the recovery of materials in the processes of production, distribution and consumption; the commonly used hierarchical frameworks rank the options from refusing and rethinking through reuse, repair, refurbishment and remanufacturing to recycling and energy recovery [@kirchherr2017]. The consequence for systems engineering is that repairability, ease of disassembly, modularity and the identifiability of materials have to be treated as requirements, not as afterthoughts. For some product groups this is also prescribed by law: the European Union's Batteries Regulation, for example, lays down collection, recycling and information obligations for the batteries of light means of transport as well, including electric bicycles [@eu2023_1542].
+
+::: {.eset eset="B" title="HillBike: the life cycle of the batteries"}
+The HillBike team included the end of the batteries' life cycle among the requirements as early as the concept phase. The batteries are replaceable and have standard connectors, and the fleet management system continuously monitors their capacity; if the capacity of a battery falls below 80% of its nominal value, it is taken out of the bicycle. Under the contract the manufacturer takes back the retired batteries and uses them for stationary energy storage or sends them for recycling. The requirement also affected the design: the bicycle's battery holder can be opened without tools, but only with a service key.
+:::
+
+::: {.kitekintes title="Predictive maintenance and digital twins"}
+Sensors, industrial data collection and machine learning make it possible to base maintenance on forecasting how the condition will develop. The digital twin of the system (Chapter [-@sec-modellek]) is continuously updated with operational data, and shows by simulation what effect an intervention will have. The systems engineering questions are the same as in the rest of the chapter: which characteristics deteriorate measurably, what a false alarm and a missed signal cost, and who decides on the intervention (Section [-@sec-automatizalas]).
+:::
+
+::: {.hiba title="A system left to itself after handover"}
+A common mistake is for the development team to regard the work as finished at acceptance, with nobody responsible for monitoring performance. The measures are not collected, the operators deal with faults through workarounds, and the knowledge leaves with the developers. Transition has to include the appointment of the people responsible for operation, the arrangements for collecting and evaluating the measures, and the availability of the developers for a specified period.
+:::
+
+::: {.osszefoglalo}
+- Transition takes the verified and validated product to the next level or to the user; it includes documentation, training, preparation of the site, installation and the acceptance test.
+- The system can be developed further during operation, but a significant change in the architecture means a new need and a new life cycle.
+- Maintenance is preventive (predetermined or condition-based, the latter including predictive) or corrective; the choice is determined by the nature and consequence of the failure.
+- The seven basic tools (check sheet, histogram, Pareto chart, cause-and-effect diagram, stratification, scatter diagram, control chart) are enough to analyse most operational problems.
+- The control chart signals special causes; the capability indices measure performance relative to the tolerance and can be interpreted only for a stable process.
+- PDCA, 8D and DMAIC are organised cycles of improvement; trend analysis reveals slow deterioration, and operational data provide the inputs to the next development.
+- The end of the life cycle has to be taken into account at the design stage: repairability, ease of disassembly, reuse and recycling.
+:::
+
+::: {.onell}
+1. When is transition closed?
+2. Why does the site survey have to be carried out in an early phase of the life cycle?
+3. What is the difference between predetermined and condition-based maintenance? When does time-based replacement not reduce the number of failures?
+4. The causes of complaints in one month are: packaging damage 46, wrong label 12, dimensional deviation 31, surface defect 8, other 3. Put them in Pareto order, and calculate what proportion the two most frequent causes account for.
+5. What is the difference between a chance cause and a special cause?
+6. The mean of a process is 10.02 mm, its standard deviation 0.01 mm, and the tolerance 10.00 ± 0.05 mm. Calculate $C_p$ and $C_{pk}$.
+7. How do the immediate (D3) and permanent (D5–D6) actions of 8D differ, and why is it important to separate them?
+8. What design requirements follow from circular thinking?
+
+::: {.megoldas}
+1. When the product has been installed on site, the acceptance and certification activities have been completed, the users, operators and maintainers have been trained, and an acceptance document concludes the handover.
+2. Because the modification of the facilities, the logistics support and any permits have to be planned well before commissioning; a shortcoming recognised late (power supply, foundations, network) causes delay and extra cost.
+3. Predetermined maintenance is carried out at fixed intervals or after a number of units, condition-based maintenance on the basis of measuring the condition. If the failure rate does not increase with time (random failures), time-based replacement does not reduce the number of failures.
+4. Order: packaging damage 46, dimensional deviation 31, wrong label 12, surface defect 8, other 3; total 100. The two most frequent causes account for 77%.
+5. A chance cause is the natural variation of the process, arising from many small factors; a special cause can be identified, indicates a change in the process (wear, new material, setting error) and calls for intervention.
+6. $C_p = 0.10/(6 \cdot 0.01) = 1.67$; $C_{pk} = \min(10.05 - 10.02,\ 10.02 - 9.95)/(3 \cdot 0.01) = 0.03/0.03 = 1.00$.
+7. The immediate action protects the customer from the consequences of the fault while the root cause is unknown; the permanent action eliminates the root cause. If they are not separated, the immediate action (tightened inspection, for example) becomes permanent and the root cause remains.
+8. Repairability, ease of disassembly, modularity, standard connectors and parts, identifiability of materials, the possibility of take-back and recycling, and the handover of the information needed for these.
+:::
+:::
+
+::: {.projekt title="Project step: operation and improvement"}
+For your own development project:
+
+1. list the conditions of transition: documentation, training, preparation of the site, acceptance test, people responsible;
+2. choose a maintenance strategy for the two most important elements of the system, and justify it;
+3. name three operational indicators (from the MOEs and the TPMs), and state how, how often and by whom they are measured;
+4. plan a control chart for a critical characteristic: subgroup, sampling frequency, handling of signals;
+5. describe what happens to the system at the end of its life cycle, and what requirement follows from this.
+:::

@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths-ignore:
       - "README.md"
+      - "CLAUDE.md"
+      - "en/README.md"
       - "gyakorlat/sablonok/README.md"
       - "gyakorlat/notebookok/README.md"
       - ".github/readme/**"
@@ -68,6 +70,13 @@ jobs:
           ABRAK_KIHAGY: "1"
         run: ./build.sh
 
+      - name: Angol kiadás (en/)
+        env:
+          ABRAK_KIHAGY: "1"
+        run: |
+          python3 en/sync.py status >> "$GITHUB_STEP_SUMMARY"
+          python3 en/build.py site
+
       - name: Órai anyagok (tesztek a main ágból, diasorok az oktatas-anyagok ágból)
         run: |
           mkdir -p _site/oktatas/diasorok
@@ -78,6 +87,11 @@ jobs:
           else
             echo "Az oktatas-anyagok ág még nem létezik; a diasorok kimaradnak."
           fi
+          mkdir -p _site/en/teaching/slides
+          if git fetch -q --depth=1 origin teaching-slides; then
+            git archive FETCH_HEAD | tar -x -C _site/en/teaching/slides
+          fi
+          python3 en/build.py link
           ls _site/oktatas/tesztek | wc -l
           ls _site/oktatas/diasorok | wc -l
 

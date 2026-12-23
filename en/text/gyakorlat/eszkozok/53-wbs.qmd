@@ -1,0 +1,132 @@
+# Work breakdown structure (WBS) {#sec-wbs}
+
+::: {.cel title="Tool card"}
+- **What is it for?** The product-oriented, hierarchical division of all the work of a project into work packages with owners and costs. It is the basis of the network schedule with its critical path, of the probability of meeting the deadline, and of performance tracking with earned value management.
+- **Learning outcome:** after working through this tool page you will be able to prepare a product-oriented WBS according to the 100% rule, assign costs and owners to the work packages, and track progress with earned value management.
+- **V step:** cross-cutting. The first version is prepared in the concept phase, the baseline plan when the requirements and the architecture are baselined; after that it is updated every month.
+- **Input:** the product breakdown structure (architecture), the list of deliverables, the systems engineering management plan (SEMP), time and cost estimates, the approved deadline and budget.
+- **Output:** a WBS with codes, owners and costs; a network schedule with critical path and floats; the probability of meeting the deadline; a cost baseline (PV curve); a monthly earned value report.
+- **Time needed:** half a day to a day for the first WBS and schedule of a project with 20–30 work packages; 1–2 hours for the monthly update.
+- **Handbook:** [Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html).
+- **Source:** [@nasa2016seh, sec. 6.1 and app. B].
+:::
+
+## When to use it
+
+- **When the project starts**, together with the systems engineering management plan: the WBS, the schedule and the budget depend on one another and have to be managed together [@fleming2010].
+- **When several organisations or suppliers work on the project**: the WBS is the common framework of responsibility and accounting; it shows how cost, schedule and technical data are collected, summarised and reported [@pmi2019wbs].
+- **When the deadline is at risk**: three-point estimates and simulation reveal how likely it is that the deadline can be met, and which activities decide it.
+- **Every month during execution**: earned value management signals schedule and cost variance together and early [@fleming2010].
+- **Less necessary** for a short, single-phase task with a few people. In agile software development, the prioritised backlog and the sprints can replace the lower levels of the WBS [@schwaber2020], but in hybrid projects that also include hardware, the upper levels and the cost framework are still needed ([Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html)).
+
+## Steps
+
+![The steps of work breakdown, scheduling and tracking.](../abrak/gen/lepesek-wbs.svg){#fig-lepesek-wbs width=100%}
+
+1. **Start from the product breakdown structure, and define the full scope.** The WBS is a product-oriented, hierarchical division of the hardware, software, services, data and facilities needed to produce the end products [@milstd881f]. Alongside the elements of the product breakdown structure, include the “invisible” work as well: project management, systems engineering, integration, verification, validation, installation, training, documentation.
+2. **Break it down into WBS elements according to the 100% rule.** Every level contains exactly all the work of the element above it, no more and no less; sibling elements do not overlap [@pmi2019wbs]. The names of the elements are products or results (nouns), not activities.
+3. **Define the work packages and their owners.** The elements at the lowest level can be planned, estimated and tracked on their own, and each has one owner. The coding (1, 1.1, 1.1.1) is the basis for summing up the costs.
+4. **Break them down into activities, and enter the dependencies.** The work packages are turned into activities; the most common dependency is finish-to-start. Reviews and acceptances are milestones (activities of zero duration).
+5. **Estimate the durations with three points.** Optimistic ($o$), most likely ($m$) and pessimistic ($p$) duration; from these PERT approximates the expected duration and the standard deviation (Equation [-@eq-pert]) [@malcolm1959].
+6. **Calculate the critical path and the floats.** The forward pass gives the earliest start times, the backward pass the latest; the float is the difference between them, and the critical path is the sequence of activities with zero float [@kelley1959]. The critical path changes in the course of the project, so it has to be watched continuously.
+7. **Prepare the budget and the baseline plan.** Spreading the cost of the work packages over time according to the schedule gives the planned value (PV) curve; this is the baseline for measuring performance [@fleming2010].
+8. **Track earned value every month.** Comparing the planned cost of the work done (EV), the actual cost (AC) and the planned value (PV) gives the schedule and cost performance indices and the forecast of the cost at completion [@fleming2010]. If the variance is significant, the project has to be replanned.
+
+The classic PERT approximation for the activities of the critical path $K$:
+
+$$
+t_e = \frac{o + 4m + p}{6}, \qquad \sigma = \frac{p - o}{6}, \qquad
+P(T \le T_{\text{target}}) \approx \Phi\!\left(\frac{T_{\text{target}} - \sum_{i \in K} t_{e,i}}{\sqrt{\sum_{i \in K} \sigma_i^2}}\right)
+$$ {#eq-pert}
+
+where $\Phi$ is the standard normal distribution function [@malcolm1959]. The approximation considers only the deterministic critical path, so Monte Carlo simulation is more accurate: in every run it draws the durations again and recalculates the critical path.
+
+## Sample task and sample solution: the CobotCell project
+
+**Sample task.** Prepare the work breakdown structure of the CobotCell project with the budget, check the 100% rule, put together the schedule with three-point estimates, and estimate the probability of meeting the deadline with PERT and Monte Carlo simulation. At the end of the fourth month, evaluate the project with earned value management.
+
+**Sample solution.** The WBS of the CobotCell project consists of four top-level elements and 18 work packages: project management and systems engineering HUF 8 million, the cell HUF 52 million, integration, verification and validation HUF 10 million, installation and transition HUF 8 million, HUF 78 million in total ([Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html)). In the template a formula checks the 100% rule: the cost of every parent element is the sum of its work packages.
+
+The schedule consists of 18 activities. With the most likely durations the project takes 31 weeks; the approved duration is 35 weeks (eight months). The critical path is: requirements and baseline → detailed design → procurement of the cobot and the fixture (12 weeks) → hardware elements milestone → integration → factory acceptance → transport and installation → training → validation with the operators → transition. The procurement of the screwdriving unit has a float of 3 weeks, the control system 4 weeks.
+
+The four weeks of slack are less reassuring than they look. According to PERT the expected duration is 32.6 weeks, the standard deviation is 1.77 weeks, and the probability of meeting the deadline is 91.4%. The Monte Carlo simulation with 20,000 runs gives 89.0%; in 80% of the runs the project is completed within 34.2 weeks (Figure [-@fig-wbs]). The reason for the difference is that PERT considers only a single critical path and ignores the fact that parallel, nearly critical paths can also lengthen the project; the classic PERT estimate is therefore optimistic [@maccrimmon1964]. Only 21% of the runs kept to the 31 weeks calculated from the most likely durations: the sum of the most likely durations is not the most likely project duration.
+
+| Measure | Formula | Value (month 4) | Interpretation |
+|:--|:--|--:|:--|
+| schedule variance | SV = EV − PV | HUF −5.0 million | less work was completed than planned |
+| cost variance | CV = EV − AC | HUF −4.0 million | the work done cost more than planned |
+| schedule performance index | SPI = EV/PV | 0.88 | progress is at 88% of the planned rate |
+| cost performance index | CPI = EV/AC | 0.90 | HUF 1 buys work worth HUF 0.90 |
+| cost at completion | EAC = BAC/CPI | HUF 86.7 million | if cost performance does not improve |
+| cost at completion | EAC = AC + (BAC − EV) | HUF 82.0 million | if the remaining work is done at the planned cost |
+
+: Earned value measures of the CobotCell project at the end of the fourth month (PV = 41, EV = 36, AC = 40, BAC = HUF 78 million) [@fleming2010]. {#tbl-wbs-evm tbl-colwidths="[22,24,16,38]"}
+
+At the end of the fourth month the project is behind schedule and costing more than expected (Table [-@tbl-wbs-evm]). The difference between the two forecasts lies in the assumption: the first supposes that the present cost performance will continue, the second that the overrun so far was a one-off. According to the Handbook, the delay was caused by a two-week slip by the cobot supplier, and the extra cost by the additional safety equipment required after the risk assessment; the former affects the critical path directly.
+
+![The CobotCell schedule with the critical path, the Monte Carlo simulation of the project duration, and the earned value curves. Drawn with the notebook.](../abrak/gen/nb-wbs.svg){#fig-wbs width=100%}
+
+**Lessons:**
+
+- **Slack is not safety.** In spite of the four weeks of slack, the deadline is missed in 11% of the runs, because the activity durations are uncertain and skewed to the right.
+- **The critical path runs through procurement.** Tracking the suppliers' deadlines matters more here than tracking the internal development tasks; the criticality index shows this in numbers too (the procurement of the cobot is critical in 98% of the runs).
+- **The “invisible” work is large.** Integration, verification and validation, together with installation and transition (including training and documentation), make up 23% of the budget; without a WBS these are easily left out of the plan.
+- **Money spent is not work done.** The actual cost (HUF 40 million) is close to the planned value (HUF 41 million), yet the project is late and over budget: only earned value shows this.
+
+## Template and notebook
+
+- [wbs_sablon.xlsx](../sablonok/wbs_sablon.xlsx): “WBS” sheet for up to 60 elements, with formulas that recognise the level, the parent and the work packages, with cost and earned value totals and a check of the 100% rule; “Schedule” sheet for up to 40 activities with up to four predecessors each: earliest and latest dates, float, critical path, PERT probability and a Gantt grid; “Earned value” sheet with monthly PV, EV and AC values, the measures and a chart. Filled in with the CobotCell example.
+- [wbs.ipynb](../notebookok/wbs.ipynb) · [Open in Google Colab]({{< var colab >}}wbs.ipynb): checking the 100% rule, critical path method, classic PERT, Monte Carlo simulation with the PERT-beta distribution, criticality index and earned value analysis with two forecasts (this is how Figure [-@fig-wbs] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| It covers the full scope; because of the 100% rule no work is left out and none appears twice [@pmi2019wbs] | It is only as good as the product breakdown structure: an incomplete architecture leads to an incomplete WBS |
+| It gives a common framework for responsibility, cost, scheduling and reporting [@pmi2019wbs] | A WBS that is too detailed is an administrative burden and slows down changes |
+| The critical path shows which activities delay the project if they slip [@kelley1959] | When calculated with deterministic durations, it hides the uncertainty |
+| Three-point estimates and simulation give a probability for the deadline [@malcolm1959] | The estimates are subjective; classic PERT assumes a single critical path and is therefore optimistic [@maccrimmon1964]; nor are the activities always independent |
+| Earned value measures schedule and cost together and gives an early forecast [@fleming2010] | Estimates of completion may be subjective; a measurement rule fixed in advance is needed (for example milestones or 0/100) [@fleming2010] |
+
+: Strengths and limitations of work breakdown, network scheduling and earned value. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A list of activities instead of a WBS.** A list of verbs does not guarantee completeness; the elements of a WBS are products and results.
+- **“Invisible” work left out.** Integration, verification, training, documentation and project management are often missing from the plan and the budget.
+- **The sum of the most likely durations as the deadline.** In the example, only 21% of the simulation runs achieved this duration.
+- **Slack spread over every activity.** Hidden reserves are used up, and it is impossible to see where the real risk lies; slack is better managed visibly, at the level of the project or the milestones.
+- **Money spent as progress.** Comparing AC with PV does not show the delay; you need EV for that.
+- **A plan in the drawer.** Without updates the schedule and the budget go out of date, and the project can slide unnoticed out of control.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: draft WBS from the product breakdown structure"}
+```text
+Product breakdown structure: [THE ELEMENTS OF THE SYSTEM IN A HIERARCHY].
+Deliverables: [PRODUCTS, DOCUMENTS, TRAINING, ACCEPTANCES].
+Task: suggest a product-oriented WBS of no more than three levels, with
+coding (1, 1.1, 1.1.1). Also include project management, systems
+engineering, integration, verification, validation, installation,
+training and documentation. Check the 100% rule, and mark any overlaps.
+Do not estimate costs or durations; where something cannot be decided
+from the product breakdown structure, ask.
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting earned value"}
+```text
+Monthly data: [MONTH, PV, EV, AC], total budget: [BAC],
+activities on the critical path: [LIST], events so far: [DESCRIPTION].
+Task: calculate SV, CV, SPI, CPI, and EAC under two assumptions, and
+interpret them. List the causes that may explain the variances, and the
+data with which they can be checked. Do not state a cause without
+evidence, and say so if the way EV is measured is uncertain.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: the plan of the development project"}
+Prepare the WBS of your development project with at least three levels, starting from the ten steps of the project and the chapters of the final report (Table [-@tbl-projekt-lepesek]). Break it down into activities, give three-point estimates in working hours, and use the notebook to estimate how likely you are to finish by the deadline you have accepted and which activities have the highest criticality index. Halfway through the project, carry out an earned value analysis in working hours, and interpret the result.
+:::

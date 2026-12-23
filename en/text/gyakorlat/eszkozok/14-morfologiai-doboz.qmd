@@ -1,0 +1,104 @@
+# Morphological box {#sec-morfologiai-doboz}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Producing concepts systematically: we collect solutions for each subfunction, then combine the partial solutions into complete concepts, excluding the incompatible pairs.
+- **Learning outcome:** after working through this tool page you will be able to collect alternative solutions for each subfunction, assemble compatible concepts from the morphological box, and exclude the incompatible combinations.
+- **V step:** 4. Architecture (concept generation).
+- **Input:** functional hierarchy (the subfunctions of the second level), mandatory requirements, results of idea collection.
+- **Output:** completed box, list of incompatibilities, 3–5 concepts assembled around guiding principles, with short descriptions.
+- **Time needed:** 2–3 hours of teamwork to fill in the box; 1 hour to assemble the concepts.
+- **Handbook:** [Chapter 9](../../kezikonyv/fejezetek/09-kreativitas.html), Section 9.4.
+:::
+
+## When to use it
+
+- **When the functions are already known** and you need several concepts that differ substantially from one another.
+- **When the team clings to a single idea:** the box forces you to think through the other possibilities and reduces design fixation.
+- **When the solution is made up of several relatively independent subfunctions** and the partial solutions can be combined freely.
+
+## Steps
+
+![The steps of the morphological box.](../abrak/gen/lepesek-morfologiai-doboz.svg){#fig-lepesek-morfologiai-doboz width=100%}
+
+1. **Choose the subfunctions.** They should be independent of one another and together cover the main function. The second level of the functional hierarchy is a good starting point; 4–8 subfunctions are manageable.
+2. **Collect solutions for each subfunction.** 3–6 solutions per subfunction, preferably based on different working principles (mechanical, pneumatic, electronic, manual, IT-based). Any of the idea generation methods can be used for this (Tool page [-@sec-otletroham]).
+3. **Mark the incompatible pairs** with a rationale: which partial solution cannot be combined with which, and why.
+4. **Count the combinations.** The theoretical number of combinations is the product of the numbers of solutions for each subfunction. This is both the greatest virtue and the greatest difficulty of the method: the number quickly runs into thousands [@zwicky1969].
+5. **Exclude the partial solutions that fail a mandatory requirement.**
+6. **Assemble concepts around guiding principles.** For example “everything automatic”, “minimum investment”, “maximum flexibility”. Every concept is a path through the box.
+7. **Check the variety.** The concepts should differ substantially: if two of them differ in only one or two subfunctions, they are rather two variants of a single concept.
+8. **Write a short description of every concept**, and pass them on for selection (Tool page [-@sec-pugh]).
+
+## Sample task and sample solution: the CobotCell concepts
+
+**Sample task.** For the CobotCell, four solutions are available for each of six subfunctions. Calculate the theoretical number of combinations, exclude the incompatible pairs, and assemble at least two viable concepts.
+
+**Sample solution.** The CobotCell team collected four solutions for each of six subfunctions (the box is shown in Section 9.4 of the Handbook). The calculations of the template and the notebook:
+
+- **theoretical combinations:** $4^6 = 4096$;
+- **compatible combinations** after excluding the 17 forbidden pairs (for example a hand-held screwdriver with a fixed guard fence, or an enclosed robot cell with manual unloading): 1344;
+- **after the mandatory requirements:** under R-09 the data of every screw joint must be sent to the MES, so sample checking with a torque wrench was ruled out; 1008 combinations remained.
+
+The notebook also shows in what proportion of the remaining combinations each partial solution appears (Figure [-@fig-morf-gyakorisag]). The cobot with a single-spindle head occurs in 57% of the combinations, because it is compatible with almost everything; the industrial robot in an enclosed cell occurs in only 11%, because it rules out many other choices.
+
+![Occurrence of the partial solutions in the remaining 1008 combinations. Drawn with the notebook.](../abrak/gen/nb-morf-gyakorisag.svg){#fig-morf-gyakorisag width=100%}
+
+The team assembled four concepts, each organised around a guiding principle: collaborative cell, fixed station, manual plus and enclosed robot cell. The “Concepts” sheet of the template shows all four as compatible. The variety suggestion of the notebook then showed two further combinations, those furthest from the existing ones. In one of them a robot holds the motor housing, a single-spindle cobot tightens the screws, and protection is provided by power and force limiting. The team did not take this further, but the idea of “the robot holds the workpiece” was added to the questions of the detailed design as a way of simplifying the fixture.
+
+**Lessons learned:**
+
+- **“Manual plus” came up only because of the box.** In the enthusiasm for the cobot solution nobody had thought of it, although it has the lowest investment cost (Handbook, Section 9.4).
+- **The incompatibilities carry the most valuable knowledge.** Their rationale often uncovers a hidden requirement (for example: no manual intervention in the enclosed cell).
+
+## Template and notebook
+
+- [morfologiai_doboz_sablon.xlsx](../sablonok/morfologiai_doboz_sablon.xlsx): box for at most 10 subfunctions and 6 solutions, with the theoretical number of combinations; list of incompatibilities; assembly of at most 5 concepts by serial number, with the chosen solutions written out and compatibility checked automatically. Filled in with the CobotCell example.
+- [morfologiai_doboz.ipynb](../notebookok/morfologiai_doboz.ipynb) · [Open in Google Colab]({{< var colab >}}morfologiai_doboz.ipynb): complete enumeration and filtering of the combinations, frequency of the partial solutions (this is how Figure [-@fig-morf-gyakorisag] was made), checking of the concepts, and a variety suggestion for further concepts.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Explores the solution space systematically, reduces fixation | The number of combinations quickly becomes unmanageable |
+| Also puts unusual but promising combinations before us | Combines only the solutions written down; it does not find new working principles |
+| Recording the incompatibilities uncovers hidden requirements | Assumes that the subfunctions are independent; misleading for tightly coupled systems |
+| Documents well what possibilities the team has examined | Assembling the concepts still requires engineering judgement |
+
+: Strengths and limitations of the morphological box. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Variations on one principle.** If every solution is based on the same working principle (four kinds of robot), the box does not extend the solution space.
+- **Subfunctions that are not independent.** If two rows are really the same (for example “tighten screw” and “reach torque”), a considerable share of the combinations is meaningless.
+- **Evaluating every combination.** Thousands of combinations cannot be evaluated one by one; a few characteristic ones have to be selected with the help of guiding principles.
+- **Exclusions without a rationale.** Without the reason for an incompatibility, it is impossible to decide later whether the exclusion still applies.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: collecting solutions for a subfunction"}
+```text
+Subfunction: [solution-neutral wording].
+Environment and constraints: [DESCRIPTION].
+Task: list 6–8 solutions, each based on a different working principle
+(mechanical, pneumatic/hydraulic, electrical, electronic/IT-based,
+manual, biological analogy). For every solution, describe the principle
+and the main limitation in one sentence.
+Do not evaluate or rank the solutions.
+```
+:::
+
+::: {.prompt title="Sample prompt: looking for incompatible pairs"}
+```text
+Our morphological box (subfunctions and solutions with codes): [TABLE].
+Task: find the pairs of partial solutions that cannot be combined for
+physical, safety or logical reasons. Give a one-sentence rationale for
+every pair. Mark separately those you are not sure about, and word a
+checking question for the team on each of them.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 4 (part three): producing concepts"}
+Prepare a morphological box for your own project with at least five subfunctions and, for each of them, at least three solutions based on different principles. Mark the incompatible pairs, calculate the theoretical and the remaining number of combinations, and assemble at least three concepts, each with a guiding principle and a one-paragraph description.
+:::

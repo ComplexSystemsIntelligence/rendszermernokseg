@@ -1,0 +1,120 @@
+# Integration plan and interface matrix {#sec-integracios-terv}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Planning integration: a register of elements and interfaces, the N² matrix, the integration steps (what is added, with which enabling items, which test closes the step, who is responsible), scheduling, and checking the plan.
+- **Learning outcome:** after working through this tool page you will be able to prepare an interface register and an integration plan, choose an integration strategy, and assign enabling items and a verification to every step.
+- **V step:** 7. Integration. Planning starts at the concept stage and is refined during detailed design.
+- **Input:** the structure of the system (product breakdown structure), the N² diagram (Tool page [-@sec-n2-dsm]), the interface requirements, the expected completion dates of the elements, the available test equipment.
+- **Output:** interface register with the status of the ICDs, N² matrix, integration steps with closing tests, schedule with the critical path, results of checking the plan.
+- **Time needed:** 2–4 hours for the first plan of a system with 10–15 elements; the plan remains a living document until integration is finished.
+- **Handbook:** [Chapter 17](../../kezikonyv/fejezetek/17-integracio.html).
+- **Source:** [@nasa2016seh, sec. 5.2 and app. H].
+:::
+
+## When to use it
+
+- **When the system consists of several elements that are developed or purchased separately**, and somebody has to put them together and demonstrate that they work.
+- **When the elements come from several suppliers or teams**: interfaces require an agreement, which is recorded in the interface control document (ICD) [@dau2001].
+- **When the elements are completed at different times**, and you have to decide what can already be integrated and what has to be replaced for the time being by a substitute (a stub or a simulator).
+- **When the system is assembled at the manufacturer, then dismantled and shipped to the site**: the factory and site acceptance tests (FAT and SAT) are also part of the integration plan.
+- **Less necessary** for a finished product that comes from a single supplier and is delivered in one piece; an acceptance test is enough there.
+
+## Steps
+
+![The steps of preparing an integration plan.](../abrak/gen/lepesek-integracios-terv.svg){#fig-lepesek-integracios-terv width=100%}
+
+1. **Collect the elements and the interfaces.** The elements go on the diagonal of the N² diagram, and the material, energy, information or force passing between them goes in the cells (Tool page [-@sec-n2-dsm]). The human (the operator) and the environment (the plant) are elements too.
+2. **Prepare the interface register.** Every interface has an identifier, two elements, a direction, a type, a content, a document (ICD) and its status, an owner and a risk. The interface requirements document (IRD) records the requirements, the ICD the way they are implemented [@dau2001].
+3. **Choose a strategy.** All at once, bottom-up, top-down or by threads; the choice depends on the structure of the system, the risks, the completion dates of the elements and the enabling items [@iso15288_2023, sec. 6.4.8; @incose2023seh].
+4. **Define the steps.** What is added, and which interfaces can then be verified. An interface can only be verified in a step in which both of its elements are already in the system.
+5. **Plan the enabling items.** Stubs and drivers in place of the elements still missing, simulators, test equipment, measuring instruments.
+6. **Assign a closing test to every step.** The next step may begin only if the test is successful; any fault then has to be sought in the element added last or in its interfaces.
+7. **Schedule the steps and appoint the owners.** From the predecessors of the steps, calculate the earliest starts and the floats with the critical path method [@kelley1959].
+8. **Carry out the plan and keep it up to date.** If there is a discrepancy, correct the ICD or the element, repeat the test of the step, and carry the change through the plan.
+
+## Sample task and sample solution: integrating CobotCell
+
+**Sample task.** Put together the integration plan of CobotCell: build an N² matrix from the full interface register, determine the sequence of integration steps and the tests, and calculate the critical path.
+
+**Sample solution.** During detailed design, the team added the six internal connections of the cell control to the eight main interfaces given in the Handbook ([Chapter 17](../../kezikonyv/fejezetek/17-integracio.html)); the full register contains 13 elements and 14 interfaces. The N² matrix shows that six interfaces are connected to the cell controller and at most three to any other element (Figure [-@fig-integracios-terv]). The plan consists of nine steps: six integration steps, the factory acceptance test, dismantling, transport and installation, and finally the site acceptance test (Table [-@tbl-integracios-lepesek]).
+
+| Step | Elements added | Interfaces | Enabling item | Closing test | Predecessor | Days |
+|:--|:--|--:|:--|:--|:--|--:|
+| 1. Control and safety circuit | cell controller, safety controller, laser scanner, plant power supply | 3 | I/O simulator | T1: emergency stop, protective field | – | 3 |
+| 2. Cobot | cobot | 2 | dummy load in place of the screwdriver | T2: motion, protective stop | 1 | 3 |
+| 3. Screwdriver | spindle, feeder, controller | 4 | calibrated torque meter | T3: torque and angle | 2 | 4 |
+| 4. Fixture, sensors | fixture, motor housing | 2 | sample parts at the edges of the tolerance zone | T4: positioning | 3 | 2 |
+| 5. User interface | user interface, operator | 2 | trial script for operators | T5: operator tasks | 2 | 3 |
+| 6. MES connection | MES | 1 | MES test instance | T6: data transfer | 4, 5 | 2 |
+| 7. FAT | – | – | – | cycle time, quality, safety | 6 | 2 |
+| 8. Dismantling, transport, installation | – | – | – | wiring check | 7 | 4 |
+| 9. SAT | – | – | – | three-shift trial run | 8 | 3 |
+
+: The integration steps of CobotCell. {#tbl-integracios-lepesek tbl-colwidths="[18,22,9,17,17,9,8]"}
+
+![The N² matrix and the integration schedule of CobotCell. Drawn with the notebook.](../abrak/gen/nb-integracios-terv.svg){#fig-integracios-terv width=100%}
+
+The check of the plan found 13 of the 14 interfaces in order; the ICD of interface I-07 (screwdriver controller → MES) was still only a draft. This is exactly where the discrepancy described in the Handbook occurred: test T6 revealed that the two sides used different formats for the torque data. According to the critical path method, the whole integration takes 23 working days. The user interface step has a float of 3 days, because it can be done in parallel with integrating the screwdriver and the fixture; every other step is on the critical path. Repeating T6, which took one day, therefore delayed the site acceptance by a day as well.
+
+**Lessons:**
+
+- **The register signals the risk in advance.** If every ICD is approved before integration starts, the T6 fault comes to light at the drawing board, not at the cell.
+- **An element with many connections is needed early.** Six interfaces build on the cell controller, which is why it is in the first step; the safety circuit is there because every further step can only be done safely if the safety functions are working.
+- **Give each step only a few new interfaces.** If everything were integrated at once, 14 interfaces would have to be verified in a single step; in the plan no step has more than four, so a fault can be located quickly.
+- **Float shows where there is room for manoeuvre.** For risky steps on the critical path, it is worth preparing enabling items in advance.
+
+## Template and notebook
+
+- [integracios_terv_sablon.xlsx](../sablonok/integracios_terv_sablon.xlsx): “Elements” sheet for up to 15 elements and the step in which each is integrated; “Interfaces” sheet for up to 30 interfaces, with drop-down lists for element, direction and status, and automatic checks (not assigned to a step, step too early, ICD not approved); “N2” sheet with the N² matrix generated automatically; “Steps” sheet for up to 20 steps, with start and finish calculated from the predecessors and a 30-day time grid; “Summary” sheet with the coverage of the plan and a chart of the number of interfaces and the risk per step. Filled in with the CobotCell example.
+- [integracios_terv.ipynb](../notebookok/integracios_terv.ipynb) · [Open in Google Colab]({{< var colab >}}integracios_terv.ipynb): checking the plan, N² matrix and number of connections, a suggested sequence based on the connections, critical path calculation, the effect of delays in the steps (this is how Figure [-@fig-integracios-terv] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Interface management becomes visible; a missing or unapproved ICD comes to light before integration | The register contains only what has been recognised; unplanned interactions (heat, vibration, electromagnetic interference) may be missed |
+| Testing after each step narrows the fault down to the element added last | Many steps and enabling items cost time and money |
+| The N² matrix also helps to work out the sequence [@eppinger2012] | The number of connections does not decide by itself; safety, risk and the completion dates of the elements often override it |
+| The critical path shows which step's delay endangers the deadline [@kelley1959] | It works with deterministic times; the probability of repeating tests has to be estimated separately |
+
+: Strengths and limitations of the integration plan and the interface matrix. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **A drawing instead of an ICD.** The drawings of the two sides do not record the agreement on units of measurement, tolerances, timing and the handling of fault conditions.
+- **Leaving out the human and the environment.** The operator and the plant (energy, floor, network) are elements too; their interfaces can cause faults just as others can.
+- **An unnoticed “big bang”.** If the enabling items are not ready, the steps can only be carried out once every element has arrived, and the plan turns into integrating everything at once.
+- **A step without a test.** Without a closing verification the faults add up, and in the next step nobody knows where they come from.
+- **A plan made only once.** After delays in the elements and discrepancies in the tests, the sequence has to be reviewed.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: discovering interfaces"}
+```text
+The elements and operation of the system: [LIST OF ELEMENTS, SHORT DESCRIPTION OF OPERATION].
+Task: list the possible interfaces in a table (element A, element B,
+direction, type: mechanical, energy, data and signal, human–machine,
+safety, environmental; what passes through). Mark separately those that
+lie between two suppliers or teams, and those where the handling of
+fault conditions also has to be recorded. Do not invent new elements;
+if you see something missing, ask about it.
+```
+:::
+
+::: {.prompt title="Sample prompt: critique of an integration plan"}
+```text
+The integration plan: [STEPS: elements added, interfaces, enabling
+item, closing test, predecessor, duration].
+Task: examine the plan. Is there an interface that we would verify in a
+step in which one of its elements is still missing? Which step has too
+many new interfaces? Where is an enabling item missing? Which steps
+are risky and on the critical path? Give reasons for your suggestions;
+do not change the durations.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 8 (optional): integration plan"}
+Prepare an interface register for your own system from the N² diagram, choose an integration strategy, and break it down into at least five steps with enabling items, closing tests and predecessors. Check the plan with the template: every interface should be assigned to a step, and you should mark which ICDs are still missing. Calculate the critical path, and name the two riskiest steps.
+:::

@@ -1,0 +1,129 @@
+# Conducting a technical review {#sec-felulvizsgalat}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Preparing, conducting and closing a technical review (for example a requirements review, a preliminary or a critical design review) or a peer review: entry and success criteria, review team, comments, responses, actions and the outcome.
+- **Learning outcome:** after working through this tool page you will be able to plan a technical review with entry and success criteria, conduct it, and close the comments with owners and deadlines.
+- **V step:** cross-cutting; at the phase boundaries (before baselines) and whenever a work product is completed.
+- **Input:** the subject of the review (documents, models, prototypes), the entry and success criteria, the reviewers, the open items of the previous review.
+- **Output:** a comment log with severity, response, owner and deadline; minutes with the outcome; tracking of the open items until they are closed.
+- **Time needed:** 1–2 days for preparation, a few hours for the reviewers to read the documents, half a day to a day for the review itself; closing the actions may take weeks.
+- **Handbook:** [Chapter 2](../../kezikonyv/fejezetek/02-v-modell.html) (reviews in the life cycle) and [Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html).
+- **Source:** [@nasa2016seh, sec. 6.7 and app. N].
+:::
+
+## When to use it
+
+- **At the phase boundaries**: reviews are the points where the technical measures and their trends have to be examined for early signs of possible problems, and where it is decided whether the project may move on [@ieee15288_2_2014].
+- **When a work product is completed**: a peer review examines a design, a piece of code or an analysis in detail, in a smaller circle [@ieee1028_2008]. Formal inspection finds faults before testing, at lower cost [@fagan1976].
+- **Before baselining**: the review settles that from now on changes to the document are subject to configuration management (Tool page [-@sec-konfiguracio]).
+- **Less necessary** for everyday professional discussions; a short, documented check is enough there. A formal review pays off where correcting a fault later is expensive.
+
+There are several kinds of review; the IEEE 1028 standard distinguishes five (Table [-@tbl-felulvizsgalat-tipusok]) [@ieee1028_2008].
+
+| Kind | Main question | Typical participants |
+|:--|:--|:--|
+| management review | Where does the work stand compared with the plans, and is intervention needed? | managers, project manager |
+| technical review | Is the product suitable for its intended use, and does it deviate from the specification and the standards? | experts, stakeholder representatives |
+| inspection | What faults are there in the product? | the author's colleagues, led by a trained, independent moderator |
+| walk-through | What do colleagues think of the solution? | led by the author; participants ask questions and comment |
+| audit | Does the product or the process conform to the requirements, standards and contract? | auditors independent of the project |
+
+: Kinds of review [based on @ieee1028_2008]. {#tbl-felulvizsgalat-tipusok tbl-colwidths="[24,46,30]"}
+
+## Steps
+
+![The steps of conducting a technical review.](../abrak/gen/lepesek-felulvizsgalat.svg){#fig-lepesek-felulvizsgalat width=100%}
+
+1. **Fix the purpose, the subject and the date.** Which review this is, what has to be decided at it, and which documents and products are its subject [@ieee15288_2_2014].
+2. **Define the entry criteria.** What is needed for the review to be held at all: which documents, at what level of maturity, sent out by when. If the criteria are not met, the review has to be postponed.
+3. **Define the success criteria.** What has to be demonstrated at the review (for example, that the architecture can meet every requirement at an acceptable risk). The criteria have to be fixed in advance, before the documents are known.
+4. **Put the review team together.** Besides the experts, include stakeholder representatives and at least one expert who is independent of the project; the roles (chair, secretary, reviewers) should be clear [@fagan1976].
+5. **Send out the material in time.** The reviewers have to read the documents before the review; the deadline for sending them out is itself an entry criterion (ten days in the example).
+6. **Collect the comments.** Comments should arrive in writing, with a reference (document, chapter) and a severity, preferably before the review, so that the authors can prepare their responses.
+7. **Hold the review, and record the outcome.** The meeting concentrates on the major and the disputed comments; the details of the solution are not to be worked out here [@ieee1028_2008]. The outcome may be successful, conditionally successful or unsuccessful; the minutes record the outcome, the recommendations and the actions [@ieee15288_2_2014].
+8. **Close the actions.** Every comment has a response, an owner and a deadline; the reviewer also has to accept the closure. The open items have to be checked among the entry criteria of the next review.
+
+## Sample task and sample solution: HillBike's preliminary design review
+
+**Sample task.** Prepare and conduct HillBike's preliminary design review: fix the entry and success criteria, collect the comments and sort them by severity, and determine the outcome of the review.
+
+**Sample solution.** HillBike's preliminary design review had eight entry criteria: the system architecture, the allocated requirements with traceability, the interface register, the design FMEA of the dock, the usability results of the first prototype of the rental app, the simulation of the rebalancing strategy, sending out the documents at least ten days in advance, and appointing the review team ([Chapter 21](../../kezikonyv/fejezetek/21-menedzsment.html)). All were met. Of the five success criteria, two were met only in part: at two stations it had not been demonstrated that the pavement next to the dock remains wide enough for a wheelchair, and no scenario had been prepared for winter operation.
+
+| Severity | Open | In progress | Closed | Rejected | Total |
+|:--|--:|--:|--:|--:|--:|
+| major | 2 | 0 | 0 | 0 | 2 |
+| moderate | 0 | 3 | 5 | 0 | 8 |
+| minor | 0 | 0 | 9 | 0 | 9 |
+| suggestion | 0 | 0 | 3 | 1 | 4 |
+| **total** | **2** | **3** | **17** | **1** | **23** |
+
+: Comments from HillBike's preliminary design review, status as of 18 May. {#tbl-felulvizsgalat-bringa tbl-colwidths="[24,15,15,15,16,15]"}
+
+The review was conditionally successful: the next phase could begin, but the two major comments, each with an owner and a deadline, had to be closed before the critical design review. The template calculates the suggested outcome with a simple rule: successful, if every success criterion is met and there is no open major comment; conditionally successful, if every open major comment has an owner and a deadline; otherwise unsuccessful. The decision is made by the review team; the rule only helps to justify it consistently.
+
+A month later, as of 18 May, 17 of the 23 comments had been closed, one had been rejected and five were not yet closed (Table [-@tbl-felulvizsgalat-bringa]). The deadline of three open items had passed, including that of one of the major ones (the on-site survey of the pavement width). This is a signal to the project manager: either the survey has to be speeded up or the deadline changed with a justification, but the item must not simply be rolled forward without a word. The rejected suggestion (sponsors' advertising on the docks) was entered in the log with the reason: it conflicted with the townscape protection rules.
+
+![The result: comments from HillBike's preliminary design review by severity and status, with the outcome of the review.](../abrak/gen/eredmeny-felulvizsgalat.svg){#fig-eredmeny-felulvizsgalat width=100%}
+
+**Lessons:**
+
+- **Entry criteria protect the reviewers' time.** A review based on incomplete material only establishes that the material is incomplete.
+- **Stakeholder representation matters.** One of the two major comments came from the accessibility representative, the other from the independent systems engineer.
+- **Conditional success is an obligation.** The open major items have to be tracked with an owner and a deadline; a missed deadline calls for management intervention.
+- **Behind a major comment there is a real risk.** In hindsight, the missing winter scenario was particularly instructive: in the first winter the locks of the docks failed to close at low temperatures, and the fault had to be eliminated with an 8D process ([Chapter 20](../../kezikonyv/fejezetek/20-uzemeltetes.html)).
+
+## Template
+
+- [felulvizsgalat_sablon.xlsx](../sablonok/felulvizsgalat_sablon.xlsx): “Plan” sheet with the data of the review, up to 15 entry and 15 success criteria, and coloured statuses; “Findings” sheet for up to 60 comments, with drop-down lists for severity and status, and automatic flagging of missed deadlines; “Summary” sheet with totals by severity and status, a chart, a check of whether the review can be held, and the suggested outcome. Filled in with the HillBike example.
+- There is no notebook for this tool: comments are easiest to track in a spreadsheet, and the value of a review lies in its professional content, not in calculation.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| It uncovers faults early and with an independent eye, while correction is still cheap [@fagan1976] | It takes time; the time of good reviewers is expensive and scarce |
+| Entry and success criteria fixed in advance make the decision objective [@ieee15288_2_2014] | If the criteria are too general, it becomes a formality |
+| The actions are documented with owners and deadlines, and their closure can be tracked | A review is a snapshot; trends are shown by the monthly technical assessment |
+| It involves the stakeholders in a structured way | The reviewers see only what the documents contain; what is missing from them easily stays hidden |
+
+: Strengths and limitations of the technical review. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Criteria written afterwards.** If the success criteria are created at the review itself, the decision is not objective.
+- **Material sent out late.** The reviewers arrive unprepared, and the comments will be superficial.
+- **Designing the solution at the review.** The meeting is there to uncover faults and risks; the solution is worked out by the owner [@ieee1028_2008].
+- **A comment without an owner and a deadline.** Such items are never closed, and come up again at the next review.
+- **“Conditionally successful” taken as “successful”.** If the open items are not tracked, the condition loses its meaning.
+- **Internal reviewers only.** Without an independent expert and stakeholder representatives, the team does not see its own blind spots.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: entry and success criteria"}
+```text
+Review: [KIND, PROJECT PHASE], its subject: [DOCUMENTS,
+MODELS, PROTOTYPES], the main risks of the project: [LIST].
+Task: suggest entry criteria (what is needed to hold the review, at
+what level of maturity) and success criteria (what has to be
+demonstrated). Every criterion should be verifiable; mark what evidence
+demonstrates it. Point out any risk that has no criterion.
+Do not supplement the project data with assumptions.
+```
+:::
+
+::: {.prompt title="Sample prompt: organising the comments"}
+```text
+Comments: [IDENTIFIER, DOCUMENT AND PLACE, TEXT, REVIEWER].
+Task: group the comments by topic, mark items that are repeated or
+contradict each other, and suggest a severity (major, moderate, minor,
+suggestion) with a one-sentence justification. The review team decides
+on severity and outcome; your suggestion is only preparation. Do not
+formulate solutions.
+```
+:::
+
+## Task
+
+::: {.projekt title="Optional task: mutual review"}
+Two teams, or two participants working individually, review each other's requirements and concept of operations (project step 3). The author team should fix the entry and success criteria in advance and send out the material at least a week beforehand; the reviewing team should make at least ten comments with severities. Keep the “Findings” sheet of the template, respond to every comment, and close the major items within a week. In the final report, briefly evaluate what the review uncovered.
+:::

@@ -1,0 +1,111 @@
+# ABC analysis and inventory efficiency {#sec-abc}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Grouping inventory items by their annual usage value (ABC) and by the variability of their usage (XYZ), so that the attention given to an item and the strictness of its control match its importance; measuring inventory turnover and inventory efficiency.
+- **Learning outcome:** after working through this tool page you will be able to carry out the ABC and XYZ analysis of an inventory, and to assign a different inventory control rule to each group.
+- **V step:** 6. Implementation (designing the logistics and purchasing process); 9. Operation (inventory reduction, continuous improvement).
+- **Input:** a list of items with unit prices and usage over one year (preferably broken down by month); the monthly inventory values.
+- **Output:** Pareto curve, ABC and XYZ classification, ABC–XYZ matrix with suggested controls, inventory turnover, days of inventory, inventory per HUF 1,000 of usage.
+- **Time needed:** 1 hour once the data have been extracted.
+- **Handbook:** [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html), Section 16.5.
+:::
+
+## When to use it
+
+- **When there are many items and little time**: ABC analysis shows the few items that deserve attention [@silver2016].
+- **When inventory ties up a lot of money**, and you have to decide where to reduce it.
+- **When you want differentiated control instead of uniform rules** (record keeping, review frequency, ordering method, safety stock).
+- **When inventory turnover or days of inventory have to be monitored**, or the effect of an improvement demonstrated.
+- **Less suitable** on its own for managing items that are critical but cheap: these have to be flagged separately by criticality.
+
+## Steps
+
+![The steps of ABC–XYZ analysis.](../abrak/gen/lepesek-abc.svg){#fig-lepesek-abc width=100%}
+
+1. **Define the range of items and the period**: for example, all material and tooling items for one year.
+2. **Extract the usage and the unit price**, preferably broken down by month.
+3. **Calculate the annual value**, and sort the items in descending order.
+4. **Draw the Pareto curve**: the cumulative share of value as a function of the cumulative share of items.
+5. **Set the ABC limits**: by number of items (20–40–40% in the examples of this book) or by value (up to 80% and 95% of the cumulative value); the limits can be adapted to the circumstances of the company.
+6. **Classify the items into XYZ groups** by the coefficient of variation of monthly usage (for example X ≤ 0.5 < Y ≤ 1.0 < Z).
+7. **Assign controls to the groups**: for A items, accurate forecasting, frequent review and purchasing tied to orders; for C items, simple records, larger order quantities and blanket orders.
+8. **Monitor inventory turnover**: turnover = annual usage / average inventory; days of inventory = number of days / turnover [@silver2016].
+
+## Sample task and sample solution: TurnTech's inventory of materials and tools
+
+**Sample task.** Carry out an ABC analysis of twenty TurnTech material and tooling items on the basis of monthly usage, and calculate the inventory efficiency measures (average inventory, turnover, inventory in days).
+
+**Sample solution.** The template contains the monthly usage of 20 items (Handbook, [Chapter 16](../../kezikonyv/fejezetek/16-utemezes.html)). Table [-@tbl-abc-forgacs] summarises the classification by number of items.
+
+| Group | Items | Share of items | Annual value [million HUF] | Share of value | XYZ |
+|:--|--:|--:|--:|--:|:--|
+| A | 4 | 20% | 130.0 | 70% | 4 X |
+| B | 8 | 40% | 49.4 | 27% | 3 X, 3 Y, 2 Z |
+| C | 8 | 40% | 6.0 | 3% | 5 X, 2 Y, 1 Z |
+| **total** | **20** | | **185.4** | | |
+
+: ABC–XYZ classification of TurnTech's items. {#tbl-abc-forgacs tbl-colwidths="[16,12,14,18,14,26]"}
+
+With limits set by value (80/95%), group A grows to six items (the cutting inserts and the aluminium sheet also become A items) and covers 82%; for items at the limit, criticality and procurement lead time decide. The average inventory is HUF 31.1 million, turnover is 6.0 per year, the inventory equals 38.5 working days of usage, and there is HUF 168 of inventory for every HUF 1,000 of usage (Figure [-@fig-abc]).
+
+![The Pareto chart with the ABC groups, the ABC–XYZ matrix, and the monthly profile of an item with steady usage and one with sporadic usage. Drawn with the notebook.](../abrak/gen/nb-abc.svg){#fig-abc width=100%}
+
+**Lessons:**
+
+- **Few items, a lot of money.** Four items (three bar materials and the solid carbide milling cutter) make up 70% of the value: this is where inventory reduction should start.
+- **The A items are steady.** All four are AX: they can be managed with purchasing tied to orders or to the schedule and with a small safety stock; the material reservation introduced in the MES does exactly this.
+- **Sporadic items need a different logic.** For the BZ and CZ items (brass bar, clamping jaws, plug gauge set) the question is whether to buy to order or to hold a deliberate safety stock.
+- **The basis of classification matters.** Limits by number of items and by value give different results near the limit; the choice has to be documented.
+
+## Template and notebook
+
+- [abc_sablon.xlsx](../sablonok/abc_sablon.xlsx): “Items” sheet for up to 60 items and 12 months of usage (annual quantity and value, coefficient of variation, rank, ABC, XYZ); “Pareto” sheet with the ranking, cumulative shares, a selectable basis of classification, adjustable limits and a Pareto chart; “Summary” sheet with totals per group, the ABC–XYZ matrix and suggested controls; “Inventory efficiency” sheet with monthly inventory values, turnover and days of inventory. Filled in with the TurnTech example.
+- [abc.ipynb](../notebookok/abc.ipynb) · [Open in Google Colab]({{< var colab >}}abc.ipynb): Pareto curve, comparison of the two bases of classification, XYZ and the ABC–XYZ matrix, inventory turnover and an inventory reduction scenario (this is how Figure [-@fig-abc] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple and quick, needs few data [@silver2016] | It looks only at value, not at criticality, procurement lead time or obsolescence |
+| It directs attention to the few high-value items | The group limits are arbitrary; the classification of items near a limit is open to debate |
+| With the XYZ dimension it also indicates the method of control | It builds on past usage; it is misleading for new items and items being phased out |
+| Little's law converts inventory turnover directly into lead time | The basis of value (cost or selling price) has to be chosen consistently |
+
+: Strengths and limitations of ABC–XYZ analysis. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Sorting by quantity.** ABC is based on annual usage value, not on quantity or unit price.
+- **One-off analysis.** Usage changes; the classification has to be updated regularly (for example once a year).
+- **Neglecting the cheap but critical item.** The lack of a C item can also stop production; critical items have to be flagged separately.
+- **Different value bases for usage and inventory.** To calculate turnover, both have to be measured at the same price.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: suggesting differentiated controls"}
+```text
+Results of our ABC–XYZ analysis: [TABLE: item, group, annual value,
+CV, procurement lead time, criticality].
+Task: suggest inventory controls for each group (review frequency,
+ordering method, safety stock logic, accuracy of records), and mark
+the items whose criticality or procurement lead time justifies
+treatment different from that of their group.
+Do not give numerical stock levels.
+```
+:::
+
+::: {.prompt title="Sample prompt: data cleaning before the analysis"}
+```text
+Extract from the item master and the usage data: [DATA].
+Task: find the errors that would distort the analysis: duplicate items
+or items to be merged, inconsistent units of measurement, missing or
+outlying prices, large one-off usage. Suggest how to handle each, and
+mark which decisions need professional approval.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 7 (optional): ABC analysis and inventory efficiency"}
+If there is inventory in your project (materials, parts, finished products, or even the consumables of a service), prepare an ABC–XYZ analysis for at least 15 items, suggest controls for each group, and calculate the turnover and the days of inventory. For a service, you may analyse customer queues instead of inventory (Tool page [-@sec-sorbanallas]).
+:::

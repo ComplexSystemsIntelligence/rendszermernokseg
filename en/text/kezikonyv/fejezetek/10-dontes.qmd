@@ -1,0 +1,398 @@
+# Concept selection and decision support {#sec-dontes}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-dontes.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- describe the elements of a choice and the steps of the decision management process, and recognise when a formal decision analysis is justified;
+- formulate good evaluation criteria, and use go/no-go screening to separate out the alternatives that fail the mandatory requirements;
+- carry out a Pugh comparison, and explain what it is suitable for and what it is not;
+- prepare a weighted evaluation (trade study) with utility functions, and check the robustness of the ranking with sensitivity analysis;
+- calculate weights and priorities by pairwise comparison (AHP), and check their consistency;
+- determine the Pareto front by dominance analysis, and carry out a cost–benefit analysis with incremental analysis;
+- recognise the traps of group decisions and human judgement, and document a decision.
+:::
+
+Choosing a laptop, a flat or a job is exciting and tiring at the same time: there are many considerations, they conflict, and we are always wiser afterwards. In an engineering decision there is more: it is not our own money and not only our own taste that is at stake, and we must be able to justify the decision to others, perhaps years later. Decision support methods do not decide for you. They help to make your decision transparent, consistent and open to debate.
+
+By the end of the previous chapter the teams have several substantially different concepts on the table. CobotCell has four, TurnTech three, and HillBike a dozen design variants. Now it is time to choose. This choice is one of the most consequential steps on the left-hand side of the V-model: the selected concept sets the framework for all further design, and the reasons for the decision also have to be presented at the system requirements and system design reviews (Section [-@sec-felulvizsgalatok]).
+
+A decision is a deliberate choice between alternatives: there is something to decide only where we can choose between at least two real possibilities. Systems engineering decisions are rarely simple. We have to choose according to several conflicting criteria, some of the criteria are hard to measure, the characteristics of the alternatives are uncertain, and several stakeholders with different values take part in the decision. This chapter presents methods that make this complexity transparent. None of them decides for us, but each helps to make the decision justifiable, repeatable and understandable in retrospect.
+
+The chapter is built around four questions:
+
+- What elements make up a decision, and when do we need a formal decision analysis?
+- How can concepts be compared according to qualitative and quantitative criteria?
+- How can we check that the result does not hinge on uncertain estimates or on the weights?
+- What traps threaten individual and group decisions?
+
+## The elements and process of a decision {#sec-dont-elemek}
+
+Ben-Akiva and Lerman describe the choice process with four elements: the decision maker, the alternatives, the attributes of the alternatives, and the decision rule by which the decision maker chooses, given the attributes [@benakiva1985]. In practice the same thing appears as four questions: what are the alternatives, what are the criteria, what is the value judgement, and who is the decision maker (an individual or a group)? The most neglected of the four is the value judgement. How important each criterion is relative to the others is not a technical question but a question of values, and it has to be settled by those entitled to make the decision.
+
+The purpose of the decision management process of the ISO/IEC/IEEE 15288 standard is to provide a structured, analytical framework for objectively identifying, characterising and evaluating the alternatives for a decision at any point in the life cycle, and for selecting the most beneficial course of action [@iso15288_2023, section 6.3.3]. Decision models quantify both the judgements of experts and the preferences of decision makers, and so they help with the difficult task of choosing between competing alternatives when knowledge is incomplete. This is why the assumptions and limits of every method have to be understood and documented.
+
+The steps of the decision analysis process are shown in Figure [-@fig-dontes-folyamat]. Not every decision calls for formal analysis: many can be made simply, on the basis of clear information from the responsible disciplines. According to Parnell and co-authors, formal decision analysis adds value in difficult decisions to which several of the following characteristics apply [@parnell2013; @nasa2016seh, section 6.8]:
+
+- **complex alternatives:** the consequences of the variants are hard to understand without detailed analysis;
+- **significant uncertainty:** the uncertainty of the most important inputs also makes the ranking of the alternatives uncertain;
+- **several conflicting objectives:** the more considerations there are to take into account, the greater the benefit of formal analysis;
+- **several stakeholders:** if the values, preferences and perspectives of the stakeholders differ, the objectives need to be clarified separately;
+- **serious consequences:** the stakes are high, and the decision is hard or impossible to reverse.
+
+![The process of decision analysis, after the decision management process of ISO/IEC/IEEE 15288 [@iso15288_2023, section 6.3.3] and Parnell and co-authors [@parnell2013]; author's own figure. Uncertainty matters only if reducing it could change the ranking.](../abrak/gen/dontes-folyamat.svg){#fig-dontes-folyamat width=72%}
+
+### The limits of human judgement
+
+In the Ebbinghaus illusion, of two identical circles we see the one surrounded by smaller circles as larger. Our judgement is distorted in the same way, systematically and predictably. Tversky and Kahneman's classic study described three heuristics that we rely on under uncertainty and that lead to systematic errors: **representativeness** (judging how much something resembles a characteristic pattern), **availability** (we consider more probable what comes to mind more easily) and **anchoring** (the estimate departs only slightly from the starting value) [@tversky1974]. In a concept evaluation, anchoring shows itself, for example, when the first cost estimate voiced pulls every later estimate towards itself.
+
+The way a decision situation is set up itself influences the outcome. Johnson and Goldstein compared organ donation data from European countries. In countries where organ donation requires explicit consent, the proportion of those consenting typically stayed below thirty per cent. Where consent is the default, however, and refusal has to be declared separately, the proportion was above 85%, and in Hungary and Austria practically one hundred per cent [@johnson2003]. There are two lessons here for the systems engineer. One is that the design of the decision process (in what order, with what default and with what framing the alternatives come up) is not neutral. The other is that the defaults of the systems we design also strongly influence the decisions of their users (Section [-@sec-emberkozpontu]).
+
+## Criteria and go/no-go screening {#sec-dont-kriteriumok}
+
+Decision criteria are the considerations by which we evaluate the alternatives one by one. Typical criteria are cost, schedule, risk, safety, performance and supportability, but the technical criteria relevant to the decision also have to be considered. The classic method of Kepner and Tregoe distinguishes two kinds of criteria: **mandatory** criteria (“musts”) and **desirable** criteria (“wants”) [@kepner1965]. An alternative that fails a mandatory criterion has to be rejected; the desirable criteria serve to rank the alternatives that remain.
+
+According to Keeney and Gregory, a good measure (attribute) has five properties [@keeney2005attr]:
+
+- **unambiguous:** every evaluator understands the same thing by it, and its value follows clearly from the consequence;
+- **comprehensive:** it covers every possible degree to which the objective can be achieved;
+- **direct:** it directly measures what the decision maker needs to know;
+- **operational:** it can be measured or estimated at acceptable cost and with acceptable uncertainty;
+- **understandable:** consequences and trade-offs can easily be communicated with it.
+
+There is one more requirement, especially important for weighted sums: the criteria should be independent of each other, that is, they should not measure the same property more than once [@keeney1976].
+
+This requirement is often violated. If both “investment cost” and “total life cycle cost” appear among the criteria, we count the investment twice. If both “cycle time” and “productivity” appear, we reward the same property twice.
+
+Concept selection can be pictured as a funnel: from the initial ideas, screening leads to the possible, then the feasible, and finally the promising concepts. The first filter is **go/no-go screening**: we compare every alternative with the mandatory requirements and constraints (laws of physics, resources, standards, regulations, safety), and exclude those that do not comply, giving the reasons. The excluded alternatives must be documented too. The evaluation table of an important decision is worth preparing even if only one alternative has proved viable, because the reasoning is then still on record. Nor should we forget that doing nothing, or postponing the decision, may also be an alternative.
+
+If there are many alternatives, it helps to arrange them in a **trade tree**. The tree shows how high-level alternatives break down into alternatives at lower and lower levels, and it helps to reduce the number of variants before the detailed analysis and to share the reasons for the narrowing with the stakeholders [@parnell2017; @goldberg1994toolbox, section 2.1.3]. A large evaluation can thus be broken down into several smaller ones.
+
+## The Pugh method {#sec-dont-pugh}
+
+The simplest comparison method of the concept stage is associated with the Scottish engineer Pugh [@pugh1991]. It compares every alternative with a chosen reference, the **datum**, criterion by criterion, on three levels: better (+), same (S or 0), worse (−). The steps of the method are [@pugh1991]:
+
+1. select the criteria, taking the basic requirements and the desired objective into account;
+2. select the alternatives to be compared, which should be described at the same level of detail in as many respects as possible;
+3. score: choose a datum (for example the current solution, or the concept thought to be the most promising), and compare every alternative with it on every criterion;
+4. summarise: for each alternative, count the pluses and the minuses, and add them up with their signs. This value is for information only;
+5. if necessary, a wider scale (for example from −3 to +3) or weighting can be used.
+
+The strength of the Pugh method is that it brings order to the procedure, encourages real teamwork, filters out the weaker ideas and carries the stronger ones forward, and helps to recognise good combinations. Pugh called this gradual narrowing and widening controlled convergence [@pugh1991]. What it is not suitable for is deciding automatically: the numbers are for information only, and their algebraic sum must not be treated as the final result.
+
+The most important feature of the method is iteration. Pugh suggested that after the first round the team should examine how the weak points of the best concepts could be improved with the strengths of other concepts, and then repeat the comparison with a new datum (usually the winner of the first round). In this way the method not only screens but also creates new, hybrid concepts. Figure [-@fig-pugh-konvergencia] shows this narrowing and widening movement on the example of CobotCell.
+
+![Controlled convergence in the Pugh method, on the concepts of CobotCell. In the first round the datum is the current manual assembly. The concept that violates a mandatory requirement drops out, but one of its good elements lives on in the hybrid. In the second round the winner of the first round is the new datum, and since there is still no clear winner, a weighted evaluation follows. Author's own figure based on @pugh1991.](../abrak/gen/pugh-konvergencia.svg){#fig-pugh-konvergencia width=100%}
+
+| Criterion | A: collaborative cell | B: fixed station | C: manual plus | D: enclosed robot cell |
+|:--|:-:|:-:|:-:|:-:|
+| cycle time capability | + | + | + | + |
+| joint quality, rework | + | + | + | + |
+| ergonomics | + | + | S | + |
+| investment cost | − | − | S | − |
+| changeover flexibility | S | − | S | − |
+| floor space | S | − | S | − |
+| technical risk | − | S | S | − |
+| expandability to 140,000 units/year | + | + | S | + |
+| **pluses / minuses** | **4 / 2** | **4 / 3** | **2 / 0** | **4 / 4** |
+| **signed sum (for information)** | **+2** | **+1** | **+2** | **0** |
+
+: Pugh comparison of the CobotCell concepts. Datum: the current manual assembly. {#tbl-pugh-kobo tbl-colwidths="[32,17,17,17,17]"}
+
+::: {.eset eset="A" title="CobotCell: lessons from the Pugh comparison"}
+The CobotCell team compared the four concepts with the current manual assembly (Table [-@tbl-pugh-kobo]). The result was surprising: the “manual plus” concept received the same signed score as the collaborative cell, without a single minus. The team therefore examined it in more detail before the go/no-go screening. According to the ergonomic analysis of the workstation, the estimated maximum trunk inclination in the “manual plus” concept was 25° at the lower screwing positions, whereas requirement R-05 allows at most 20° (Chapter [-@sec-kovetelmenyek]). “Manual plus” thus violated a mandatory requirement and dropped out. The team nevertheless kept one lesson from it: the automatic screw feeding and the torque-measuring screwdriver were built into the backup mode of the cobot concept, so that if the cobot fails, the cell can also be operated by hand at a reduced rate (UM-7, degraded operation).
+
+In the second round the team chose the collaborative cell as the datum. The fixed station and the enclosed robot cell were worse in flexibility and floor space, and better in cycle time. The Pugh method therefore gave no clear winner, but it did make it plain that the decision turns on the trade-off between cycle time and flexibility. To quantify this, the team carried out a weighted evaluation.
+:::
+
+## Weighted evaluation and utility functions {#sec-dont-sulyozott}
+
+### The steps of weighted evaluation
+
+**Weighted evaluation** works well when both the alternatives and the requirements are well defined. We assign a weight to each important criterion, evaluate the alternatives criterion by criterion, and base the decision on the numerical result of the weighted evaluation. Its theoretical basis is multi-attribute utility theory [@keeney1976]; a simplified version, well proven in practice, was described by Edwards and Barron [@edwards1994]. The typical steps of the procedure are [@parnell2013; @goldberg1994toolbox, section 2.1.3]:
+
+1. define the objectives and requirements, and rank them as far as possible;
+2. identify the credible alternatives, and exclude those that certainly fail the requirements;
+3. draw up a trade tree (for large evaluations);
+4. define the selection criteria;
+5. set the weights of the criteria, 100 points in total;
+6. if necessary, determine the weights by pairwise comparison (AHP, Section [-@sec-dont-ahp]);
+7. establish utility functions to bring criteria with different units onto a common scale;
+8. evaluate the alternatives on each criterion, and calculate the utility scores and the weighted scores;
+9. put the results in a table;
+10. carry out a sensitivity analysis;
+11. select the alternative with the highest total weighted score.
+
+An important organisational rule is that the weights are set by the person or group with the final authority to decide, and set in advance, before the scores of the alternatives become known. The analysts can then evaluate the alternatives on the criteria without bias. This separates the *value judgement* (how important a criterion is) from the *factual judgement* (how good an alternative is on that criterion).
+
+### Utility functions and normalisation
+
+The criteria have different units: seconds, per cent, degrees, millions of forints, minutes, a verbal risk rating. They can be added up only on a common scale. Utility is a measure of relative suitability: a subjective value expressing the preferences of the decision maker, which changes with the objective of the decision, so there is no universal utility function. The decision-theoretic foundation of the concept of utility is due to John von Neumann and Oskar Morgenstern [@vonneumann1944]. In practice we assign a **utility function** to each criterion, which maps the value expressed in its natural unit to a score between 0 and 1 (or 0 and 10).
+
+The shape of the utility function is not always linear (Figure [-@fig-hasznossagi-fuggvenyek]). With a mobile phone display, for example, a larger size is better up to a point, and worse beyond it: the function is non-monotonic. With spare capacity, the first few per cent are very valuable and the rest less and less so: the function is concave and saturates. However we normalise, the most important thing is an **operational definition** of the scale: every level should have a repeatable, measurable meaning [@keeney2005attr]. “High”, for example, may mean “a probability of at least 67%”, and “low” “a probability of at most 33%”. The transformation must be documented in every case.
+
+![Typical shapes of utility functions. The linear function is the most common, but not always the best approximation: the saturating and the non-monotonic shape describe many real criteria more accurately.](../abrak/gen/hasznossagi-fuggvenyek.svg){#fig-hasznossagi-fuggvenyek width=100%}
+
+::: {.pelda title="How big should a phone display be?"}
+**The task.** Two friends of yours are choosing a new phone. Both are deciding between three devices with display diagonals of 5.8 (T1), 6.3 (T2) and 6.8 inches (T3). What utility does each of them assign to display size?
+
+**The utility functions.** Your first friend carries the phone in a jeans pocket and often uses it one-handed, on the move. For this user a display that is too small is hard to read, while one that is too large does not fit in the pocket, and the corner of the screen is out of reach with one hand. The utility function peaks at 6.1 inches and falls quickly beyond that. Your second friend carries the phone in a bag and watches a lot of videos on it. This function peaks at 6.7 inches, and it is much more forgiving of larger sizes too (Figure [-@fig-hasznossag-telefon]). We have specified the functions by their breakpoints, and obtain the values in between by linear interpolation.
+
+**The result.** For the one-handed user, the utility of T1 is 0.90, that of T2 is 0.87, and that of T3 only 0.32. For the film watcher, the same figures are 0.40, 0.73 and 0.97. The same measurable characteristic, the same three devices, and the order is reversed.
+
+**The lesson.** The utility function is not a property of the product but of the relationship between the product and its use. That is why the functions have to be established with the stakeholders and derived from the concept of operations (Chapters [-@sec-problema] and [-@sec-erdekelt-felek]), and why we must not work with the function of an “average user” if the groups of users really do differ. The data of the example are fictitious; the calculation can be found in the script `_shared/esetek/dontes_peldak.py`.
+:::
+
+![Non-monotonic utility functions of two users for the size of a phone display. The dashed lines mark the three devices examined: the smaller display wins with the one-handed user, the larger one with the film watcher, so the order is reversed on the very same measurable characteristic. Fictitious, illustrative data; author's own figure.](../abrak/gen/hasznossag-telefon.svg){#fig-hasznossag-telefon width=92%}
+
+With a linear utility function, if the value $x$ lies between the “bad” level $x^{-}$ and the “good” level $x^{+}$, the score is
+
+$$
+u(x) = 10 \cdot \frac{x - x^{-}}{x^{+} - x^{-}} ,
+$$ {#eq-linearis-hasznossag}
+
+which also works for smaller-is-better criteria (cost, time), where $x^{+} < x^{-}$. The total score of each alternative is the **weighted sum**:
+
+$$
+U_j = \sum_{i=1}^{m} w_i \, u_i(x_{ij}), \qquad \sum_{i=1}^{m} w_i = 1 ,
+$$ {#eq-sulyozott-osszeg}
+
+where $w_i$ is the weight of the $i$-th criterion, and $u_i(x_{ij})$ is the utility score of the $j$-th alternative on the $i$-th criterion.
+
+::: {.kitekintes title="When are we allowed to add up? The independence conditions"}
+The weighted sum is the simplest model of multi-attribute utility analysis. According to the theory of Keeney and Raiffa, the additive model is valid only if certain independence conditions hold between the criteria [@keeney1976]. Keeney and Raiffa distinguish three levels: additive independence implies utility independence, which in turn implies preferential independence. The mildest of them, preferential independence, means that our willingness to trade off two criteria against each other does not depend on the level of the other criteria. A vivid example: the success of a house party depends on the amount of beer and pizza, but the two cannot be exchanged at will: a lot of beer without pizza is not worth as much as a balanced proportion of the two. In such cases the additive model is misleading, and a more complex (for example multiplicative) aggregation is needed. In engineering practice the additive model is a good approximation if the criteria really do measure different properties and none of them is a necessary condition for the value of another. Go/no-go screening takes care of the latter.
+:::
+
+### Setting the weights
+
+The simplest way of setting the weights is direct point allocation: the decision makers divide 100 points between the criteria. If they find it easier to agree on the order of the criteria than on exact numbers, Edwards and Barron recommend rank-based weighting [@edwards1994]. In the **rank order centroid** (ROC) method, with $n$ criteria the weight of the criterion in the $i$-th place is
+
+$$
+w_i = \frac{1}{n} \sum_{k=i}^{n} \frac{1}{k} .
+$$ {#eq-roc}
+
+With six criteria the ROC weights are 0.408, 0.242, 0.158, 0.103, 0.061 and 0.028. The advantage of the method is that it asks only for an order; its drawback is that it strongly overweights the criteria at the top of that order. If the decision makers feel that there is no great difference between two criteria, the ROC weights should be refined by direct discussion.
+
+::: {.eset eset="A" title="CobotCell: the weighted evaluation"}
+The CobotCell team evaluated the three concepts remaining after the go/no-go screening on six criteria (Table [-@tbl-sulyozott-kobo]). The weights were set jointly by the production manager, the quality manager and the occupational safety officer, independently of the team. Cycle time and rework rate were given 20 points each, the other criteria 15 each. The utility functions were linear. For cycle time, for example, 90 s meant 0 points and 45 s meant 10. Technical risk had a verbal scale with operational definitions (low: 9, medium: 6, high: 2 points).
+
+| Criterion (weight) | Unit | A: value | A: score | B: value | B: score | D: value | D: score |
+|:--|:--|--:|--:|--:|--:|--:|--:|
+| K1 cycle time (20) | s | 58.6 | 7.0 | 52 | 8.4 | 48 | 9.3 |
+| K2 rework rate (20) | % | 0.8 | 9.0 | 0.7 | 9.3 | 0.6 | 9.7 |
+| K3 trunk inclination (15) | ° | 15 | 8.6 | 15 | 8.6 | 10 | 10.0 |
+| K4 investment (15) | million HUF | 78 | 3.5 | 95 | 2.1 | 110 | 0.8 |
+| K5 changeover time (15) | min | 5 | 8.3 | 30 | 0.0 | 20 | 3.3 |
+| K6 technical risk (15) | verbal | medium | 6.0 | low | 9.0 | high | 2.0 |
+| **total weighted score** | | | **7.16** | | **6.50** | | **6.22** |
+
+: Weighted evaluation of CobotCell. The scores are on a 0–10 scale; the total weighted score is their average using the weights. {#tbl-sulyozott-kobo tbl-colwidths="[24,10,11,10,11,10,12,12]"}
+
+The collaborative cell (A) comes first with 7.16 points, the fixed station (B) second with 6.50. The difference is 0.66 points. As the scores come from qualitative judgements, a difference smaller than one step of the scale has to be interpreted with caution. Here one step is 1 point, so the difference is less than one step. The team therefore carried out a sensitivity analysis.
+:::
+
+### Sensitivity analysis and the robustness of the ranking
+
+Along with the recommendation, the decision maker must also be shown how robust the ranking is, that is, whether reducing the uncertainties could change the order of the alternatives [@parnell2013]. As a rule, a single alternative should be recommended. If, however, the alternatives do not differ appreciably, or if reducing the uncertainty could change the ranking, the recommendation has to include every closely ranked alternative. In such cases it is worth examining whether collecting more data would pay off; if even that does not help, the criteria and the weights have to be reconsidered.
+
+The two most common forms of sensitivity analysis are:
+
+- **One-way analysis:** we vary the weight of one criterion between zero and an upper limit, adjust the other weights proportionally so that the total stays 100, and look for the weight at which the ranking is reversed.
+- **Monte Carlo simulation:** we resample the weights (and, if necessary, the scores as well) many times from a probability distribution that matches their uncertainty, and count how often each alternative wins. A methodological study by Butler, Jia and Dyer developed several versions of this kind of simulation-based sensitivity analysis for multi-criteria decision models [@butler1997].
+
+::: {.eset eset="A" title="CobotCell: how secure is first place?"}
+The one-way analysis (Figure [-@fig-erzekenyseg-kobo]) showed that the first place of the collaborative cell (A) depends most on the weight of the changeover time (K5). If this weight fell from 15 to below 7.6, the fixed station (B) would take the lead. For the ranking to be reversed, the weight of technical risk (K6) would have to rise above 30.5, or that of cycle time (K1) above 43.3. The team then also ran a Monte Carlo simulation: it sampled the weights 5000 times from a distribution scattered around the base weights. Concept A came first in 92% of the cases, B in 7%.
+
+The weight of K5 is therefore the key to the decision. So the team went back to the production manager and asked how certain the expected frequency of variant changes was. The answer was that Kobold, the company, plans to introduce two new motor variants in the next two years, so frequent changeovers are likely. The team recommended the collaborative cell, and recorded in the recommendation that the decision is sensitive to the need for changeovers: if the product range does not grow after all, the fixed station would have been a competitive alternative.
+:::
+
+![The weighted scores of CobotCell as a function of the weight of the changeover time (K5). The other weights change proportionally. The ranking is reversed at a weight of 7.6.](../abrak/gen/erzekenyseg-kobo.svg){#fig-erzekenyseg-kobo width=88%}
+
+## Pairwise comparison: the AHP {#sec-dont-ahp}
+
+The **analytic hierarchy process** (AHP) is a version of weighted evaluation developed by Saaty [@saaty1980; @saaty1990; @goldberg1994toolbox, section 2.1]. It is based on pairwise comparisons, so it is useful when it is easier to express a judgement in words (equal, slightly more important, much more important) than in numbers.
+
+The AHP arranges the decision problem in a hierarchy: the goal at the top, below it the criteria (with subcriteria if necessary), and the alternatives at the bottom (Figure [-@fig-ahp-hierarchia]). At every level we compare the elements in pairs with respect to the element above them. On Saaty's scale 1 means equal, 3 moderate, 5 strong, 7 very strong and 9 extreme importance, with the even numbers as intermediate values [@saaty1990]. If the $i$-th element is $a_{ij}$ times as important as the $j$-th, then the $j$-th is $1/a_{ij}$ times as important as the $i$-th, so the pairwise comparison matrix is reciprocal, with ones on its diagonal.
+
+According to Saaty, the weights are given by the eigenvector belonging to the largest eigenvalue of the matrix, normalised so that its elements add up to 1 [@saaty1990]. As a practical approximation, the normalised geometric means of the rows can also be used; for a highly consistent matrix the two results hardly differ. The great advantage of the AHP is that it can check the **consistency** of the judgements. If A is twice as important as B, and B is twice as important as C, then with consistent judgements A is four times as important as C. The degree of inconsistency is measured by the consistency index and the consistency ratio:
+
+$$
+\mathrm{CI} = \frac{\lambda_{\max} - n}{n - 1}, \qquad \mathrm{CR} = \frac{\mathrm{CI}}{\mathrm{RI}_n} ,
+$$ {#eq-ahp-cr}
+
+where $\lambda_{\max}$ is the largest eigenvalue of the matrix, $n$ is the size of the matrix, and $\mathrm{RI}_n$ is the average consistency index of random matrices. Saaty's values are 0.58 for $n = 3$, 0.90 for $n = 4$, 1.12 for $n = 5$, 1.24 for $n = 6$ and 1.32 for $n = 7$ [@saaty1980]. According to Saaty, a consistency ratio below 0.10 is acceptable; above that, the judgements have to be revised [@saaty1990].
+
+::: {.eset eset="C" title="TurnTech: the MES concept with AHP"}
+The TurnTech team compared three MES concepts: M1 is a full MES from a single supplier, M2 is data collection by the machine manufacturers with an MES built on top of it, and M3 is phased introduction (machine data collection, OEE monitoring and a scheduling module in the first phase, expansion later). The management compared the four criteria in pairs. They judged the improvement in on-time delivery (K1) to be moderately more important (3) than the investment cost (K2) and the implementation risk (K3), and strongly more important (5) than expandability (K4). They considered cost and risk equally important (1), and both moderately more important (3) than expandability.
+
+According to the eigenvector method the weights are K1 0.522, K2 0.200, K3 0.200, K4 0.078. The largest eigenvalue is 4.043, so $\mathrm{CI} = 0.014$ and $\mathrm{CR} = 0.016$, well below the limit of 0.10. After the pairwise comparison of the alternatives on each criterion, the global priorities are M1 0.417, M2 0.182, M3 0.401 (Figure [-@fig-ahp-hierarchia]). The difference between M1 and M3 is barely 4%, which cannot be regarded as a real difference given the uncertainty of the judgements. The AHP therefore clearly eliminated M2, but did not decide between M1 and M3. So the team also carried out a cost–benefit analysis (Section [-@sec-dont-koltseg-haszon]).
+:::
+
+![The AHP hierarchy of TurnTech's MES decision. Below the goal are the four criteria with the weights obtained from the pairwise comparison, and below them the three alternatives with their global priorities; every alternative is compared on every criterion, so every link exists between the second and the third level.](../abrak/gen/ahp-hierarchia.svg){#fig-ahp-hierarchia width=100%}
+
+The AHP is widely used, but it has its critics too. Belton and Gear were the first to point out that adding a new alternative identical to one of the existing ones can reverse the ranking of the earlier alternatives (rank reversal) [@belton1983]. The cause is the normalisation of the priorities. In practice, therefore, it is best to finalise the list of alternatives before the AHP, and to check the result with another method as well.
+
+## Dominance and the Pareto front {#sec-dont-pareto}
+
+Weighted evaluation and the AHP aggregate the criteria into a single number. This requires weights, and setting weights is a value judgement. **Dominance analysis** narrows the range of alternatives without any weights. With criteria to be maximised, one alternative dominates another if it is at least as good in every attribute and better in at least one. We can safely reject the dominated alternative, because there is an option that is at least as good in every respect.
+
+Dominance can be examined by pairwise comparison. The result is the **dominance matrix**: its rows and columns are the alternatives, and the $k$-th element of the $j$-th row is 1 if the $j$-th alternative dominates the $k$-th. The sum of the $j$-th row shows how many other alternatives the $j$-th dominates, and the sum of the $k$-th column shows how many other alternatives dominate the $k$-th. The alternatives whose column sum is zero are the **non-dominated** solutions.
+
+::: {.pelda title="Choosing a laptop on two criteria"}
+**The task.** You are choosing from eight laptops. You have two criteria: the price should be as low as possible, and the battery life as long as possible. You are still thinking about the weights. Which machines can you drop right now, without any weights?
+
+**The dominance analysis.** Take the machines one by one, and check for each whether there is another that is at least as cheap *and* lasts at least as long, and is better in at least one of the two. L3 (HUF 350,000, 8 hours) is a case in point: L2 is cheaper (HUF 300,000) and lasts longer (9 hours). L7 (HUF 380,000, 7 hours) is dominated by both L2 and L3, L5 (HUF 450,000, 10 hours) by L4 (HUF 400,000, 12 hours), and L8 (HUF 550,000, 14 hours) by L6 (HUF 500,000, 15 hours).
+
+**The result.** Four machines remain: L1, L2, L4 and L6 (Figure [-@fig-pareto-dominancia]). Among these there is no longer any “free lunch”: the cheaper one has the shorter battery life. The shaded rectangle in the figure is the region dominated by L4: every machine that falls here is more expensive and has a shorter battery life than L4, so it is not worth examining further.
+
+**The lesson.** Dominance analysis does not decide for you, but it narrows the decision down to the real trade-offs. Weighting is needed only between the four machines on the front, and even there you can clearly see how much battery life you get for each additional HUF 100,000. The data of the example are fictitious; the calculation can be found in the script `_shared/esetek/dontes_peldak.py`.
+:::
+
+![Dominance and the Pareto front on two criteria. The filled points are the non-dominated machines, and the stepped line is the front running between them; the shaded rectangle is the region dominated by L4, which also contains L5. Fictitious, illustrative data; author's own figure.](../abrak/gen/pareto-dominancia.svg){#fig-pareto-dominancia width=88%}
+
+The set of non-dominated solutions is the **Pareto front**. There is an important subtlety: every Pareto-optimal point is non-dominated, but not every non-dominated point is Pareto-optimal. If we examine only a few design variants, the non-dominated ones among them only *approximate* the true Pareto front, which consists of the non-dominated points of the entire design space. Multi-objective evolutionary algorithms are suitable for approximating the full front (Section [-@sec-kre-szamitogepes]).
+
+The Pareto front makes compromises visible. A bank's telephone helpline, for example, chooses between fast service and labour productivity: very short waiting times can be achieved only with frequent idle time, and high utilisation only with longer waits. The industry front shows which providers operate efficiently, and which are behind the front and could therefore improve in both respects at once. The task of the systems engineer is twofold: to eliminate the inefficiencies behind the front, and to shift the front itself with new concepts.
+
+::: {.eset eset="B" title="HillBike: bicycles, docks, vans"}
+The HillBike team examined twelve design variants that differed in the number of bicycles (250, 300, 350), the number of docking stations (25, 30, 35) and the number of vans doing the rebalancing (1 or 2). For each variant they used simulation to estimate the total annual cost and the availability, that is, the percentage of rental requests for which there is a bicycle within 300 metres (Figure [-@fig-pareto-bringa]).
+
+The dominance analysis eliminated five variants. The most instructive case was V6 (350 bicycles, 30 docking stations, 1 van): it was dominated by V10 (300 bicycles, 35 docking stations, 1 van), which was cheaper (HUF 76 million/year instead of 78) and had better availability (94% instead of 93). In other words, increasing the density of stations is a more efficient route than increasing the number of bicycles. This agrees with the result of the house of quality, where station density finished joint first, and where, according to the sensitivity analysis in the QFD notebook of the Practical guide, this characteristic held its place among the leaders most stably (Section [-@sec-qfd-pelda]). Seven variants made it onto the Pareto front. Within the cost limit of HUF 80 million a year, V10 offered the best availability. The original design (V4) is on the front, but for an additional cost of HUF 4 million a year V10 improves availability by 2 percentage points. The choice between the two variants is now a value judgement, which the city's decision makers have to make.
+:::
+
+![The design variants of HillBike in the cost–availability plane. The filled turquoise points are the non-dominated variants, the empty circles the dominated ones, and the line is the approximate Pareto front. V6, for example, is dominated by V10, which is cheaper and has better availability.](../abrak/gen/pareto-bringa.svg){#fig-pareto-bringa width=92%}
+
+## Cost–benefit analysis {#sec-dont-koltseg-haszon}
+
+**Cost–benefit analysis** compares the alternatives by the ratio of their expected future benefits and costs. Both benefits and costs must be expressed at present value, so that amounts due at different times can be compared. The textbook by Boardman and co-authors breaks the analysis down into the following steps [@boardman2018; cf. @goldberg1994toolbox, section 2.2]:
+
+1. define the mutually exclusive alternatives;
+2. decide whose benefits and costs count (for example only those of the company, or those of society as well);
+3. identify the impacts and select their measures (investment, operation, maintenance, residual value, benefits and disadvantages);
+4. forecast the impacts quantitatively over the whole life of the system;
+5. express the impacts in money;
+6. discount future amounts to present value;
+7. calculate the net present value (and, if necessary, the benefit–cost ratio);
+8. carry out a sensitivity analysis;
+9. make a recommendation.
+
+The present value of an amount $X_t$ due in year $t$ at an interest rate $r$ is $X_t/(1+r)^t$. If an amount is due every year for $T$ years, its present value is
+
+$$
+\mathrm{PV} = X \sum_{t=1}^{T} \frac{1}{(1+r)^t} .
+$$ {#eq-jelenertek}
+
+Implementation risk and technical maturity can be taken into account on the benefit side with a risk factor $f$. As the factor is a subjective estimate, it is best to use a few coarse levels (for example 0.5, 0.75 and 1), because finer distinctions would give only an illusion of precision.
+
+### Incremental analysis
+
+If neither the budget nor the desired benefit is fixed, the alternative with the highest B/C ratio is not necessarily the best choice. In this case an **incremental analysis** is needed [@sullivan2019]: first we exclude the alternatives with a B/C ratio below 1, then we arrange the rest in order of increasing cost, and for each adjacent pair we calculate the ratio of the additional benefit to the additional cost ($\Delta B / \Delta C$). A cost increment is worthwhile if $\Delta B / \Delta C > 1$. The preferred alternative is the last one in the sequence whose increment is still worthwhile. The logic is simple: the more expensive alternative is better only if the *extra* money spent on it also brings at least as much extra benefit.
+
+::: {.eset eset="C" title="TurnTech: cost–benefit analysis"}
+After the AHP, the TurnTech team carried out a cost–benefit analysis of the three MES concepts over a five-year horizon with an 8% interest rate. They estimated the benefits from late delivery penalties, urgent changeovers and the risk of losing the two largest customers, and took implementation risk into account with a risk factor. The five-year annuity factor is 3.993.
+
+| | M1: full MES | M2: manufacturers' + MES | M3: phased |
+|:--|--:|--:|--:|
+| investment [million HUF] | 42 | 30 | 14 |
+| annual operation [million HUF/year] | 4 | 6 | 3 |
+| annual benefit [million HUF/year] | 28 | 22 | 15 |
+| risk factor ($f$) | 0.75 | 0.5 | 1.0 |
+| present value of costs, C [million HUF] | 58.0 | 54.0 | 26.0 |
+| present value of benefits, B [million HUF] | 83.8 | 43.9 | 59.9 |
+| B/C | 1.45 | 0.81 | 2.31 |
+| net present value, B − C [million HUF] | 25.9 | −10.0 | 33.9 |
+
+: Cost–benefit analysis of TurnTech's MES concepts (5 years, 8%). {#tbl-kh-forgacs tbl-colwidths="[40,20,20,20]"}
+
+![TurnTech's MES concepts in the cost–benefit plane. In the region below the red diagonal the present value of the benefits is less than that of the costs, so M2 drops out. The additional cost of moving from M3 to M1 is greater than the additional benefit ($\Delta B/\Delta C < 1$), so the incremental analysis prefers M3, even though M1 has the greatest benefits. Author's own figure.](../abrak/gen/koltseg-haszon-sik.svg){#fig-koltseg-haszon width=88%}
+
+The B/C ratio of M2 is below 1, so it dropped out (Table [-@tbl-kh-forgacs], Figure [-@fig-koltseg-haszon]). The increment of moving from M3 to M1 is $\Delta B = 24.0$ million HUF and $\Delta C = 32.0$ million HUF, so $\Delta B / \Delta C = 0.75 < 1$: the additional investment is not worthwhile. The cost–benefit analysis therefore preferred M3, the phased introduction, which also has the highest net present value.
+
+Comparing the results of the two methods, the team concluded that the weakness of M3 is expandability (this was where it was weakest in the AHP), while its strengths are low risk and quick payback. The final recommendation was therefore M3, with one additional condition: the equipment of the first phase must be purchased from a supplier whose system can be expanded to full MES functionality. In this way the team preserved the advantage of having a single interface owner, which the architecture analysis had revealed (Section [-@sec-arch-dsm]), and the first phase of the investment stayed well within the limit of HUF 45 million.
+:::
+
+The greatest advantage of cost–benefit analysis is that it takes the whole life cycle into account and is documented. Its limits can be summed up as the problem of putting a price on everything: the analysis is misleading if the list of alternatives is incomplete, if the cost estimates are inaccurate, and if the benefits, which are often hard to pin down, cannot be credibly expressed in money [@boardman2018]. Assigning a monetary value to safety, ergonomics or environmental impact is particularly contentious. It is often better to treat these as mandatory requirements or as separate criteria.
+
+## Group decisions {#sec-dont-csoport}
+
+Systems engineering decisions are rarely made by a single person. Group decisions, however, have a surprising pitfall: the members of the group may each be consistent and rational, and yet the aggregate preference of the group is not.
+
+Suppose that three members of the CobotCell team rank the three remaining concepts as follows:
+
+- first member: A > B > D;
+- second member: B > D > A;
+- third member: D > A > B.
+
+In majority voting, two members prefer A to B (the first and the third), two also prefer B to D (the first and the second), and two also prefer D to A (the second and the third). The group's preference therefore goes round in a circle: A > B > D > A. This phenomenon was described by the Marquis de Condorcet in the 18th century. Arrow later proved in general that there is no rule for aggregating individual rankings into a group ranking that satisfies a few reasonable-looking requirements at the same time (among them the Pareto principle, the independence of irrelevant alternatives and the absence of a dictator) [@arrow1951].
+
+What follows from this for systems engineering practice is not that group decisions are hopeless, but that a systematic procedure is needed instead of simply voting on the rankings. The methods presented here do exactly that: they separate factual judgements (the scores of the alternatives, given by the experts) from value judgements (the weights of the criteria, given by the decision makers), and make both transparent. If the debate is about the weights, sensitivity analysis shows whether the debate matters to the decision at all. The decision maker, meanwhile, is always free to choose any of the alternatives, or to ask for further alternatives to be evaluated: the analysis supports the decision, it does not replace it.
+
+## Comparing the methods and documenting the decision {#sec-dont-dokumentalas}
+
+In the course of development the methods build on each other: during conceptual design, the Pugh method and, where available, simple mathematical models; during preliminary design, utility analysis and dominance analysis, with several design variants for each concept. Table [-@tbl-modszerek-dontes] compares the methods discussed in this chapter.
+
+| Method | Input | Output | When to use it | Main limitation |
+|:--|:--|:--|:--|:--|
+| go/no-go screening | mandatory requirements | compliant/non-compliant | always, as the first step | only excludes, does not rank |
+| Pugh method | qualitative comparison with a datum | +/S/− pattern, hybrid ideas | early concept stage, many concepts | the numbers are for information only |
+| weighted evaluation | weights, utility functions, estimates | total score, ranking | well-defined alternatives, measurable criteria | the weights and functions are subjective |
+| AHP | pairwise verbal judgements | weights, priorities, CR | subjective criteria, few elements | many comparisons, rank reversal |
+| Pareto front | two or three quantitative objectives | non-dominated variants | many design variants, no agreement on the weights | does not choose within the front |
+| benefit–cost | costs and benefits expressed in money | B/C, net present value, increment | investment decisions, life cycle view | putting a monetary value on benefits |
+
+: Comparison of the methods of concept selection. {#tbl-modszerek-dontes tbl-colwidths="[15,20,18,25,22]"}
+
+The decision has to be documented; ISO/IEC/IEEE 15288 also requires the decision, its rationale and its assumptions to be recorded [@iso15288_2023, section 6.3.3; @nasa2016seh, section 6.8]. A good decision report contains the system-level context of the decision, the decision needed and the desired outcome, the decision criteria, the alternatives identified, the evaluation methods and tools used, the assumptions, uncertainties and sensitivities, the results of evaluating all the alternatives, the recommendations, the final decision made together with its rationale, and the lessons learned. A documented decision makes it possible to understand even years later why the system turned out the way it did, and, if the assumptions change, to revise the decision deliberately.
+
+::: {.hiba title="Tuning the weights afterwards"}
+A common but serious mistake is that the team already knows before the evaluation which concept it wants, and keeps tuning the weights or the scores until the desired result comes out. An evaluation produced this way lends a false air of science to a decision made in advance. If we do not recommend the alternative with the highest score, we have to justify why. If the advantages of the alternative with the lower score do outweigh those of the higher one, then the evaluation has failed to capture something: in that case we should not quietly modify the weights, but reconsider the criteria and their definitions with the agreement of the decision maker. The weights should therefore be fixed before the scoring, preferably independently of the team.
+:::
+
+::: {.osszefoglalo}
+- The elements of a decision are the alternatives, the criteria, the value judgement and the decision makers. Formal decision analysis is justified if the decision is complex and uncertain, has many criteria, and affects many kinds of stakeholders.
+- Human judgement is systematically distorted (representativeness, availability, anchoring), and the way the decision situation is set up, for example the default, itself influences the outcome.
+- Criteria should be measurable, discriminating, independent and tied to the requirements. An alternative that fails a mandatory criterion has to be rejected in the go/no-go screening.
+- The Pugh method compares with a datum (+/S/−), screens and creates hybrid concepts, but does not decide for us.
+- Weighted evaluation brings the criteria onto a common scale with utility functions, and forms a weighted sum. The additive model presupposes independence conditions. The weights are fixed by those entitled to decide, before the scoring.
+- Sensitivity analysis (one-way or Monte Carlo) shows how robust the ranking is. If the result is close, every alternative near the top must be presented to the decision maker.
+- The AHP calculates weights and priorities from pairwise verbal judgements, and checks consistency ($\mathrm{CR} < 0.10$). Dominance analysis narrows the field without weights; the non-dominated variants approximate the Pareto front. Cost–benefit analysis compares benefits and costs at present value; if the budget is not fixed, incremental analysis is needed.
+- The preference of a group may be inconsistent even if those of its members are not (Condorcet's paradox, Arrow's theorem). This is why factual judgements and value judgements have to be separated, and the decision documented.
+:::
+
+::: {.onell}
+1. What is the difference between a mandatory and a desirable criterion? What should be done with an alternative that fails a mandatory criterion?
+2. Why must the signed sum of a Pugh comparison not be regarded as the final result? What would you use it for instead?
+3. The “bad” level of a criterion is HUF 120 million, and its “good” level is HUF 0. What is the linear utility score of an alternative costing HUF 78 million on a 0–10 scale?
+4. Calculate the ROC weights for four criteria.
+5. The largest eigenvalue of a 3 × 3 pairwise comparison matrix is 3.08. Is the consistency acceptable?
+6. The values of four variants (cost, performance) are P (10, 70), Q (12, 80), R (14, 75), S (15, 90). Cost is to be minimised, performance maximised. Which variant is dominated, and by which?
+7. There are two alternatives: X costs 40 and has a benefit of 60; Y costs 70 and has a benefit of 85 (at present value). Which would you choose by incremental analysis if the budget is not fixed?
+8. Show with an example that the majority aggregation of three individually consistent rankings can give a circular group preference.
+
+::: {.megoldas}
+1. Failing a mandatory criterion (a “must”) is grounds for exclusion, whereas a desirable criterion serves to rank the alternatives. An alternative that fails a mandatory criterion has to be rejected with reasons given, and the exclusion has to be documented.
+2. Because the pluses and minuses do not carry equal weight and do not indicate differences of equal size, their sum is not a measurable quantity. The Pugh comparison is for filtering out weak concepts, revealing the pattern of strengths and weaknesses, and prompting ideas for hybrid concepts.
+3. $u = 10 \cdot (78 - 120) / (0 - 120) = 10 \cdot 0.35 = 3.5$.
+4. $w_1 = (1 + 1/2 + 1/3 + 1/4)/4 = 0.521$; $w_2 = (1/2 + 1/3 + 1/4)/4 = 0.271$; $w_3 = (1/3 + 1/4)/4 = 0.146$; $w_4 = (1/4)/4 = 0.063$.
+5. $\mathrm{CI} = (3.08 - 3)/2 = 0.04$; $\mathrm{CR} = 0.04 / 0.58 \approx 0.069 < 0.10$, so it is acceptable.
+6. R is dominated: Q is cheaper (12 < 14) and performs better (80 > 75). P, Q and S are non-dominated: P is the cheapest, S has the best performance, and there is no variant that is both cheaper and better than Q.
+7. The B/C ratio of both is above 1 (1.5 and 1.21). The increment is $\Delta B / \Delta C = (85 - 60)/(70 - 40) = 0.83 < 1$, so the additional cost is not worthwhile: X is preferred.
+8. For example: first member A > B > C, second B > C > A, third C > A > B. A is preferred to B by the first and the third, B to C by the first and the second, and C to A by the second and the third. The majority preference is A > B > C > A.
+:::
+:::
+
+::: {.projekt title="Project step: selecting the concept"}
+For your own development project:
+
+1. list the mandatory criteria, and carry out a go/no-go screening of your concepts, giving reasons for the exclusions;
+2. prepare a Pugh comparison with at least three concepts, then a second round with a new datum;
+3. prepare a weighted evaluation with at least five criteria; the weights should be set by a teammate or the client before the scoring;
+4. carry out a one-way sensitivity analysis for the weights of the two most important criteria, and determine the threshold at which the ranking is reversed;
+5. if you have at least two quantitative objectives and at least six design variants, determine the non-dominated variants;
+6. write a one-page decision report with the structure described in Section [-@sec-dont-dokumentalas].
+
+Templates and notebooks for the Pugh method, weighted evaluation, MAUT, the AHP, the Pareto front and cost–benefit analysis can be found in the Practical guide.
+:::

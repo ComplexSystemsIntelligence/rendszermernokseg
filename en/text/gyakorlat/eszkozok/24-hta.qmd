@@ -1,0 +1,122 @@
+# Hierarchical task analysis (HTA) {#sec-hta}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Describing what people have to do to achieve a goal of the system: a hierarchy of goals and sub-goals with plans, time estimates and possible errors.
+- **Learning outcome:** after working through this tool page you will be able to describe a task as a hierarchy of goals, sub-goals and plans, and to derive design proposals and opportunities for error from the task analysis.
+- **V step:** 4. Architecture (after the function allocation) and 5. Detailed design (user interface, procedures, training); the basis of the validation test scenarios.
+- **Input:** the result of the function allocation (what is left to people), the scenarios of the concept of operations, observations and interviews with users.
+- **Output:** HTA diagram or tabular HTA, plans, time estimates, opportunities for error and design proposals.
+- **Time needed:** 2–4 hours for a well-defined task, including the observation and the check with users.
+- **Handbook:** [Section 11.1](../../kezikonyv/fejezetek/11-ember.html#sec-emberkozpontu), Section 11.1.5.
+- **Source:** [@nasa2015hsi].
+:::
+
+## When to use it
+
+Task analysis examines what an operator (or a team of operators) has to do, in terms of actions and cognitive processes, for the goal of the system to be achieved [@kirwan1992]. HTA is its most widespread method. Annett and Duncan originally developed it for the design of training [@annett1967], but according to Stanton's review it has since been applied widely, from interface design through staffing to the prediction of human error [@stanton2006]. Use it when:
+
+- **it has been decided what is left to people** (Tool page [-@sec-funkciomegosztas]), and now you have to design how they do it;
+- **a time budget has to be checked**, for example whether the operator tasks fit into the cycle time budget;
+- **you are designing a user interface, a procedure or training material**: the HTA shows what information each step needs;
+- **you are looking for opportunities for error**: the operations at the lowest level are the natural units of error analysis (Tool page [-@sec-fmea]; Handbook, Section 11.3).
+
+## Steps
+
+![The steps of hierarchical task analysis.](../abrak/gen/lepesek-hta.svg){#fig-lepesek-hta width=100%}
+
+1. **Define the purpose and the limits of the analysis.** Training, user interface design and error analysis each call for a different level of detail; record which task of which role you are analysing, and in which operating mode.
+2. **Collect data:** observe the work (if there is a predecessor system), ask the operators, read the existing procedures. For a new system, start from the scenarios of the concept of operations and from trials with prototypes.
+3. **Formulate the main goal and the first-level sub-goals.** Four to eight sub-goals on one level are usually manageable. Sub-goals are goals, not means: “check the screw supply”, not “open item 3 of the display menu”.
+4. **Write a plan for every sub-goal.** The plan states in what order and under what conditions its children are carried out. In Stanton's typology a plan may be linear (1, then 2, then 3), in any order, simultaneous, branching (if X, then 2), cyclical (repeat until X) and selective (1, then 2 or 3) [@stanton2006].
+5. **Keep breaking the task down until the stopping rule applies.** By Annett and Duncan's rule, stop when the product of the probability and the cost of inadequate performance (P × C) is acceptable [@annett1967]. In practice, that is where further decomposition adds no new information for the purpose of the analysis.
+6. **Estimate the time of the lowest-level operations**, and compare the sum of the operations repeated in every cycle with the time budget.
+7. **Look for opportunities for error** in each operation, using Reason's categories: slip (right intention, wrong execution), lapse, mistake (wrong intention, wrong rule or knowledge) and violation [@reason1990]. For every error, describe the consequence and a design proposal.
+8. **Check the HTA with the operators.** Users often know steps and workarounds that do not appear in the written procedure.
+
+## Sample task and sample solution: the tasks of the CobotCell operator
+
+**Sample task.** Analyse one shift's work of the CobotCell operator with hierarchical task analysis: describe the main goal, the sub-goals and the plans, and check whether the operator's work per cycle fits into the cycle time budget.
+
+**Sample solution.** The CobotCell team analysed the operator's work over one shift (the diagram can be seen in Section 11.1 of the Handbook). The plan of the main goal is: “1, then repeat 2; on a fault signal: 3, then back to 2; at the end of the shift 4”. The tabular HTA of sub-goal 2, repeated in every cycle, and of the rare sub-goal 3:
+
+| ID | Operation | Time [s] | Error type | Possible error | Proposal |
+|:--|:--|:-:|:--|:--|:--|
+| **2** | **assembling one motor** (plan: 2.1 > 2.2 > 2.3 > 2.4 > 2.5) | **18.0** | | | |
+| 2.1 | taking the motor housing from the tray | 4.0 | – | – | – |
+| 2.2 | inserting the motor housing into the fixture | 6.0 | slip | not fully seated | fixture sensor, feedback on the HMI |
+| 2.3 | placing the cover | 5.0 | slip | fitted the wrong way round | asymmetric locating pins |
+| 2.4 | leaving the zone | 1.5 | violation | stays in the zone | full speed only after the zone has been left |
+| 2.5 | acknowledging the start | 1.5 | – | – | – |
+| **3** | **handling a fault signal** (plan: 3.1 > 3.2 > 3.3) | 15.0 | | | |
+| 3.1 | reading the fault code | 5.0 | mistake | misinterprets the fault code | the HMI also shows the location of the fault |
+| 3.2 | putting the defective part in the reject bin | 8.0 | lapse | the part goes to the output | the output opens only after the reject bin has signalled |
+| 3.3 | acknowledgement | 2.0 | – | – | – |
+
+: The tabular HTA of the CobotCell operator (extract). The complete analysis is in the template. {#tbl-hta-kobo tbl-colwidths="[11,25,8,13,18,25]"}
+
+The five operations repeated in every cycle take 18 s in total, exactly the operator's share of the cycle time budget (Handbook, Chapter 6). Together with the machine components, the serial cycle time is 58.6 s, which leaves a margin of 16.4 s (22%) against the 75 s requirement (Figure [-@fig-hta-idodiagram]).
+
+![The operator–machine time chart of the CobotCell. The operator is occupied for about a third of the serial cycle; during screwdriving, the operator carries out the visual inspection and prepares the next part. Drawn with the notebook.](../abrak/gen/nb-hta-idodiagram.svg){#fig-hta-idodiagram width=100%}
+
+**Lessons learned:**
+
+- **There is no margin in the operator's share.** If inserting the part takes longer than estimated in the trial run, it eats into the common margin of the cell. The times of 2.2 and 2.3 therefore have to be measured on the first prototype (they can be tracked as TPMs, Tool page [-@sec-moe-mop-tpm]).
+- **Opportunities for error that recur in every cycle must be handled by technical means.** Errors in 2.2, 2.3 and 2.4 may occur in every cycle, several hundred times a day; training is not enough here, and sensors, mistake-proof design and interlocks are needed (Handbook, Section 11.3).
+- **The rare sub-goal requires a different kind of support.** The operator seldom practises sub-goal 3, so mistakes and lapses are typical there: the HMI has to guide the operator through it step by step.
+- **The HTA also confirms the function allocation.** The operator's free time during screwdriving is what made it possible for quality inspection to become one of the operator's tasks (Tool page [-@sec-funkciomegosztas]).
+
+## Template and notebook
+
+- [hta_sablon.xlsx](../sablonok/hta_sablon.xlsx): up to 60 items with ID, parent, plan, time and frequency; automatic calculation of the level, the operator's time per cycle and the margin against the time budget, error types from a drop-down list and totals by type. Filled in with the CobotCell example.
+- [hta.ipynb](../notebookok/hta.ipynb) · [Open in Google Colab]({{< var colab >}}hta.ipynb): tabular HTA with missing plans flagged, check of the time budget, operator–machine time chart (this is how Figure [-@fig-hta-idodiagram] was made) and a summary of the opportunities for error.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Simple, quick to learn, and easy to discuss with users | Describes primarily observable actions, and cognitive processes (decision, diagnosis) less well |
+| Flexible: the level of detail can be adapted to the purpose of the analysis | The result depends on the analyst's judgement; two analysts may produce different decompositions |
+| The starting point of many further analyses (error analysis, time, workload, training) [@stanton2006] | With complicated conditions the verbal description of the plans is hard to follow |
+| Shows step by step what information the user interface and the procedures must provide | With a new system there is nothing to observe: a prototype and a scenario are needed |
+
+: Strengths and limitations of HTA. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Means instead of goals.** If the sub-goals are the steps of the present user interface (“open the menu”), the HTA freezes the old solution and does not help to design a new one.
+- **Missing plans.** Without plans the hierarchy is just a list: it does not reveal what is repeated, what is conditional and what runs in parallel.
+- **Normal operation only.** Fault handling, start-up, shutdown and degraded operation are often left out, although it is in these rare situations that error is most likely.
+- **An HTA prepared at a desk.** Without a check with the operators, the real way of working (workarounds, informal steps) remains hidden.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: HTA outline from a scenario"}
+```text
+Our system: [DESCRIPTION]. The role under study: [OPERATOR/USER].
+The scenario: [DESCRIPTION OF THE SCENARIO].
+Task: prepare a two-level hierarchical task analysis (HTA) in
+tabular form: ID, sub-goal or operation, and a plan for every
+sub-goal (linear, branching, cyclical, selective). Formulate the
+sub-goals as goals, not as steps of the user interface. Mark the
+rare situations (fault, start-up, shutdown) separately. Do not
+give time estimates: we will measure those.
+```
+:::
+
+::: {.prompt title="Sample prompt: opportunities for error based on the HTA"}
+```text
+The lowest-level operations of the HTA below: [TABLE].
+Task: for each operation, think through whether a slip, a lapse,
+a mistake or a violation (Reason's categories) can occur. If so,
+describe the error, its consequence and a design proposal. In the
+proposals, prefer technical solutions (mistake-proof design,
+sensor, interlock) to training and warnings, and indicate if you
+cannot judge an error from the information given.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part one, optional): HTA"}
+In your own project, prepare an HTA for the most important operator or user task, on at least two levels, with plans and time estimates. Mark at least three opportunities for error with a design proposal, and check the HTA with at least one future user.
+:::

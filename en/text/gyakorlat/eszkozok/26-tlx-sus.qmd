@@ -1,0 +1,135 @@
+# Measuring workload and usability (NASA-TLX, SUS) {#sec-tlx-sus}
+
+::: {.cel title="Tool card"}
+- **What is it for?** Measuring subjective workload (NASA-TLX) and perceived usability (SUS) with standardised questionnaires, to compare two variants, or one variant with a reference value.
+- **Learning outcome:** after working through this tool page you will be able to plan and evaluate a NASA-TLX and SUS measurement, and to interpret the result against the reference values in the literature.
+- **V step:** 5. Detailed design (comparing prototypes) and 9. Validation (meeting user expectations); it can also serve as the way of measuring MOEs.
+- **Input:** a prototype or working system, representative participants, a test scenario with realistic tasks.
+- **Output:** raw and weighted TLX with a profile by subscale; SUS score with a confidence interval and an interpretation; task success; statistical comparison of the variants.
+- **Time needed:** 5–10 minutes per participant for the questionnaires, on top of the tasks; 1 hour for the evaluation with the template.
+- **Handbook:** [Section 11.1](../../kezikonyv/fejezetek/11-ember.html#sec-emberkozpontu), Section 11.1.6.
+:::
+
+## When to use it
+
+- **To compare two design variants**: which user interface or which workplace layout places less load on people, and which prototype users find more usable.
+- **For validation measurements**: if the requirement also covers satisfaction (for example “the SUS score shall be at least 70”), the SUS is the method of measurement. According to ISO 9241-11, usability is effectiveness, efficiency and satisfaction taken together [@iso9241_11_2018]: the questionnaire measures only the third, so task success and task time must always be measured alongside it.
+- **To check the function allocation** (Tool page [-@sec-funkciomegosztas]): a shift in workload (for example, physical load falls and mental load rises) shows up on the subscales of the TLX.
+
+## Steps
+
+![The steps of measuring workload and usability.](../abrak/gen/lepesek-tlx-sus.svg){#fig-lepesek-tlx-sus width=100%}
+
+1. **Fix the purpose of the measurement and the variants.** What are you comparing, and what is the reference (another variant, the predecessor system, a required value)?
+2. **Select the participants and the tasks.** The participants should represent the real user groups, and the tasks should come from the scenarios of the concept of operations. If the same participants try both variants, alternate the order from participant to participant to balance out the learning effect.
+3. **Have the tasks carried out, and observe** the performance: did the participant finish without help, how long did it take, where did they get stuck?
+4. **Have the NASA-TLX completed** immediately after the task or condition. It has six subscales, each from 0 to 100 in steps of 5: mental demand, physical demand, temporal demand, performance (0 = perfect, 100 = failure), effort and frustration [@hart1988]. For the weighted version, the participant decides in 15 pairwise comparisons which subscale contributed more to their workload; the weight is the number of times the subscale wins.
+5. **Have the SUS completed** at the end of use: ten statements on a five-point agreement scale, the odd-numbered ones worded positively, the even-numbered ones negatively [@brooke1996]. If you use your own translation, make sure that the direction and strength of the statements are preserved.
+6. **Calculate the scores.** Raw TLX: the mean of the six values; weighted TLX: the weighted sum divided by 15. SUS: (value − 1) for the odd-numbered statements and (5 − value) for the even-numbered ones, the sum multiplied by 2.5, giving a score between 0 and 100.
+7. **Compare the variants** with intervals and a test: with the same participants, use a paired t-test and (as a supplement for small samples) a Wilcoxon test; with different participants, a two-sample test. For the proportion of successful tasks in small samples, use the adjusted Wald interval [@sauro2016].
+8. **Interpret the result together with task success.** The SUS score is not a percentage. According to Bangor and co-authors, a score above 70 is acceptable and one below 50 unacceptable [@bangor2008]; the mean scores of the adjective ratings are 50.9 for “OK”, 71.4 for “good” and 85.5 for “excellent” [@bangor2009]; in the database of Sauro and Lewis the average is 68 [@sauro2016]. The TLX has no general limit of acceptability: it is meant for comparing variants or conditions.
+
+## Sample task
+
+**Sample task.** There are two tasks. Use the NASA-TLX to measure the workload of the CobotCell's eight operators in the present manual assembly and in the pilot cell, and decide with a statistical test whether the workload has decreased. Then use the SUS questionnaire to compare two prototypes of the HillBike app with twelve participants.
+
+## Sample solution 1: the workload of the CobotCell operators
+
+Each of the eight CobotCell operators worked one shift in the present manual assembly (A) and one in the pilot cell (B), and completed the weighted NASA-TLX after both.
+
+| Subscale | A: manual assembly | B: pilot cell | Change |
+|:--|:-:|:-:|:-:|
+| mental demand | 36.9 | 39.4 | +2.5 |
+| physical demand | 55.0 | 24.4 | −30.6 |
+| temporal demand | 55.0 | 37.5 | −17.5 |
+| performance | 34.4 | 17.5 | −16.9 |
+| effort | 62.5 | 45.6 | −16.9 |
+| frustration | 31.9 | 23.8 | −8.1 |
+| **raw TLX** | **45.9** | **31.4** | **−14.6** |
+| **weighted TLX** | **50.8** | **33.8** | **−17.0** |
+
+: NASA-TLX means of the CobotCell operators (n = 8). {#tbl-tlx-kobo tbl-colwidths="[34,22,22,22]"}
+
+The raw TLX fell by 14.6 points (95% interval: 10.2–19.0); the paired t-test gives $t(7) = -7.80$, $p = 0.0001$, and the Wilcoxon test is also significant ($p = 0.008$). The workload of all eight operators decreased. According to the weights, the main sources of the operators' workload were temporal and physical demand (average weights 0.28 and 0.25).
+
+## Sample solution 2: two prototypes of the HillBike app
+
+The same twelve participants, drawn from all four user groups, tried the two prototypes two weeks apart on four tasks (F1 renting as a registered user, F2 finding a dock, F3 guest payment, F4 returning the bicycle).
+
+| | Prototype 1 | Prototype 2 |
+|:--|:-:|:-:|
+| mean SUS (95% interval) | 64.0 (55.2–72.7) | 79.0 (74.2–83.7) |
+| interpretation | borderline, below the average (68) | acceptable, between “good” and “excellent” |
+| task success (adjusted Wald interval) | 36/48 = 75% (61–85%) | 46/48 = 96% (85–100%) |
+| success of F3 guest payment | 5/12 = 42% | 11/12 = 92% |
+
+: SUS score and task success of the two prototypes of the HillBike app (n = 12). {#tbl-sus-bringa tbl-colwidths="[40,30,30]"}
+
+The SUS score rose by 15.0 points on average (95% interval: 8.9–21.1; $t(11) = 5.42$, $p = 0.0002$). Figure [-@fig-tlx-sus] shows both measurements.
+
+![Left: the means of the NASA-TLX subscales in the two conditions; right: the SUS scores by participant, with the reference levels. Drawn with the notebook.](../abrak/gen/nb-tlx-sus.svg){#fig-tlx-sus width=100%}
+
+**Lessons learned:**
+
+- **The workload has shifted, not disappeared.** Physical demand fell to less than half, while mental demand rose slightly, because the operator also has to follow the feedback on the HMI. This agrees with the aim of the function allocation, but the mental load has to be watched as the HMI is developed further.
+- **The SUS and task success point in the same direction**, and observation tells us why: the greatest improvement was in guest payment, where more than half of the participants got stuck with the first prototype.
+- **The interval of the first prototype extends beyond the limit of 70.** This is the precision that twelve participants allow; from the mean alone it would be impossible to decide with certainty whether the prototype is acceptable or not.
+- **The price of the paired design is the learning effect.** By the second trial the participants already knew the tasks, so part of the improvement may be due to practice. New participants or an alternating order can eliminate this.
+
+## Template and notebook
+
+- [tlx_sus_sablon.xlsx](../sablonok/tlx_sus_sablon.xlsx): TLX weights with a check (15 per row), raw and weighted TLX for two conditions, means by subscale, differences and a chart; two SUS blocks for up to 20 participants with the text of the questions, scoring, mean, standard deviation, 95% interval and acceptability rating; a task success sheet. Filled in with the two worked examples.
+- [tlx_sus.ipynb](../notebookok/tlx_sus.ipynb) · [Open in Google Colab]({{< var colab >}}tlx_sus.ipynb): paired t-test, Wilcoxon test, effect size, interpretation of the SUS on the adjective scale, adjusted Wald interval for task success, and a chart (this is how Figure [-@fig-tlx-sus] was made).
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Short, standardised and internationally comparable | Subjective: measures how the participants experience the work, not their performance |
+| The SUS is reliable: in the large sample of Bangor and co-authors its internal consistency was around 0.9 [@bangor2008] | The SUS is not diagnostic: it does not tell you what is wrong; that takes observation |
+| The subscales of the TLX show the source of the workload | The TLX has no absolute limit of acceptability |
+| The raw TLX is simpler and, according to Hart's review, widely used [@hart2006] | With small samples the intervals are wide; never decide on the basis of a single mean |
+
+: Strengths and limitations of the NASA-TLX and the SUS. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **Reading the SUS score as a percentage.** A score of 64 does not mean “64% usable”; it can be interpreted only on a reference scale.
+- **A questionnaire without observation.** A satisfied user can also make errors, and vice versa; without task success and task time the result may be misleading.
+- **Rewritten statements.** If the translation or a “correction” changes the direction of the statements, the scoring breaks down.
+- **Completing the TLX late.** The memory of workload fades quickly; the questionnaire has to be completed immediately after the task.
+- **A paired test for different participants.** If the two variants were tried by different participants, a two-sample test is needed.
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: test scenario for the measurement"}
+```text
+Our system: [DESCRIPTION]. Our user groups: [LIST].
+The two variants to be compared: [VARIANTS].
+Task: based on the scenarios of the concept of operations, suggest
+4–6 test tasks, each with its success criterion (when do we
+consider it completed without help). Suggest a plan for alternating
+the order if the same participants try both variants. Do not
+rewrite the text of the questionnaires (NASA-TLX, SUS).
+```
+:::
+
+::: {.prompt title="Sample prompt: interpreting the results"}
+```text
+The results of our measurements: [SUS SCORES BY VARIANT],
+[MEANS OF THE TLX SUBSCALES], [TASK SUCCESS BY TASK],
+observation notes: [NOTES].
+Task: interpret the results in the light of Bangor's acceptability
+ranges and the average of 68, taking the confidence intervals into
+account. Link the scores to the points where participants were
+observed to get stuck, and indicate what cannot be stated with
+certainty because of the sample size. Do not recalculate: the
+numbers come from the notebook.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 6 (part three, optional): workload and usability"}
+In your own project, plan the measurement of workload and usability: participants, tasks with a success criterion, questionnaires, the way the variants are compared, and the acceptance limit. If you have a prototype, carry out a trial with at least five participants, and evaluate it with the template.
+:::

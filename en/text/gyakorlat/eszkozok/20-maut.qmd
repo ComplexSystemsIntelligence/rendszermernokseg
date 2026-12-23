@@ -1,0 +1,109 @@
+# Utility functions (MAUT) {#sec-maut}
+
+::: {.cel title="Tool card"}
+- **What is it for?** A refinement of weighted evaluation: non-linear utility functions, defined by breakpoints, that describe the decision maker's actual preferences, together with several ways of setting the weights (direct point allocation, rank order centroid) and a comparison of their effects.
+- **Learning outcome:** after working through this tool page you will be able to establish a utility function with breakpoints together with the decision maker, and to check whether the conditions of additive aggregation are met.
+- **V step:** 4. Architecture (concept selection, preliminary design).
+- **Input:** the values of the alternatives on each criterion, the utility breakpoints agreed with the decision maker, the order or the weights of the criteria.
+- **Output:** utility functions, weights, total scores in four model variants, an assessment of the effect of the choice of model.
+- **Time needed:** 10–20 minutes per criterion with the decision maker to agree on the breakpoints; the calculation takes minutes.
+- **Handbook:** [Chapter 10](../../kezikonyv/fejezetek/10-dontes.html), Section 10.4.
+:::
+
+## When to use it
+
+- **When linear utility is misleading:** for example, close to a requirement limit a small improvement is worth a lot, and beyond it hardly anything.
+- **When the decision makers find it easier to agree on the order than on exact weights:** in this case rank order centroid (ROC) weighting helps.
+- **When you want to show how far the result depends on the modelling decisions** (shape of the function, weighting method).
+
+## Steps
+
+![The steps of multi-attribute utility analysis.](../abrak/gen/lepesek-maut.svg){#fig-lepesek-maut width=100%}
+
+1. **Check the independence of the criteria.** According to Keeney and Raiffa, the additive model is valid only under certain independence conditions [@keeney1976]. The practical test: does your willingness to trade off two criteria against each other depend on the level of the other criteria?
+2. **Determine the breakpoints.** Ask the decision maker: “How much is it worth, on a scale of 0–10, if the cycle time is 65 s?” The utility function may be monotonically increasing or decreasing, concave or convex, or even non-monotonic (a larger display is better up to a certain size). The transformation must be documented.
+3. **Choose a weighting method.** Either direct point allocation (100 in total) or the rank order centroid: according to Edwards and Barron, with $n$ criteria the weight of the criterion in the $i$-th place is $w_i = \frac{1}{n}\sum_{k=i}^{n} \frac{1}{k}$ [@edwards1994].
+4. **Calculate the utilities** by linear interpolation between the breakpoints.
+5. **Aggregate additively**, and establish the ranking.
+6. **Compare the model variants:** linear or breakpoint utility, direct or ROC weights.
+7. **Discuss the differences with the decision maker.** If the variants produce different winners, the decision hinges on a modelling choice: this has to be clarified, not hidden.
+8. **Document** the functions, the weights and the result of the comparison.
+
+## Sample task and sample solution: the CobotCell with non-linear utility
+
+**Sample task.** Carry out the weighted evaluation of the CobotCell with non-linear utility functions defined by breakpoints as well, and compare the result with the ranking obtained by linear normalisation.
+
+**Sample solution.** The team repeated the weighted evaluation of the CobotCell (Tool page [-@sec-trade-study]) with breakpoint utility functions (Figure [-@fig-maut-fuggvenyek]). For cycle time the function is steep around the 75 s requirement limit (75 s: 4 points, 65 s: 7.5 points), for trunk inclination around the 20° limit (20°: 7 points, 30°: 2 points), and for the investment the utility falls quickly above HUF 60 million (the squeeze of the budget).
+
+![The breakpoint (solid) and the linear (dotted) utility functions, with the values of the alternatives marked on them. Drawn with the notebook.](../abrak/gen/nb-maut-fuggvenyek.svg){#fig-maut-fuggvenyek width=100%}
+
+The results of the four model variants:
+
+| Alternative | linear + direct | breakpoint + direct | linear + ROC | breakpoint + ROC |
+|:--|--:|--:|--:|--:|
+| A: collaborative cell | **7.16** | **7.59** | 7.96 | **8.31** |
+| B: fixed station | 6.50 | 6.70 | 7.59 | 7.75 |
+| D: enclosed robot cell | 6.22 | 6.26 | **8.24** | 8.27 |
+
+: Total scores of the CobotCell concepts in four model variants. The ROC weights follow from this order: rework, cycle time, trunk inclination, changeover time, investment, risk. {tbl-colwidths="[28,18,18,18,18]"}
+
+**Lessons learned:**
+
+- **With the direct weights the result is stable.** The breakpoint functions increase the lead of A (7.59 against 6.70 for B), because A is well placed on the steep sections around the requirement limits.
+- **ROC weighting can reverse the ranking.** With six criteria the ROC weights are 0.408, 0.242, 0.158, 0.103, 0.061 and 0.028, so the first two criteria together receive 65% of the weight. On these (rework, cycle time) the enclosed robot cell is the best, so with linear utility D wins, and with breakpoint utility A wins only by a hair's breadth (8.31 against 8.27).
+- **Here the weighting method matters more than the shape of the function.** The team therefore asked the decision makers to confirm that the direct weights (20–20–15–15–15–15) reflect their intentions, and recorded the result of the ROC variant in the decision report as sensitivity information.
+
+## Template and notebook
+
+- [maut_sablon.xlsx](../sablonok/maut_sablon.xlsx): up to five breakpoints per criterion; a weight sheet with direct and ROC weights (the ROC weights are derived from the ranking automatically); an evaluation sheet with interpolated utilities and with the total score and rank calculated with both weightings. Filled in with the CobotCell example.
+- [maut.ipynb](../notebookok/maut.ipynb) · [Open in Google Colab]({{< var colab >}}maut.ipynb): the chart of the utility functions (this is how Figure [-@fig-maut-fuggvenyek] was made), the ROC weights and the comparison of the four model variants.
+
+## Strengths and limitations
+
+| Strengths | Limitations |
+|:--|:--|
+| Describes the decision maker's actual preferences rather than an assumed linear relationship | Agreeing on the breakpoints takes time, and the way the questions are asked influences the answers |
+| Can represent the “jumps in value” around requirement limits | The independence conditions of the additive model are rarely checked in practice |
+| ROC weights need nothing more than an order | ROC strongly overweights the criteria at the top of the list |
+| Comparing the model variants also reveals the model uncertainty | More variants can also mean more debate; the decision report has to deal with this |
+
+: Strengths and limitations of MAUT. {tbl-colwidths="[50,50]"}
+
+::: {.hiba}
+- **The analyst makes up the breakpoints.** Utility is the decision maker's preference; without the decision maker, the function is merely the analyst's opinion.
+- **Treating a non-monotonic criterion as linear.** If a characteristic has an optimum (display size or working height, for example), a monotonic function is misleading.
+- **Adding up dependent criteria.** If fast production full of rejects is worth nothing, cycle time and quality cannot simply be added; this calls for a go/no-go condition or a more complex form of aggregation [@keeney1976].
+:::
+
+## Sample prompts
+
+::: {.prompt title="Sample prompt: interview questions for the utility function"}
+```text
+Criterion: [name, unit, requirement limit, range under
+study]. Decision maker: [role].
+Task: write 5–6 interview questions with which the breakpoints of
+the utility function (on a scale of 0–10) can be elicited from the
+decision maker. Ask about the region around the requirement limit,
+about saturation, and about whether there is an optimum. The
+questions should be neutral and should not suggest an answer. Do
+not give any numerical values.
+```
+:::
+
+::: {.prompt title="Sample prompt: explaining the differences between the model variants"}
+```text
+Results of our four model variants: [TABLE].
+Our weights (direct and ROC): [TABLE]. Our utility breakpoints:
+[TABLE].
+Task: explain in plain language why [variant] and [variant]
+produce different winners, and formulate two questions for the
+decision maker that could resolve the difference. Do not choose
+an alternative.
+```
+:::
+
+## Task
+
+::: {.projekt title="Project step 5 (part three, optional): utility analysis"}
+In your own project, establish the breakpoints of the utility function for at least two criteria in a short interview with a stakeholder. Calculate the total scores with linear and breakpoint utility and with direct and ROC weights, and describe how the modelling decisions influence the result.
+:::

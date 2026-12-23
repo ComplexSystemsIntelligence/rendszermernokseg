@@ -1,0 +1,201 @@
+---
+aliases:
+  - 23-verifikacio.html
+---
+
+# Verification {#sec-verifikacio}
+
+::: {.vterkep}
+![](../abrak/gen/vterkep-verifikacio.svg){fig-alt="V-map: the place of this chapter in the system development process" width=92%}
+:::
+
+::: {.cel}
+By the end of this chapter you will be able to:
+
+- distinguish verification, validation, qualification, acceptance and certification;
+- assign a suitable verification method to every requirement (inspection, analysis, demonstration, test);
+- draw up a requirements verification matrix with success criteria;
+- plan a verification procedure and handle discrepancies correctly;
+- take the uncertainty that comes from sampling into account with a confidence limit and success run testing.
+:::
+
+On 24 April 1990 the Hubble Space Telescope was launched, and two months later it turned out that its images were blurred. The board of investigation established that the primary mirror had been ground to the wrong shape. The mirror matched the measuring device used during manufacture, the reflective null corrector, exactly. But the measuring device itself had been assembled with an error of 1.3 millimetres, and nobody had checked its dimensions afterwards. Other tests did indicate the discrepancy, but they were not given enough weight [@allen1990hubble]. The mirror had therefore “passed” its own check. Verification is about how to avoid evidence that only appears to prove something.
+
+At the end of integration the system is assembled and working. Verification asks: have we built what the requirements prescribe? According to ISO/IEC/IEEE 15288, the purpose of verification is to provide objective evidence that a system or system element fulfils its specified requirements and characteristics [@iso15288_2023, sec. 6.4.9; @nasa2016seh, sec. 5.3]. In the V-model, verification closes the requirements of the left-hand side level by level: we compare the component with the component requirements, the subsystem with the subsystem requirements and the system with the system requirements (Chapter [-@sec-v-modell]). The verification and validation activities for systems, software and hardware are set out in detail in the IEEE 1012 standard [@ieee1012_2024].
+
+## Verification, validation and related concepts {#sec-ver-fogalom}
+
+**Verification** measures the product against the specified requirements, **validation** against the expectations of the stakeholders and the concept of operations. The difference also shows in the nature of the tests. A verification test can be traced back to the approved requirements: it is a formal, recorded test which uses measuring instruments in a controlled environment to demonstrate that the system fulfils the requirements allocated to it, including those on its physical and functional interfaces. A validation test, by contrast, can be traced back to the concept of operations: under realistic or simulated conditions, with typical users, it examines whether the product is fit for its intended purpose [@ieee1012_2024; @engel2010]. Verification thus asks whether *we built the product right*, validation whether *we built the right product* (Chapter [-@sec-validacio]).
+
+Three related concepts are connected with verification (Table [-@tbl-ver-fogalmak]). They differ in what they demonstrate and how many times they have to be carried out.
+
+| Concept | What does it demonstrate? | How many times? |
+|:--|:--|:--|
+| verification | the system and its elements fulfil the specified requirements (by test, analysis, inspection or demonstration) | once, as long as the design does not change |
+| qualification | the design fulfils the functional and performance requirements even at the expected environmental extremes, with the planned margins | once, as long as the design does not change |
+| acceptance | the given unit has been manufactured in conformity with the already verified and qualified design | on every unit manufactured |
+| certification | the competent body reviews the evidence of verification and declares the design fit for use | once, as long as the design does not change |
+
+: Verification, qualification, acceptance and certification. Author's own compilation based on the European space verification standard [@ecss2018ver] and the INCOSE handbook [@incose2023seh]. {#tbl-ver-fogalmak tbl-colwidths="[16,62,22]"}
+
+In this sense the factory and site acceptance tests of the CobotCell (FAT and SAT, Chapter [-@sec-integracio]) are verification and acceptance at once: the cell is a one-off, so verification of the design coincides with acceptance of the unit. For a series-produced docking station (HillBike), on the other hand, verification and qualification are carried out once, on a few sample units, while the acceptance test is carried out on every unit manufactured, with a narrower scope.
+
+## Methods of verification {#sec-ver-modok}
+
+Standards and the literature typically distinguish four verification methods (Table [-@tbl-ver-modok]) [@iso29148_2018; @incose2023seh]. The European space standard regards review of design, rather than demonstration, as the fourth method [@ecss2018ver]. These methods already came up when the requirements were being formulated (Chapter [-@sec-kovetelmenyek]): if no verification method can be assigned to a requirement, the requirement has to be reworded.
+
+- **Analysis:** the use of mathematical models and analytical methods to predict whether the design meets expectations, based on calculated data or on the verification results of lower-level elements. It is used when a prototype or finished product is not yet available; it includes modelling and simulation, as well as verification by similarity to a previously proven product.
+- **Demonstration:** showing that the use of the product fulfils the requirement. It is a basic confirmation of capability, which differs from a test in that it does not collect detailed data. It can also be carried out with a mock-up or simulator.
+- **Inspection:** visual examination of the finished product. It serves to check physical characteristics, labels and identifiers, and may extend to checking drawings, documents and other records.
+- **Test:** the use of the product to obtain the detailed data needed to demonstrate performance, or to produce as much information as is needed to demonstrate performance by further analysis. Under controlled conditions it provides data at discrete points for every requirement, and it is the most resource-intensive verification method.
+
+| Method | When do we choose it? | CobotCell example |
+|:--|:--|:--|
+| analysis | no finished product yet; the test is too expensive or not feasible; a probabilistic requirement | R-02: monthly availability, by reliability block diagram (Section [-@sec-megbizhatosag]) |
+| demonstration | the question is whether the capability exists, without detailed measurement | R-09: the torque data appear in the MES, assigned to the motor's identifier |
+| inspection | physical characteristic, label, dimension, document | R-15: the cell fits into an area of 6 × 4 m |
+| test | quantitative performance requirement, under controlled conditions | R-01: cycle time in trial operation; R-03: torque with a calibrated measuring instrument |
+
+: The four methods of verification [@iso29148_2018; @incose2023seh]. {#tbl-ver-modok tbl-colwidths="[13,42,45]"}
+
+The choice is a matter of weighing up. Verification is one of the largest cost and schedule factors in development [@engel2010], so it is worth deciding on verification methods and facilities by analysis early in the life cycle, for example between a test on a model and a cheaper but less revealing analysis. Risk analysis such as FMEA often uncovers new concerns that justify further verification (Section [-@sec-fmea]).
+
+## Planning verification: the requirements verification matrix {#sec-ver-rvm}
+
+The verification plan states for every requirement how, where, when and by whom its fulfilment will be demonstrated. Its central tool is the **requirements verification matrix** (RVM). The European space standard calls it the verification control document (VCD) [@ecss2018ver; @nasa2016seh, app. D]. The matrix contains the mandatory (“shall”) requirements, each with a unique identifier and a reference to its source document. The recommended minimum content is: identifier, source document and paragraph, text of the requirement, success criterion, verification method, facility or laboratory, phase (level), an indication of whether the requirement also has to be checked at the acceptance of every unit, the performing organisation, and the document containing the result.
+
+The most important column of the matrix is the **success criterion**. Requirement R-01 (“at most 75 s”) does not in itself say how many cycles have to be measured, under what conditions, and what counts as fulfilment if the individual cycles vary. The success criterion lays this down, before the test. Formulating the criterion afterwards, when the result is already known, undermines the credibility of verification.
+
+One row of the matrix follows a short chain from the requirement to the evidence (Figure [-@fig-rvm-logika]). Every link in the chain answers a question, and if any of them is missing, the verification is incomplete.
+
+![The logic of one row of the requirements verification matrix, shown on requirement R-01 of the CobotCell. The success criterion has to be fixed before the test; if the evidence shows that the requirement is not fulfilled, the evidence has to be produced again after correction. Author's own figure.](../abrak/gen/rvm-logika.svg){#fig-rvm-logika width=100%}
+
+::: {.eset eset="A" title="CobotCell: an extract from the requirements verification matrix"}
+Table [-@tbl-rvm-kobo] shows the verification matrix of the CobotCell requirements (Chapter [-@sec-kovetelmenyek]) after site acceptance. Two requirements were not yet fulfilled at factory acceptance: R-01 (77.4 s) and R-09 (the data format of interface I-07, Chapter [-@sec-integracio]). Both were fulfilled after correction, in repeated verification.
+
+| ID | Requirement | Success criterion | Method | Level, location | Acceptance? | Result |
+|:--|:--|:--|:--|:--|:--|:--|
+| R-01 | cycle time ≤ 75 s | the 95% one-sided upper confidence limit of the mean, calculated from the shift averages of the three-shift trial operation, is ≤ 75 s | test (preceded by analysis) | system, SAT | yes | FAT: 77.4 s, not fulfilled; SAT: 74.1 s, upper limit 74.7 s, fulfilled |
+| R-02 | monthly availability ≥ 95% | ≥ 95% on the basis of the reliability block diagram and the planned downtimes | analysis | system | no | fulfilled; to be confirmed by operational data in the first three months |
+| R-03 | torque 4.0 ± 0.2 Nm | every joint of the trial operation within the tolerance band; at least 2,302 joints without a fault | test | screwdriving unit, FAT and SAT | yes | 8,096 joints without a fault, fulfilled |
+| R-05 | trunk inclination ≤ 20° | digital human model for the 5th and 95th percentiles, then a trial with three operators | analysis and demonstration | workstation, FAT | no | fulfilled |
+| R-07 | flagging of out-of-tolerance joints | all of 20 deliberately faulty joints (missing or loose screw) flagged as faulty | test | system, FAT | yes | fulfilled |
+| R-09 | torque data in the MES | the data of 10 motors in the MES, assigned to the motor's identifier and matching the controller's log | demonstration | system and MES, FAT | yes | FAT: not fulfilled (I-07); fulfilled after correction |
+| R-11 | speed in the protective zone ≤ 250 mm/s | speed measurement in three positions, with a test object in the protective zone | test | system, FAT | yes | fulfilled |
+| R-15 | fits into 6 × 4 m | on-site survey and layout drawing | inspection | plant | no | fulfilled |
+
+: An extract from the requirements verification matrix of the CobotCell. {#tbl-rvm-kobo tbl-colwidths="[6,15,27,11,13,8,20]"}
+:::
+
+The matrix is also the status report of verification. If the verification method and the success criterion are filled in as early as the baselining of the requirements, it becomes clear which requirements cannot be verified, and which need expensive enabling tools or facilities. We regard verification as closed when there is documented objective evidence or an approved waiver for every requirement, and every discrepancy report and nonconformance report has been closed.
+
+## Carrying out verification {#sec-ver-vegrehajtas}
+
+ISO/IEC/IEEE 15288 divides verification into three activities: preparing for it, performing it and managing the results [@iso15288_2023, sec. 6.4.9]. In practice we follow this in five steps: preparation, execution, analysis of the results, reporting, and recording of the work products (Figure [-@fig-verifikacio-folyamat]).
+
+![The verification process and the handling of discrepancies. Author's own figure after the verification process of ISO/IEC/IEEE 15288 [@iso15288_2023, sec. 6.4.9].](../abrak/gen/verifikacio-folyamat.svg){#fig-verifikacio-folyamat width=100%}
+
+**Preparation.** The verification plan and the requirements are collected and approved, the product and the enabling tools are prepared, the step-by-step procedures are finalised, and the environment is made ready (facility, equipment, measuring instruments, climatic conditions). If people work with the system, they have to be properly represented in verification in terms of body size, abilities, knowledge, training, clothing and equipment; such tests are called human-in-the-loop tests. Preparation is typically closed by a test readiness review, which checks whether the facility, the staff, the measuring instruments and the enabling tools are ready.
+
+The content of the **verification procedure** and the **verification report** has to be laid down in advance; the European space standard even provides a detailed template for the report [@ecss2018ver]. Among other things, the procedure contains the identification of the product under test and the differences between the test configuration and the operational one, the objectives and success criteria, the characteristics to be measured with their tolerances, the sequence of steps, the measuring instruments (range, accuracy), the calibration records, the hazardous situations and safety rules, and the procedure to follow in the event of a discrepancy. The report contains the fulfilment of the objectives, the discrepancies, the results of the individual steps, a summary of nonconformances with the corrective actions, the conclusions, and a copy of the procedure as actually performed (the annotated copy).
+
+**Execution.** Verification follows the approved procedure; the person in charge checks that the procedure has been observed, the measuring instruments correctly calibrated and the data recorded. Verification takes place at several levels of the product hierarchy; if possible it ends with an end-to-end test covering the complete operational chain, which uses operational scenarios to demonstrate the compatibility of the interfaces and the full functionality. For the CobotCell, such a test is the path of the motor from loading to the arrival of the torque data in the MES.
+
+**Discrepancies.** If a discrepancy appears during the test, that is, any difference from the required or expected result, verification has to be stopped and a discrepancy report drawn up. The next task is to find out whether the product is nonconforming, or whether the procedure, the environment or the execution is at fault. If the product is at fault, a nonconformance report is issued; correction may require a design change and repeated verification, or, if relaxing the requirement is acceptable, a waiver is requested. Nonconformances are also inputs to risk management (Section [-@sec-kockazat]).
+
+**Analysis, reporting, recording.** The data are analysed for quality, integrity, correctness, consistency and validity, preferably while the test configuration is still intact, so that any repetition can be quick. The results are entered in the verification matrix. Recording the results and the related data (decisions and their rationale, assumptions, lessons learned) is a very important but often neglected step.
+
+::: {.eset eset="C" title="TurnTech: verifying the MES along the complete data path"}
+One of the requirements on TurnTech's MES is that it should indicate a change in machine status (running, idle, changeover, fault) with a delay of at most 60 s, and that the part count calculated by the MES should differ from the manual count by at most 1% per shift. The team carried out the verification along the complete data path: from the machine's controller, or the external sensors of the older lathes, to the OEE display (Chapter [-@sec-integracio]). The delay was measured on 40 triggered status changes, and the part count was compared with the shift supervisors' count over ten shifts. The tests showed a part count discrepancy of 2–3% on two old lathes: the door switch also gave a signal during in-process measurement checks, and the MES counted this as a new cycle. The cause of the discrepancy was not the MES but the signal processing rule, to which a lower limit on the cycle time was added. After the repeated verification the requirement was fulfilled.
+:::
+
+## Statistical foundations {#sec-ver-statisztika}
+
+A test takes a sample of the product's behaviour. If the measured characteristic varies, the sample mean is only an estimate of the true mean, and the decision has to take this uncertainty into account. For small samples the appropriate analysis is based on Student's *t*-distribution. It serves to decide whether, at a given probability of error, a sample mean agrees with a prescribed value; its condition is that the distribution of the measured characteristic does not differ substantially from the normal. The confidence interval has the same basis and gives the range within which the true mean lies with the chosen probability [@montgomery2020sqc; @goldberg1994toolbox, sec. 6.1 and 6.5].
+
+### Confidence limit for a requirement with an upper bound
+
+If the requirement is an upper bound ($\mu \le U$), we compare the one-sided upper confidence limit of the mean with the bound:
+
+$$
+\bar{x} + t_{1-\alpha,\,n-1}\,\frac{s}{\sqrt{n}} \le U ,
+$$ {#eq-felso-konfidencia}
+
+where $\bar{x}$ is the sample mean, $s$ the sample standard deviation, $n$ the sample size and $t_{1-\alpha,\,n-1}$ the quantile of the *t*-distribution with $n-1$ degrees of freedom. If the inequality holds, we can state with confidence $1-\alpha$ that the true mean is below the bound. If only the sample mean is below the bound but the confidence limit is not, the test is not conclusive enough: either more measurements or a smaller variation is needed.
+
+::: {.eset eset="A" title="CobotCell: is the 75 s requirement met?"}
+During the three shifts of the trial operation on site the MES recorded the time of every cycle. Consecutive cycles, however, are not independent: a slower operator or a setting error affects several cycles in a row. The team therefore took a cautious approach and treated the shifts as the independent observations ($n = 3$). The shift averages were 73.8, 74.0 and 74.5 s (Figure [-@fig-verifikacio-ciklusido]); the mean is $\bar{x} = 74.1$ s and the standard deviation $s = 0.36$ s. With the quantile $t_{0.95,\,2} = 2.92$, the upper limit according to Equation ([-@eq-felso-konfidencia]) is
+
+$$
+74.1 + 2.92 \cdot \frac{0.36}{\sqrt{3}} = 74.7 \text{ s} \le 75 \text{ s},
+$$
+
+so requirement R-01 is fulfilled at the 95% confidence level. The 77.4 s measured at factory acceptance, by contrast, was clearly above the bound.
+
+![Verification of cycle time requirement R-01: the measurement at factory acceptance, the shift averages of the trial operation on site, and the 95% one-sided upper confidence limit of the mean.](../abrak/gen/verifikacio-ciklusido.svg){#fig-verifikacio-ciklusido width=88%}
+:::
+
+### Success run testing
+
+For high-reliability requirements (a joint is conforming with a probability of at least 0.999) faults are rare, so the sample typically contains no faulty item. A **success run** test tells us how many consecutive fault-free trials demonstrate reliability $R$ at confidence level $C$. If $n$ independent trials are all successful and the probability of failure is constant, then
+
+$$
+R^{\,n} \le 1 - C \quad\Longrightarrow\quad n \ge \frac{\ln(1-C)}{\ln R}
+$$ {#eq-sikeres-futas}
+
+[@oconnor2012]. For requirement R-03 of the CobotCell ($R = 0.999$, $C = 0.9$), $n \ge \ln 0.1 / \ln 0.999 \approx 2{,}302$ fault-free joints are needed, which corresponds to 288 motors, or about six hours of operation. On the 1,012 motors of the three-shift trial operation 8,096 joints were made without a fault; at the 90% confidence level this demonstrates a reliability of $R \ge 0.1^{1/8096} \approx 0.9997$. If even a single fault occurs, the number of trials needed rises considerably, so high-reliability requirements are usually verified by a combination of analysis and lower-level tests (Section [-@sec-megbizhatosag]).
+
+::: {.kitekintes title="Type I and type II errors"}
+A verification decision can go wrong in two ways. A type I error is rejecting a conforming product; a type II error is accepting a nonconforming one. The confidence level limits the latter: with the 95% upper limit there is at most a 5% chance of declaring a cell conforming when its true mean is above 75 s. The sample size needed depends on the permitted probabilities of the two errors, on the standard deviation of the measured characteristic, and on how far the expected value lies below the bound [@montgomery2020sqc]. The sample size therefore has to be determined when the test is planned, not after the measurement.
+:::
+
+## Verification with models and at the levels of the hierarchy {#sec-ver-szintek}
+
+Verification does not begin when the system is complete. In the concept and design phases analysis and simulation are the main tools, and the models themselves also need verification and validation (Section [-@sec-mod-vv]). A hardware-in-the-loop test connects the real controller to a simulated environment, so the control software can be verified before the mechanical parts are complete. Some requirements can be verified only at a lower level (the torque accuracy of the screwdriving spindle, on the component), others only at system level (the cycle time). This is why the matrix in the verification plan also gives the level for every requirement.
+
+::: {.eset eset="B" title="HillBike: verification of the docking station's locking pin"}
+The requirement on the locking pin of the docking station is that it should withstand high-load events. The team carried out the verification in three ways. By analysis it demonstrated that, given the distributions of load and strength, the expected failure rate is acceptable (Chapter [-@sec-robusztus]). By test, loading ten sample pins to failure, it demonstrated the expected value and standard deviation of the shear strength. And by inspection it checks the material certificate of every incoming delivery of pins. The first two are part of the verification and qualification of the design, the third is part of acceptance.
+:::
+
+::: {.hiba title="Testing as a formality"}
+A common mistake is to leave verification to the end of the project and to regard it as putting the stamp on the finished product. The success criteria are then adjusted to the results afterwards, discrepancies are put down to “measurement error”, and a verbal agreement takes the place of the nonconformance report. The purpose of verification is to find the faults while they are still cheap to correct; this can be achieved only with success criteria fixed in advance, documented handling of discrepancies and the independence of the people who perform the test.
+:::
+
+::: {.osszefoglalo}
+- Verification demonstrates that the product fulfils the specified requirements; validation demonstrates that it meets the stakeholders' expectations and the concept of operations.
+- Qualification means operation at the environmental extremes, acceptance the manufacture of the individual units, and certification the approval of the evidence by an authority or customer.
+- The four verification methods are analysis, demonstration, inspection and test; a test provides the most detailed data but is the most expensive.
+- For every mandatory requirement the requirements verification matrix gives the success criterion, the method, the level, the location, the person responsible and the result; the success criterion has to be fixed before the test.
+- When a discrepancy occurs, verification has to be stopped, and it has to be decided whether the product or the procedure is at fault; verification is closed when there is evidence or a waiver for every requirement and every discrepancy report has been closed.
+- The uncertainty of sampling has to be handled with a confidence limit, and high-reliability requirements with success run testing or analysis.
+:::
+
+::: {.onell}
+1. How does a verification test differ from a validation test?
+2. What is the difference between qualification and acceptance? Which has to be carried out on every unit?
+3. Which verification method would you choose for the following requirements: (a) the texts on the docking station's display are in Hungarian and English; (b) the bicycle's battery provides a range of 50 km; (c) the operator can reach the emergency stop from their workstation; (d) the annual availability of the system is at least 99%?
+4. Why does the success criterion have to be fixed before the test?
+5. During a test the measured value falls outside the tolerance. What steps follow?
+6. A requirement states that the mean response time is at most 2.0 s. The mean of five independent measurements is 1.8 s, with a standard deviation of 0.2 s. Is the requirement fulfilled at the 95% confidence level? ($t_{0.95,\,4} = 2.13$)
+7. How many fault-free trials are needed to demonstrate a reliability of 0.99 at the 95% confidence level?
+
+::: {.megoldas}
+1. A verification test can be traced back to the approved requirements and is performed by engineers and technicians in a controlled environment, with measuring instruments. A validation test can be traced back to the concept of operations and examines the fitness of the product under realistic or simulated conditions, with typical users.
+2. Qualification demonstrates that the design works even at the environmental extremes, once, as long as the design does not change. Acceptance demonstrates that the given unit has been manufactured in conformity with the design; it has to be carried out on every unit.
+3. (a) inspection; (b) test (or, in the early phase, analysis from the battery and consumption data); (c) demonstration, with people representing the range of operators' body sizes; (d) analysis, because we cannot wait for a year of operation during verification, followed by confirmation from operational data.
+4. Because a criterion formulated in the knowledge of the result may be adjusted to the result, in which case verification proves nothing. The criterion also determines the sample size and the conditions, and these have to be planned before the test.
+5. Verification has to be stopped and a discrepancy report drawn up. It has to be examined whether the product is at fault, or the procedure, the environment or the measuring instrument. If the product is at fault, a nonconformance report is issued, correction or a waiver follows, and then repeated verification; if it is not, the procedure or the environment is corrected and the test is repeated.
+6. The upper limit is $1.8 + 2.13 \cdot 0.2/\sqrt{5} = 1.8 + 0.19 = 1.99$ s, which is less than 2.0 s, so the requirement is (narrowly) fulfilled. The margin is small; a further measurement or a smaller standard deviation would strengthen the evidence.
+7. $n \ge \ln 0.05 / \ln 0.99 \approx 298.1$, that is, 299 fault-free trials.
+:::
+:::
+
+::: {.projekt title="Project step: verification plan"}
+For your own development project:
+
+1. choose at least eight mandatory requirements, including at least one performance, one interface, one safety and one human factors requirement;
+2. draw up a requirements verification matrix: success criterion, method, level, location, whether it is an acceptance requirement, person responsible;
+3. write the procedure for one test with the main content described in Section [-@sec-ver-vegrehajtas] (objective, configuration, measuring instruments, steps, safety, handling of discrepancies);
+4. for one quantitative requirement, define the decision rule with a confidence limit, and estimate the sample size needed;
+5. use the requirements verification matrix tool page of the Practical guide.
+:::
