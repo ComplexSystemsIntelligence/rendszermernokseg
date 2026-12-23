@@ -155,7 +155,7 @@ ax[0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}")); ax[
 
 nn = np.arange(1, n_r + 1)
 ax[1].plot(nn, 100 * megfigyelt, "o", color="#285780", label="megfigyelt (véletlen sorrendek átlaga)")
-ax[1].plot(np.linspace(0, n_r, 100), 100 * (1 - (1 - p) ** np.linspace(0, n_r, 100)), color="#E07B39", label=f"modell, p = {p:.2f}".replace(".", ","))
+ax[1].plot(np.linspace(0, n_r, 100), 100 * (1 - (1 - p) ** np.linspace(0, n_r, 100)), color="#00B0B9", label=f"modell, p = {p:.2f}".replace(".", ","))
 ax[1].set_xlabel("résztvevők száma"); ax[1].set_ylabel("a feltárt problémák aránya [%]"); ax[1].set_ylim(0, 105)
 ax[1].set_title("Problémafeltárás"); ax[1].legend(fontsize=8, frameon=False, loc="lower right"); ax[1].grid(alpha=0.3); ax[1].spines[["top", "right"]].set_visible(False)
 

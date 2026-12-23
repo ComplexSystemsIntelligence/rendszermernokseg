@@ -69,7 +69,7 @@ display(stat.round(2)) if "display" in dir() else print(stat.round(2))
 
 fig, ax = plt.subplots(figsize=(8, 4.2))
 ax.boxplot([delphi[c].dropna() for c in delphi.columns], tick_labels=list(delphi.columns), widths=0.45,
-           boxprops=dict(color="#285780"), medianprops=dict(color="#E07B39", lw=2))
+           boxprops=dict(color="#285780"), medianprops=dict(color="#00B0B9", lw=2))
 for j, c in enumerate(delphi.columns):
     ax.scatter(np.full(delphi[c].notna().sum(), j + 1) + np.linspace(-0.12, 0.12, delphi[c].notna().sum()),
                delphi[c].dropna(), color="#4F7FAD", s=18, zorder=3)

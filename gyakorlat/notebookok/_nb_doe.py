@@ -100,7 +100,7 @@ ax.set_xlabel("|hatás|"); ax.set_title("A hatások Pareto-ábrája", fontsize=1
 ax = axs[1]
 bz = terv[-1] if len(terv) else "B"
 z = zaj[0] if zaj else "C"
-for sz, c, mk in ((-1, "#E07B39", "o"), (1, "#285780", "s")):
+for sz, c, mk in ((-1, "#00B0B9", "o"), (1, "#285780", "s")):
     v = d[d[bz] == sz].groupby(z).y.mean()
     ax.plot([0, 1], v.to_numpy(), marker=mk, color=c, lw=2, label=f"{nevek[bz]}: {szintek[bz][(sz + 1) // 2]}")
 if cel is not None:

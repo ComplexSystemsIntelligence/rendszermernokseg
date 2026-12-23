@@ -75,7 +75,7 @@ print(Rg.round(5).to_string())
 '''),
     md("## Ábra"),
     code('''
-SZ = ["#285780", "#E07B39", "#3E8E63", "#7A5C99"]
+SZ = ["#285780", "#00B0B9", "#3E8E63", "#7A5C99"]
 fig, ax = plt.subplots(1, 3, figsize=(17, 4.8))
 bins = np.arange(min(ATH, d.y.min()) - 0.01, max(FTH, d.y.max()) + 0.02, 0.02)
 ax[0].hist(d.y, bins=bins, color="#A9C4DE", edgecolor="white")

@@ -148,7 +148,7 @@ szint, pos = {}, {}
 for n in sorted(G.nodes, key=lambda n: (hmax - hossz[n], -mely[n])):
     k = hmax - hossz[n]; szint[k] = szint.get(k, 0) + 1
     pos[n] = (k, -0.8 * (szint[k] - 1))
-szinek = ["#E07B39" if G.nodes[n]["tipus"] == "gépi" else "#A9C4DE" for n in G.nodes]
+szinek = ["#00B0B9" if G.nodes[n]["tipus"] == "gépi" else "#A9C4DE" for n in G.nodes]
 nx.draw_networkx(G, pos, ax=ax, node_color=szinek, node_size=650, font_size=8, arrowsize=12, edge_color="#7A8C9E")
 for n, (x, y) in pos.items():
     ax.text(x, y - 0.25, f"{G.nodes[n]['t']:g} s", ha="center", fontsize=7)
@@ -157,7 +157,7 @@ ax.set_ylim(min(y for _, y in pos.values()) - 0.5, 0.4)
 ax = axs[1]
 x = np.arange(len(all_))
 ax.bar(x, all_.kezi, color="#285780", label="kézi")
-ax.bar(x, all_.gepi, bottom=all_.kezi, color="#E07B39", label="gépi")
+ax.bar(x, all_.gepi, bottom=all_.kezi, color="#00B0B9", label="gépi")
 ax.axhline(TT, color="#B83A3A", ls="--", label=f"ütemidő {TT:.1f} s")
 ax.axhline(KORLAT, color="#6B4C9A", ls=":", label=f"korlát {KORLAT:.1f} s")
 for i, v in enumerate(all_.ido):

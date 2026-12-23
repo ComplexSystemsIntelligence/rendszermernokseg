@@ -384,7 +384,7 @@ V_LEPESEK = [
 def v_terv_sablon():
     wb = Workbook()
     utmutato(wb, "Projekt V-terve – sablon", [
-        "■ Mire való? A féléves projekt (vagy bármely fejlesztés) teljes ívének egyoldalas áttekintése a V-modell mentén.",
+        "■ Mire való? A fejlesztési projekt (vagy bármely fejlesztés) teljes ívének egyoldalas áttekintése a V-modell mentén.",
         "■ Minden bal ági lépéshez rögzítsd a munkaterméket, és ugyanabban a sorban azt is, hogyan fogod a jobb ágon ellenőrizni. Ez a „korai tesztterv”.",
         "■ A „Felülvizsgálatok” lapon jelölj ki legalább három ellenőrzési pontot belépési feltételekkel.",
         "■ A kitöltött mintasorok általános útmutatók; írd át őket a saját projektedre.",

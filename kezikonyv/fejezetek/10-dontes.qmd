@@ -16,6 +16,8 @@ A fejezet feldolgozása után képes leszel:
 - felismerni a csoportos döntések és az emberi ítéletalkotás csapdáit, és dokumentálni egy döntést.
 :::
 
+Laptopot, lakást vagy állást választani egyszerre izgalmas és fárasztó: sok szempont van, a szempontok ütköznek, és utólag mindig okosabbak vagyunk. Egy mérnöki döntésnél ehhez még hozzájön, hogy nem a saját pénzünkről és nem csak a saját ízlésünkről van szó, és hogy a döntést meg kell tudni indokolni másoknak is, akár évekkel később. A döntéstámogató módszerek nem döntenek helyetted. Abban segítenek, hogy a döntésed átlátható, következetes és vitatható legyen.
+
 Az előző fejezet végére a csapatok asztalán több, egymástól lényegesen különböző koncepció van. A KoboCellánál négy, a ForgácsTech-nél három, a VárosiBringánál tucatnyi tervváltozat. Most választani kell. A választás a V-modell bal ágának egyik legkövetkezményesebb lépése: a kiválasztott koncepció határozza meg a további tervezés kereteit, és a rendszerkövetelmény- és rendszertervezési felülvizsgálatokon ([-@sec-felulvizsgalatok]. szakasz) ennek a döntésnek az indoklását is be kell mutatni.
 
 A döntés alternatívák közötti tudatos választás: csak ott van mit eldönteni, ahol legalább két valódi lehetőség közül választhatunk. A rendszermérnöki döntések ritkán egyszerűek. Több, egymással ütköző kritérium szerint kell választani, a kritériumok egy része nehezen mérhető, az alternatívák jellemzői bizonytalanok, és a döntésben több érdekelt fél vesz részt, eltérő értékrenddel. Ez a fejezet olyan módszereket mutat be, amelyek ezt a bonyolultságot átláthatóvá teszik. Egyik módszer sem dönt helyettünk, de mindegyik segít abban, hogy a döntés indokolható, megismételhető és utólag is érthető legyen.
@@ -81,7 +83,9 @@ A koncepció szakaszának legegyszerűbb összehasonlító módszere Pugh skót 
 
 A Pugh-módszer ereje, hogy rendezi az eljárást, valódi csapatmunkára ösztönöz, kiszűri a gyengébb ötleteket és továbbviszi az erősebbeket, és segít felismerni a jó kombinációkat. Pugh ezt a fokozatos szűkítést és bővítést irányított konvergenciának nevezte [@pugh1991]. Arra viszont nem alkalmas, hogy automatikusan döntsön: a számok csak tájékoztató jellegűek, nem szabad őket algebrailag összeadva végeredménynek tekinteni.
 
-A módszer legfontosabb tulajdonsága az iteráció. Pugh azt javasolta, hogy az első kör után a csapat vizsgálja meg, hogyan lehetne a legjobb koncepciók gyenge pontjait más koncepciók erősségeivel javítani, majd egy új vonatkoztatási alappal (általában az első kör nyertesével) ismételje meg az összehasonlítást. Így a módszer nemcsak szűr, hanem új, hibrid koncepciókat is létrehoz.
+A módszer legfontosabb tulajdonsága az iteráció. Pugh azt javasolta, hogy az első kör után a csapat vizsgálja meg, hogyan lehetne a legjobb koncepciók gyenge pontjait más koncepciók erősségeivel javítani, majd egy új vonatkoztatási alappal (általában az első kör nyertesével) ismételje meg az összehasonlítást. Így a módszer nemcsak szűr, hanem új, hibrid koncepciókat is létrehoz. A [-@fig-pugh-konvergencia]. ábra a KoboCella példáján mutatja ezt a szűkülő és bővülő mozgást.
+
+![A Pugh-módszer irányított konvergenciája a KoboCella koncepcióin. Az első körben a jelenlegi kézi szerelés az alap. A kötelező követelményt sértő koncepció kiesik, de egy jó eleme a hibridben tovább él; a második körben az első kör nyertese az új alap, és mivel ekkor sincs egyértelmű nyertes, súlyozott értékelés következik. Saját szerkesztés @pugh1991 alapján.](../abrak/gen/pugh-konvergencia.svg){#fig-pugh-konvergencia width=100%}
 
 | Kritérium | A: együttműködő cella | B: fix állomás | C: kézi plusz | D: zárt robotcella |
 |:--|:-:|:-:|:-:|:-:|
@@ -303,7 +307,9 @@ A ForgácsTech csapata az AHP után költség–haszon elemzést végzett a hár
 
 : A ForgácsTech MES-koncepcióinak költség–haszon elemzése (5 év, 8%). {#tbl-kh-forgacs tbl-colwidths="[40,20,20,20]"}
 
-Az M2 B/C aránya 1 alatt van, ezért kiesett ([-@tbl-kh-forgacs]. táblázat). Az M3-ról az M1-re való átlépés növekménye $\Delta B = 24{,}0$ MFt, $\Delta C = 32{,}0$ MFt, így $\Delta B / \Delta C = 0{,}75 < 1$: a többletberuházás nem éri meg. A költség–haszon elemzés tehát az M3-at, a fokozatos bevezetést preferálta, amelynek a nettó jelenértéke is a legnagyobb.
+![A ForgácsTech MES-koncepciói a költség–haszon síkon. A piros átló alatti tartományban a hasznok jelenértéke kisebb a költségekénél, ezért az M2 kiesik. Az M3-ról az M1-re való átlépés többletköltsége nagyobb a többlethaszonnál ($\Delta B/\Delta C < 1$), ezért a növekményes elemzés az M3-at preferálja, annak ellenére, hogy az M1 hasznai a legnagyobbak. Saját szerkesztés.](../abrak/gen/koltseg-haszon-sik.svg){#fig-koltseg-haszon width=88%}
+
+Az M2 B/C aránya 1 alatt van, ezért kiesett ([-@tbl-kh-forgacs]. táblázat, [-@fig-koltseg-haszon]. ábra). Az M3-ról az M1-re való átlépés növekménye $\Delta B = 24{,}0$ MFt, $\Delta C = 32{,}0$ MFt, így $\Delta B / \Delta C = 0{,}75 < 1$: a többletberuházás nem éri meg. A költség–haszon elemzés tehát az M3-at, a fokozatos bevezetést preferálta, amelynek a nettó jelenértéke is a legnagyobb.
 
 A két módszer eredményét összevetve a csapat arra jutott, hogy az M3 gyengesége a bővíthetőség (az AHP-ban ebben volt a leggyengébb), erőssége pedig a kis kockázat és a gyors megtérülés. A végső javaslat ezért az M3 volt, egy kiegészítő feltétellel: az első ütem eszközeit olyan beszállítótól kell beszerezni, amelynek rendszere a teljes MES-funkcionalitásig bővíthető. Ezzel a csapat megőrizte az egyetlen interfészgazda előnyét, amelyet az architektúra-elemzés feltárt ([-@sec-arch-dsm]. szakasz), és a beruházás első üteme jóval a 45 millió forintos keret alatt maradt.
 :::

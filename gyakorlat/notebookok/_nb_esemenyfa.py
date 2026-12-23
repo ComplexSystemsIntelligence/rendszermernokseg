@@ -70,9 +70,9 @@ ax = axs[0]
 import textwrap
 x0, dx = 0.0, 2.2
 ax.text(x0 - 0.1, 0, f"{kiindulo}\\n({f0:g}/év)", ha="right", va="center", fontsize=8,
-        bbox=dict(boxstyle="round", fc="#FBE7D9", ec="#E07B39"))
+        bbox=dict(boxstyle="round", fc="#D9F3F4", ec="#00B0B9"))
 y = 0.0
-SZ = {1: "#DDEFE4", 2: "#E6EEF6", 3: "#FBE7D9", 4: "#F6DEDE", 5: "#F6DEDE"}
+SZ = {1: "#DDEFE4", 2: "#E6EEF6", 3: "#D9F3F4", 4: "#F6DEDE", 5: "#F6DEDE"}
 for i in range(n):
     x = x0 + i * dx
     ax.text(x + dx / 2, 1.25, textwrap.fill(retegek[i], 18), ha="center", va="bottom", fontsize=7.5)

@@ -321,14 +321,14 @@ for _, f in kapcs.iterrows():
     ax.annotate("", xy=pts[-1], xytext=pts[-2], arrowprops=dict(arrowstyle="-|>" if f.tipus == "szekvencia" else "-|>", color=st["color"], lw=st["lw"],
                                                                  fc="white" if f.tipus == "üzenet" else st["color"]))
     if f.cimke and f.tipus == "szekvencia":
-        ax.text(pts[0][0] + 8, pts[0][1] - 6, f.cimke, fontsize=6.5, color="#E07B39")
+        ax.text(pts[0][0] + 8, pts[0][1] - 6, f.cimke, fontsize=6.5, color="#00B0B9")
 for n, (x, y, w, h) in pos.items():
     t = E.loc[n, "tipus"]
     if t in ("feladat", "alfolyamat"):
         ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=8", fc="#E6EEF6", ec="#285780", lw=1))
         ax.text(x, y, textwrap.fill(E.loc[n, "nev"], 13, break_long_words=False), ha="center", va="center", fontsize=6)
     elif t in ("XOR", "ÉS", "VAGY"):
-        ax.add_patch(Polygon([[x, y - h / 2], [x + w / 2, y], [x, y + h / 2], [x - w / 2, y]], fc="#FBE3D2", ec="#E07B39", lw=1))
+        ax.add_patch(Polygon([[x, y - h / 2], [x + w / 2, y], [x, y + h / 2], [x - w / 2, y]], fc="#D9F3F4", ec="#00B0B9", lw=1))
         ax.text(x, y, {"XOR": "×", "ÉS": "+", "VAGY": "○"}[t], ha="center", va="center", fontsize=13, weight="bold", color="#1F3A5A")
         if E.loc[n, "nev"]:
             ax.text(x, y + h / 2 + 4, textwrap.fill(E.loc[n, "nev"], 14), ha="center", va="top", fontsize=6)
@@ -339,7 +339,7 @@ ax.set_xlim(-5, W + 5); ax.set_ylim(HT + 5, -5); ax.set_aspect("equal"); ax.axis
 ax2 = fig.add_axes([0.06, 0.5 / H, 0.42, 3.0 / H])
 ax2.hist(ct, bins=60, color="#A9C4DE")
 ax2.axvline(ct.mean(), color="#285780", lw=2, label=f"átlag {ct.mean():.1f} h")
-ax2.axvline(np.percentile(ct, 90), color="#E07B39", ls="--", label=f"90. percentilis {np.percentile(ct, 90):.1f} h")
+ax2.axvline(np.percentile(ct, 90), color="#00B0B9", ls="--", label=f"90. percentilis {np.percentile(ct, 90):.1f} h")
 ax2.set_xlabel("ciklusidő [óra]"); ax2.set_ylabel("esetek száma"); ax2.legend(fontsize=8); ax2.set_title("A ciklusidő eloszlása (szimuláció)", fontsize=10)
 ax3 = fig.add_axes([0.6, 0.5 / H, 0.37, 3.0 / H])
 top = vs.head(4)

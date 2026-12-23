@@ -101,14 +101,14 @@ ax = axs[0]
 for _, k in kapcs.iterrows():
     a, b = poz[k["honnan"]], poz[k["hova"]]
     besz = k["tipus"] == "beavatkozás"
-    ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color="#285780" if besz else "#E07B39",
+    ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color="#285780" if besz else "#00B0B9",
                 lw=1.4, ls="-" if besz else "--", shrinkA=22, shrinkB=22, connectionstyle="arc3,rad=" + ("0.12" if besz else "-0.12")))
 for n, (x, y) in poz.items():
     tip = elemek.set_index("id").loc[n, "tipus"]
     fc = {"irányító": "#E6EEF6", "érzékelő": "#F1F2F4", "beavatkozó": "#F1F2F4", "szabályozott folyamat": "#285780"}.get(tip, "#E6EEF6")
     ax.text(x, y, G.nodes[n]["nev"], ha="center", va="center", fontsize=8, color="white" if fc == "#285780" else "black",
             bbox=dict(boxstyle="round,pad=0.5", fc=fc, ec="#285780"))
-ax.plot([], [], color="#285780", label="beavatkozás"); ax.plot([], [], color="#E07B39", ls="--", label="visszacsatolás")
+ax.plot([], [], color="#285780", label="beavatkozás"); ax.plot([], [], color="#00B0B9", ls="--", label="visszacsatolás")
 xs = [v[0] for v in poz.values()]; ys = [v[1] for v in poz.values()]
 ax.set_xlim(min(xs) - 2.2, max(xs) + 2.2); ax.set_ylim(min(ys) - 0.9, max(ys) + 0.9)
 ax.legend(fontsize=8, loc="lower left"); ax.axis("off")

@@ -76,19 +76,19 @@ def rajz_vsm(ax, d, S, cim, kiemelt=None):
     lx = 2.6
     for i, t in d.iterrows():
         x = i * lx + 1.3
-        szin = "#FBE3D2" if (kiemelt is not None and i == kiemelt) else "#E6EEF6"
+        szin = "#D9F3F4" if (kiemelt is not None and i == kiemelt) else "#E6EEF6"
         ax.add_patch(FancyBboxPatch((x - 1.0, 2.6), 2.0, 1.0, boxstyle="round,pad=0.02", fc=szin, ec="#285780", lw=1))
         ax.text(x, 3.1, textwrap.fill(t.lepes.replace(chr(10), " ").replace("- ", "-"), 15), ha="center", va="center", fontsize=7.5)
         xt = x - 1.3
-        ax.add_patch(Polygon([[xt - 0.25, 3.75], [xt + 0.25, 3.75], [xt, 4.2]], closed=True, fc="#FBE3D2", ec="#E07B39"))
-        ax.text(xt, 4.35, f"{t.varo_egyseg:.0f}", ha="center", fontsize=7, color="#E07B39")
+        ax.add_patch(Polygon([[xt - 0.25, 3.75], [xt + 0.25, 3.75], [xt, 4.2]], closed=True, fc="#D9F3F4", ec="#00B0B9"))
+        ax.text(xt, 4.35, f"{t.varo_egyseg:.0f}", ha="center", fontsize=7, color="#00B0B9")
         if i < n - 1:
             ax.annotate("", xy=(x + 1.6, 3.1), xytext=(x + 1.0, 3.1), arrowprops=dict(arrowstyle="->", color="#285780"))
     xs, ys = [-0.3], [1.6]
     for i, t in d.iterrows():
         x = i * lx + 1.3
         xs += [x - 1.0, x - 1.0, x + 1.0, x + 1.0]; ys += [1.6, 0.9, 0.9, 1.6]
-        ax.text(x - 1.3, 1.68, f"{t.varakozas_nap:.1f} nap", ha="center", fontsize=7.5, color="#E07B39")
+        ax.text(x - 1.3, 1.68, f"{t.varakozas_nap:.1f} nap", ha="center", fontsize=7.5, color="#00B0B9")
         ax.text(x, 0.75, f"{t.muvelet_h:.2f} h", ha="center", va="top", fontsize=7.5, color="#285780")
     xs.append(n * lx); ys.append(1.6)
     ax.plot(xs, ys, color="#1F3A5A", lw=1.3)
@@ -103,7 +103,7 @@ rajz_vsm(fig.add_subplot(gs[0, :]), jelen, S_j, "Jelenlegi állapot (a háromsz�
 rajz_vsm(fig.add_subplot(gs[1, :]), jovo, S_f, "Jövőbeli állapot", kiemelt=int(jovo.varakozas_nap.idxmax()))
 ax = fig.add_subplot(gs[2, 0])
 y = np.arange(len(jelen))
-ax.barh(y - 0.2, jelen.varakozas_nap, 0.4, color="#E07B39", label="jelenlegi")
+ax.barh(y - 0.2, jelen.varakozas_nap, 0.4, color="#00B0B9", label="jelenlegi")
 ax.barh(y + 0.2, jovo.varakozas_nap, 0.4, color="#3E8E63", label="jövőbeli")
 ax.set_yticks(y, [s.replace("-" + chr(10), "-").replace(chr(10), " ") for s in jelen.lepes], fontsize=8); ax.invert_yaxis()
 ax.set_xlabel("várakozás a lépés előtt [nap]"); ax.legend(fontsize=8); ax.set_title("Hol csökken a várakozás?", fontsize=10)
@@ -111,7 +111,7 @@ ax = fig.add_subplot(gs[2, 1])
 mut = ["átfutás [nap]", "műveleti idő [óra]", "folyamathatékonyság [%]"]
 a = [S_j["atf_nap"], S_j["muvelet"], S_j["pce"] * 100]; b = [S_f["atf_nap"], S_f["muvelet"], S_f["pce"] * 100]
 x = np.arange(3)
-ax.bar(x - 0.2, a, 0.4, color="#E07B39", label="jelenlegi"); ax.bar(x + 0.2, b, 0.4, color="#3E8E63", label="jövőbeli")
+ax.bar(x - 0.2, a, 0.4, color="#00B0B9", label="jelenlegi"); ax.bar(x + 0.2, b, 0.4, color="#3E8E63", label="jövőbeli")
 for i in range(3):
     ax.text(x[i] - 0.2, a[i], f"{a[i]:.1f}", ha="center", va="bottom", fontsize=8)
     ax.text(x[i] + 0.2, b[i], f"{b[i]:.1f}", ha="center", va="bottom", fontsize=8)

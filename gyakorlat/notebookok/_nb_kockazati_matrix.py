@@ -53,7 +53,7 @@ for c in ("S0", "P0", "S1", "P1"):
 
 def zona(s, p):
     return "elfogadhatatlan" if s + p >= PIROS else ("ALARP" if s + p >= NARANCS else "elfogadható")
-SZIN = {"elfogadhatatlan": "#F6DEDE", "ALARP": "#FBE7D9", "elfogadható": "#DDEFE4"}
+SZIN = {"elfogadhatatlan": "#F6DEDE", "ALARP": "#D9F3F4", "elfogadható": "#DDEFE4"}
 reg["zona0"] = [zona(s, p) for s, p in zip(reg.S0, reg.P0)]
 reg["zona1"] = [zona(s, p) for s, p in zip(reg.S1, reg.P1)]
 reg[["id", "allitas", "S0", "P0", "zona0", "S1", "P1", "zona1"]]
@@ -110,7 +110,7 @@ for i, (rid, sor) in enumerate(kovetes.iterrows()):
     ax.plot(x, sor.to_numpy(), color="#B8CEE4", lw=1, label="kockázatonként" if i == 0 else None)
 ax2 = ax.twinx()
 ax2.plot(x, kovetes.sum().to_numpy(), "o-", color="#285780", lw=2.5, label="összesen (tény)")
-ax2.plot(x, terv, "--", color="#E07B39", lw=2, label="összesen (terv)")
+ax2.plot(x, terv, "--", color="#00B0B9", lw=2, label="összesen (terv)")
 ax.set_xticks(x); ax.set_xticklabels(honapok); ax.set_ylabel("kockázatonkénti pontszám (S × P)")
 ax2.set_ylabel("összes pontszám"); ax2.legend(fontsize=8, loc="upper right"); ax.legend(fontsize=8, loc="lower left")
 ax.set_title("A kockázati pontszámok havi alakulása", fontsize=10); ax.grid(alpha=0.3)

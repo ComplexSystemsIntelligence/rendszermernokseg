@@ -64,7 +64,7 @@ print("Modulinterfészek:", [(kod[i], kod[j]) for i in range(n) for j in range(i
 '''),
     md("## Ábrák: eredeti és klaszterezett DSM, dendrogram"),
     code('''
-szinek = ["#E07B39", "#3E8E63", "#7D5BA6", "#B83A3A", "#285780", "#999999"]
+szinek = ["#00B0B9", "#3E8E63", "#7D5BA6", "#B83A3A", "#285780", "#999999"]
 fig = plt.figure(figsize=(13, 4.8))
 for k, (sorrend, cim) in enumerate([(list(range(n)), "eredeti sorrend"), (rend, "klaszterezett sorrend")]):
     ax = fig.add_subplot(1, 3, k + 1)

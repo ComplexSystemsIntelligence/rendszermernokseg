@@ -55,7 +55,7 @@ front = df[df["nem dominált"]].sort_values(celok[0])
 fig, ax = plt.subplots(figsize=(8.5, 5))
 ax.scatter(df.loc[~df["nem dominált"], celok[0]], df.loc[~df["nem dominált"], celok[1]], s=45, facecolor="#D9D9D9",
            edgecolor="#555555", label="dominált", zorder=3)
-ax.plot(front[celok[0]], front[celok[1]], "-o", color="#E07B39", lw=2, ms=7, label="nem dominált (közelítő front)", zorder=4)
+ax.plot(front[celok[0]], front[celok[1]], "-o", color="#00B0B9", lw=2, ms=7, label="nem dominált (közelítő front)", zorder=4)
 for _, r in df.iterrows():
     ax.annotate(r["kód"], (r[celok[0]], r[celok[1]]), xytext=(4, 4), textcoords="offset points", fontsize=8)
 if korlat is not None:

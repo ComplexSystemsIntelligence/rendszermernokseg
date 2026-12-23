@@ -84,7 +84,7 @@ ax = axs[0]
 ax.hist(Z[:200_000], bins=120, density=True, color="#A9C4DE")
 for x, c in ((LSL, "#B83A3A"), (USL, "#B83A3A")):
     ax.axvline(x, color=c, ls="--")
-ax.hlines(0.5, Z0 - WC, Z0 + WC, color="#E07B39", lw=3, label="legrosszabb eset")
+ax.hlines(0.5, Z0 - WC, Z0 + WC, color="#00B0B9", lw=3, label="legrosszabb eset")
 ax.hlines(1.2, mZ - 3 * sZ, mZ + 3 * sZ, color="#3E8E63", lw=3, label="RSS (±3σ)")
 ax.set_xlabel("eredő méret"); ax.set_ylabel("sűrűség"); ax.legend(fontsize=8)
 ax.set_title("Monte Carlo-eloszlás a követelmény határaival", fontsize=10)

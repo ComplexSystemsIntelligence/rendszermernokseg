@@ -94,7 +94,7 @@ axs[0].barh(alternativak, osszpont, color="#4F7FAD"); axs[0].invert_yaxis()
 for i, v in enumerate(osszpont):
     axs[0].text(v + 0.05, i, f"{v:.2f}", va="center", fontsize=9)
 axs[0].set_xlim(0, 10); axs[0].set_title("Súlyozott összpontszám (alapsúlyok)", fontsize=10)
-axs[1].barh(alternativak, 100 * arany, color="#E07B39"); axs[1].invert_yaxis()
+axs[1].barh(alternativak, 100 * arany, color="#00B0B9"); axs[1].invert_yaxis()
 for i, v in enumerate(arany):
     axs[1].text(100 * v + 1, i, f"{v:.0%}", va="center", fontsize=9)
 axs[1].set_xlim(0, 105); axs[1].set_title(f"Első hely gyakorisága ({N_SZIM} súlyminta)", fontsize=10)

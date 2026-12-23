@@ -138,11 +138,11 @@ sim_r = [np.mean(eredm["reggeli csúcs, napi 40"][0][k]) for k in range(len(ALLO
 kozel = [ggc(lam, ts, c, 1, CS) for _, c, ts in ALLOMAS]
 ax.bar(x - 0.27, kozel, 0.27, color="#A9C4DE", label="közelítés (stacionárius)")
 ax.bar(x, sim_e, 0.27, color="#285780", label="szimuláció, egyenletes érkezés")
-ax.bar(x + 0.27, sim_r, 0.27, color="#E07B39", label="szimuláció, reggeli csúcs")
+ax.bar(x + 0.27, sim_r, 0.27, color="#00B0B9", label="szimuláció, reggeli csúcs")
 ax.set_xticks(x, [a[0] for a in ALLOMAS], rotation=20, fontsize=8); ax.set_ylabel("átlagos várakozás [perc]")
 ax.legend(fontsize=8); ax.set_title("Képlet és szimuláció a műhely öt munkahelyén", fontsize=10)
 ax = axs[2]
-for nev, c in (("egyenletes, napi 40", "#285780"), ("reggeli csúcs, napi 40", "#E07B39")):
+for nev, c in (("egyenletes, napi 40", "#285780"), ("reggeli csúcs, napi 40", "#00B0B9")):
     sh = eredm[nev][1]
     h = sh[sh.allomas == 3].copy()
     h["sav"] = (h.t // 30) * 30

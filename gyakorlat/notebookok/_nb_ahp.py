@@ -90,7 +90,7 @@ print("Globális prioritások:", dict(zip(alternativak, P.round(3))))
 
 fig, axs = plt.subplots(1, 2, figsize=(12, 4))
 bal = np.zeros(len(alternativak))
-szin = ["#285780", "#E07B39", "#3E8E63", "#7D5BA6", "#B83A3A", "#999999"]
+szin = ["#285780", "#00B0B9", "#3E8E63", "#7D5BA6", "#B83A3A", "#999999"]
 for k, kn in enumerate(kriteriumok):
     hozzajarulas = L[:, k] * wK[k]
     axs[0].barh(alternativak, hozzajarulas, left=bal, color=szin[k % 6], label=kn)

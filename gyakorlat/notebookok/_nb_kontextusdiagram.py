@@ -77,7 +77,7 @@ display(pd.crosstab(df["tipus"], df["irany"], margins=True, margins_name="össze
 '''),
     md("## A kontextusdiagram felrajzolása"),
     code('''
-SZIN = {"adat": "#285780", "jel": "#7A5C99", "anyag": "#4B5563", "energia": "#E07B39", "tevékenység": "#3E8E63"}
+SZIN = {"adat": "#285780", "jel": "#7A5C99", "anyag": "#4B5563", "energia": "#00B0B9", "tevékenység": "#3E8E63"}
 VASTAG = {"adat": 1.2, "jel": 1.2, "anyag": 2.6, "energia": 1.8, "tevékenység": 1.2}
 STILUS = {"tevékenység": (0, (4, 2))}
 

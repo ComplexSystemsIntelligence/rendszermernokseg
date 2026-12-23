@@ -107,7 +107,7 @@ for k, (_, s) in enumerate(ciklus.iterrows()):
     ax.barh(1, s["ido_ciklus"], left=t, color=szinek[k % 5], edgecolor="white")
     ax.text(t + s["ido_ciklus"] / 2, 1.42 if (k % 2 == 0 or s["ido_ciklus"] >= 3) else 1.56, s["id"], ha="center", fontsize=8)
     t += s["ido_ciklus"]
-gszin = ["#E07B39", "#3E8E63", "#E07B39"]
+gszin = ["#00B0B9", "#3E8E63", "#00B0B9"]
 for k, (n, d) in enumerate(GEP):
     ax.barh(0, d, left=t, color=gszin[k], edgecolor="white")
     ax.text(t + d / 2, 0, n.split(":")[0], ha="center", va="center", fontsize=8, color="white")

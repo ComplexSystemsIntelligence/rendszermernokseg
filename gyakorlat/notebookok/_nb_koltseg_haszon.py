@@ -81,7 +81,7 @@ osszegzes = pd.DataFrame({"NPV medián": npv.median(), "NPV 10. percentilis": np
 print(osszegzes.round(2))
 
 fig, ax = plt.subplots(figsize=(8.5, 4.2))
-szin = {"M1": "#285780", "M2": "#999999", "M3": "#E07B39"}
+szin = {"M1": "#285780", "M2": "#999999", "M3": "#00B0B9"}
 for k in npv.columns:
     ax.hist(npv[k], bins=60, alpha=0.55, color=szin.get(k, "#3E8E63"), label=f"{k}: medián {npv[k].median():.0f} MFt")
 ax.axvline(0, color="#B83A3A", lw=1.2)

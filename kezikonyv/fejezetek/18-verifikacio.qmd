@@ -19,6 +19,8 @@ A fejezet feldolgozása után képes leszel:
 - a mintavételből származó bizonytalanságot konfidenciahatárral és sikeres futás próbával figyelembe venni.
 :::
 
+1990\. április 24-én pályára állt a Hubble űrtávcső, és két hónappal később kiderült, hogy a képei elmosódottak. A vizsgálóbizottság megállapította, hogy a főtükröt rossz alakúra csiszolták. A tükör a gyártás közben használt mérőeszköznek, a reflektív nullkorrektornak pontosan megfelelt, csakhogy magát a mérőeszközt 1,3 milliméteres hibával szerelték össze, és a méreteit utólag senki nem ellenőrizte. Más vizsgálatok jelezték az eltérést, de ezeknek nem tulajdonítottak elég jelentőséget [@allen1990hubble]. A tükör tehát „átment” a saját ellenőrzésén. A verifikáció arról szól, hogyan kerüld el, hogy a bizonyíték csak látszólag bizonyítson.
+
 Az integráció végén a rendszer összeáll és működik. A verifikáció azt kérdezi: azt építettük-e meg, amit a követelmények előírnak? Az ISO/IEC/IEEE 15288 szerint a verifikáció célja objektív bizonyítékot szolgáltatni arról, hogy a rendszer vagy a rendszerelem teljesíti a rá megadott követelményeket és jellemzőket [@iso15288_2023, 6.4.9. szakasz; @nasa2016seh, 5.3. szakasz]. A V-modellben a verifikáció a bal ág követelményeit zárja le, szintről szintre: a komponenst a komponenskövetelményekkel, az alrendszert az alrendszer-követelményekkel, a rendszert a rendszerkövetelményekkel vetjük össze ([-@sec-v-modell]. fejezet). A rendszerek, szoftverek és hardverek verifikációs és validációs tevékenységeit az IEEE 1012 szabvány részletezi [@ieee1012_2024].
 
 ## Verifikáció, validáció és rokon fogalmak {#sec-ver-fogalom}
@@ -63,6 +65,10 @@ A választás mérlegelés kérdése. A verifikáció a fejlesztés egyik legnag
 A verifikációs terv minden követelményhez megadja, hogyan, hol, mikor és ki igazolja a teljesülését. Ennek központi eszköze a **követelmény-verifikációs mátrix** (requirements verification matrix, RVM). Az európai űripari szabvány ezt verifikációs ellenőrző dokumentumnak (verification control document, VCD) nevezi [@ecss2018ver; @nasa2016seh, D függelék]. A mátrixba a kötelező („kell”) követelmények kerülnek, mindegyik egyedi azonosítóval és a forrásdokumentum megjelölésével. A javasolt minimális tartalom: azonosító, forrásdokumentum és bekezdés, a követelmény szövege, a sikerkritérium, a verifikációs mód, a létesítmény vagy labor, a fázis (szint), annak jelölése, hogy a követelményt minden példány átvételekor is ellenőrizni kell-e, a végrehajtó szervezet és az eredményt tartalmazó dokumentum.
 
 A mátrix legfontosabb oszlopa a **sikerkritérium**. Az R-01 követelmény („legfeljebb 75 s”) önmagában nem mondja meg, hány ciklust kell mérni, milyen körülmények között, és mi számít teljesülésnek, ha az egyes ciklusok szórnak. A sikerkritérium ezt rögzíti, még a teszt előtt. A kritérium utólagos megfogalmazása, amikor az eredmény már ismert, a verifikáció hitelességét rontja.
+
+A mátrix egy sora egy rövid láncot követ végig a követelménytől a bizonyítékig ([-@fig-rvm-logika]. ábra). A lánc minden eleme egy kérdésre válaszol, és ha bármelyik hiányzik, a verifikáció nem teljes.
+
+![A követelmény-verifikációs mátrix egy sorának logikája a KoboCella R-01 követelményén. A sikerkritériumot a teszt előtt kell rögzíteni; ha a bizonyíték szerint a követelmény nem teljesül, javítás után a bizonyítékot újra elő kell állítani. Saját szerkesztés.](../abrak/gen/rvm-logika.svg){#fig-rvm-logika width=100%}
 
 ::: {.eset eset="A" title="KoboCella: a követelmény-verifikációs mátrix részlete"}
 A [-@tbl-rvm-kobo]. táblázat a KoboCella követelményeinek ([-@sec-kovetelmenyek]. fejezet) verifikációs mátrixát mutatja a helyszíni átvétel után. Két követelmény a gyári átvételen még nem teljesült: az R-01 (77,4 s) és az R-09 (az I-07 interfész adatformátuma, [-@sec-integracio]. fejezet). Mindkettő javítás után, ismételt verifikációval teljesült.

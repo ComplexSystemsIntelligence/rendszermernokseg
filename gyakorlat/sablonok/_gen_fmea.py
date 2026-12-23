@@ -104,5 +104,5 @@ def keszit():
         szoveg(o.cell(row=4 + k_, column=1), t)
         keplet(o.cell(row=4 + k_, column=2), f1, "0", True)
         keplet(o.cell(row=4 + k_, column=3), f2, "0", True)
-    szoveg(o["A12"], "Megjegyzés: az RPN sorrendi skálákat szoroz; azonos RPN mögött eltérő kockázat állhat (kézikönyv 15.4. szakasz).")
+    szoveg(o["A12"], "Megjegyzés: az RPN sorrendi skálákat szoroz; azonos RPN mögött eltérő kockázat állhat (kézikönyv 12.2.4. szakasz).")
     return mentes(wb, "fmea_sablon.xlsx")

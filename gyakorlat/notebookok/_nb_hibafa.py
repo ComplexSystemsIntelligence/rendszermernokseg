@@ -135,7 +135,7 @@ for x, (px, py) in poz.items():
         ax.text(px, py, f"{x} {kapuk[x][0]}", color="white", ha="center", va="center", fontsize=8, zorder=3)
         ax.text(px, py + 0.25, leiras.get(x, ""), ha="center", fontsize=7)
     else:
-        szin = "#E07B39" if x in ismetlodo else "#A9C4DE"
+        szin = "#00B0B9" if x in ismetlodo else "#A9C4DE"
         ax.add_patch(plt.Circle((px, py), 0.22, color=szin, zorder=2))
         ax.text(px, py, x, ha="center", va="center", fontsize=8, zorder=3)
         ax.text(px, py - 0.35, f"{leiras.get(x, '')}\\np = {p[x]:g}", ha="center", va="top", fontsize=7)
@@ -145,7 +145,7 @@ ax = axs[1]
 y = np.arange(len(alap))
 ax.barh(y - 0.2, fontossag["Fussell–Vesely"], 0.4, color="#285780", label="Fussell–Vesely (hozzájárulás)")
 ax2 = ax.twiny()
-ax2.barh(y + 0.2, fontossag["Birnbaum"], 0.4, color="#E07B39", label="Birnbaum (érzékenység)")
+ax2.barh(y + 0.2, fontossag["Birnbaum"], 0.4, color="#00B0B9", label="Birnbaum (érzékenység)")
 ax.set_yticks(y); ax.set_yticklabels([f"{e}" for e in alap]); ax.invert_yaxis()
 ax.set_xlabel("Fussell–Vesely"); ax2.set_xlabel("Birnbaum")
 ax.legend(loc="lower right", fontsize=8); ax2.legend(loc="lower right", fontsize=8, bbox_to_anchor=(1, 0.1))

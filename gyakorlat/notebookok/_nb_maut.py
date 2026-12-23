@@ -53,7 +53,7 @@ def u(pts, x):
 '''),
     md("## A hasznossági függvények"),
     code('''
-szin = ["#285780", "#E07B39", "#3E8E63", "#7D5BA6", "#B83A3A"]
+szin = ["#285780", "#00B0B9", "#3E8E63", "#7D5BA6", "#B83A3A"]
 fig, axs = plt.subplots(1, len(kodok), figsize=(2.6 * len(kodok), 2.9), sharey=True)
 for ax, k, n in zip(np.atleast_1d(axs), kodok, nevek):
     xs, us = zip(*sorted(pontok[k]))

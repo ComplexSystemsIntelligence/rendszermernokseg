@@ -104,7 +104,7 @@ for i, v in enumerate(hozz[sorr]):
 axs[0].invert_yaxis(); axs[0].set_xlabel("várható éves állásidő [h]"); axs[0].set_xlim(0, hozz.max() * 1.3)
 axs[0].set_title("Az elemek hozzájárulása az állásidőhöz", fontsize=10)
 axs[1].hist(allasido, bins=40, color="#7FA6CC", edgecolor="white")
-axs[1].axvline((1 - eredm.A.iloc[0]) * H, color="#E07B39", lw=2, label="analitikus várható érték")
+axs[1].axvline((1 - eredm.A.iloc[0]) * H, color="#00B0B9", lw=2, label="analitikus várható érték")
 axs[1].set_xlabel("éves állásidő [h]"); axs[1].set_ylabel("szimulált évek száma"); axs[1].legend(fontsize=8)
 axs[1].set_title("Monte Carlo: az éves állásidő eloszlása", fontsize=10)
 n_dokk, A_dokk = 10, 0.98

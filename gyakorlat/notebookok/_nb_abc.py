@@ -88,7 +88,7 @@ print(f"Ha az A tételek ({reszA:.0%} érték) készletét felezik: átlagos ké
 '''),
     md("## Ábra"),
     code('''
-szin = {"A": "#285780", "B": "#E07B39", "C": "#A9C4DE"}
+szin = {"A": "#285780", "B": "#00B0B9", "C": "#A9C4DE"}
 fig = plt.figure(figsize=(15, 9))
 ax = fig.add_axes([0.06, 0.55, 0.88, 0.40])
 ax.bar(range(len(s)), s.ertek, color=[szin[g] for g in s.ABC_tetel])

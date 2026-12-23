@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=8.6cm, xmin=0, xmax=80, ymin=0, ymax=100,
+    xlabel={költségek jelenértéke, $C$ [MFt]}, ylabel={hasznok jelenértéke, $B$ [MFt]},
+    grid=major, grid style={peSzurke!20}, tick label style={font=\footnotesize}, label style={font=\small}, axis lines=left, clip=false]
+  \fill[pePirosH, opacity=0.6] (axis cs:0,0) -- (axis cs:80,80) -- (axis cs:80,0) -- cycle;
+  \draw[pePiros, line width=1pt] (axis cs:0,0) -- (axis cs:80,80) node[pos=0.22, above, sloped, font=\footnotesize, text=pePiros] {$B = C$: megtérülési határ};
+  \node[font=\footnotesize, text=pePiros] at (axis cs:62,22) {$B/C < 1$: nem éri meg};
+  % növekmény M3 -> M1
+  \draw[peKiemelSz, line width=1.2pt, -{Stealth[length=2.4mm]}] (axis cs:26,59.9) -- node[below, font=\footnotesize, text=peKiemelSz] {$\Delta C = 32{,}0$} (axis cs:58,59.9);
+  \draw[peKiemelSz, line width=1.2pt, -{Stealth[length=2.4mm]}] (axis cs:58,59.9) -- node[left, font=\footnotesize, text=peKiemelSz, align=right] {$\Delta B = 24{,}0$\\$\Delta B/\Delta C = 0{,}75 < 1$} (axis cs:58,83.8);
+  \node[circle, fill=peKek, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKek]above left:M1}] at (axis cs:58,83.8) {};
+  \node[circle, fill=white, draw=peSzurke, line width=1pt, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize, text=peSzurke]below right:M2}] at (axis cs:54,43.9) {};
+  \node[circle, fill=peKiemel, draw=peKiemelSz, minimum size=3.4mm, inner sep=0pt, label={[font=\footnotesize\bfseries, text=peKiemelSz]above left:M3}] at (axis cs:26,59.9) {};
+\end{axis}
+\end{tikzpicture}
+\end{document}

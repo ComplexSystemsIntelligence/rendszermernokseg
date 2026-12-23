@@ -1,0 +1,22 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    f/.style={sotetdoboz=27mm, font=\footnotesize\bfseries, minimum height=10mm, align=center},
+    p/.style={rounded corners=2pt, draw=peKek, fill=peHalvany, line width=0.8pt, font=\footnotesize, text width=25mm, minimum height=22mm, align=left, inner sep=3pt, anchor=north},
+    k/.style={font=\scriptsize\itshape, text=peKiemelSz, text width=27mm, align=center, anchor=north}]
+  \foreach \i/\t/\q/\e in {
+      0/{követelmény}/{mit kell igazolni?}/{R-01: a ciklusidő legfeljebb 75 s},
+      1/{sikerkritérium}/{mi számít teljesülésnek? (a teszt előtt rögzítve)}/{a háromműszakos próbaüzem átlagának 95\%-os felső konfidenciahatára $\le$ 75 s},
+      2/{verifikációs mód}/{vizsgálat, elemzés, bemutatás vagy teszt?}/{teszt, előtte elemzés},
+      3/{szint és helyszín}/{komponens, alrendszer, rendszer; gyári vagy helyszíni átvétel?}/{rendszer, helyszíni átvétel (SAT)},
+      4/{bizonyíték}/{mi lett az eredmény, és hol van leírva?}/{74,1 s, felső határ 74,7 s: teljesült}} {
+    \pgfmathsetmacro{\x}{\i*3.25}
+    \node[f] (f\i) at (\x,0) {\t};
+    \node[k] at (\x,-0.62) {\q};
+    \node[p] at (\x,-1.95) {\e};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[nyil] (f\i) -- (f\j);
+  \draw[nyil, draw=peKiemelSz, dash pattern=on 3pt off 2pt] (f4.north) -- ++(0,0.5) -| node[pos=0.25, above, felirat, text=peKiemelSz] {ha nem teljesül: javítás, és a bizonyítékot újra elő kell állítani} (f0.north);
+\end{tikzpicture}
+\end{document}

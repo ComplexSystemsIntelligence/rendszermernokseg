@@ -106,15 +106,15 @@ fig, axs = plt.subplots(1, 3, figsize=(16, 4.6))
 ax = axs[0]
 y = np.arange(len(A["t"]))
 ax.barh(y - 0.2, A["t"].kihaszn * 100, 0.4, color="#285780", label=f"alapállapot (napi {alap['napi']:.0f})")
-ax.barh(y + 0.2, V["t"].kihaszn * 100, 0.4, color="#E07B39", label=f"változat (napi {valt['napi']:.0f})")
+ax.barh(y + 0.2, V["t"].kihaszn * 100, 0.4, color="#00B0B9", label=f"változat (napi {valt['napi']:.0f})")
 ax.set_yticks(y, V["t"].eroforras, fontsize=8); ax.invert_yaxis()
 ax.axvline(100, color="#B83A3A", ls="--"); ax.set_xlabel("kihasználtság [%]"); ax.legend(fontsize=8, loc="lower right")
 ax.set_title("Kihasználtság erőforrásonként", fontsize=10)
 ax = axs[1]
 d = np.linspace(0, 1.6 * A["K"], 200)
 ax.plot(d, np.minimum(d, A["K"]), color="#285780", label="alapállapot")
-ax.plot(d, np.minimum(d, V["t"].kap.min()), color="#E07B39", ls="--", label="változat")
-for e, c in ((alap, "#285780"), (valt, "#E07B39")):
+ax.plot(d, np.minimum(d, V["t"].kap.min()), color="#00B0B9", ls="--", label="változat")
+for e, c in ((alap, "#285780"), (valt, "#00B0B9")):
     ax.axvline(e["napi"] / e["ora"], color=c, ls=":", lw=1)
 ax.set_xlabel("kereslet [egység/óra]"); ax.set_ylabel("áram [egység/óra]"); ax.legend(fontsize=8)
 ax.set_title("Áram a kereslet függvényében", fontsize=10); ax.grid(alpha=0.3)

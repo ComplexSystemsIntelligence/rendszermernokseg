@@ -65,7 +65,7 @@ fig, ax = plt.subplots(figsize=(16, 7.5))
 L, H = 15.0, 3.4
 ax.annotate("", xy=(L, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", lw=2.5, color="#1B3A57", mutation_scale=22))
 ax.text(L + 0.2, 0, "\\n".join(textwrap.wrap(PROBLEMA, 24)), va="center", ha="left", fontsize=10, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.5", fc="#FBE7D9", ec="#E07B39", lw=1.5))
+        bbox=dict(boxstyle="round,pad=0.5", fc="#D9F3F4", ec="#00B0B9", lw=1.5))
 for sor, (csoportok, irany) in enumerate([(fent, 1), (lent, -1)]):
     for j, k in enumerate(csoportok):
         x0 = 3.6 + j * 4.6           # a csont talppontja a gerincen

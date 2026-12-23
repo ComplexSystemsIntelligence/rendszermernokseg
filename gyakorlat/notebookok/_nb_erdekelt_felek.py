@@ -60,7 +60,7 @@ ny.sort_values(["negyed", "H"], ascending=[True, False])
 '''),
     md("## A hatalom–érdekeltség rács"),
     code('''
-SZIN = {"kulcsszereplő": "#E07B39", "érintett": "#3E8E63", "keretadó": "#285780", "tömeg": "#6B7280"}
+SZIN = {"kulcsszereplő": "#00B0B9", "érintett": "#3E8E63", "keretadó": "#285780", "tömeg": "#6B7280"}
 fig, ax = plt.subplots(figsize=(8, 7))
 ax.axhline(KUSZOB, color="#B0B8C4"); ax.axvline(KUSZOB, color="#B0B8C4")
 for _, r in ny.iterrows():

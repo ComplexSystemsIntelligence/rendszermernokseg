@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    sz/.style={rounded corners=2pt, line width=0.9pt, font=\small, inner sep=4pt, minimum height=10mm, anchor=west},
+    mag/.style={font=\footnotesize, align=center, text width=#1, anchor=north}]
+  \node[sz, draw=peLila, fill=peLilaH] (f) at (0,0) {Normál üzemben};
+  \node[sz, draw=peKek, fill=peHalvany, right=1.5mm of f] (a) {a cellának};
+  \node[sz, draw=peKiemelSz, fill=peKiemelH, right=1.5mm of a] (k) {\textbf{kell}};
+  \node[sz, draw=peZold, fill=peZoldH, right=1.5mm of k] (c) {egy motorház szerelését};
+  \node[sz, draw=pePiros, fill=pePirosH, right=1.5mm of c] (m) {legfeljebb 75 másodperc alatt};
+  \node[sz, draw=peSzurke, fill=peSzurkeH, right=1.5mm of m] (v) {elvégeznie.};
+  \foreach \n/\t/\w in {f/{feltétel:\\mikor érvényes?}/26mm, a/{alany:\\melyik rendszer?}/22mm, k/{kötelező erő:\\kell}/18mm, c/{cselekvés és tárgy:\\mit tesz?}/34mm, m/{mérték és érték:\\mennyire jól?}/36mm, v/{igei rész}/16mm}
+    \draw[peSzurke, line width=0.5pt] (\n.south) -- ++(0,-0.35) node[mag=\w] {\t};
+  % minőségi jellemzők
+  \node[font=\small\bfseries, text=peSotet, anchor=west] at (0,-2.55) {A jó követelmény ismérvei};
+  \foreach \i/\t in {0/szükséges, 1/megfelelő szintű, 2/egyértelmű, 3/teljes, 4/egyedi, 5/megvalósítható, 6/verifikálható, 7/helyes, 8/szabályos} {
+    \pgfmathsetmacro{\x}{mod(\i,5)*3.45}
+    \pgfmathsetmacro{\y}{-3.25-floor(\i/5)*0.75}
+    \node[rounded corners=2pt, draw=peKek, fill=white, line width=0.7pt, font=\footnotesize, minimum width=31mm, minimum height=6mm, anchor=west] at (\x,\y) {\t};
+  }
+  \node[felirat, anchor=west, text width=34mm, align=left] at (13.85,-4.15) {és a halmaz: teljes, ellentmondásmentes, nem redundáns};
+\end{tikzpicture}
+\end{document}
