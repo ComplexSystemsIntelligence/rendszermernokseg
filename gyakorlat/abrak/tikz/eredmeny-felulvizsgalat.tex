@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \r/\n/\no/\fo/\le/\el in {0/súlyos/2/0/0/0, 1/közepes/0/3/5/0, 2/kisebb/0/0/9/0, 3/javaslat/0/0/3/1} {
+    \pgfmathsetmacro{\y}{-\r*0.9}
+    \node[font=\footnotesize, anchor=east] at (-0.2,\y) {\n};
+    \pgfmathsetmacro{\xa}{\no*0.55} \pgfmathsetmacro{\xb}{\xa+\fo*0.55} \pgfmathsetmacro{\xc}{\xb+\le*0.55} \pgfmathsetmacro{\xd}{\xc+\el*0.55}
+    \fill[pePiros] (0,\y-0.3) rectangle (\xa,\y+0.3);
+    \fill[peNarancs] (\xa,\y-0.3) rectangle (\xb,\y+0.3);
+    \fill[peZold] (\xb,\y-0.3) rectangle (\xc,\y+0.3);
+    \fill[peSzurke!60] (\xc,\y-0.3) rectangle (\xd,\y+0.3);
+    \node[font=\footnotesize, anchor=west] at (\xd+0.1,\y) {\the\numexpr\no+\fo+\le+\el\relax};
+  }
+  \draw[peSzurke, line width=0.6pt] (0,0.5) -- (0,-3.2);
+  \foreach \c/\t/\x in {pePiros/nyitott/0, peNarancs/folyamatban/2.2, peZold/lezárt/5.0, peSzurke!60/elutasított/7.2}
+    \node[font=\footnotesize, anchor=west] at (\x,-3.7) {\tikz\fill[\c] (0,0) rectangle (0.3,0.3);\ \t};
+  \node[rounded corners=2pt, draw=peKiemelSz, fill=peKiemelH, font=\footnotesize, text width=56mm, align=left, inner sep=4pt, anchor=west] at (7.6,-1.35)
+    {\textbf{Eredmény: feltételesen sikeres.}\\A következő szakasz indulhat, de a két nyitott súlyos észrevételt (köztük a téli forgatókönyv hiányát) felelőssel és határidővel le kell zárni. 23 észrevételből 17 lezárult.};
+\end{tikzpicture}
+\end{document}

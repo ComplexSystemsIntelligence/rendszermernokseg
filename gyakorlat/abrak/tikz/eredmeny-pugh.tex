@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    ko/.style={rounded corners=2pt, draw=peKek, fill=peHalvany, line width=0.8pt, font=\footnotesize, minimum width=27mm, minimum height=8mm, align=center, text width=25mm},
+    ki/.style={ko, draw=pePiros, fill=pePirosH},
+    hib/.style={ko, draw=peKiemelSz, fill=peKiemelH, font=\footnotesize\bfseries},
+    dat/.style={rounded corners=2pt, draw=peSotet, fill=white, line width=1pt, font=\footnotesize, minimum width=27mm, minimum height=8mm, align=center, dash pattern=on 3pt off 1.5pt},
+    fej/.style={font=\small\bfseries, text=peSotet, anchor=south}]
+  \node[fej] at (0,2.2) {1. kör};
+  \node[dat] (d1) at (0,1.5) {alap: kézi szerelés};
+  \foreach \n/\t/\y in {a/{A együttműködő cella}/0.5, b/{B fix állomás}/-0.5, c/{C kézi plusz}/-1.5, d/{D zárt robotcella}/-2.5}
+    \node[ko] (\n1) at (0,\y) {\t};
+  \node[fej] at (4.4,2.2) {szűrés};
+  \node[ko] (a2) at (4.4,0.5) {A: +2, tovább};
+  \node[ko] (b2) at (4.4,-0.5) {B: +1, tovább};
+  \node[ki] (c2) at (4.4,-1.5) {C: +2, de sérti az R-05-öt: kiesik};
+  \node[ko] (d2) at (4.4,-2.5) {D: 0, tovább};
+  \foreach \n in {a,b,c,d} \draw[nyil] (\n1) -- (\n2);
+  \node[fej] at (8.8,2.2) {hibridizálás};
+  \node[hib, minimum height=12mm] (h) at (8.8,0.5) {A + a C tartalék kézi üzemmódja};
+  \draw[nyil, draw=peKiemelSz] (a2) -- (h);
+  \draw[nyil, draw=peKiemelSz, dash pattern=on 3pt off 2pt] (c2.east) -- (7.0,-1.5) -- (7.0,0.2) -- (h.west |- 0,0.2);
+  \node[fej] at (13.2,2.2) {2. kör};
+  \node[dat] (d3) at (13.2,1.5) {alap: A (hibrid)};
+  \node[ko] (b3) at (13.2,0.1) {B: jobb ciklusidő, rosszabb rugalmasság};
+  \node[ko] (d3b) at (13.2,-1.5) {D: jobb ciklusidő, rosszabb hely és rugalmasság};
+  \draw[nyil] (b2.east) -- (10.9,-0.5) |- (b3.west);
+  \draw[nyil] (d2.east) -- (11.3,-2.5) |- (d3b.west);
+  \draw[nyil, draw=peKiemelSz] (h.east) -- (11.6,0.5) |- (d3.west);
+  \node[hib] (w) at (13.2,-3.05) {nincs egyértelmű nyertes: súlyozott értékelés};
+  \draw[nyil] (d3b) -- (w);
+  \node[felirat, text width=150mm, align=center] at (6.6,-4.35) {irányított konvergencia: a koncepciók köre szűkül (kiesők), és bővül is (hibridek); a pontszám csak tájékoztat, a döntést a kötelező követelmények és az erősség–gyengeség mintázat vezeti};
+\end{tikzpicture}
+\end{document}

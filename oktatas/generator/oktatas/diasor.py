@@ -581,6 +581,14 @@ class Diasor:
                 if utana is not None:
                     i += 1
                 continue
+            elif t == "abra":
+                # az ábra elé tartozó rövid szöveg az ábra mellé kerül: kevesebb felsorolásos dia
+                kiurit()
+                if 1 <= len(self.fuggo["m"]) <= 3 and self.dia_abra_szoveg(sz, b):
+                    pass
+                else:
+                    self._kibocsat(sz, min_db=2)
+                    self.dia_abra(sz, b)
             else:
                 kiurit(); self._kibocsat(sz, min_db=2)
                 if t == "abra":
@@ -619,8 +627,8 @@ class Diasor:
         if not fg["m"] and not fg["jegyzet"]:
             return
         if len(fg["m"]) >= min_db:
-            self.dia_szoveg(sz, fg["cim"], fg["m"][:5], "\n\n".join(fg["jegyzet"]))
-            fg["m"] = fg["m"][5:]
+            self.dia_szoveg(sz, fg["cim"], fg["m"][:4], "\n\n".join(fg["jegyzet"]))
+            fg["m"] = fg["m"][4:]
             fg["jegyzet"] = [] if not fg["m"] else fg["jegyzet"]
             fg["cim"] = None if not fg["m"] else fg["cim"]
         elif vege:
@@ -667,6 +675,29 @@ class Diasor:
         jegyzet(s, f"{a['szam']}. ábra. {felirat}\n\nÁbraolvasat: vezesd végig a hallgatókat az ábrán (tengelyek, jelölések, "
                    f"fő üzenet), és kérdezd meg, mit látnak benne, mielőtt elmondod a következtetést.\n\n"
                    f"Tankönyv: {k.urls.get(a['azon'], self.f.url)}")
+
+    def dia_abra_szoveg(self, sz, b):
+        """Kétoszlopos dia: balra a szakasz 1–3 kulcsmondata, jobbra az ábra."""
+        k = self.k
+        a = b.adat
+        ut = abra_kep(b, k, self.f.fajl, self.cache / "abrak")
+        if ut is None:
+            return False
+        fg = self.fuggo
+        felirat = plain(a["felirat"], k.refs, k.cites).strip()
+        s = self.b.uj()
+        cim(s, fg["cim"] or sz.cim)
+        szel = (JOBB - BAL) * 0.40
+        parok = [par(m, jel="•" if not lst else "–", elotte=10) for m, lst in fg["m"][:3]]
+        box = (BAL, TARTALOM_FENT + 0.1, szel, ALSO - TARTALOM_FENT - 0.1)
+        pt = illeszt(parok, box[2] - 0.12, box[3], 22, 14)
+        szovegdoboz(s, box, parok, pt=pt or 14)
+        kep(s, ut, (BAL + szel + 0.25, TARTALOM_FENT + 0.05, JOBB - BAL - szel - 0.25, ALSO - TARTALOM_FENT - 0.45))
+        cimke(s, JOBB - 1.35, ALSO - 0.36, f"{a['szam']}. ábra", kitoltes=HALVANY, szin=SZURKE, pt=11, szel=1.35, mag=0.3)
+        jegyzet(s, f"{sz.szam} {fg['cim'] or sz.cim}\n\n" + "\n\n".join(fg["jegyzet"]) +
+                f"\n\n{a['szam']}. ábra. {felirat}\n\nTankönyv: {k.urls.get(a['azon'], self.f.url)}")
+        self.fuggo = {"m": [], "jegyzet": [], "cim": None}
+        return True
 
     def dia_keplet(self, sz, alcim, kepl, elotte, utana):
         k = self.k
@@ -762,7 +793,7 @@ class Diasor:
         nev = DOBOZNEV.get(fajta, "")
         if fajta == "eset" and a.get("eset"):
             nev = {"A": "A eset", "B": "B eset", "C": "C eset", "uzleti": "Üzleti eset", "mernoki": "Mérnöki eset"}.get(a["eset"], f"Eset ({a['eset']})")
-        szin, kit = {"hiba": (NARANCS, NARANCS_VIL), "baleset": (NARANCS, NARANCS_VIL), "fogalom": (KEK, VILAGOS),
+        szin, kit = {"hiba": (_pk.PIROS, _pk.PIROS_VIL), "baleset": (_pk.PIROS, _pk.PIROS_VIL), "fogalom": (KEK, VILAGOS),
                      "pelda": (ZOLD, ZOLD_VIL), "eset": (ZOLD, ZOLD_VIL), "kitekintes": (SZURKE, HALVANY)}.get(fajta, (KEK, HALVANY))
         cimsz = a["cim"] or (sz.cim if fajta != "fogalom" else "Fogalom")
         teljes = blokk_szoveg(a["blokkok"], k)

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, i/.style={rounded corners=2pt, draw=peSzurke, fill=white, font=\scriptsize\itshape, text width=42mm, align=left, inner sep=3pt, minimum height=10mm},
+    g/.style={rounded corners=2pt, draw=peKek, fill=peHalvany, line width=0.9pt, font=\footnotesize, text width=50mm, align=left, inner sep=3pt, minimum height=10mm},
+    k/.style={rounded corners=2pt, fill=#1, text=white, font=\footnotesize\bfseries, minimum width=28mm, minimum height=7mm}]
+  \node[font=\small\bfseries, anchor=south] at (0,0.6) {idézet};
+  \node[font=\small\bfseries, anchor=south] at (6.4,0.6) {igény (megoldásmentesen)};
+  \node[font=\small\bfseries, anchor=south] at (11.6,0.6) {kategória};
+  \foreach \r/\q/\g/\k/\c in {
+     0/{„Hétfőn megkapom a papírt, de szerdára már semmi sem igaz belőle.”}/{a sorrend változását időben ismerje}/{adat, információ}/peKek,
+     1/{„Ha nincs anyag, elmegyek a raktárba, és ott derül ki.”}/{a kiadáskor ismert legyen az anyag elérhetősége}/{funkció}/peZold,
+     2/{„Tablet kell minden gép mellé.”}/{a munkautasítás és a rajz a gépnél elérhető legyen}/{kezelhetőség}/peLila,
+     3/{„Olajos kézzel nem tudom nyomkodni a képernyőt.”}/{olajos, kesztyűs kézzel is működjön}/{kezelhetőség}/peLila,
+     4/{„Pénteken mindig túlórázunk, mert a vevő szólt.”}/{a sürgős rendelés hatása előre látható legyen}/{funkció}/peZold,
+     5/{„Az audit előtt két napig keressük a papírokat.”}/{a gyártási adatok percek alatt visszakereshetők}/{adat, információ}/peKek} {
+    \pgfmathsetmacro{\y}{-\r*1.25}
+    \node[i] (q\r) at (0,\y) {\q}; \node[g] (g\r) at (6.4,\y) {\g}; \node[k=\c] (k\r) at (11.6,\y) {\k};
+    \draw[nyil] (q\r) -- (g\r); \draw[nyil] (g\r) -- (k\r);
+  }
+  \node[felirat, text width=150mm, align=center] at (5.8,-7.25) {a „tablet minden gép mellé” megoldás, nem igény: a mögötte álló igény a gépnél elérhető információ, amelyet a második idézet pontosít};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, m/.style={rounded corners=2pt, fill=#1, text=white, font=\footnotesize\bfseries, minimum width=22mm, minimum height=12mm, align=center},
+    b/.style={rounded corners=2pt, draw=pePiros, fill=pePirosH, font=\footnotesize, text width=36mm, align=center, minimum height=12mm},
+    a/.style={rounded corners=2pt, draw=peZold, fill=peZoldH, font=\footnotesize, text width=36mm, align=center, minimum height=12mm},
+    l/.style={font=\scriptsize, text=peSotet, text width=40mm, align=center}]
+  \node[font=\small\bfseries, text=pePiros, anchor=south] at (4.6,0.8) {kiinduló helyzet};
+  \node[font=\small\bfseries, text=peZold, anchor=south] at (12.8,0.8) {eredmény};
+  \foreach \r/\mn/\c/\b/\l/\a in {
+     0/{PDCA\\KoboCella}/peKek/{14 nyugtázás műszakonként a cella mögött}/{második nyugtázó gomb a kezelői oldalon, egyhetes próba}/{a cella mögé járás megszűnik},
+     1/{8D\\VárosiBringa}/peZold/{12 zárhiba 3 hét alatt, árnyékos állomásokon, hidegben}/{gyökérok: a kenőanyag $-5$ °C alatt besűrűsödik}/{$-15$ °C-ig 20/20 sikeres zárás, mind a 300 dokkoló},
+     2/{DMAIC\\ForgácsTech}/peLila/{havi 1120 perc anyagra várás}/{anyag-ellenőrzés átsoroláskor, kétóránkénti anyagkiadás}/{cél: legfeljebb 400 perc havonta}} {
+    \pgfmathsetmacro{\y}{-\r*1.8}
+    \node[m=\c] (m\r) at (0,\y) {\mn};
+    \node[b] (b\r) at (4.6,\y) {\b};
+    \node[l] (l\r) at (8.7,\y) {\l};
+    \node[a] (a\r) at (12.8,\y) {\a};
+    \draw[nyil] (m\r) -- (b\r); \draw[nyil] (b\r) -- (l\r); \draw[nyil] (l\r) -- (a\r);
+  }
+  \node[felirat, anchor=north] at (6.4,-4.4) {mindhárom ciklus a tervezési dokumentumok (ICD, FMEA, specifikáció, HTA) frissítésével zárul};
+\end{tikzpicture}
+\end{document}

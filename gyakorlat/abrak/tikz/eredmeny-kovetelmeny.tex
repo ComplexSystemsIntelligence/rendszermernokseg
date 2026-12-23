@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, o/.style={rounded corners=2pt, draw=pePiros, fill=pePirosH, font=\scriptsize, text width=44mm, align=left, inner sep=3pt, minimum height=11mm},
+    j/.style={rounded corners=2pt, draw=peZold, fill=peZoldH, font=\scriptsize, text width=56mm, align=left, inner sep=3pt, minimum height=11mm},
+    h/.style={font=\scriptsize\itshape, text=pePiros, text width=34mm, align=center}]
+  \node[font=\small\bfseries, text=pePiros, anchor=south] at (0,0.75) {eredeti};
+  \node[font=\small\bfseries, text=peSzurke, anchor=south] at (4.3,0.75) {jelzés};
+  \node[font=\small\bfseries, text=peZold, anchor=south] at (9.3,0.75) {javított};
+  \foreach \r/\a/\b/\c in {
+     0/{R-30: A cellának gyorsnak és felhasználóbarátnak kell lennie.}/{kétértelmű, nincs szám, nincs verifikáció}/{R-01: ciklusidő $\le$ 75 s; R-16: a betanult operátorra vonatkozó, mérhető kezelhetőségi követelmény},
+     1/{R-31: \ldots\ meg kell jelenítenie a hibákat és naplóznia kell az eseményeket, stb.}/{több „kell”, „stb.”}/{R-17: hibakód és teendő megjelenítése 1 s-on belül; R-18: minden esemény naplózása},
+     2/{R-32: Az operátor ellenőrzi a kész motort.}/{nincs „kell”, az alany nem a rendszer}/{a ConOps-ba került; a rendszerre vonatkozó rész: R-19},
+     3/{R-33: A csavarozó egység pontossága TBD.}/{nincs „kell”, TBD}/{CS-05: nyomatékmérési pontosság $\pm$2\% (TBR, felelős megnevezve)}} {
+    \pgfmathsetmacro{\y}{-\r*1.45}
+    \node[o] (o\r) at (0,\y) {\a}; \node[h] (h\r) at (4.3,\y) {\b}; \node[j] (j\r) at (9.3,\y) {\c};
+    \draw[nyil] (o\r) -- (h\r); \draw[nyil] (h\r) -- (j\r);
+  }
+  \node[felirat, anchor=north] at (4.6,-5.0) {a 34 követelményből 11-nél volt jelzés; a leggyakoribb hiba a nem verifikálható megfogalmazás};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  all/.style={draw=peKek, fill=peHalvany, rounded corners=7pt, line width=0.9pt, align=center, font=\footnotesize, text width=26mm, minimum height=11mm},
+  allk/.style={all, draw=peZold, fill=peZoldH},
+  allh/.style={all, draw=pePiros, fill=pePirosH},
+  allr/.style={all, draw=peNarancs, fill=peNarancsH},
+  atm/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=peSotet},
+  l/.style={font=\scriptsize, inner sep=1.5pt, align=center}]
+  \node[all] (ki) at (-9.6,0) {kikapcsolt};
+  \node[all] (in) at (-5.0,0) {indítás, önteszt};
+  \node[allk] (no) at (0,0) {\textbf{normál üzem}\\(együttműködő)};
+  \node[allr] (cs) at (-0.9,3.2) {csökkentett sebesség\\(ember a közelben)};
+  \node[allh] (le) at (5.6,0) {leromlott üzem:\\kézi szerelés,\\a robot áll};
+  \node[allh] (ve) at (5.6,3.2) {vészleállítás};
+  \node[all] (ka) at (0,-3.2) {karbantartás, beállítás, típusváltás};
+  % indulás
+  \draw[atm] (ki) -- node[l, above] {bekapcsolás} (in);
+  \draw[atm] (in) -- node[l, above] {önteszt rendben} (no);
+  % ember a közelben
+  \draw[atm] ([xshift=-14mm]no.north) -- node[l, left] {kéz a\\védőzónában} ([xshift=-5mm]cs.south);
+  \draw[atm] ([xshift=5mm]cs.south) -- node[l, right] {zóna\\szabad} ([xshift=-4mm]no.north);
+  % hiba és vészleállítás
+  \draw[atm] ([yshift=2.5mm]no.east) -- node[l, above] {robothiba} ([yshift=2.5mm]le.west);
+  \draw[atm] ([yshift=-2.5mm]le.west) -- node[l, below] {hiba elhárítva} ([yshift=-2.5mm]no.east);
+  \draw[atm] ([yshift=3mm]cs.east) -- node[l, above, pos=0.6] {vészgomb} ([yshift=3mm]ve.west);
+  \draw[atm] ([xshift=11mm]no.north) |- node[l, below, pos=0.75] {vészgomb} ([yshift=-3mm]ve.west);
+  \draw[atm] (ve.south) -- node[l, right, align=left] {nyugtázás,\\ellenőrzés} (le.north);
+  % karbantartás
+  \draw[atm] ([xshift=-5mm]no.south) -- node[l, left, pos=0.72] {tervezett\\leállás} ([xshift=-5mm]ka.north);
+  \draw[atm] ([xshift=5mm]ka.north) -- node[l, right, pos=0.28] {átadás,\\próbaciklus} ([xshift=5mm]no.south);
+  % műszak vége
+  \draw[atm] ([xshift=-11mm]no.south) -- ++(0,-1.0) -| node[l, below, pos=0.3] {műszak vége} (ki.south);
+  \node[felirat, text width=120mm, align=left, anchor=north west] at (-10.9,-4.2) {zöld: névleges üzem $\cdot$ narancs: korlátozott üzem $\cdot$ piros: rendellenes vagy leromlott üzem};
+\end{tikzpicture}
+\end{document}

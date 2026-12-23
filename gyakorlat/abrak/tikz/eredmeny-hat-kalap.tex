@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\definecolor{kalapPiros}{HTML}{B83A3A}\definecolor{kalapSarga}{HTML}{C99A06}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, f/.style={rounded corners=2pt, fill=#1, text=white, font=\footnotesize\bfseries, minimum width=27mm, minimum height=7mm},
+    t/.style={rounded corners=2pt, draw=#1, fill=white, line width=0.9pt, font=\scriptsize, text width=25mm, align=left, minimum height=38mm, inner sep=3pt, anchor=north, execute at begin node={\hyphenpenalty=10000}}]
+  \foreach \i/\c/\n/\t in {
+     0/peSzurke/fehér: tények/{38\% késik, átlagosan 4 nap; keret 45 MFt; M3 első üteme 14 MFt; hiányzó adat: a betanulás ideje},
+     1/peZold/zöld: ötletek/{bővíthető platform; két gépes kísérleti üzem egy hónapig; az átsorolások naplózása},
+     2/kalapSarga/sárga: előnyök/{gyors megtérülés, kis kockázat; hamar látható eredmény; pontosabb második ütem},
+     3/peSotet/fekete: kockázatok/{két ütem, két átállás; zsákutca, ha a platform nem bővíthető; elfogyó lendület},
+     4/kalapPiros/piros: érzések/{bizakodó, óvatos, kíváncsi}} {
+    \node[f=\c] (f\i) at (\i*2.95,0) {\n};
+    \node[t=\c] at (\i*2.95,-0.5) {\t};
+  }
+  \node[rounded corners=2pt, fill=peKek, text=white, font=\footnotesize, text width=140mm, align=center, inner sep=4pt] at (5.9,-5.2)
+    {\textbf{kék: összegzés és döntés.} Az M3-at javasolják, feltétellel: az ajánlatkérésben a teljes MES-funkcionalitásig való bővíthetőség igazolása kötelező. A zsákutca kockázatára ez a feltétel, a két átállásra a kísérleti üzem a válasz.};
+\end{tikzpicture}
+\end{document}
