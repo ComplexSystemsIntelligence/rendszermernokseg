@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches, Pt
 
 from . import omml
@@ -26,8 +27,8 @@ from .forras import Blokk, Konyv, blokk_szoveg, plain, runs, sentences
 from . import pptxkit as _pk
 from .pptxkit import (ALSO, BAL, CIMBETU, CIMBETU_FEKETE, FEHER, HALVANY, JOBB, KEK, MONO, NARANCS, NARANCS_VIL,
                       SOTET, SZURKE, TARTALOM_FENT, TORZS, VILAGOS, ZOLD, ZOLD_VIL, Bemutato, becsult_magassag,
-                      cim, cimke, illeszt, jegyzet, kep, panel, panel_szoveggel, stilus_runok, szovegdoboz,
-                      szetoszt, tablazat, vonal)
+                      cim, cimke, foto_kitolt, fotokredit, illeszt, jegyzet, kep, panel, panel_szoveggel,
+                      stilus_runok, szovegdoboz, szetoszt, tablazat, vonal)
 
 GYENGE_KEZDET = re.compile(r"^(Ez |Ezt |Ezek |Ezért |Itt |Ebben |Ennek |Erre |Erről |Az alábbi|A következő|Lássuk|Nézzük|"
                            r"Mint |Ahogy |Hasonlóan|Ugyanez|Most |Végül |Először |Másodszor |Harmadszor |A fenti|"
@@ -249,6 +250,8 @@ class Diasor:
         self.bank = kerdesbank or {}
         self.cache = gyoker / "oktatas" / ".cache"
         self.nezettippek = self._nezettippek()
+        fj = gyoker / "oktatas" / "fotok" / "fotok.json"
+        self.fotok = json.loads(fj.read_text(encoding="utf-8")) if fj.exists() else []
         self.kartyakerdes = {}
         kj = gyoker / (self.cfg.get("alkalmazas_src") or "x") / "kartyak.json"
         if kj.exists():
@@ -283,6 +286,8 @@ class Diasor:
         self.f = f
         nn = f"{int(f.szam):02d}"
         self.nn = nn
+        self.ff = [p for p in self.fotok if p["fejezet"] == nn]
+        self.hasznalt = []
         self.b = Bemutato(self.sablon, f"{self.cfg['konyvcim']} · {f.szam}. fejezet")
         self.kepletek = []          # (dia, latex, box, név)
         self.utolso = None
@@ -304,10 +309,73 @@ class Diasor:
         self.dia_onell(f)
         self.dia_gyakorlat(f)
         self.dia_forras(f)
+        self.dia_kepforras()
         self.dia_zaro(f, i)
         self._kepletek_be()
         self.b.ment(cel)
         return len(self.b.prs.slides)
+
+    # -------------------------------------------------------------- fotók
+    def _foto(self, hely):
+        p = next((x for x in self.ff if x["hely"] == hely), None)
+        if p:
+            ut = self.gyoker / "oktatas" / "fotok" / p["fajl"]
+            if ut.exists():
+                return p, ut
+        return None, None
+
+    @staticmethod
+    def _kredit(p):
+        return f"Fotó: {p['szerzo']} · {p['licenc']} · Wikimedia Commons"
+
+    def _foto_jegyzet(self, p):
+        return (f"\n\nFOTÓ: {p['felirat']}. Szerző: {p['szerzo']}; licenc: {p['licenc']}"
+                + (f" ({p['licenc_url']})" if p["licenc_url"] else "") + f"; forrás: {p['forras']}")
+
+    def dia_kepforras(self):
+        if not self.hasznalt:
+            return
+        s = self.b.uj()
+        cim(s, "A fotók forrása")
+        parok = []
+        for p in self.hasznalt:
+            sor = [(p["felirat"] + ". ", {"b": True}), (f"Fotó: {p['szerzo']}, ", {})]
+            sor.append((p["licenc"], {"link": p["licenc_url"]} if p["licenc_url"] else {}))
+            sor += [(", ", {}), ("Wikimedia Commons", {"link": p["forras"]}), (".", {})]
+            parok.append(par(sor, jel="•", elotte=6))
+        szovegdoboz(s, (BAL, TARTALOM_FENT + 0.05, JOBB - BAL, ALSO - TARTALOM_FENT - 0.6), parok, max_pt=16, min_pt=11)
+        szovegdoboz(s, (BAL, ALSO - 0.5, JOBB - BAL, 0.45),
+                    [par("A fotók a Wikimedia Commonsról származnak, a feltüntetett szabad licencek szerint használhatók; "
+                         "a „közkincs” jelölésű képek szerzői jogi védelem alatt nem állnak.", elotte=0)], pt=12, szin=SZURKE)
+        jegyzet(s, "A FOTÓK FORRÁSA\n\n" + "\n".join(
+            f"- {p['felirat']}. Szerző: {p['szerzo']}; licenc: {p['licenc']}" + (f" ({p['licenc_url']})" if p['licenc_url'] else "")
+            + f"; {p['forras']}" for p in self.hasznalt))
+
+    def dia_szakasznyito_foto(self, sz, p, ut, fokusz, kulcs):
+        k = self.k
+        s = self.b.uj("Csak cím")
+        fw = 5.3
+        foto_kitolt(s, ut, (0, 0, fw, ALSO))
+        fotokredit(s, (0, ALSO - 0.4, fw, 0.4), self._kredit(p), pt=8)
+        x0 = fw + 0.5
+        szel = JOBB - x0
+        szovegdoboz(s, (x0, 0.55, 3.0, 1.35), [par(sz.szam, betu=CIMBETU_FEKETE, szin=KEK, elotte=0)], pt=60, fuggoleges="b")
+        cim(s, sz.cim, meret=30 if len(sz.cim) < 45 else 26, fent=1.95, mag=1.45, bal=x0, szel=szel)
+        vonal(s, x0, 3.55, JOBB, 3.55, KEK, 2.5)
+        szovegdoboz(s, (x0, 3.7, szel, 1.3), [par([(rovidit(fokusz, 200), {"i": True})], elotte=0)], max_pt=19, min_pt=14, szin=SZURKE)
+        if kulcs:
+            szovegdoboz(s, (x0, 5.12, 2.2, 0.4), [par("Kulcsfogalmak:", betu=CIMBETU, felkover=True, szin=KEK, elotte=0)], pt=14)
+            xx = x0 + 2.05
+            for kk in kulcs:
+                w = 0.35 + len(kk) * 14 * 0.6 / 72
+                if xx + w > JOBB:
+                    break
+                cimke(s, xx, 5.14, kk, kitoltes=VILAGOS, szin=SOTET, pt=14, szel=w)
+                xx += w + 0.15
+        self.hasznalt.append(p)
+        jegyzet(s, f"{sz.szam} {sz.cim}\n\nFókusz: {fokusz}\n\n" +
+                (f"Kulcsfogalmak: {', '.join(kulcs)}\n\n" if kulcs else "") +
+                f"Tankönyv: {k.urls.get(sz.azon, self.f.url)}" + self._foto_jegyzet(p))
 
     # -------------------------------------------------------------- nyitó diák
     def dia_cim(self, f):
@@ -327,11 +395,26 @@ class Diasor:
                 for r in p.runs:
                     r.font.size = Pt(22 if j == 0 else 16)
                     r.font.italic = j != 0
+        p, ut = self._foto("cim")
+        if p:
+            fx = 6.85
+            foto_kitolt(s, ut, (fx, 0, 13.333 - fx, 7.5))
+            fotokredit(s, (fx, 7.5 - 0.42, 13.333 - fx, 0.42), self._kredit(p), pt=9)
+            t.left, t.top, t.width, t.height = Inches(0.75), Inches(1.15), Inches(5.75), Inches(2.75)
+            for pp in t.text_frame.paragraphs:
+                pp.alignment = PP_ALIGN.LEFT
+                for r in pp.runs:
+                    r.font.size = Pt(34 if len(f.cim) < 34 else 30 if len(f.cim) < 50 else 26)
+            if alc:
+                alc[0].left, alc[0].top, alc[0].width, alc[0].height = Inches(0.75), Inches(4.05), Inches(5.75), Inches(1.9)
+                for pp in alc[0].text_frame.paragraphs:
+                    pp.alignment = PP_ALIGN.LEFT
+            self.hasznalt.append(p)
         jegyzet(s, f"Óra: {f.szam}. fejezet – {f.cim}\n\nA diasor a {self.cfg['konyvcim']} című nyílt tankönyv "
                    f"{f.szam}. fejezetére épül: {f.url}\n\nAz előadói jegyzetek a tankönyv megfelelő szövegrészeit, "
                    f"tanítási javaslatokat és az önellenőrző kérdések megoldását tartalmazzák. "
                    f"A fejezethez tartozó gyakorlat, interaktív alkalmazások és önellenőrző teszt a dia végén lévő "
-                   f"QR-kódokkal érhető el.")
+                   f"QR-kódokkal érhető el." + (self._foto_jegyzet(p) if p else ""))
 
     def dia_nyito(self, f):
         k = self.k
@@ -509,6 +592,10 @@ class Diasor:
                 if b.adat["cim"].lower() not in [x.lower() for x in kulcs]:
                     kulcs.append(b.adat["cim"])
         kulcs = kulcs[:3]
+        p, ut = self._foto(sz.cim)
+        if p:
+            self.dia_szakasznyito_foto(sz, p, ut, fokusz, kulcs)
+            return
         s = self.b.uj("Csak cím")
         stilus = si % 2
         if stilus == 0:

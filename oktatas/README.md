@@ -11,7 +11,8 @@ Ez a mappa a tankönyv fejezeteihez tartozó **órai diasorokat** és **önellen
 | Áttekintő oldal | `oktatas/index.html` | fejezetenként a diasor (PPTX, PDF) és a teszt linkje |
 | Önellenőrző tesztek | `oktatas/tesztek/NN.html` | egy önálló HTML-fájl fejezetenként, telepítés nélkül, böngészőben fut |
 | Kérdésbankok | `oktatas/kerdesek/NN.txt` | 432 kérdés, fejezetenként 15–25; kézzel szerkeszthető szöveges formátum |
-| Diasorok | `oktatas-anyagok` ág | 26 szerkeszthető PowerPoint-diasor és PDF-változatuk |
+| Diasorok | `oktatas-anyagok` ág | 21 szerkeszthető PowerPoint-diasor és PDF-változatuk |
+| Fotók | `oktatas/fotok/` | a diasorok szabad licencű fotói (Wikimedia Commons) a szerzők és a licencek listájával |
 | Diasablon | `oktatas/sablon/` | a Pannon Egyetem hivatalos, ferde vonalas PowerPoint-sablonja |
 | Beállítások | `oktatas/konyv.json` | a könyv címe, webcímei és a fejezetzáró szakaszok felismerése |
 | Előállító program | `oktatas/generator/` | a diasorokat és a teszteket előállító Python-program |
@@ -22,10 +23,10 @@ A diasorok bináris fájljai nem a `main` ágon, hanem a különálló `oktatas-
 
 Minden fejezethez egy 90 perces órára szánt diasor tartozik, a tankönyv szakaszainak sorrendjében:
 
-1. **Nyitás:** a fejezet kérdései, a tanulási eredmények és az óra menete (a szakaszok áttekintése).
-2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával és kulcsfogalmaival, majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
+1. **Nyitás:** címdia a fejezet témájához illő fotóval, a fejezet kérdései, a tanulási eredmények és az óra menete (a szakaszok áttekintése).
+2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával és kulcsfogalmaival (több szakasznál fotóval), majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
 3. **Ellenőrizd magad:** a szakaszok végén 2–3 rövid kérdés a kérdésbankból; a válasz és a magyarázat az előadói jegyzetben áll.
-4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a kapcsolódó gyakorlati feladat, a források és a következő óra témája.
+4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a kapcsolódó gyakorlati feladat, a források, a fotók forrásmegjelölése és a következő óra témája.
 
 Minden diához részletes **előadói jegyzet** tartozik (magyarázat, a tankönyvi szakasz webcíme, a kérdések megoldása). Ahol a gyakorlati útmutató böngészős alkalmazást kínál, a „Próbáld ki!” dia QR-kóddal és linkkel mutat rá.
 

@@ -462,3 +462,38 @@ def szetoszt(parok, w, h, max_pt, min_pt, cel_pt=None):
             return darabok
         n += 1
     return [[p] for p in parok]
+
+
+def foto_kitolt(s, ut: Path, box):
+    """Fotó a doboz teljes kitöltésével (cover): a kilógó részt középre igazítva levágja."""
+    from PIL import Image
+    x, y, w, h = box
+    with Image.open(ut) as im:
+        iw, ih = im.size
+    kep_ar, doboz_ar = iw / ih, w / h
+    pic = s.shapes.add_picture(str(ut), Inches(x), Inches(y), Inches(w), Inches(h))
+    if kep_ar > doboz_ar:          # a kép szélesebb: oldalt vágunk
+        v = (1 - doboz_ar / kep_ar) / 2
+        pic.crop_left = pic.crop_right = v
+    else:                          # a kép magasabb: fent és lent vágunk (felül kevesebbet)
+        v = 1 - kep_ar / doboz_ar
+        pic.crop_top, pic.crop_bottom = v * 0.4, v * 0.6
+    return pic
+
+
+def fotokredit(s, box, szoveg: str, pt=9):
+    """Áttetsző sötét sáv a fotó alján a forrásmegjelöléssel."""
+    x, y, w, h = box
+    sh = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh.fill.solid(); sh.fill.fore_color.rgb = rgb(SOTET)
+    clr = sh.fill._xPr.find(qn("a:solidFill")).find(qn("a:srgbClr"))
+    a = etree.SubElement(clr, qn("a:alpha")); a.set("val", "62000")
+    sh.line.fill.background()
+    sh.shadow.inherit = False
+    tf = sh.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.12); tf.margin_top = tf.margin_bottom = Inches(0.03)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = tf.paragraphs[0]; p.alignment = PP_ALIGN.LEFT
+    _run(p, szoveg, {}, pt, FEHER, TORZS)
+    return sh
