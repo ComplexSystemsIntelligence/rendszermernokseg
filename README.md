@@ -165,7 +165,7 @@ Abonyi János (2026): *Rendszermérnöki ismeretek és módszerek – Ötlettől
 }
 ```
 
-A DOI a kiadások közös azonosítója, mindig a legfrissebb változatra mutat; a 0.3.0 kiadás saját DOI-ja [10.5281/zenodo.24414136](https://doi.org/10.5281/zenodo.24414136).
+A DOI a kiadások közös azonosítója, mindig a legfrissebb változatra mutat. Az 1.0.0 kiadás saját DOI-ja [10.5281/zenodo.25566123](https://doi.org/10.5281/zenodo.25566123); a könyv PDF-jét önálló fájlként is tartalmazó változaté [10.5281/zenodo.25566219](https://doi.org/10.5281/zenodo.25566219).
 
 ## Licenc
 
