@@ -45,7 +45,7 @@ def keszit():
                             11: lambda r: (f'=IF(A{r}="","",IF(AND(F{r}>1,COUNTIF({K},G{r})=0),"hiányzó szülő",'
                                            f'IF(AND(H{r}="igen",D{r}=""),"hiányzó költség",IF(AND(H{r}="nem",D{r}<>""),'
                                            f'"a felsőbb szintre ne írj költséget","rendben"))))')},
-                  uressor=NW - len(WBS), formatumok={4: "0.0", 5: "0%", 9: "0.0", 10: "0.0"})
+                  uressor=NW - len(WBS), formatumok={1: "@", 4: "0.0", 5: "0%", 9: "0.0", 10: "0.0"})
     ws.conditional_formatting.add(f"K5:K{ut}", FormulaRule(formula=['AND(K5<>"",K5<>"rendben")'], fill=PatternFill("solid", fgColor="F6D5D5")))
     ws.conditional_formatting.add(f"A5:B{ut}", FormulaRule(formula=["$F5=1"], font=Font(name=BETU, bold=True, color=KEK)))
     szoveg(ws.cell(row=ut + 2, column=2), "Teljes költségvetés (BAC) [MFt]", felkov=True)

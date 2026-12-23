@@ -58,6 +58,7 @@ def peldaadat():
 if SAJAT_SABLON:
     fajl = sablon_betoltese("kano_sablon.xlsx")
     valaszok = pd.read_excel(fajl, sheet_name="Válaszok", header=3)
+    valaszok = valaszok.dropna(subset=[c for c in valaszok.columns if str(c).endswith((" F", " D"))], how="all")   # a kitöltetlen sorok nélkül
     jellemzok = pd.read_excel(fajl, sheet_name="Jellemzők", header=3).dropna(subset=["Jellemző"])
 else:
     valaszok, jellemzok = peldaadat()

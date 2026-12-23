@@ -3,8 +3,8 @@
 ::: {.cel title="Tool card"}
 - **What is it for?** Estimating the reliability and availability of a system from the data of its elements; identifying single point failures and the largest contributors to downtime; examining the effect of redundancy and repair time.
 - **Learning outcome:** after working through this tool page you will be able to set up a reliability block diagram, calculate the reliability and availability of the system, and identify the single point failures.
-- **V step:** 4. Architecture (comparing variants), 5. Detailed design (reliability allocation), 7–8. Verification (comparing operating data with the model).
-- **Input:** the success criterion of the function, the physical architecture, the MTBF and MTTR data of the elements (data sheet, database, operating experience, estimate), the mission time and the annual operating time.
+- **V step:** 4. Architecture (comparing variants), 5. Detailed design (reliability allocation), 8. Verification (comparing operating data with the model).
+- **Input:** the success criterion of the function, the physical architecture, the MTTF and MTTR data of the elements (data sheet, database, operating experience, estimate), the mission time and the annual operating time.
 - **Output:** block diagram, the $R(t)$ and $A$ values of the blocks and the system, contributions to downtime, proposed redundancies and MTTR reductions.
 - **Time needed:** 2–3 hours for a system the size of a cell, including data collection.
 - **Handbook:** [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag), Sections 12.3.1–12.3.3.
@@ -13,7 +13,7 @@
 
 ## When to use it
 
-- When planning and allocating an **availability or reliability requirement**: what MTBF and MTTR does each element need for the system to meet the requirement?
+- When planning and allocating an **availability or reliability requirement**: what MTTF and MTTR does each element need for the system to meet the requirement?
 - **When comparing variants**: what is a redundant element, a spare part or a degraded mode worth?
 - **Strength and limitation:** the block diagram is a symbolic logic model that is relatively easy to construct; its limitation is that the data of the elements are not always available, and the calculated reliability may be unrealistically high [@oconnor2012].
 
@@ -22,12 +22,12 @@
 ![The steps of a reliability block diagram.](../abrak/gen/lepesek-rbd.svg){#fig-lepesek-rbd width=100%}
 
 1. **Define the function and the success criterion.** What does it mean that the system “works”? In a $k$-out-of-$n$ arrangement the requirement itself determines the value of $k$.
-2. **Collect the elements and their data** (MTBF, MTTR), and note the source of the data. The definition of MTBF may differ between data sheets; check it [@oconnor2012].
+2. **Collect the elements and their data** (MTTF, MTTR), and note the source of the data. Data sheets often give an MTBF, with differing definitions; check that it means the operating time between two failures (MTTF) [@oconnor2012].
 3. **Draw the block diagram**: an element is in series if its failure ends the function; it is in parallel if another element can replace it; the arrangement is $k$-out-of-$n$ if at least $k$ elements are needed [@iec61078_2016].
 4. **Examine independence**: is there a common power supply, common software, a common environment or common maintenance? These reduce the advantage of the parallel branches.
 5. **Calculate** the reliability of the elements, the blocks and the system for the mission time, and their availability (the formulas are given in Section 12.3.3 of the Handbook).
 6. **Determine the contributions to downtime**: how much annual downtime each element causes.
-7. **Improve**: redundancy, a better element (higher MTBF), faster repair (spare part, quick replacement: lower MTTR), degraded mode.
+7. **Improve**: redundancy, a better element (higher MTTF), faster repair (spare part, quick replacement: lower MTTR), degraded mode.
 8. **Check** the model with a simulation and later with operating data.
 
 ## Sample task and sample solution: the production function of the CobotCell
@@ -36,7 +36,7 @@
 
 **Sample solution.** The five elements of the CobotCell are connected in series; in degraded operation, manual assembly (UM-7) takes over production as a parallel backup (Handbook, [Section 12.3](../../kezikonyv/fejezetek/12-kockazat.html#sec-megbizhatosag)).
 
-| Element | MTBF [h] | MTTR [h] | $A$ | Annual downtime [h] |
+| Element | MTTF [h] | MTTR [h] | $A$ | Annual downtime [h] |
 |:--|--:|--:|:-:|--:|
 | cobot | 8000 | 4 | 0.99950 | 1.72 |
 | screwdriving unit | 2000 | 1 | 0.99950 | 1.72 |
@@ -46,7 +46,7 @@
 | **series branch (cell)** | **727** | | **0.99847** | **5.3** |
 | with the UM-7 manual backup | | | 0.99997 | 0.1 |
 
-: Data of the CobotCell's elements and the availability at 3450 operating hours a year. The MTBF of the cell follows from the sum of the failure rates of the elements. {#tbl-rbd-kobo tbl-colwidths="[32,14,14,18,22]"}
+: Data of the CobotCell's elements and the availability at 3450 operating hours a year. The MTTF of the cell follows from the sum of the failure rates of the elements. {#tbl-rbd-kobo tbl-colwidths="[32,14,14,18,22]"}
 
 ![The contribution of the elements to the annual downtime, the distribution of the annual downtime from a Monte Carlo simulation, and the availability of a $k$-out-of-10 station as a function of $k$. Drawn with the notebook.](../abrak/gen/nb-rbd-elemzes.svg){#fig-rbd-elemzes width=100%}
 
@@ -59,7 +59,7 @@
 
 ## Template and notebook
 
-- [rbd_sablon.xlsx](../sablonok/rbd_sablon.xlsx): up to 25 elements with MTBF, MTTR and source; failure rate, availability and reliability over the mission time for each element; up to 8 blocks in series, parallel or $k$-out-of-$n$ arrangement; series or parallel connection of the blocks into a system, annual downtime and MTBF. Filled in with the CobotCell example.
+- [rbd_sablon.xlsx](../sablonok/rbd_sablon.xlsx): up to 25 elements with MTTF, MTTR and source; failure rate, availability and reliability over the mission time for each element; up to 8 blocks in series, parallel or $k$-out-of-$n$ arrangement; series or parallel connection of the blocks into a system, annual downtime and MTTF. Filled in with the CobotCell example.
 - [rbd.ipynb](../notebookok/rbd.ipynb) · [Open in Google Colab]({{< var colab >}}rbd.ipynb): block and system values, contributions to downtime, a Monte Carlo simulation with alternating operation and repair, $k$-out-of-$n$ analysis (this is how Figure [-@fig-rbd-elemzes] was made).
 
 ## Strengths and limitations
@@ -91,7 +91,7 @@ Task: suggest a reliability block diagram (with series, parallel
 and k-out-of-n parts), and justify the place of every element on
 the basis of the success criterion. Mark possible common cause
 failures (common power supply, software, environment). Do not give
-MTBF values.
+MTTF values.
 ```
 :::
 
@@ -109,5 +109,5 @@ should ask the supplier. Do not give new numbers.
 ## Task
 
 ::: {.projekt title="Project step 6 (optional): reliability block diagram"}
-In your own project, prepare a block diagram for the main function, collect data (with their source) or estimates for the MTBF and MTTR of the elements, calculate the availability and the contributions to downtime, and propose at least one improvement (redundancy, MTTR reduction or degraded mode) together with its effect.
+In your own project, prepare a block diagram for the main function, collect data (with their source) or estimates for the MTTF and MTTR of the elements, calculate the availability and the contributions to downtime, and propose at least one improvement (redundancy, MTTR reduction or degraded mode) together with its effect.
 :::

@@ -19,7 +19,7 @@ def keszit():
         "3. A relatív szórás (CV) a szórás és az átlag hányadosa: véletlen (Poisson) érkezésnél ca = 1, időpontfoglalásnál kisebb; exponenciális kiszolgálásnál cs = 1, szabványos munkánál 0,3–0,5 körüli is lehet. Mérésből számold!",
         "4. A „Kihasználtság” lap megmutatja, hogyan nő a várakozás a kihasználtsággal egy választott kiszolgálási időnél és változékonyságnál.",
         "5. A modellek stacionárius állapotra érvényesek (hosszú távon állandó intenzitások, ρ < 1). Napon belül változó érkezésnél, véges időtávnál vagy összetett útvonalaknál szimuláció kell (sorbanallas notebook).",
-        "■ Példa: a VárosiBringa javítóműhelye (kézikönyv 19. és 21. fejezet).",
+        "■ Példa: a VárosiBringa javítóműhelye (kézikönyv 14. és 16. fejezet).",
     ])
     m = wb.create_sheet("M-M-c")
     cimsor(m, "M/M/c: Poisson-érkezés, exponenciális kiszolgálás, c kiszolgáló")

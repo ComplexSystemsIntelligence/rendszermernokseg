@@ -16,7 +16,7 @@ ABRAK = {
         ["A rendszer és határainak rögzítése",
          "A V lépéseinek felírása a saját rendszerre",
          "Munkatermék minden lépéshez",
-         "Jobb ági pár és ellenőrzési mód minden bal ági lépéshez",
+         "Jobb ági pár és\\\\ellenőrzési mód a bal\\\\ági lépésekhez",
          "Felülvizsgálati pontok belépési feltételekkel",
          "Felelősök és határidők",
          "A terv karbantartása a projekt során"],
@@ -575,14 +575,22 @@ def abra(nev, lepesek, vissza):
         s.append(rf"  \node[szam] at (l{i+1}.north west) {{{i+1}}};")
     for i in range(1, len(lepesek)):
         if i % 4 == 0:
-            s.append(rf"  \draw[nyil, line width=0.7pt] (l{i}.south) -- ++(0,-0.38) -| (l{i+1}.north);")
+            s.append(rf"  \draw[nyil, line width=0.7pt] (l{i}.south) -- ++(0,-0.26) -| (l{i+1}.north);")
         else:
             s.append(rf"  \draw[nyil, line width=0.7pt] (l{i}.east) -- (l{i+1}.west);")
     if vissza:
         a, b, felirat = vissza
+        cimke = r"font=\scriptsize, text=pePiros]"
+        if b == a - 4:      # egymás alatt: egyenes nyíl felfelé
+            ut = rf"-- node[pos=0.47, left=0.5pt, {cimke} {{{felirat}}} ($(l{b}.south)+(-0.55,0)$)"
+        elif b == a - 1:    # szomszédos lépések: a két doboz fölött vissza
+            ut = (rf"-- ++(0,0.43) -- node[fill=white, inner sep=1.5pt, {cimke} {{{felirat}}} ($(l{b}.north)+(0.55,0.43)$)"
+                  rf" -- ($(l{b}.north)+(0.55,0)$)")
+        else:               # a két sor között, vízszintes szakasszal
+            ut = (rf"-- ++(0,0.42) -- node[fill=white, inner sep=1.5pt, {cimke} {{{felirat}}} ($(l{b}.south)+(-0.55,-0.48)$)"
+                  rf" -- ($(l{b}.south)+(-0.55,0)$)")
         s.append(rf"  \draw[-{{Stealth[length=2mm]}}, draw=pePiros, line width=0.7pt, dash pattern=on 3pt off 2pt]"
-                 rf" ($(l{a}.north)+(-0.55,0)$) to[bend left=18] node[midway, left=1pt, font=\scriptsize, text=pePiros, align=right] {{{felirat}}}"
-                 rf" ($(l{b}.south)+(-0.55,0)$);")
+                 rf" ($(l{a}.north)+(-0.55,0)$) {ut};")
     s.append(r"\end{tikzpicture}")
     s.append(r"\end{document}")
     _f = CEL / f"lepesek-{nev}.tex"

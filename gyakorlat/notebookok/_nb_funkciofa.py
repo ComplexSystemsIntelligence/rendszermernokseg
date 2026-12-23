@@ -104,7 +104,7 @@ for i in range(allok.shape[0]):
             axs[0].text(j, i, "×", ha="center", va="center", color="white", fontsize=10)
     if gazdak.iloc[i] > 1:
         axs[0].add_patch(plt.Rectangle((-0.5, i - 0.5), allok.shape[1], 1, fill=False, ec="#00B0B9", lw=1.6))
-axs[0].set_title("Allokáció (narancs keret: interfészt létrehozó funkció)", fontsize=10)
+axs[0].set_title("Allokáció (türkiz keret: interfészt létrehozó funkció)", fontsize=10)
 axs[1].barh(range(allok.shape[1]), allok.sum(axis=0), color="#4F7FAD")
 axs[1].set_yticks(range(allok.shape[1]), allok.columns, fontsize=8); axs[1].invert_yaxis()
 axs[1].set_title("Funkciók elemenként", fontsize=10)

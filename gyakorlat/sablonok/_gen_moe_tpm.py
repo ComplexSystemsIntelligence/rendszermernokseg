@@ -12,9 +12,9 @@ TPM = [  # mérföldkő, tervezett, alsó, felső, becsült/mért
     ("SRR", 83.0, 80.0, 86.0, 84.0),
     ("PDR", 79.5, 77.0, 82.0, 81.5),
     ("CDR", 76.8, 74.5, 79.0, 78.2),
+    ("TRR", 75.6, 73.5, 77.7, None),
     ("FAT", 74.5, 72.5, 76.5, 77.4),
     ("SAT", 73.8, 72.0, 75.5, None),
-    ("TRR", 73.2, 71.5, 75.0, None),
     ("ORR", 73.2, 71.5, 75.0, None),
 ]
 
@@ -48,6 +48,7 @@ def tpm_lap(wb, nev, adatok, kuszob=75.0, cel=70.0, irany="min"):
         ch.add_data(Reference(ws, min_col=col, min_row=5, max_row=u - 3), titles_from_data=True)
     ch.set_categories(Reference(ws, min_col=1, min_row=6, max_row=u - 3))
     diagram_kozos(ch, "TPM-követés", "mérföldkő", "érték", 20, 10)
+    ch.display_blanks = "span"  # a mérés nélküli mérföldkőnél se szakadjon meg a vonal
     stil = [("4F7FAD", "dash"), ("A9C4DE", "sysDot"), ("A9C4DE", "sysDot"), ("E07B39", None), ("B83A3A", None), ("285780", "dot")]
     for s, (szin, dash) in zip(ch.series, stil):
         s.graphicalProperties.line.solidFill = szin

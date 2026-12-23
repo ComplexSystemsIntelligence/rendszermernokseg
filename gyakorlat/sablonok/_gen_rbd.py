@@ -1,7 +1,7 @@
 """Megbízhatósági blokkdiagram és rendelkezésre állás (eszközlap: RBD)."""
 from _kozos import *  # noqa: F401,F403
 
-ELEMEK = [  # id, név, blokk, MTBF, MTTR, forrás
+ELEMEK = [  # id, név, blokk, MTTF, MTTR, forrás
     ("E1", "kobot", "B1", 8000, 4, "beszállítói adatlap"),
     ("E2", "csavarozó egység", "B1", 2000, 1, "beszállítói adatlap"),
     ("E3", "csavaradagoló", "B1", 1500, 0.5, "csapat becslése"),
@@ -17,7 +17,7 @@ def keszit():
     wb = uj_munkafuzet()
     utmutato(wb, "Megbízhatósági blokkdiagram – sablon", [
         "■ Mire való? A rendszer megbízhatóságának és rendelkezésre állásának számítása az elemek adataiból, soros, párhuzamos és k-ból-n kapcsolással (kézikönyv 12.3. szakasz).",
-        "1. Az „Elemek” lapon soronként egy elem: azonosító, név, a blokk, amelybe tartozik, MTBF (átlagos működési idő két hiba között, óra) és MTTR (átlagos javítási idő, óra), az adat forrása. Állandó meghibásodási rátát (exponenciális eloszlást) feltételezünk.",
+        "1. Az „Elemek” lapon soronként egy elem: azonosító, név, a blokk, amelybe tartozik, MTTF (átlagos működési idő a javítás végétől a következő hibáig, óra; az adatlapokon gyakran MTBF néven szerepel) és MTTR (átlagos javítási idő, óra), az adat forrása. Állandó meghibásodási rátát (exponenciális eloszlást) feltételezünk.",
         "2. Add meg a küldetési időt (például egy műszak), amelyre a megbízhatóságot számoljuk.",
         "3. A „Blokkok” lapon add meg a blokkok kapcsolását: soros (minden elem kell), párhuzamos (legalább egy elem kell) vagy k-ból-n (legalább k elem kell; azonos elemeket feltételez, az elemek átlagos értékével számol).",
         "4. A „Rendszer” lapon válaszd ki, hogyan kapcsolódnak a blokkok: sorosan vagy párhuzamosan.",
@@ -27,7 +27,7 @@ def keszit():
     e = wb.create_sheet("Elemek")
     cimsor(e, "Elemek")
     szoveg(e["A3"], "Küldetési idő t [óra]:", felkov=True); bemenet(e["C3"], 7.5)
-    fej = ["Azonosító", "Elem", "Blokk", "MTBF [h]", "MTTR [h]", "Forrás", "λ [1/h]", "A", "R(t)", "Állásidő-hányad", "ln R", "ln(1−R)", "ln A", "ln(1−A)"]
+    fej = ["Azonosító", "Elem", "Blokk", "MTTF [h]", "MTTR [h]", "Forrás", "λ [1/h]", "A", "R(t)", "Állásidő-hányad", "ln R", "ln(1−R)", "ln A", "ln(1−A)"]
     kepl = {7: lambda r: f'=IF(D{r}="","",1/D{r})', 8: lambda r: f'=IF(OR(D{r}="",E{r}=""),"",D{r}/(D{r}+E{r}))',
             9: lambda r: f'=IF(D{r}="","",EXP(-$C$3/D{r}))', 10: lambda r: f'=IF(H{r}="","",1-H{r})',
             11: lambda r: f'=IF(I{r}="","",LN(I{r}))', 12: lambda r: f'=IF(I{r}="","",LN(MAX(1-I{r},1E-15)))',
@@ -69,7 +69,7 @@ def keszit():
         ("Éves üzemidő [h]", None, "0"),
         ("Várható éves állásidő [h]", "=(1-C7)*C8", "0.00"),
         ("Az első blokk várható éves meghibásodásszáma", "=IF(Blokkok!H5=\"\",\"\",Blokkok!H5*C8)", "0.0"),
-        ("Az első blokk MTBF-je [h]", "=IF(Blokkok!H5=\"\",\"\",1/Blokkok!H5)", "0"),
+        ("Az első blokk MTTF-je [h]", "=IF(Blokkok!H5=\"\",\"\",1/Blokkok!H5)", "0"),
     ]
     for k_, (t, f, fmt) in enumerate(sorok):
         r = 6 + k_

@@ -3,7 +3,7 @@
 ::: {.cel title="Tool card"}
 - **What is it for?** Calculating the takt time of an assembly line or other paced process, and assigning the operations to stations and operators so that no station exceeds the takt time (including the allowance for equipment effectiveness) and the work is spread evenly.
 - **Learning outcome:** after working through this tool page you will be able to calculate the takt time, assign the operations to stations, and determine the balance loss of the line.
-- **V step:** 6. Implementation (setting up the line and the workplaces); 4. Architecture (choosing the number of stations and the degree of automation); 9. Operation (rearrangement when demand changes).
+- **V step:** 6. Implementation (setting up the line and the workplaces); 4. Architecture (choosing the number of stations and the degree of automation); 10. Operation (rearrangement when demand changes).
 - **Input:** the demand and the available time for the same period, the planned equipment effectiveness, the time and type of the work elements (manual or machine), the precedence constraints.
 - **Output:** takt time and cycle time limit, station times, Yamazumi chart, theoretical minimum number of stations, balancing efficiency, line capacity, workload of the operators.
 - **Time needed:** 1–2 hours after the time study for ten to twenty work elements.
@@ -35,7 +35,7 @@
 
 **Sample task.** The CobotCell's motor assembly line produces 140 thousand motors a year. Calculate the takt time and the cycle time limit, distribute the twelve work elements among the stations, and assess with a Yamazumi chart how well the line is balanced.
 
-**Sample solution.** The motor assembly line produces 140 thousand motors in 3450 hours a year, so the takt time is 88.7 s; because of the planned OEE of 85% the cycle time limit is 75.4 s (Handbook, [Chapter 6](../../kezikonyv/fejezetek/06-kovetelmenyek.html)). The line consists of 12 work elements; Table [-@tbl-sor-kobo] shows the five stations.
+**Sample solution.** The motor assembly line produces 140 thousand motors in 3450 hours a year, so the takt time is 88.7 s; because of the planned OEE of 85% the cycle time limit is 75.4 s, which the requirement rounds down to 75 s (Handbook, [Chapter 6](../../kezikonyv/fejezetek/06-kovetelmenyek.html)). The line consists of 12 work elements; Table [-@tbl-sor-kobo] shows the five stations.
 
 | Station | Work elements | Manual [s] | Machine [s] | Station time [s] | Operator |
 |:--|:--|--:|--:|--:|:--|
@@ -47,7 +47,7 @@
 
 : The current balance of the CobotCell line. {#tbl-sor-kobo tbl-colwidths="[26,18,12,12,18,14]"}
 
-The labour content is 313.1 s; in theory 4 stations are needed for the takt time and 5 for the limit. All five stations are below the limit, the bottleneck is the CobotCell (74.1 s, with a margin of only 1.3 s), the efficiency is 84.5%, and the capacity of the line is 48.6 motors/hour against the required 40.6. The ranked positional weight heuristic gives five stations for both the limit and the takt time: the precedence constraints and the machine operations tied to equipment make the theoretical minimum of four stations unattainable. The number of workers can therefore be reduced by merging operator tasks: if the CobotCell operator takes over the labelling and the packaging, their workload is 53 s (60% of the takt time), the number of operators is four, and the labour utilisation rises from 44% to 56% (Figure [-@fig-sorkiegyenlites]).
+The labour content is 313.1 s; in theory 4 stations are needed for the takt time and 5 for the limit. All five stations are below the limit, the bottleneck is the CobotCell (74.1 s, with a margin of only 1.3 s, or 0.9 s against the 75 s requirement), the efficiency is 84.5%, and the capacity of the line is 48.6 motors/hour against the required 40.6. The ranked positional weight heuristic gives five stations for both the limit and the takt time: the precedence constraints and the machine operations tied to equipment make the theoretical minimum of four stations unattainable. The number of workers can therefore be reduced by merging operator tasks: if the CobotCell operator takes over the labelling and the packaging, their workload is 53 s (60% of the takt time), the number of operators is four, and the labour utilisation rises from 44% to 56% (Figure [-@fig-sorkiegyenlites]).
 
 ![The precedence graph, the Yamazumi chart, and the manual workload of the operators in the current and the merged assignment. Drawn with the notebook.](../abrak/gen/nb-sorkiegyenlites.svg){#fig-sorkiegyenlites width=100%}
 

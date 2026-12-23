@@ -152,7 +152,7 @@ szinek = ["#00B0B9" if G.nodes[n]["tipus"] == "gépi" else "#A9C4DE" for n in G.
 nx.draw_networkx(G, pos, ax=ax, node_color=szinek, node_size=650, font_size=8, arrowsize=12, edge_color="#7A8C9E")
 for n, (x, y) in pos.items():
     ax.text(x, y - 0.25, f"{G.nodes[n]['t']:g} s", ha="center", fontsize=7)
-ax.set_title("Sorrendi gráf (narancs: gépi művelet)", fontsize=10); ax.axis("off")
+ax.set_title("Sorrendi gráf (türkiz: gépi művelet)", fontsize=10); ax.axis("off")
 ax.set_ylim(min(y for _, y in pos.values()) - 0.5, 0.4)
 ax = axs[1]
 x = np.arange(len(all_))

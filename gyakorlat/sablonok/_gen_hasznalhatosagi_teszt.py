@@ -48,7 +48,7 @@ def keszit():
         "■ Problémák: legfeljebb 30 probléma súlyossággal; a résztvevők oszlopaiba 1-et írj, ha az adott résztvevőnél jelentkezett.",
         "■ Összesítés: feladatonkénti sikerarány módosított Wald-intervallummal (Agresti–Coull), az idők mértani átlaga, a célidőn belüli "
         "arány, a SUS átlaga t-intervallummal, a problémák észlelési valószínűsége (p) és a feltárt hányad becslése: 1 − (1 − p)^n.",
-        "A kitöltött példa a VárosiBringa kölcsönző alkalmazásának első prototípusa, 12 résztvevővel (kézikönyv 11. és 24. fejezet).",
+        "A kitöltött példa a VárosiBringa kölcsönző alkalmazásának első prototípusa, 12 résztvevővel (kézikönyv 11. és 19. fejezet).",
         "Források: ISO 9241-11:2018; Brooke (1996); Nielsen és Landauer (1993); Agresti és Coull (1998); Sauro és Lewis (2016).",
     ])
 

@@ -37,8 +37,11 @@ PELDA = [
 ]
 if SAJAT_SABLON:
     fajl = sablon_betoltese("kovetelmeny_sablon.xlsx")
-    kov = pd.read_excel(fajl, sheet_name="Nyilvántartás", header=3)[["Azonosító", "Követelmény szövege"]]
-    kov = kov.dropna().rename(columns={"Azonosító": "id", "Követelmény szövege": "szoveg"})
+    kov = pd.read_excel(fajl, sheet_name="Nyilvántartás", header=3)[["Azonosító", "Követelmény szövege"]].dropna()
+    if kov.empty:
+        print("A „Nyilvántartás” lap üres, ezért a sablon kitöltött példalapját ellenőrzöm. Saját elemzéshez töltsd ki a beviteli lapot.")
+        kov = pd.read_excel(fajl, sheet_name="Példa – KoboCella", header=3)[["Azonosító", "Követelmény szövege"]].dropna()
+    kov = kov.rename(columns={"Azonosító": "id", "Követelmény szövege": "szoveg"})
 else:
     kov = pd.DataFrame(PELDA, columns=["id", "szoveg"])
 print(len(kov), "követelmény")
@@ -85,7 +88,8 @@ osszes["szabály"] = osszes["hibák"].str.split(":").str[0]
 gyak = osszes["szabály"].value_counts()
 print(f"Hibátlan: {(kov['hibák száma'] == 0).sum()} / {len(kov)}")
 fig, ax = plt.subplots(figsize=(7, 3.5))
-gyak.sort_values().plot.barh(ax=ax, color="#285780")
+if len(gyak):
+    gyak.sort_values().plot.barh(ax=ax, color="#285780")
 ax.set_xlabel("előfordulás"); ax.set_title("A jelzett hibák típusai")
 plt.tight_layout(); plt.show()
 '''),

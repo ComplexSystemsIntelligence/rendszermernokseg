@@ -29,11 +29,11 @@ if SAJAT_SABLON:
 else:
     KUSZOB, CEL, IRANY, NEV_TPM = 75.0, 70.0, "min", "ciklusidő [s]"
     t = pd.DataFrame({
-        "merfoldko": ["SRR", "PDR", "CDR", "FAT", "SAT", "TRR", "ORR"],
-        "terv": [83.0, 79.5, 76.8, 74.5, 73.8, 73.2, 73.2],
-        "also": [80.0, 77.0, 74.5, 72.5, 72.0, 71.5, 71.5],
-        "felso": [86.0, 82.0, 79.0, 76.5, 75.5, 75.0, 75.0],
-        "mert": [84.0, 81.5, 78.2, 77.4, np.nan, np.nan, np.nan],
+        "merfoldko": ["SRR", "PDR", "CDR", "TRR", "FAT", "SAT", "ORR"],
+        "terv": [83.0, 79.5, 76.8, 75.6, 74.5, 73.8, 73.2],
+        "also": [80.0, 77.0, 74.5, 73.5, 72.5, 72.0, 71.5],
+        "felso": [86.0, 82.0, 79.0, 77.7, 76.5, 75.5, 75.0],
+        "mert": [84.0, 81.5, 78.2, np.nan, 77.4, np.nan, np.nan],
     })
 t["eltérés"] = t["mert"] - t["terv"]
 t["tűrésen belül"] = (t["mert"] >= t["also"]) & (t["mert"] <= t["felso"])
@@ -47,7 +47,7 @@ ismert = t["mert"].notna()
 utolso = np.flatnonzero(ismert)[-3:]                     # az utolsó három mérés
 m, b = np.polyfit(x[utolso], t.loc[utolso, "mert"], 1)
 elore = m * x + b
-elso_hianyzo = np.flatnonzero(~ismert)[0] if (~ismert).any() else len(t)
+kovetkezo = utolso[-1] + 1                              # az első mérföldkő az utolsó mérés után
 
 fig, ax = plt.subplots(figsize=(9, 4.8))
 ax.fill_between(x, t["also"], t["felso"], color="#DDEFE4", label="tűrésmező")
@@ -62,8 +62,8 @@ ax.set_xticks(x, t["merfoldko"]); ax.set_ylabel(NEV_TPM); ax.grid(alpha=0.3)
 ax.legend(fontsize=8, loc="upper right"); ax.set_title("TPM-követés")
 plt.tight_layout(); plt.savefig("tpm_kovetes.png", bbox_inches="tight"); plt.show()
 
-if elso_hianyzo < len(t):
-    print(f"Trend szerint várható érték a(z) {t.loc[elso_hianyzo, 'merfoldko']} mérföldkőnél: {elore[elso_hianyzo]:.1f}")
+if kovetkezo < len(t):
+    print(f"Trend szerint várható érték a(z) {t.loc[kovetkezo, 'merfoldko']} mérföldkőnél: {elore[kovetkezo]:.1f}")
     print(f"Az utolsó érték változása mérföldkövenként: {m:+.2f}")
 '''),
     md("""

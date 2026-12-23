@@ -9,9 +9,9 @@ MODOK = [
     ("UM-2", "indítás, önteszt", "A vezérlés ellenőrzi a biztonsági köröket és a csavarozót.", "bekapcsolás", "önteszt rendben", "névleges"),
     ("UM-3", "normál üzem", "Az operátor és a kobot megosztva szereli a motort.", "önteszt rendben, hiba elhárítva", "hiba, vészleállítás, tervezett leállás", "névleges"),
     ("UM-4", "csökkentett sebesség", "Személy a védőzónában; a kobot lassít.", "kéz a védőzónában", "zóna szabad", "korlátozott"),
-    ("UM-5", "leromlott üzem", "A kobot áll; az operátor kézzel szerel, nyomatékellenőrzéssel.", "robothiba", "hiba elhárítva", "leromlott"),
+    ("UM-5", "karbantartás, típusváltás", "Tervezett leállás karbantartásra vagy átállásra.", "tervezett leállás", "átadás, próbaciklus", "névleges"),
     ("UM-6", "vészleállítás", "Minden mozgás leáll; nyugtázás és ellenőrzés szükséges.", "vészgomb", "nyugtázás", "rendellenes"),
-    ("UM-7", "karbantartás, típusváltás", "Tervezett leállás karbantartásra vagy átállásra.", "tervezett leállás", "átadás, próbaciklus", "névleges"),
+    ("UM-7", "leromlott üzem", "A kobot áll; az operátor kézzel szerel, nyomatékellenőrzéssel.", "robothiba", "hiba elhárítva", "leromlott"),
 ]
 
 FORG = [
@@ -27,7 +27,7 @@ FORG = [
     ("FK-12", "Kifogy a csavaradagoló", "rendellenes", "UM-3", "operátor", "az adagoló üres",
      "1. A cella befejezi vagy félkészként jelöli a ciklust. 2. A kezelőpanel jelzi a hiányt. 3. Az operátor feltölt és nyugtáz.",
      "nincs nyomaték nélküli csavarkötés", "R-14", 4, 2),
-    ("FK-15", "Robothiba két napig", "leromlott", "UM-5", "operátor, műszakvezető", "a kobot meghibásodik, szerviz 2 nap múlva",
+    ("FK-15", "Robothiba két napig", "leromlott", "UM-7", "operátor, műszakvezető", "a kobot meghibásodik, szerviz 2 nap múlva",
      "1. A műszakvezető átállítja a cellát kézi üzemre. 2. Az operátor kézi csavarozóval, nyomatékellenőrzéssel szerel. 3. A MES csökkentett ütemmel tervez.",
      "legalább 60% teljesítmény, változatlan minőség", "R-21, R-22", 2, 4),
 ]

@@ -25,14 +25,19 @@ import matplotlib.pyplot as plt
     code('''
 if SAJAT_SABLON:
     fajl = sablon_betoltese("qfd_sablon.xlsx")
-    h = pd.read_excel(fajl, sheet_name="Minőségház", header=None)
+    haz_lap, teto_lap = "Minőségház", "Tető"
+    h = pd.read_excel(fajl, sheet_name=haz_lap, header=None)
+    if h.iloc[9:19, 1].isna().all():
+        print("A „Minőségház” lap üres, ezért a sablon kitöltött példalapjaival számolok. Saját elemzéshez töltsd ki a beviteli lapokat.")
+        haz_lap, teto_lap = "Példa – minőségház", "Példa – tető"
+        h = pd.read_excel(fajl, sheet_name=haz_lap, header=None)
     jk = [v for v in h.iloc[3, 3:13] if isinstance(v, str)]
     m = len(jk)
     sorok = h.iloc[9:19, :3 + m].dropna(subset=[1])
     elvarasok = list(sorok[1]); w = sorok[2].astype(float).to_numpy()
     R = sorok.iloc[:, 3:3 + m].fillna(0).astype(float).to_numpy()
     jellemzok = [f"{k} {n}" for k, n in zip(jk, h.iloc[4, 3:3 + m])]
-    t = pd.read_excel(fajl, sheet_name="Tető", header=None).iloc[4:4 + m, 1:1 + m]
+    t = pd.read_excel(fajl, sheet_name=teto_lap, header=None).iloc[4:4 + m, 1:1 + m]
     TERTEK = {"++": 1.0, "+": 0.5, "-": -0.5, "--": -1.0}
     C = np.array([[TERTEK.get(str(v).strip(), 0.0) for v in row] for row in t.to_numpy()])
     C = C + C.T

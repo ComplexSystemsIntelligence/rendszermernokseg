@@ -27,10 +27,10 @@ o.append(r"\addplot[draw=peSotet, fill=peSzurkeH, mark=*, only marks, mark size=
 o.append(r"\addplot[draw=peKiemel, fill=peKiemel, mark=*, only marks, mark size=3.4pt] coordinates {" +
          " ".join(f"({a['koltseg']},{a['elerhetoseg']})" for a in nd) + "};")
 for a in d:
-    pos = "above left" if not dominalt(a) else "below right"
+    pos = "above left" if not dominalt(a) and a["kod"] != "V5" else "below right"   # V5 felirata különben a költségkeret vonalára esne
     o.append(rf"\node[font=\scriptsize, {pos}, inner sep=2pt] at (axis cs:{a['koltseg']},{a['elerhetoseg']}) {{{a['kod']}}};")
 o.append(r"\draw[peKek, dash pattern=on 4pt off 2pt, line width=0.9pt] (axis cs:80,84) -- (axis cs:80,98.5) node[pos=0.06, left, font=\scriptsize, text=peKek, align=right] {költségkeret\\80 MFt/év};")
-o.append(r"\node[font=\scriptsize, text=peKiemel, anchor=west] at (axis cs:86.5,96.2) {Pareto-front};")
+o.append(r"\node[font=\scriptsize, text=peKiemel, anchor=south east] at (axis cs:87.6,96.2) {Pareto-front};")
 o += [r"\end{axis}", r"\end{tikzpicture}", r"\end{document}"]
 (T / "pareto-bringa.tex").write_text("\n".join(o), encoding="utf-8")
 

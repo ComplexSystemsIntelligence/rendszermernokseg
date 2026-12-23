@@ -74,7 +74,7 @@ for j, c in enumerate(delphi.columns):
     ax.scatter(np.full(delphi[c].notna().sum(), j + 1) + np.linspace(-0.12, 0.12, delphi[c].notna().sum()),
                delphi[c].dropna(), color="#4F7FAD", s=18, zorder=3)
 ax.set_ylabel("becslés [hét]"); ax.grid(alpha=0.3)
-ax.set_title("Delphi-becslések körönként (narancs: medián)", fontsize=10)
+ax.set_title("Delphi-becslések körönként (türkiz: medián)", fontsize=10)
 plt.tight_layout(); plt.savefig("delphi_konvergencia.png", bbox_inches="tight", dpi=150); plt.show()
 '''),
     md("## Az ötletlista mérőszámai"),

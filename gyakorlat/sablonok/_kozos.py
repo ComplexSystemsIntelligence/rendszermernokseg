@@ -22,6 +22,7 @@ PE_LOGO = MAPPA.parents[1] / "_shared" / "logo" / "png" / "PE_cimer_nevjel_fekvo
 KEK = "285780"
 HALVANY = "E6EEF6"
 SARGA = "FFF4CC"
+LISTALAP = "Listák"
 BETU = "Arial"
 
 fej_font = Font(name=BETU, bold=True, color="FFFFFF")
@@ -133,8 +134,28 @@ def megjegyzes(cell, szoveg_):
     cell.comment = Comment(szoveg_, "Rendszermérnöki eszköztár")
 
 
+def _listalap(wb, ertekek):
+    """Rejtett segédlap a legördülő listák értékeinek; egy oszlop egy lista. A tartomány hivatkozását adja vissza."""
+    lap = wb[LISTALAP] if LISTALAP in wb.sheetnames else wb.create_sheet(LISTALAP)
+    lap.sheet_state = "hidden"
+    oszlop = 1
+    while lap.cell(row=1, column=oszlop).value is not None:
+        if [lap.cell(row=i, column=oszlop).value for i in range(1, len(ertekek) + 2)] == [*ertekek, None]:
+            break
+        oszlop += 1
+    for i, v in enumerate(ertekek, start=1):
+        lap.cell(row=i, column=oszlop, value=v)
+    b = get_column_letter(oszlop)
+    return f"'{LISTALAP}'!${b}$1:${b}${len(ertekek)}"
+
+
 def legordulo(ws, tartomany, ertekek, cim=None):
-    dv = DataValidation(type="list", formula1='"' + ",".join(ertekek) + '"', allow_blank=True)
+    # A közvetlenül megadott lista elválasztója a vessző: vesszős elemnél, törtszámnál és 255 karakter fölött cellatartomány kell.
+    if any(isinstance(v, float) or "," in str(v) for v in ertekek) or sum(len(str(v)) + 1 for v in ertekek) > 255:
+        forras = _listalap(ws.parent, ertekek)
+    else:
+        forras = '"' + ",".join(ertekek) + '"'
+    dv = DataValidation(type="list", formula1=forras, allow_blank=True)
     if cim:
         dv.promptTitle, dv.prompt = cim, "Válassz a listából"
     ws.add_data_validation(dv)
@@ -192,6 +213,8 @@ def diagram_kozos(ch, cim, x_cim=None, y_cim=None, szel=18, mag=9):
 
 def mentes(wb, nev):
     utvonal = MAPPA / nev
+    if LISTALAP in wb.sheetnames:  # a rejtett listalap mindig az utolsó
+        wb.move_sheet(LISTALAP, len(wb.sheetnames))
     wb.save(utvonal)
     return utvonal
 

@@ -7,7 +7,7 @@ CELLAK = [
     fejresz(NEV, CIM, """
 A notebook
 
-1. az elemek MTBF- és MTTR-adataiból kiszámítja a blokkok és a rendszer megbízhatóságát és rendelkezésre állását;
+1. az elemek MTTF- és MTTR-adataiból kiszámítja a blokkok és a rendszer megbízhatóságát és rendelkezésre állását;
 2. megmutatja, melyik elem mennyivel járul hozzá az éves állásidőhöz;
 3. Monte Carlo-szimulációval (váltakozó működés–javítás) ellenőrzi az analitikus eredményt, és megmutatja az éves állásidő szórását;
 4. egy $k$-ból-$n$ példán (a VárosiBringa dokkolóállomása) bemutatja, hogyan függ az állomás rendelkezésre állása a követelményként megadott $k$ értéktől.
@@ -27,8 +27,8 @@ from scipy.stats import binom
 if SAJAT_SABLON:
     fajl = sablon_betoltese("rbd_sablon.xlsx")
     el = pd.read_excel(fajl, sheet_name="Elemek", header=4).iloc[:, :6]
-    el.columns = ["id", "nev", "blokk", "MTBF", "MTTR", "forras"]
-    el = el[el["id"].notna() & el["MTBF"].notna()]
+    el.columns = ["id", "nev", "blokk", "MTTF", "MTTR", "forras"]
+    el = el[el["id"].notna() & el["MTTF"].notna()]
     t_kuld = float(pd.read_excel(fajl, sheet_name="Elemek", header=None).iloc[2, 2])
     bl = pd.read_excel(fajl, sheet_name="Blokkok", header=3).iloc[:, :4]
     bl.columns = ["blokk", "nev", "tipus", "k"]
@@ -38,11 +38,11 @@ if SAJAT_SABLON:
 else:
     el = pd.DataFrame({"id": ["E1", "E2", "E3", "E4", "E5", "E6"],
                        "nev": ["kobot", "csavarozó egység", "csavaradagoló", "lézerszkenner", "cellavezérlő", "UM-7 kézi tartalék"],
-                       "blokk": ["B1"] * 5 + ["B2"], "MTBF": [8000, 2000, 1500, 20000, 30000, 490], "MTTR": [4, 1, 0.5, 2, 3, 10]})
+                       "blokk": ["B1"] * 5 + ["B2"], "MTTF": [8000, 2000, 1500, 20000, 30000, 490], "MTTR": [4, 1, 0.5, 2, 3, 10]})
     bl = pd.DataFrame({"blokk": ["B1", "B2"], "nev": ["KoboCella soros ága", "UM-7 kézi tartalék"], "tipus": ["soros", "soros"], "k": [None, None]})
     t_kuld, rendszer_tipus, H = 7.5, "párhuzamos", 3450
-el["MTBF"] = el["MTBF"].astype(float); el["MTTR"] = el["MTTR"].astype(float)
-el["A"] = el.MTBF / (el.MTBF + el.MTTR); el["R"] = np.exp(-t_kuld / el.MTBF)
+el["MTTF"] = el["MTTF"].astype(float); el["MTTR"] = el["MTTR"].astype(float)
+el["A"] = el.MTTF / (el.MTTF + el.MTTR); el["R"] = np.exp(-t_kuld / el.MTTF)
 el
 '''),
     md("## Blokkok és rendszer"),
@@ -65,8 +65,8 @@ R_rsz = blokk_ertek(rendszer_tipus, eredm.R); A_rsz = blokk_ertek(rendszer_tipus
 print(eredm.to_string(index=False))
 print(f"\\nRendszer ({rendszer_tipus}): R({t_kuld:g} h) = {R_rsz:.6f}, A = {A_rsz:.6f}, várható éves állásidő {(1 - A_rsz) * H:.2f} h")
 b1 = el[el.blokk == eredm.blokk.iloc[0]]
-lam = (1 / b1.MTBF).sum()
-print(f"Az első blokk: λ = {lam:.3e} 1/h, MTBF = {1 / lam:.0f} h, évente {lam * H:.1f} meghibásodás, állásidő {(1 - eredm.A.iloc[0]) * H:.1f} h")
+lam = (1 / b1.MTTF).sum()
+print(f"Az első blokk: λ = {lam:.3e} 1/h, MTTF = {1 / lam:.0f} h, évente {lam * H:.1f} meghibásodás, állásidő {(1 - eredm.A.iloc[0]) * H:.1f} h")
 '''),
     md("## Monte Carlo-ellenőrzés az első blokkra"),
     code('''
@@ -78,7 +78,7 @@ for n in range(N):
     for _, e in b1.iterrows():
         t = 0.0
         while t < H:
-            t += rng.exponential(e.MTBF)
+            t += rng.exponential(e.MTTF)
             if t >= H:
                 break
             d = rng.exponential(e.MTTR)

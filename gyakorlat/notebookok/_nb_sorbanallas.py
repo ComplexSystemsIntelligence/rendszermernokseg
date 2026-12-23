@@ -12,7 +12,7 @@ A notebook
 3. diszkrét eseményű szimulációval modellezi a teljes javítóműhelyt (öt egymást követő munkahely), és összeveti az eredményt a képletekkel;
 4. megmutatja, hogyan alakul a sor egy napon belül, ha a kerékpárok reggel sűrűbben érkeznek.
 
-A beépített példa a VárosiBringa javítóműhelye (kézikönyv 19. és 21. fejezet; Kendall, 1953; Kingman, 1961; Hopp és Spearman, 2008; Law, 2015).
+A beépített példa a VárosiBringa javítóműhelye (kézikönyv 14. és 16. fejezet; Kendall, 1953; Kingman, 1961; Hopp és Spearman, 2008; Law, 2015).
 """, sablon="sorbanallas_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Sorbanállási modellek eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött sorbanallas_sablon.xlsx (Változatok lap)

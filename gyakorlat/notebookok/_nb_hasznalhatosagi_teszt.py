@@ -12,7 +12,7 @@ A notebook
 3. megtervezi a résztvevők számát formatív (problémafeltáró) és összegző (célérték-igazoló) tesztre;
 4. beépített példával két prototípust is összevet.
 
-A beépített példa a VárosiBringa kölcsönző alkalmazásának két prototípusa, 12 résztvevővel (kézikönyv 11. és 24. fejezet; ISO 9241-11; Nielsen és Landauer, 1993; Agresti és Coull, 1998; Sauro és Lewis, 2016).
+A beépített példa a VárosiBringa kölcsönző alkalmazásának két prototípusa, 12 résztvevővel (kézikönyv 11. és 19. fejezet; ISO 9241-11; Nielsen és Landauer, 1993; Agresti és Coull, 1998; Sauro és Lewis, 2016).
 """, sablon="hasznalhatosagi_teszt_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Használhatósági teszt eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött hasznalhatosagi_teszt_sablon.xlsx
@@ -166,7 +166,7 @@ plt.tight_layout(); plt.savefig("hasznalhatosagi_teszt.png", bbox_inches="tight"
 '''),
     md("""## Értelmezés
 
-- A 12 fős formatív teszt a problémák becslés szerint mintegy 98%-át feltárta; a csak egyszer észlelt probléma jelzi, hogy a valóságban ennél valamivel kevesebbet.
+- A 12 fős formatív teszt a problémák becslés szerint mintegy 99%-át feltárta; a csak egyszer észlelt probléma jelzi, hogy a valóságban ennél valamivel kevesebbet.
 - A sikerarányok intervallumai 12 résztvevőnél szélesek: a teszt alkalmas a problémák feltárására és két változat durva összevetésére, de nem alkalmas egy 85–90%-os célérték igazolására.
 - Az összegző teszt résztvevőszáma gyorsan nő, ahogy a várható arány közelít a célértékhez; ilyenkor az üzemi adatok (naplók) adnak elég nagy mintát.
 """),

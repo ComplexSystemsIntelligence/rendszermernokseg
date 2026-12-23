@@ -49,6 +49,9 @@ PELDA = [
 if SAJAT_SABLON:
     fajl = sablon_betoltese("kontextusdiagram_sablon.xlsx")
     df = pd.read_excel(fajl, sheet_name="Interfészlista", header=3)
+    if df["Külső entitás"].isna().all():
+        print("Az „Interfészlista” lap üres, ezért a sablon kitöltött példalapját rajzolom fel. Saját elemzéshez töltsd ki a beviteli lapot.")
+        df = pd.read_excel(fajl, sheet_name="Példa – interfészek", header=3)
     df = df.rename(columns={"Külső entitás": "entitas", "Kölcsönhatás (mi megy át a határon?)": "kolcsonhatas",
                             "Irány (be/ki)": "irany", "Típus": "tipus"})
     df = df.dropna(subset=["entitas"])[["entitas", "kolcsonhatas", "irany", "tipus"]]

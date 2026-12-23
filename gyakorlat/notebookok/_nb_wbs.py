@@ -32,10 +32,10 @@ rng = np.random.default_rng(26)
     code('''
 if SAJAT_SABLON:
     fajl = sablon_betoltese("wbs_sablon.xlsx")
-    w = pd.read_excel(fajl, sheet_name="WBS", header=3).iloc[:60, :5]
+    w = pd.read_excel(fajl, sheet_name="WBS", header=3, dtype=str).iloc[:60, :5]
     w.columns = ["kod", "nev", "felelos", "koltseg", "kesz"]
-    w = w[w.kod.notna()].copy(); w["kod"] = w.kod.astype(str)
-    t = pd.read_excel(fajl, sheet_name="Ütemezés", header=5).iloc[:40, :12]
+    w = w[w.kod.notna()].copy()   # a kódok szövegként kellenek: az 1.10 nem 1.1
+    t = pd.read_excel(fajl, sheet_name="Ütemezés", header=5, dtype=str).iloc[:40, :12]
     t.columns = ["id", "nev", "wbs", "o", "m", "p", "te", "sd", "e1", "e2", "e3", "e4"]
     t = t[t.id.notna()].copy()
     t["elozok"] = [[str(x) for x in r if pd.notna(x) and str(x).strip()] for r in t[["e1", "e2", "e3", "e4"]].to_numpy()]

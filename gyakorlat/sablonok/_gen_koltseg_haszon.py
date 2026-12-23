@@ -38,7 +38,7 @@ def keszit():
             12: lambda r: f'=IF(A{r}="","",IF(I{r}<1,"B/C < 1: kiesik",""))'}
     u = tablazat(ws, 6, fej, [7, 30, 12, 13, 12, 12, 14, 14, 9, 14, 13, 18], sor, bemeneti_oszlopok=range(1, 7), kepletek=kepl,
                  uressor=NA - len(sor), formatumok={7: "0.0", 8: "0.0", 9: "0.00", 10: "0.0", 11: "0.0"})
-    legordulo(ws, f"F7:F{u}", ["0.5", "0.75", "1"])
+    legordulo(ws, f"F7:F{u}", [0.5, 0.75, 1.0])
     # növekményes elemzés
     nv = wb.create_sheet("Növekményes")
     cimsor(nv, "Növekményes elemzés", "Csak a B/C ≥ 1 alternatívák, növekvő költség szerint; a védő (eddigi legjobb) és a kihívó összevetése.")

@@ -33,6 +33,9 @@ PELDA = [
 if SAJAT_SABLON:
     fajl = sablon_betoltese("erdekelt_felek_sablon.xlsx")
     ny = pd.read_excel(fajl, sheet_name="Nyilvántartás", header=3)
+    if ny["Érdekelt fél"].notna().sum() < 2:   # csak a mintasor van benne
+        print("A „Nyilvántartás” lap nincs kitöltve, ezért a sablon példalapjával dolgozom. Saját elemzéshez töltsd ki a beviteli lapot.")
+        ny = pd.read_excel(fajl, sheet_name="Példa – VárosiBringa", header=3)
     ny = ny.rename(columns={"Érdekelt fél": "nev", "Hatalom (1–5)": "H", "Érdekeltség (1–5)": "E",
                             "Legitim követelés? (1/0)": "L", "Sürgős? (1/0)": "S"})
     ny = ny.dropna(subset=["nev", "H", "E"])[["nev", "H", "E", "L", "S"]]

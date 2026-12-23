@@ -19,7 +19,7 @@ A notebook
 3. a folyamatmodell megengedett követéseivel összevetve megkeresi az eltérő eseteket (megfelelőség-ellenőrzés);
 4. a teljesítményt esetcsoportonként elemzi, és az erőforrás-nézőpontból kimutatja, mely rendeléseket előzték meg az átsorolt rendelések.
 
-A beépített példa a ForgácsTech MES-ének szimulált eseménynaplója az első három hónapból, 300 rendeléssel (kézikönyv 20. és 25. fejezet; van der Aalst, 2016). A teljes eszköztárhoz (például induktív bányászó algoritmus, tokenalapú visszajátszás) a `pm4py` könyvtár ajánlott (Berti és mtsai, 2019).
+A beépített példa a ForgácsTech MES-ének szimulált eseménynaplója az első három hónapból, 300 rendeléssel (kézikönyv 15. és 20. fejezet; van der Aalst, 2016). A teljes eszköztárhoz (például induktív bányászó algoritmus, tokenalapú visszajátszás) a `pm4py` könyvtár ajánlott (Berti és mtsai, 2019).
 """, sablon="folyamatbanyaszat_sablon.xlsx", eszkozlap="Gyakorlati útmutató, Folyamatbányászat alapjai eszközlap"),
     code('''
 SAJAT_SABLON = False   # True: a kitöltött folyamatbanyaszat_sablon.xlsx (Napló és Esetek lap)

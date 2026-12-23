@@ -23,7 +23,7 @@ def keszit():
         "■ Követések: a közvetlen követési mátrix; pirosak a modellben nem szereplő, de a naplóban előforduló követések.",
         "■ Esetek: esetenként a rendelés dátuma és a határidő (bemenet), valamint az átfutás, a késés, az átsorolás és a modelltől való eltérés (számított).",
         "■ Összesítés: adatminőség és a fő mutatók.",
-        "A kitöltött példa a ForgácsTech MES-ének szimulált eseménynaplója az első három hónapból: 300 rendelés (kézikönyv 20. és 25. fejezet).",
+        "A kitöltött példa a ForgácsTech MES-ének szimulált eseménynaplója az első három hónapból: 300 rendelés (kézikönyv 15. és 20. fejezet).",
         "Források: van der Aalst: Process Mining (2016); Dumas és mtsai: Fundamentals of Business Process Management (2018).",
     ])
 

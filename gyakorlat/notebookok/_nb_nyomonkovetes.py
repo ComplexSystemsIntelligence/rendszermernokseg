@@ -39,6 +39,10 @@ if SAJAT_SABLON:
     fajl = sablon_betoltese("nyomonkovetes_sablon.xlsx")
     el = pd.read_excel(fajl, sheet_name="Elemek", header=3).dropna(subset=["Azonosító"])
     ka = pd.read_excel(fajl, sheet_name="Kapcsolatok", header=3).dropna(subset=["Szülő azonosító"])
+    if el.empty:
+        print("Az „Elemek” lap üres, ezért a sablon kitöltött példalapjaival dolgozom. Saját elemzéshez töltsd ki a beviteli lapokat.")
+        el = pd.read_excel(fajl, sheet_name="Példa – Elemek", header=3).dropna(subset=["Azonosító"])
+        ka = pd.read_excel(fajl, sheet_name="Példa – Kapcsolatok", header=3).dropna(subset=["Szülő azonosító"])
     ELEMEK = list(zip(el["Azonosító"], el["Típus"]))
     KAPCS = list(zip(ka["Szülő azonosító"], ka["Gyerek azonosító"]))
 G = nx.DiGraph()
@@ -62,7 +66,10 @@ kovek = [n for n in G if tipus.get(n) in KOV]
 print("Árva elemek (nincs forrás):", arva)
 print("Lebontatlan elvárások / követelmények:", lebontatlan)
 print("Verifikáció nélküli követelmények:", verif_nelkul)
-print(f"Verifikációs lefedettség: {100 * (1 - len(verif_nelkul) / len(kovek)):.0f}% ({len(kovek) - len(verif_nelkul)}/{len(kovek)})")
+if kovek:
+    print(f"Verifikációs lefedettség: {100 * (1 - len(verif_nelkul) / len(kovek)):.0f}% ({len(kovek) - len(verif_nelkul)}/{len(kovek)})")
+else:
+    print("Nincs követelmény az elemek között: ellenőrizd a „Típus” oszlopot.")
 '''),
     md("## A nyomonkövetési lánc ábrája"),
     code('''

@@ -229,7 +229,7 @@ A KoboCella csapata a folyamat-FMEA struktúráját a kezelő HTA-jából ([-@se
 
 : A KoboCella folyamat-FMEA-jának részlete. $O'$, $D'$, RPN': a tervezett intézkedés utáni értékelés; a súlyosság egyik esetben sem változik. {#tbl-fmea-kobo tbl-colwidths="[15,12,14,4,4,4,6,21,5,5,6]"}
 
-Az elemzés legfontosabb tanulsága a fordított fedél: a nagy előfordulás és a gyenge észlelhetőség együtt adta a legmagasabb RPN-t. A csapat itt nem az észlelést javította (érzékelő), hanem az előfordulást szüntette meg hibabiztos kialakítással, összhangban a HEART-összehasonlítással ([-@sec-emberi-hiba]. szakasz). Mivel a fordított fedél fizikailag nem helyezhető be, az észlelhetőség is a legjobb értéket kapta: a hiba nem jöhet létre. A táblázat utolsó két sora a következő szakasz problémáját is mutatja: a hiányzó csavar intézkedés utáni RPN-je (48) azonos a motorház behelyezéséével (48), holott az előbbi a vevőnél tömítetlen motort, az utóbbi csak időveszteséget okoz.
+Az elemzés legfontosabb tanulsága a fordított fedél: a nagy előfordulás és a gyenge észlelhetőség együtt adta a legmagasabb RPN-t. A csapat itt nem az észlelést javította (érzékelő), hanem az előfordulást szüntette meg hibabiztos kialakítással, összhangban a HEART-összehasonlítással ([-@sec-emberi-hiba]. szakasz). Mivel a fordított fedél fizikailag nem helyezhető be, az észlelhetőség is a legjobb értéket kapta: a hiba nem jöhet létre. A táblázat negyedik és hatodik sora a következő szakasz problémáját is mutatja: a hiányzó csavar intézkedés utáni RPN-je (48) azonos a motorház behelyezéséével (48), holott az előbbi a vevőnél tömítetlen motort, az utóbbi csak időveszteséget okoz.
 :::
 
 ### A kockázati prioritásszám és korlátai {#sec-fmea-rpn}
@@ -351,13 +351,13 @@ A legtöbb ipari rendszert meghibásodás után megjavítják. A javítható ren
 
 A szakirodalom és a gyártói adatlapok a betűszavakat nem egységesen használják: sok helyen az MTBF a két hiba közötti átlagos *működési* időt jelenti. Egy adatlap értékét ezért mindig a definíciójával együtt kell átvenni.
 
-Ha a meghibásodás és a javítás is exponenciális eloszlású (állandó $\lambda$ meghibásodási és $\mu$ javítási rátával), a rendszer hosszú távon a ki nem esett idő meghatározott hányadában üzemképes. Ez a **belső (inherens) rendelkezésre állás**:
+Ha a meghibásodás és a javítás is exponenciális eloszlású (állandó $\lambda$ meghibásodási és $\mu$ javítási rátával), a rendszer hosszú távon az idő meghatározott hányadában üzemképes. Ez a **belső (inherens) rendelkezésre állás**:
 
 $$
 A = \frac{\mu}{\lambda + \mu} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}.
 $$ {#eq-rendelkezesre-allas}
 
-Ha egy gép átlagosan 100 óránként hibásodik meg, és a javítási ráta $\mu = 0{,}05$ 1/óra ($\text{MTTR} = 20$ óra), akkor $A = 100/120 = 0{,}833$. A belső rendelkezésre állás csak a javítás tényleges idejét veszi figyelembe; a gyakorlati (operatív) rendelkezésre állás a logisztikai és adminisztratív várakozást (alkatrészre, szerelőre várás) is tartalmazza, és ezért kisebb. A gyártásban a rendelkezésre állás az OEE egyik tényezője is ([-@sec-folyamatelemzes]. fejezet).
+Ha egy gép egy-egy javítás után átlagosan 100 órát működik a következő meghibásodásig ($\text{MTTF} = 100$ óra), és a javítási ráta $\mu = 0{,}05$ 1/óra ($\text{MTTR} = 20$ óra), akkor $A = 100/120 = 0{,}833$. A belső rendelkezésre állás csak a javítás tényleges idejét veszi figyelembe; a gyakorlati (operatív) rendelkezésre állás a logisztikai és adminisztratív várakozást (alkatrészre, szerelőre várás) is tartalmazza, és ezért kisebb. A gyártásban a rendelkezésre állás az OEE egyik tényezője is ([-@sec-folyamatelemzes]. fejezet).
 
 ### Rendszerek elemekből: soros, párhuzamos és $k$-ból-$n$ kapcsolás {#sec-megb-rbd}
 
@@ -418,7 +418,7 @@ A valós rendszerek blokkdiagramja soros és párhuzamos részek egymásba ágya
 A rendelkezésre állásra ugyanezek a képletek érvényesek, ha az elemek egymástól függetlenül hibásodnak meg és javíthatók.
 
 ::: {.eset eset="A" title="KoboCella: a cella rendelkezésre állása"}
-A KoboCella termelési funkciójához öt elem soros működése kell. A beszállítói adatlapok és a csapat becslése szerint az MTBF és az MTTR: kobot 8000 és 4 óra, csavarozó egység 2000 és 1 óra, csavaradagoló 1500 és 0,5 óra, lézerszkenner 20 000 és 2 óra, cellavezérlő 30 000 és 3 óra. A soros ág rendelkezésre állása 0,99847, ami évi 3450 üzemórával mintegy 5 óra műszaki állásidőt jelent ([-@fig-rbd-kobo]. ábra). A cella eredő meghibásodási rátája az elemek rátáinak összege, $\lambda = 1{,}375 \cdot 10^{-3}$ 1/óra, vagyis a cella átlagosan 727 óránként, évente mintegy 4,7-szer áll meg műszaki hiba miatt; egy 7,5 órás műszakot 0,99 valószínűséggel hiba nélkül teljesít.
+A KoboCella termelési funkciójához öt elem soros működése kell. A beszállítói adatlapok és a csapat becslése szerint az MTTF (az adatlapokon gyakran MTBF néven) és az MTTR: kobot 8000 és 4 óra, csavarozó egység 2000 és 1 óra, csavaradagoló 1500 és 0,5 óra, lézerszkenner 20 000 és 2 óra, cellavezérlő 30 000 és 3 óra. A soros ág rendelkezésre állása 0,99847, ami évi 3450 üzemórával mintegy 5 óra műszaki állásidőt jelent ([-@fig-rbd-kobo]. ábra). A cella eredő meghibásodási rátája az elemek rátáinak összege, $\lambda = 1{,}375 \cdot 10^{-3}$ 1/óra, vagyis a cella átlagosan 727 óránként, évente mintegy 4,7-szer áll meg műszaki hiba miatt; egy 7,5 órás műszakot 0,99 valószínűséggel hiba nélkül teljesít.
 
 ![A KoboCella termelési funkciójának megbízhatósági blokkdiagramja a leromlott üzemmód (UM-7) kézi tartalékával.](../abrak/gen/rbd-kobo.svg){#fig-rbd-kobo width=100%}
 
@@ -441,7 +441,7 @@ A hibafa építése fegyelmezett, ismétlődő gondolatmenet ([-@fig-hibafa-lepe
 
 A hibafa minőségi eredménye a **minimális vágathalmazok** listája. Egy vágathalmaz olyan alapesemény-kombináció, amely együtt előidézi a csúcseseményt; minimális, ha egyetlen eleme sem hagyható el. A vágathalmazokból azonnal látszik a rendszer gyenge pontja: az egyelemű minimális vágathalmazok az **egypontos hibák**, amelyek egyedül is a csúcseseményhez vezetnek, a kételeműekhez két független hiba kell, és így tovább. A tervező ezért először az egypontos hibákat keresi, és ahol lehet, egy újabb gáttal kételeművé teszi őket.
 
-A mennyiségi kiértékelés a vágathalmazokon nyugszik. Független alapesemények esetén egy vágathalmaz valószínűsége elemeinek szorzata, a csúcseseményé kis valószínűségeknél jó közelítéssel a vágathalmazok valószínűségének összege (ritkaesemény-közelítés). A kapuk szintjén is lehet számolni (ÉS-kapu: a bemenetek szorzata; VAGY-kapu: $1 - \prod (1 - p_i)$), de csak akkor, ha nincs ismétlődő esemény; különben a számítás hibás, mégpedig mindig a túl optimista irányba. A hibafa legfőbb erőssége, hogy az egyidejűleg fennálló hibák valószínűségét is értékelni tudja; korlátja, hogy egyetlen, előre megnevezett csúcseseményt vizsgál, és a teljes fák nagyon nagyok lehetnek [@vesely1981; @ericson2015; @goldberg1994toolbox, 3.6. szakasz]. Az elemzés végén érdemes azt is megnézni, melyik alapesemény mennyit nyom a latban. A **fontossági mutatók** közül a Birnbaum-mutató azt méri, mennyit változik a csúcsesemény valószínűsége, ha az alapesemény biztosan bekövetkezik, illetve biztosan nem; a Fussell–Vesely-mutató azt, hogy a csúcsesemény valószínűségének mekkora része jön azokból a vágathalmazokból, amelyekben az esemény szerepel [@vesely1981].
+A mennyiségi kiértékelés a vágathalmazokon nyugszik. Független alapesemények esetén egy vágathalmaz valószínűsége elemeinek szorzata, a csúcseseményé kis valószínűségeknél jó közelítéssel a vágathalmazok valószínűségének összege (ritkaesemény-közelítés). A kapuk szintjén is lehet számolni (ÉS-kapu: a bemenetek szorzata; VAGY-kapu: $1 - \prod (1 - p_i)$), de csak akkor, ha nincs ismétlődő esemény; különben a számítás hibás. Ha az ismétlődő esemény egy ÉS-kapu több bemenete alatt is szerepel, az eredmény túl optimista, és éppen ez a veszélyesebb eset; VAGY-kapunál túl pesszimista. A hibafa legfőbb erőssége, hogy az egyidejűleg fennálló hibák valószínűségét is értékelni tudja; korlátja, hogy egyetlen, előre megnevezett csúcseseményt vizsgál, és a teljes fák nagyon nagyok lehetnek [@vesely1981; @ericson2015; @goldberg1994toolbox, 3.6. szakasz]. Az elemzés végén érdemes azt is megnézni, melyik alapesemény mennyit nyom a latban. A **fontossági mutatók** közül a Birnbaum-mutató azt méri, mennyit változik a csúcsesemény valószínűsége, ha az alapesemény biztosan bekövetkezik, illetve biztosan nem; a Fussell–Vesely-mutató azt, hogy a csúcsesemény valószínűségének mekkora része jön azokból a vágathalmazokból, amelyekben az esemény szerepel [@vesely1981].
 
 ::: {.eset eset="A" title="KoboCella: hibafa egy biztonsági csúcseseményre"}
 A PHA ([-@sec-kock-pha]. szakasz) szerint a KoboCella legfontosabb biztonsági veszélye a kobotkar ütközése a kezelővel. A csapat hibafát szerkesztett arra a csúcseseményre, hogy a kezelőt teljes sebességű kobotkar éri ([-@fig-hibafa-kobo]. ábra). Ehhez három feltételnek kell együtt teljesülnie: a kezelő a közös térben van (E1), elmarad a sebességcsökkentés (a szkenner nem érzékel, E2, vagy a biztonsági vezérlés hibás, E3), és nem működik az erőhatárolás (E4 vagy ugyanaz az E3).
@@ -485,7 +485,7 @@ A klasszikus megbízhatósági számítás alkatrész-adatbázisok és gyártói
 :::
 
 ::: {.hiba title="Függetlenség ott, ahol nincs"}
-A soros és párhuzamos képletek, a hibafa kapuképletei és az eseményfa szorzatai mind függetlenséget feltételeznek. Ha egy esemény több ágban is szerepel (ismétlődő esemény), vagy a redundáns elemeknek közös okuk van (tápellátás, szoftver, karbantartó), a kapuszintű számítás nagyságrendekkel is tévedhet, és mindig a túl optimista irányba. A minimális vágathalmazokon alapuló számítás és a közös okú hibák külön vizsgálata a megoldás.
+A soros és párhuzamos képletek, a hibafa kapuképletei és az eseményfa szorzatai mind függetlenséget feltételeznek. Ha egy esemény több ágban is szerepel (ismétlődő esemény), vagy a redundáns elemeknek közös okuk van (tápellátás, szoftver, karbantartó), a kapuszintű számítás nagyságrendekkel is tévedhet, és a redundáns ágaknál a túl optimista irányba. A minimális vágathalmazokon alapuló számítás és a közös okú hibák külön vizsgálata a megoldás.
 :::
 
 ::: {.osszefoglalo}
@@ -573,7 +573,7 @@ A „teljes sebesség engedélyezése” beavatkozásra (biztonsági vezérlés 
 
 : Nem biztonságos beavatkozások a „teljes sebesség engedélyezése” beavatkozásra. {#tbl-uca-kobo tbl-colwidths="[16,70,14]"}
 
-A forgatókönyvek közül három vezetett tervezési változáshoz. Először: a szkenner védőmezejét karbantartás után rosszul állítják vissza, így a biztonsági vezérlés folyamatmodellje szerint a zóna üres, holott nem az; erre a mezőkonfiguráció ellenőrzése és a napi indítási próba lett a válasz (az FMEA F7 sora, [-@sec-fmea]. szakasz). Másodszor: a kezelő egy olyan irányból is beléphet, amelyet a tálcaállvány takar a szkenner elől; az elrendezést módosították. Harmadszor: a kezelő „nyugtázás” beavatkozása veszélyes, ha a hibás darab még nincs a selejtdobozban (H2). Ezt a forgatókönyvet a csapat a próbaüzemben meg is figyelte ([-@sec-automatizalas]. szakasz), és fizikai cselekvéshez kötötte. Az STPA tehát olyan okokat is feltárt, amelyek egyetlen alkatrész meghibásodásával sem írhatók le.
+A forgatókönyvek közül három vezetett tervezési változáshoz. Először: a szkenner védőmezejét karbantartás után rosszul állítják vissza, így a biztonsági vezérlés folyamatmodellje szerint a zóna üres, holott nem az; erre a mezőkonfiguráció ellenőrzése és a napi indítási próba lett a válasz (a hibamód a Gyakorlati útmutató FMEA-eszközlapján is szerepel, az F7 sorban). Másodszor: a kezelő egy olyan irányból is beléphet, amelyet a tálcaállvány takar a szkenner elől; az elrendezést módosították. Harmadszor: a kezelő „nyugtázás” beavatkozása veszélyes, ha a hibás darab még nincs a selejtdobozban (H2). Ezt a forgatókönyvet a csapat a próbaüzemben meg is figyelte ([-@sec-automatizalas]. szakasz), és fizikai cselekvéshez kötötte. Az STPA tehát olyan okokat is feltárt, amelyek egyetlen alkatrész meghibásodásával sem írhatók le.
 :::
 
 ### Ember–robot együttműködés biztonsága {#sec-bizt-kobot}
@@ -592,7 +592,7 @@ A [-@sec-automatizalas]. szakasz szerint a KoboCella csapata a sebesség- és t�
 :::
 
 ::: {.kitekintes title="Biztonság és kiberbiztonság"}
-A hálózatra kötött gépekben a biztonsági funkciókat szándékos támadás is veszélyeztetheti: egy manipulált konfiguráció vagy szoftverfrissítés ugyanúgy hamis folyamatmodellt adhat a biztonsági vezérlésnek, mint egy véletlen hiba. A 2025-ös robotbiztonsági szabványok ezért már kiberbiztonsági szempontokat is tartalmaznak, és a rendszerelméleti szemlélet a szándékos fenyegetéseket is az irányítási struktúra keretében, hamis visszacsatolásként vagy jogosulatlan beavatkozásként vizsgálhatja. A ForgácsTech kockázati nyilvántartásának kibertámadási kockázata ([-@sec-kockazat]. szakasz) ugyanennek a kérdésnek a projektszintű megjelenése.
+A hálózatra kötött gépekben a biztonsági funkciókat szándékos támadás is veszélyeztetheti: egy manipulált konfiguráció vagy szoftverfrissítés ugyanúgy hamis folyamatmodellt adhat a biztonsági vezérlésnek, mint egy véletlen hiba. A 2025-ös robotbiztonsági szabványok ezért már kiberbiztonsági szempontokat is tartalmaznak, és a rendszerelméleti szemlélet a szándékos fenyegetéseket is az irányítási struktúra keretében, hamis visszacsatolásként vagy jogosulatlan beavatkozásként vizsgálhatja. A ForgácsTech teljes kockázati nyilvántartásában, a Gyakorlati útmutató kockázatimátrix-eszközlapján szereplő kibertámadás ugyanennek a kérdésnek a projektszintű megjelenése.
 :::
 
 ::: {.hiba title="A biztonság mint utólagos ráépítés"}
@@ -627,7 +627,7 @@ Gyakori, hogy a rendszert először a termelési funkciókra tervezik meg, és a
 16. Miért nevezzük az FMEA-t élő dokumentumnak?
 17. Egy alkatrész meghibásodási rátája állandó, $\lambda = 2 \cdot 10^{-4}$ 1/óra. Mennyi az MTTF, és mennyi a valószínűsége, hogy 1000 órát hiba nélkül működik?
 18. Három gép meghibásodásainak időpontja (óra): 1. gép 500, 1300, 2600, 4300, 6000; 2. gép 800, 1500, 3300, 5000, 7100; 3. gép 400, 1200, 2500, 4000, 5500. A javítási időt elhanyagolva mennyi az egyes gépek MTBF-je?
-19. Egy gép meghibásodásai között átlagosan 100 óra telik el, a javítási ráta 0,05 1/óra. Mennyi a rendelkezésre állása?
+19. Egy gép egy-egy javítás után átlagosan 100 órát működik a következő meghibásodásig, a javítási ráta 0,05 1/óra. Mennyi a rendelkezésre állása?
 20. Két 0,9 megbízhatóságú elem: mennyi a rendszer megbízhatósága sorosan és párhuzamosan?
 21. Mit jelent a Weibull-eloszlás $\beta = 3$ alakparamétere, és milyen karbantartási következménye van?
 22. Miért adhat túl optimista eredményt a párhuzamos redundancia képlete?

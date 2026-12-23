@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A megbízhatósági alapkapcsolások szövegbeli számpéldái (kézikönyv, 11.2. szakasz).
+"""A megbízhatósági alapkapcsolások szövegbeli számpéldái (kézikönyv, 12.3. szakasz).
 
 Futtatás: python3 _shared/esetek/megbizhatosag.py
 A szöveg minden itt kiszámolt számot ebből a kimenetből vesz át.

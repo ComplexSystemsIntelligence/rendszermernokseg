@@ -3,7 +3,7 @@
 ::: {.cel title="Eszközkártya"}
 - **Mire való?** Egy szerelősor vagy más ütemezett folyamat ütemidejének kiszámítása, a műveletek állomásokhoz és kezelőkhöz rendelése úgy, hogy egyik állomás se lépje túl az ütemidőt (és a hatékonysági tartalékot), és a munka egyenletesen oszoljon el.
 - **Tanulási eredmény:** az eszközlap feldolgozása után képes leszel kiszámítani az ütemidőt, a műveleteket állomásokhoz rendelni, és meghatározni a sor egyensúlyi veszteségét.
-- **V-lépés:** 6. Megvalósítás (a sor és a munkahelyek kialakítása); 4. Architektúra (az állomások számának és az automatizálás mértékének megválasztása); 9. Üzemeltetés (átrendezés keresletváltozáskor).
+- **V-lépés:** 6. Megvalósítás (a sor és a munkahelyek kialakítása); 4. Architektúra (az állomások számának és az automatizálás mértékének megválasztása); 10. Üzemeltetés (átrendezés keresletváltozáskor).
 - **Bemenet:** a kereslet és a rendelkezésre álló idő ugyanarra az időszakra, a tervezett berendezéshatékonyság, a műveletelemek ideje és típusa (kézi vagy gépi), a sorrendi kötöttségek.
 - **Kimenet:** ütemidő és ciklusidő-korlát, állomásidők, Yamazumi-diagram, elméleti minimális állomásszám, kiegyenlítési hatásfok, a sor kapacitása, a kezelők terhelése.
 - **Időigény:** tíz-húsz műveletelemre az időmérés után 1–2 óra.
@@ -35,7 +35,7 @@
 
 **Mintafeladat.** A KoboCella motorszerelő sora évi 140 ezer motort gyárt. Számítsd ki az ütemidőt és a ciklusidő-korlátot, oszd el a tizenkét műveletelemet állomásokra, és értékeld a sor kiegyenlítettségét Yamazumi-diagrammal.
 
-**Mintamegoldás.** A motorszerelő sor évi 3450 órában évi 140 ezer motort gyárt, az ütemidő 88,7 s; a tervezett 85%-os OEE miatt a ciklusidő-korlát 75,4 s (kézikönyv [6. fejezet](../../kezikonyv/fejezetek/06-kovetelmenyek.html)). A sor 12 műveletelemből áll; a [-@tbl-sor-kobo]. táblázat az öt állomást mutatja.
+**Mintamegoldás.** A motorszerelő sor évi 3450 órában évi 140 ezer motort gyárt, az ütemidő 88,7 s; a tervezett 85%-os OEE miatt a ciklusidő-korlát 75,4 s, amelyet a követelmény lefelé kerekítve 75 s-ban rögzít (kézikönyv [6. fejezet](../../kezikonyv/fejezetek/06-kovetelmenyek.html)). A sor 12 műveletelemből áll; a [-@tbl-sor-kobo]. táblázat az öt állomást mutatja.
 
 | Állomás | Műveletelemek | Kézi [s] | Gépi [s] | Állomásidő [s] | Kezelő |
 |:--|:--|--:|--:|--:|:--|
@@ -47,7 +47,7 @@
 
 : A KoboCella-sor jelenlegi kiegyenlítése. {#tbl-sor-kobo tbl-colwidths="[26,18,12,12,18,14]"}
 
-A munkatartalom 313,1 s; az ütemidőre elméletileg 4, a korlátra 5 állomás kell. Mind az öt állomás a korlát alatt van, a szűk keresztmetszet a KoboCella (74,1 s, a tartalék mindössze 1,3 s), a hatásfok 84,5%, a sor kapacitása 48,6 motor/óra az igényelt 40,6 mellett. A rangsorolt pozíciós súly heurisztika a korlátra és az ütemidőre is öt állomást ad: a négyállomásos elméleti minimumot a sorrendi kötöttségek és a berendezésekhez kötött gépi műveletek nem engedik elérni. A létszámot ezért a kezelői feladatok összevonásával lehet csökkenteni: ha a KoboCella kezelője átveszi a címkézést és a csomagolást, terhelése 53 s (az ütemidő 60%-a), a kezelők száma négy, a munkaerő-kihasználtság 44%-ról 56%-ra nő ([-@fig-sorkiegyenlites]. ábra).
+A munkatartalom 313,1 s; az ütemidőre elméletileg 4, a korlátra 5 állomás kell. Mind az öt állomás a korlát alatt van, a szűk keresztmetszet a KoboCella (74,1 s; a tartalék mindössze 1,3 s, a 75 s-os követelményhez képest pedig 0,9 s), a hatásfok 84,5%, a sor kapacitása 48,6 motor/óra az igényelt 40,6 mellett. A rangsorolt pozíciós súly heurisztika a korlátra és az ütemidőre is öt állomást ad: a négyállomásos elméleti minimumot a sorrendi kötöttségek és a berendezésekhez kötött gépi műveletek nem engedik elérni. A létszámot ezért a kezelői feladatok összevonásával lehet csökkenteni: ha a KoboCella kezelője átveszi a címkézést és a csomagolást, terhelése 53 s (az ütemidő 60%-a), a kezelők száma négy, a munkaerő-kihasználtság 44%-ról 56%-ra nő ([-@fig-sorkiegyenlites]. ábra).
 
 ![A sorrendi gráf, a Yamazumi-diagram és a kezelők kézi terhelése a jelenlegi és az összevont beosztásban. A notebookkal rajzolva.](../abrak/gen/nb-sorkiegyenlites.svg){#fig-sorkiegyenlites width=100%}
 
