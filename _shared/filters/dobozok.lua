@@ -59,7 +59,31 @@ local function megoldas(el)
   end
 end
 
+-- Videó: ::: {.video yt="azonosító" title="Videó: ..." data-felirat="hu"} rövid szöveg YouTube-hivatkozással :::
+-- A webes változatban beágyazott lejátszó (sütimentes youtube-nocookie cím), a PDF-ben és az EPUB-ban csak a doboz a hivatkozással.
+local function video(el)
+  local title = el.attributes["title"] or ""
+  local felirat = el.attributes["data-felirat"] or el.attributes["felirat"]
+  if is_latex() then
+    local b = { pandoc.RawBlock("latex", "\\begin{pedoboz}{projekt}{" .. latex_escape(title) .. "}") }
+    for _, x in ipairs(el.content) do table.insert(b, x) end
+    table.insert(b, pandoc.RawBlock("latex", "\\end{pedoboz}"))
+    return b
+  end
+  local b = { pandoc.RawBlock("html", '<div class="doboz doboz-video"><div class="doboz-cim">' .. html_escape(title) .. '</div><div class="doboz-tartalom">') }
+  if not FORMAT:match("epub") then
+    local src = "https://www.youtube-nocookie.com/embed/" .. el.attributes["yt"] .. "?rel=0"
+    if felirat then src = src .. "&amp;hl=" .. felirat .. "&amp;cc_load_policy=1&amp;cc_lang_pref=" .. felirat end
+    table.insert(b, pandoc.RawBlock("html", '<iframe class="video-keret" src="' .. src .. '" title="' .. html_escape(title) ..
+      '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'))
+  end
+  for _, x in ipairs(el.content) do table.insert(b, x) end
+  table.insert(b, pandoc.RawBlock("html", "</div></div>"))
+  return b
+end
+
 function Div(el)
+  if el.classes:includes("video") then return video(el) end
   if el.classes:includes("megoldas") then
     return megoldas(el)
   end
