@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-check quiz – Chapter 10: Concept selection and decision support</title><style>
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#00B0B9;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
+header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
+header::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:190px;background:var(--kiemel);transform:skewX(-20deg);opacity:.9}
+header .pe-logo{flex:0 0 auto;position:relative;z-index:1;padding-right:16px;border-right:1px solid rgba(255,255,255,.35)}
+header .pe-logo img{height:44px;display:block}
+header .szoveg{position:relative;z-index:1;max-width:calc(100% - 170px)}
+header h1{font-family:'Raleway','Segoe UI',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+header p{margin:.15rem 0 0;font-size:.9rem;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+section{background:#fff;border:1px solid #dbe2ea;border-left:5px solid var(--kek);border-radius:6px;padding:16px 20px;margin:14px 0}
+h2{font-family:'Raleway','Segoe UI',sans-serif;font-weight:700;font-size:1.15rem;color:var(--sotet);margin:.2rem 0 .8rem;line-height:1.35}
+.allitas{font-style:italic;font-size:1.05rem}
+.halado{height:6px;background:#dde5ee;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.csik{height:100%;background:var(--kek)}
+.qfej{display:flex;justify-content:space-between;font-size:.85rem;color:var(--szurke)}
+.qfej .tipus{font-style:italic}
+.opcio{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid #d3dbe4;border-radius:5px;cursor:pointer;background:#fff}
+.opcio:hover{background:var(--halvany)}
+.opcio input{margin-top:.3rem}
+.opcio .betu{font-weight:700;color:var(--kek);min-width:1.3rem}
+.opcio.helyes{border-color:var(--zold);background:var(--zoldh)}
+.opcio.rossz{border-color:var(--piros);background:var(--pirosh)}
+.parsor{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:6px 8px;margin:5px 0;border-radius:5px;border:1px solid #e1e7ee}
+.parsor.helyes{background:var(--zoldh);border-color:var(--zold)}.parsor.rossz{background:var(--pirosh);border-color:var(--piros)}
+.parsor .bal{font-weight:600}
+select,input[type=text]{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9c6d3;border-radius:4px;width:100%;background:#fff}
+.szamsor{display:flex;gap:10px;align-items:center;max-width:360px}
+.egyseg{white-space:nowrap;color:var(--szurke)}
+.megj{font-size:.85rem;color:var(--szurke)}
+.gombok{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:.95rem;background:var(--kek);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button.masodlagos{background:#fff;color:var(--kek);border:1px solid var(--kek)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cc0e4;outline-offset:2px}
+.visszajelzes{margin-top:14px;padding:12px 14px;border-radius:5px}
+.visszajelzes p{margin:.4rem 0 0}
+.visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
+.visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
+.visszajelzes.figyelem{background:#EAF8F9;border-left:4px solid var(--kiemel)}
+.link a,a{color:var(--kek)}
+.eredmeny{border-left-color:var(--zold)}
+.osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}
+.osszesito li{margin:6px 0}
+.osszesito .jel{display:inline-block;min-width:4.6rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.osszesito li.jo .jel{color:var(--zold)}.osszesito li.nemjo .jel{color:var(--piros)}
+.kis{font-size:.85rem}
+footer{max-width:860px;margin:0 auto;padding:0 18px 30px;font-size:.82rem;color:var(--szurke)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--halvany);color:var(--sotet);text-align:left;padding:7px 8px;border-bottom:2px solid var(--kek)}
+td{padding:7px 8px;border-bottom:1px solid #e3e8ee;vertical-align:top}
+td.sz{white-space:nowrap;font-weight:700;color:var(--kek)}
+@media (max-width:600px){header .szoveg{max-width:calc(100% - 60px)}header::after{width:80px}.parsor{grid-template-columns:1fr}body{font-size:16px}}
+</style><script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><header><div class="szoveg"><h1>Self-check quiz – Chapter 10: Concept selection and decision support</h1><p>Systems Engineering: Concepts and Methods</p></div></header>
+<main><section id="bevezeto"><h2>Chapter 10: Concept selection and decision support</h2></section><div id="tartalom"></div></main><footer><a href="../index.html">Materials for all lectures</a> · <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html">The chapter in the textbook</a> · Systems Engineering: Concepts and Methods – János Abonyi, University of Pannonia</footer><script>window.BANK={"fejezet": "10", "questions": [{"tipus": "tobb", "kerdes": "Which situations justify a formal decision analysis?", "valaszok": ["complex alternatives whose consequences are hard to understand without detailed analysis", "substantial uncertainty in the most important inputs", "several conflicting criteria and many different stakeholders", "every small, routine decision"], "helyes": [0, 1, 2], "szakasz": "sec-dont-elemek", "magyarazat": "Many decisions can simply be taken on the strength of clear information from the responsible specialist areas.", "id": "10-01"}, {"tipus": "par", "kerdes": "Match Tversky and Kahneman’s heuristic with its description.", "parok": [["representativeness", "judging how closely something resembles a typical pattern"], ["availability", "judging by how easily examples come to mind"], ["anchoring", "a starting value biases the estimate"]], "szakasz": "sec-dont-elemek", "magyarazat": "Tversky and Kahneman (1974); judgement is biased systematically and predictably.", "id": "10-02"}, {"tipus": "egy", "kerdes": "What did Johnson and Goldstein’s study of organ donation show?", "valaszok": ["that the design of the choice situation, the default, itself influences the outcome: where consent is the default, the rate was above 85%", "that people always decide rationally", "that the default does not matter", "that explicit consent gives a higher rate"], "helyes": 0, "szakasz": "sec-dont-elemek", "magyarazat": "In countries requiring explicit consent the rate typically stayed below 30%.", "id": "10-03"}, {"tipus": "tobb", "kerdes": "What properties does a good measure (attribute) have according to Keeney and Gregory?", "valaszok": ["unambiguous and comprehensive", "direct", "operational", "understandable", "as complicated as possible"], "helyes": [0, 1, 2, 3], "szakasz": "sec-dont-kriteriumok", "magyarazat": "For weighted summation the independence of the criteria is added to these.", "id": "10-04"}, {"tipus": "egy", "kerdes": "What should be done with an alternative that does not meet a mandatory criterion?", "valaszok": ["it has to be rejected by go/no-go screening with a reason, and the exclusion has to be documented", "it receives a low score but stays in the ranking", "the mandatory criterion has to be dropped", "the weights have to be changed so that it wins"], "helyes": 0, "szakasz": "sec-dont-kriteriumok", "magyarazat": "Failure to meet a mandatory criterion is grounds for exclusion; the desirable criteria serve for ranking.", "id": "10-05"}, {"tipus": "egy", "kerdes": "How does the Pugh method work?", "valaszok": ["it compares every alternative with a chosen datum, criterion by criterion: better (+), same (S), worse (−)", "it rates every alternative with exact figures and weights them", "it compares the alternatives in pairs on Saaty’s scale", "it determines the Pareto front"], "helyes": 0, "szakasz": "sec-dont-pugh", "magyarazat": "Pugh (1991); the method encourages teamwork and helps to create hybrid concepts.", "id": "10-06"}, {"tipus": "egy", "kerdes": "Why should the signed total of a Pugh comparison not be treated as the final result?", "valaszok": ["because the pluses and minuses do not carry equal weight and do not stand for differences of equal size, so their sum is not a measurable quantity", "because it is always zero", "because the datum always wins", "because the standard forbids it"], "helyes": 0, "szakasz": "sec-dont-pugh", "magyarazat": "The Pugh method serves to weed out weak concepts and combine strengths; it does not decide for us.", "id": "10-07"}, {"tipus": "szam", "kerdes": "The “bad” level of a criterion is HUF 120 million, the “good” level HUF 0 million. What is the linear value score of an alternative costing HUF 78 million on a 0–10 scale?", "szakasz": "sec-dont-sulyozott", "valasz": 3.5, "tures": 0.05, "magyarazat": "(120 − 78)/(120 − 0) · 10 = 3.5.", "id": "10-08"}, {"tipus": "szam", "kerdes": "What is the ROC weight of the criterion ranked first when there are four criteria? (three decimal places)", "szakasz": "sec-dont-sulyozott", "valasz": 0.521, "tures": 0.002, "magyarazat": "w₁ = (1 + 1/2 + 1/3 + 1/4)/4 ≈ 0.521; the others are 0.271, 0.146 and 0.063.", "id": "10-09"}, {"tipus": "egy", "kerdes": "Who determines the weights in weighted scoring, and when?", "valaszok": ["the person or group with the final decision authority, in advance, before the scores of the alternatives are known", "the analysts, after the scoring", "the suppliers", "the weights are calculated from the scores"], "helyes": 0, "szakasz": "sec-dont-sulyozott", "magyarazat": "This way the analysts can rate without bias.", "id": "10-10"}, {"tipus": "egy", "kerdes": "What should be done if the result of the weighted scoring is close?", "valaszok": ["check the robustness of the ranking with a sensitivity analysis and present every close alternative to the decision-maker", "announce the winner", "change the weights until the difference is larger", "look for a new criterion that settles it"], "helyes": 0, "szakasz": "sec-dont-sulyozott", "magyarazat": "The sensitivity analysis may vary one factor at a time or be based on Monte Carlo simulation.", "id": "10-11"}, {"tipus": "igaz", "allitas": "The advantage of ROC weighting is that it does not over-weight the criteria at the top of the order either.", "helyes": false, "szakasz": "sec-dont-sulyozott", "magyarazat": "Quite the opposite: it asks only for an order, but heavily over-weights those at the top (with six criteria the first gets 0.408).", "id": "10-12"}, {"tipus": "szam", "kerdes": "The largest eigenvalue of a 3 × 3 pairwise comparison matrix is 3.08 (RI₃ = 0.58). What is the consistency ratio? (three decimal places)", "szakasz": "sec-dont-ahp", "valasz": 0.069, "tures": 0.002, "magyarazat": "CI = (3.08 − 3)/2 = 0.04; CR = 0.04/0.58 ≈ 0.069 < 0.10, so it is acceptable.", "id": "10-13"}, {"tipus": "egy", "kerdes": "When is AHP useful?", "valaszok": ["when we rely on verbal, pairwise judgements and the criteria are subjective", "when every criterion can be measured exactly in money", "when there are very many alternatives", "when there is no decision-maker"], "helyes": 0, "szakasz": "sec-dont-ahp", "magyarazat": "Saaty (1980, 1990); its drawbacks are the many comparisons and the possibility of rank reversal.", "id": "10-14"}, {"tipus": "egy", "kerdes": "Four variants (cost, performance): P (10, 70), Q (12, 80), R (14, 75), S (15, 90). Cost is to be minimised, performance maximised. Which variant is dominated?", "valaszok": ["R, because Q is both cheaper and better performing", "P, because its performance is the lowest", "S, because it is the most expensive", "none of them"], "helyes": 0, "szakasz": "sec-dont-pareto", "magyarazat": "The non-dominated variants (P, Q, S) approximate the Pareto front; choosing between them is a value judgement.", "id": "10-15"}, {"tipus": "igaz", "allitas": "Dominance analysis narrows the field without weights.", "helyes": true, "szakasz": "sec-dont-pareto", "magyarazat": "Weighted scoring and AHP, by contrast, aggregate into a single number, which requires weights, that is, value judgements.", "id": "10-16"}, {"tipus": "egy", "kerdes": "X costs 40 and brings a benefit of 60; Y costs 70 and brings 85 (present values). Which do you choose by incremental analysis if the budget is not fixed?", "valaszok": ["X, because for the increment ΔB/ΔC = 25/30 ≈ 0.83 < 1, so the extra cost is not worth it", "Y, because its benefit is greater", "Y, because both have a B/C ratio above 1", "neither"], "helyes": 0, "szakasz": "sec-dont-koltseg-haszon", "magyarazat": "The B/C ratio of X is 1.5, that of Y 1.21; if the budget is not fixed, the increment has to be examined.", "id": "10-17"}, {"tipus": "szam", "kerdes": "A benefit of 100 units a year for 3 years at an interest rate of 10%. What is the present value? (to a whole number)", "szakasz": "sec-dont-koltseg-haszon", "valasz": 249.0, "tures": 1.0, "magyarazat": "PV = 100 · (1/1.1 + 1/1.21 + 1/1.331) ≈ 90.9 + 82.6 + 75.1 ≈ 248.7.", "id": "10-18"}, {"tipus": "egy", "kerdes": "The rankings of three team members are A > B > D, B > D > A, D > A > B. What is the result of majority voting?", "valaszok": ["a cyclical group preference: A > B > D > A (Condorcet paradox)", "A is the winner", "D is the winner", "a three-way tie, but transitive"], "helyes": 0, "szakasz": "sec-dont-csoport", "magyarazat": "Each member is consistent, yet the group preference is not.", "id": "10-19"}, {"tipus": "egy", "kerdes": "What follows from the Condorcet paradox and Arrow’s theorem for systems engineering practice?", "valaszok": ["instead of simply adding up rankings by vote, a systematic procedure is needed that separates factual judgements from value judgements, and the decision has to be documented", "group decision-making is hopeless", "one person should always decide", "the vote has to be made secret"], "helyes": 0, "szakasz": "sec-dont-csoport", "magyarazat": "The methods presented do exactly this.", "id": "10-20"}, {"tipus": "par", "kerdes": "Match the method with its typical situation of use.", "parok": [["go/no-go screening", "always, first; only excludes, does not rank"], ["Pugh method", "early concept stage, many concepts"], ["weighted scoring", "well-defined alternatives, measurable criteria"], ["Pareto front", "two or three quantitative objectives, many design variants"]], "szakasz": "sec-dont-dokumentalas", "magyarazat": "The methods build on one another in the course of development.", "id": "10-21"}]};window.KONYV={"rovid": "systems-engineering", "hivatkozasok": {"sec-dont-elemek": {"szam": "10.1", "cim": "The elements and process of a decision", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-elemek"}, "sec-dont-kriteriumok": {"szam": "10.2", "cim": "Criteria and go/no-go screening", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-kriteriumok"}, "sec-dont-pugh": {"szam": "10.3", "cim": "The Pugh method", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-pugh"}, "sec-dont-sulyozott": {"szam": "10.4", "cim": "Weighted evaluation and utility functions", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-sulyozott"}, "sec-dont-ahp": {"szam": "10.5", "cim": "Pairwise comparison: the AHP", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-ahp"}, "sec-dont-pareto": {"szam": "10.6", "cim": "Dominance and the Pareto front", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-pareto"}, "sec-dont-koltseg-haszon": {"szam": "10.7", "cim": "Cost–benefit analysis", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-koltseg-haszon"}, "sec-dont-csoport": {"szam": "10.8", "cim": "Group decisions", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-csoport"}, "sec-dont-dokumentalas": {"szam": "10.9", "cim": "Comparing the methods and documenting the decision", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/10-decision.html#sec-dont-dokumentalas"}}};</script><script>// Self-check quiz: questions drawn from a question bank, with immediate explanations.
+// The data (BANK, KONYV) come from the JSON embedded by the generator. No external dependencies.
+(function () {
+  'use strict';
+  const B = window.BANK, K = window.KONYV;
+  const DB = 12;
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const kever = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = Math.random;
+  const tarol = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  };
+  const kulcs = 'teszt:' + K.rovid + ':' + B.fejezet;
+
+  // ---- drawing: stratified by section, mixed in type
+  function sorsol(osszes) {
+    const kerd = B.questions.slice();
+    if (osszes) return kever(kerd, rnd);
+    const szak = {};
+    kever(kerd, rnd).forEach(q => { (szak[q.szakasz || '-'] = szak[q.szakasz || '-'] || []).push(q); });
+    const sorok = kever(Object.values(szak), rnd);
+    const ki = [];
+    while (ki.length < Math.min(DB, kerd.length)) {
+      let volt = false;
+      for (const s of sorok) { if (s.length && ki.length < DB) { ki.push(s.shift()); volt = true; } }
+      if (!volt) break;
+    }
+    return ki;
+  }
+
+  let sor = [], idx = 0, pont = 0, valaszok = [];
+
+  function szam(s) {
+    s = String(s).replace(/\s/g, '');
+    s = s.includes('.') ? s.replace(/,/g, '') : s.replace(',', '.');   // 1,234.5 or 0,5
+    return parseFloat(s);
+  }
+  function fmt(x) { return String(x); }
+
+  function szakaszLink(q) {
+    if (!q.szakasz || !K.hivatkozasok[q.szakasz]) return null;
+    const h = K.hivatkozasok[q.szakasz];
+    return el('a', { href: h.url, target: '_blank', rel: 'noopener' }, 'Textbook: ' + h.szam + ' ' + h.cim);
+  }
+
+  function kerdesNezet() {
+    const q = sor[idx];
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const halado = el('div', { class: 'halado' }, el('div', { class: 'csik', style: 'width:' + (100 * idx / sor.length) + '%' }));
+    const fej = el('div', { class: 'qfej' }, el('span', {}, 'Question ' + (idx + 1) + ' of ' + sor.length), el('span', { class: 'tipus' }, {
+      egy: 'one correct answer', tobb: 'more than one answer may be correct', igaz: 'true or false', szam: 'calculation', par: 'matching'
+    }[q.tipus] || ''));
+    const doboz = el('section', { class: 'kerdes', 'aria-live': 'polite' });
+    doboz.append(el('h2', {}, q.kerdes || q.allitas));
+    if (q.tipus === 'igaz' && q.kerdes && q.allitas) doboz.append(el('p', { class: 'allitas' }, '“' + q.allitas + '”'));
+    const urlap = el('form', { class: 'valaszok', onsubmit: e => { e.preventDefault(); ellenoriz(); } });
+    let olvas;
+    if (q.tipus === 'egy' || q.tipus === 'tobb') {
+      const sorrend = kever(q.valaszok.map((v, i) => i), rnd);
+      const t = q.tipus === 'egy' ? 'radio' : 'checkbox';
+      sorrend.forEach((i, j) => {
+        urlap.append(el('label', { class: 'opcio' }, el('input', { type: t, name: 'v', value: i }), el('span', { class: 'betu' }, 'ABCDEFGH'[j] + ')'), el('span', {}, q.valaszok[i])));
+      });
+      olvas = () => [...urlap.querySelectorAll('input:checked')].map(x => +x.value);
+    } else if (q.tipus === 'igaz') {
+      ['True', 'False'].forEach((v, i) => urlap.append(el('label', { class: 'opcio' }, el('input', { type: 'radio', name: 'v', value: i === 0 ? '1' : '0' }), el('span', {}, v))));
+      olvas = () => { const x = urlap.querySelector('input:checked'); return x ? x.value === '1' : null; };
+    } else if (q.tipus === 'szam') {
+      const inp = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Answer' });
+      urlap.append(el('div', { class: 'szamsor' }, inp, el('span', { class: 'egyseg' }, q.egyseg || '')));
+      urlap.append(el('p', { class: 'megj' }, 'Use a decimal point (a decimal comma is also accepted)' + (q.tures ? '; tolerance ±' + fmt(q.tures) + (q.relativ ? '%' : '') + '.' : '.')));
+      olvas = () => inp.value.trim() === '' ? null : szam(inp.value);
+      setTimeout(() => inp.focus(), 50);
+    } else if (q.tipus === 'par') {
+      const jobb = kever(q.parok.map((p, i) => i), rnd);
+      q.parok.forEach((p, i) => {
+        const s = el('select', { 'data-i': i }, el('option', { value: '' }, '– choose –'), ...jobb.map(j => el('option', { value: j }, q.parok[j][1])));
+        urlap.append(el('div', { class: 'parsor' }, el('span', { class: 'bal' }, p[0]), s));
+      });
+      olvas = () => [...urlap.querySelectorAll('select')].map(s => s.value === '' ? null : +s.value);
+    }
+    const gombok = el('div', { class: 'gombok' }, el('button', { type: 'submit' }, 'Check'));
+    urlap.append(gombok);
+    doboz.append(urlap);
+    const visszajelzes = el('div', { class: 'visszajelzes', hidden: '' });
+    urlap.insertBefore(visszajelzes, gombok);
+    tart.append(halado, fej, doboz);
+
+    function ellenoriz() {
+      const v = olvas();
+      if (v == null || (Array.isArray(v) && (v.length === 0 || v.some(x => x == null) && q.tipus === 'par'))) {
+        visszajelzes.hidden = false; visszajelzes.className = 'visszajelzes figyelem';
+        visszajelzes.textContent = 'Please answer first!'; return;
+      }
+      let jo = false, reszpont = 0, helyesSzoveg = '';
+      if (q.tipus === 'egy') { jo = v.length === 1 && v[0] === q.helyes; helyesSzoveg = q.valaszok[q.helyes]; }
+      else if (q.tipus === 'tobb') {
+        const h = new Set(q.helyes); jo = v.length === h.size && v.every(x => h.has(x));
+        helyesSzoveg = q.helyes.map(i => q.valaszok[i]).join('; ');
+      } else if (q.tipus === 'igaz') { jo = v === q.helyes; helyesSzoveg = q.helyes ? 'true' : 'false'; }
+      else if (q.tipus === 'szam') {
+        const t = q.relativ ? Math.abs(q.valasz) * (q.tures || 1) / 100 : (q.tures != null ? q.tures : Math.abs(q.valasz) * 0.01);
+        jo = Math.abs(v - q.valasz) <= t + 1e-9; helyesSzoveg = fmt(q.valasz) + (q.egyseg ? ' ' + q.egyseg : '');
+      } else if (q.tipus === 'par') {
+        const db = v.filter((x, i) => x === i).length; reszpont = db / q.parok.length; jo = db === q.parok.length;
+        helyesSzoveg = q.parok.map(p => p[0] + ' – ' + p[1]).join('; ');
+      }
+      const kapott = jo ? 1 : (q.tipus === 'par' ? reszpont : 0);
+      pont += kapott;
+      valaszok.push({ q, jo, kapott });
+      urlap.querySelectorAll('input,select').forEach(x => x.disabled = true);
+      // marking the options
+      if (q.tipus === 'egy' || q.tipus === 'tobb') {
+        const h = new Set(q.tipus === 'egy' ? [q.helyes] : q.helyes);
+        urlap.querySelectorAll('label.opcio').forEach(l => {
+          const i = +l.querySelector('input').value;
+          if (h.has(i)) l.classList.add('helyes');
+          else if (l.querySelector('input').checked) l.classList.add('rossz');
+        });
+      }
+      if (q.tipus === 'par') {
+        urlap.querySelectorAll('select').forEach((s, i) => s.parentElement.classList.add(+s.value === i ? 'helyes' : 'rossz'));
+      }
+      visszajelzes.hidden = false;
+      visszajelzes.className = 'visszajelzes ' + (jo ? 'jo' : 'nemjo');
+      visszajelzes.innerHTML = '';
+      visszajelzes.append(el('strong', {}, jo ? 'Correct.' : (q.tipus === 'par' && kapott > 0 ? 'Partly correct (' + Math.round(kapott * 100) + '%).' : 'Not correct.')));
+      if (!jo) visszajelzes.append(el('p', {}, 'The correct answer: ' + helyesSzoveg));
+      if (q.magyarazat) visszajelzes.append(el('p', {}, q.magyarazat));
+      const l = szakaszLink(q); if (l) visszajelzes.append(el('p', { class: 'link' }, l));
+      gombok.innerHTML = '';
+      gombok.append(el('button', { type: 'button', onclick: () => { idx++; idx < sor.length ? kerdesNezet() : eredmeny(); } }, idx + 1 < sor.length ? 'Next question' : 'Result'));
+      gombok.querySelector('button').focus();
+    }
+  }
+
+  function eredmeny() {
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const sz = Math.round(100 * pont / sor.length);
+    const legjobb = tarol.get(kulcs) || 0;
+    if (sz > legjobb) tarol.set(kulcs, sz);
+    const ert = sz >= 85 ? 'Excellent: you have a firm grasp of the main ideas of the chapter.' : sz >= 65 ? 'Good result; it is worth rereading the sections of the incorrect answers below.' :
+      sz >= 40 ? 'Partly successful. Reread the marked sections, then try a new set of questions.' : 'It is worth reading the chapter again and then requesting a new set of questions.';
+    tart.append(el('section', { class: 'eredmeny' },
+      el('h2', {}, 'Result: ' + (Math.round(pont * 10) / 10).toString() + ' / ' + sor.length + ' points (' + sz + '%)'),
+      el('p', {}, ert),
+      el('p', { class: 'megj' }, 'Your best result so far on this device: ' + Math.max(sz, legjobb) + '%. (The data are stored only in your browser.)')));
+    const lista = el('ol', { class: 'osszesito' });
+    valaszok.forEach(v => {
+      const l = szakaszLink(v.q);
+      lista.append(el('li', { class: v.jo ? 'jo' : 'nemjo' }, el('span', { class: 'jel' }, v.jo ? 'correct' : (v.kapott > 0 ? 'partly' : 'wrong')), ' ', v.q.kerdes || v.q.allitas, l ? el('span', { class: 'kis' }, ' · ', l) : null));
+    });
+    tart.append(lista);
+    tart.append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'New set of questions'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Practise with the full question bank (' + B.questions.length + ')')));
+  }
+
+  function indit(osszes) {
+    sor = sorsol(osszes); idx = 0; pont = 0; valaszok = [];
+    $('#bevezeto').hidden = true;
+    kerdesNezet();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const l = tarol.get(kulcs);
+    $('#bevezeto').append(el('p', {}, 'Each start draws ' + Math.min(DB, B.questions.length) + ' questions from the bank of ' + B.questions.length +
+      ', covering the sections of the chapter proportionally. After every answer you get an explanation and a link to the corresponding section of the textbook.' +
+      (l != null ? ' Your best result so far: ' + l + '%.' : '')));
+    $('#bevezeto').append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Start the quiz'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Practise with the full question bank')));
+  });
+})();
+</script>
+</body></html>

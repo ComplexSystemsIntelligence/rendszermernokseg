@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Process modelling with BPMN – Systems Engineering: Concepts and Methods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/16-scheduling.html" rel="next">
+<link href="../chapters/14-process-analysis.html" rel="prev">
+<link href="../assets/logo/favicon-64.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-43cc0736598c80e0e0de29c38bf45170.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c34eb194842673d0830cf914e1b4e9cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+      }
+</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/15-bpmn.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/15-bpmn.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/15-bpmn.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/">
+    <span class="navbar-title">Systems Engineering: Concepts and Methods</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/15-bpmn.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-process-analysis.html">Part III – The point of the V: implementation and process design</a></li><li class="breadcrumb-item"><a href="../chapters/15-bpmn.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-process-analysis.html">Part III – The point of the V: implementation and process design</a></li><li class="breadcrumb-item"><a href="../chapters/15-bpmn.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></a></li></ol></nav>
+      <h1 class="title"><span id="sec-bpmn" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span></h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I – Foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Systems and systems thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-v-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The system development life cycle and the V-model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Models and model-based systems engineering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part II – The left side of the V: from problem to design</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Defining the problem and the concept of operations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-stakeholders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Stakeholder analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Defining requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-qfd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The voice of the customer in design: QFD and the house of quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-creativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Concept generation and creative problem solving</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Concept selection and decision support</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The human in the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Risk, reliability and safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-robust-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Robust design and tolerances</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III – The point of the V: implementation and process design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-process-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Process analysis and efficiency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-bpmn.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV – The right side of the V: from integration to operation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Integration and interface management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-operation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Transition, operation and continuous improvement</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V – Cross-cutting technical management</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Technical planning and management</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">The running cases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-bpmn-eletciklus" id="toc-sec-bpmn-eletciklus" class="nav-link active" data-scroll-target="#sec-bpmn-eletciklus"><span class="header-section-number">15.1</span> The business process management life cycle</a></li>
+  <li><a href="#sec-bpmn-feltaras" id="toc-sec-bpmn-feltaras" class="nav-link" data-scroll-target="#sec-bpmn-feltaras"><span class="header-section-number">15.2</span> Process discovery</a></li>
+  <li><a href="#sec-bpmn-jeloles" id="toc-sec-bpmn-jeloles" class="nav-link" data-scroll-target="#sec-bpmn-jeloles"><span class="header-section-number">15.3</span> The BPMN 2.0 notation</a>
+  <ul class="collapse">
+  <li><a href="#sec-bpmn-lepesek" id="toc-sec-bpmn-lepesek" class="nav-link" data-scroll-target="#sec-bpmn-lepesek"><span class="header-section-number">15.3.1</span> A process model step by step</a></li>
+  <li><a href="#sec-bpmn-tokenek" id="toc-sec-bpmn-tokenek" class="nav-link" data-scroll-target="#sec-bpmn-tokenek"><span class="header-section-number">15.3.2</span> The logic of execution: tokens and typical errors</a></li>
+  </ul></li>
+  <li><a href="#sec-bpmn-iranyelvek" id="toc-sec-bpmn-iranyelvek" class="nav-link" data-scroll-target="#sec-bpmn-iranyelvek"><span class="header-section-number">15.4</span> Modelling guidelines</a></li>
+  <li><a href="#sec-bpmn-szimulacio" id="toc-sec-bpmn-szimulacio" class="nav-link" data-scroll-target="#sec-bpmn-szimulacio"><span class="header-section-number">15.5</span> Measures and simulation</a></li>
+  <li><a href="#sec-bpmn-banyaszat" id="toc-sec-bpmn-banyaszat" class="nav-link" data-scroll-target="#sec-bpmn-banyaszat"><span class="header-section-number">15.6</span> Process mining</a></li>
+  <li><a href="#sec-bpmn-llm" id="toc-sec-bpmn-llm" class="nav-link" data-scroll-target="#sec-bpmn-llm"><span class="header-section-number">15.7</span> Large language models in process modelling</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="vterkep">
+<p><img src="../abrak/gen/vterkep-bpmn.svg" class="img-fluid" style="width:92.0%" alt="V-map: the place of this chapter in the system development process"></p>
+</div>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>place process modelling within the business process management life cycle;</li>
+<li>choose suitable methods of process discovery and compare their strengths and weaknesses;</li>
+<li>model a process with several participants in BPMN 2.0, using events, activities, gateways, lanes and message flows;</li>
+<li>build a simple process into a BPMN model step by step, adding sequence, decision, parallelism, several participants and a timer;</li>
+<li>think through the execution of a model with tokens, and recognise a deadlock and a lack of synchronisation;</li>
+<li>apply the modelling guidelines so that the model is understandable and free of errors;</li>
+<li>calculate the lead time of the process from the model, and decide when simulation is needed;</li>
+<li>distinguish the three tasks of process mining, and compare the model with an event log;</li>
+<li>use a large language model responsibly to produce and check the model.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: How does the work really flow? BPMN</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/2X5RuOIGm7Y?rel=0" title="Video: How does the work really flow? BPMN" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/2X5RuOIGm7Y" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<p>Ask five people at a company how an order gets fulfilled there, and you will hear five different stories. Each of them is true, but each is only a piece of the whole: the salesperson sees the negotiation with the customer, the production manager the allocation of machines, the storekeeper the issue of material. The process model is the shared map on which these five stories are laid side by side for the first time, and which reveals where one ends and the next begins, and where something falls through the gap between them.</p>
+<p>The previous chapter described the process in numbers: flow, capacity, efficiency. To do that, however, we need to know what steps the process consists of, who performs them, where it branches and what information flows between the participants. This is what the <strong>process model</strong> records. In systems engineering the process model has a dual role. It describes the object of the development (a manufacturing or service process), and it is also a source of requirements for the IT system to be developed, because it shows which steps the system has to support or automate. The chapter builds on the textbook synthesis of business process management <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018</a>)</span>, the BPMN 2.0 standard <span class="citation" data-cites="omg2011bpmn">(<a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011</a>)</span> and the foundational work on process mining <span class="citation" data-cites="vanderaalst2016">(<a href="../references.html#ref-vanderaalst2016" role="doc-biblioref">Aalst 2016</a>)</span>.</p>
+<section id="sec-bpmn-eletciklus" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-bpmn-eletciklus"><span class="header-section-number">15.1</span> The business process management life cycle</h2>
+<p>Dumas and his co-authors describe business process management as a recurring cycle of six phases (Figure <a href="#fig-bpm-eletciklus" class="quarto-xref"><span>15.1</span></a>) <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 1</a>)</span>. <strong>Process identification</strong> maps the organisation’s processes and the relationships between them (the process architecture), and selects the process to be improved. <strong>Process discovery</strong> produces the current (as-is) model. <strong>Process analysis</strong> uncovers the weaknesses and their impact, using qualitative and quantitative methods. <strong>Process redesign</strong> produces the future (to-be) model. <strong>Process implementation</strong> carries out the organisational changes and provides the IT support for the process. <strong>Process monitoring and control</strong> measures the process from its execution data and feeds back into the next cycle.</p>
+<div id="fig-bpm-eletciklus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpm-eletciklus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpm-eletciklus.svg" class="img-fluid figure-img" style="width:72.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpm-eletciklus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: The business process management life cycle and the outputs of its phases <span class="citation" data-cites="dumas2018">(after <a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 1</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The cycle fits well with the V-model: discovery and analysis belong to problem definition and the concept of operations (Chapter <a href="04-problem.html" class="quarto-xref"><span>4</span></a>), redesign to architecture and concept selection, implementation to realisation and integration, and monitoring to operation. TurnTech’s MES project (Chapter <a href="10-decision.html" class="quarto-xref"><span>10</span></a>), for example, began with the discovery of the order fulfilment process, and the data from the system once introduced allow the process to be improved further in a new cycle.</p>
+<p>It is worth distinguishing three groups of processes: <strong>business</strong> (core) processes create value for the customer (order fulfilment, for example), <strong>development</strong> processes create new products and capabilities, and <strong>operational</strong> (support) processes provide the conditions for running the organisation (maintenance, procurement, IT).</p>
+</section>
+<section id="sec-bpmn-feltaras" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-bpmn-feltaras"><span class="header-section-number">15.2</span> Process discovery</h2>
+<p>The difficulty of process discovery is that the people who know the process do not usually build models, while the modeller does not know the process. The knowledge is scattered: everyone knows their own steps and rarely sees the whole process <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 5</a>)</span>. Table <a href="#tbl-feltaras" class="quarto-xref"><span>15.1</span></a> summarises the methods of discovery.</p>
+<div id="tbl-feltaras" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,38,38]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-feltaras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.1: Methods of process discovery <span class="citation" data-cites="dumas2018">(after <a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 5</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-feltaras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Strength</th>
+<th style="text-align: left;">Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">document analysis</td>
+<td style="text-align: left;">structured information; takes none of the stakeholders’ time</td>
+<td style="text-align: left;">outdated material, unsuitable level of detail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">observation</td>
+<td style="text-align: left;">a rich picture of the process as it really is</td>
+<td style="text-align: left;">can be intrusive; people may behave differently when observed; covers few cases</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">automated discovery (process mining)</td>
+<td style="text-align: left;">many cases, objective data</td>
+<td style="text-align: left;">data quality may be poor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">interview</td>
+<td style="text-align: left;">detailed, in-depth questioning</td>
+<td style="text-align: left;">takes a lot of the stakeholders’ time; needs several rounds of reconciliation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">workshop</td>
+<td style="text-align: left;">conflicting views can be resolved directly</td>
+<td style="text-align: left;">requires several stakeholders to be present at once</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In practice we combine the methods: we draw up a sketch from the documents and the logs of the IT systems, refine it through interviews and observation, and have it approved in a workshop. Interview techniques are covered in Chapter <a href="05-stakeholders.html" class="quarto-xref"><span>5</span></a>, and the methods of observation and task analysis in Section <a href="11-human.html#sec-emberkozpontu" class="quarto-xref"><span>11.1</span></a>.</p>
+</section>
+<section id="sec-bpmn-jeloles" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-bpmn-jeloles"><span class="header-section-number">15.3</span> The BPMN 2.0 notation</h2>
+<p><strong>BPMN</strong> (Business Process Model and Notation) is a standard of the Object Management Group (OMG). Version 2.0 was published in 2011 <span class="citation" data-cites="omg2011bpmn">(<a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011</a>)</span> and has also been adopted as an ISO/IEC standard <span class="citation" data-cites="iso19510_2013">(<a href="../references.html#ref-iso19510_2013" role="doc-biblioref">ISO/IEC 2013</a>)</span>. Its aim is that business and technical people alike should understand the model, and that the model can also be turned into an executable process description. The standard groups its elements into five basic categories: flow objects (events, activities, gateways), data, connecting objects, swimlanes for the participants (pools and lanes) and artifacts <span class="citation" data-cites="omg2011bpmn">(<a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011, sec. 7.2</a>)</span>. Figure <a href="#fig-bpmn-elemek" class="quarto-xref"><span>15.2</span></a> shows the most frequently used elements.</p>
+<div id="fig-bpmn-elemek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpmn-elemek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpmn-elemek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpmn-elemek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: The most frequently used elements of BPMN 2.0 <span class="citation" data-cites="omg2011bpmn">(after <a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Events:</strong> something that happens. The start event starts the process and the end event finishes it; an intermediate event occurs while the process is running (a message arriving or a deadline expiring, for example). The type of event is shown by an inner marker: message, timer, error, signal.</li>
+<li><strong>Activities:</strong> units of work. A task is an activity that is not broken down further; a sub-process is a group of activities detailed in a model of its own. Markers indicate looping, multiple instances or compensation; the type of task can also be shown (user, service, manual, send).</li>
+<li><strong>Gateways:</strong> where the process splits and joins. The <strong>exclusive</strong> (XOR) gateway selects exactly one branch on the basis of the conditions; the <strong>parallel</strong> (AND) gateway starts every branch, or waits for all of them to finish; the <strong>inclusive</strong> (OR) gateway starts one or more branches; the <strong>event-based</strong> gateway chooses according to which event occurs first.</li>
+<li><strong>Connecting objects:</strong> the <strong>sequence flow</strong> shows the order of execution within one participant, the <strong>message flow</strong> shows an exchange of messages between two participants, and the <strong>association</strong> links data and artifacts to elements.</li>
+<li><strong>Participants:</strong> a <strong>pool</strong> represents an independent participant (an organisation, a customer, an IT system), and a <strong>lane</strong> represents a role or organisational unit within the pool. Only message flow is allowed between two pools.</li>
+<li><strong>Data:</strong> a <strong>data object</strong> represents a document or data produced or used in the process.</li>
+<li><strong>Artifacts:</strong> groups and text annotations help the reader of the model.</li>
+</ul>
+<section id="sec-bpmn-lepesek" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="sec-bpmn-lepesek"><span class="header-section-number">15.3.1</span> A process model step by step</h3>
+<p>The easiest way to learn the elements of BPMN is on an everyday process. Let us take the work of a laptop repair shop and build the model in four steps (Figures <a href="#fig-bpmn-lepesek-1" class="quarto-xref"><span>15.3</span></a> and <a href="#fig-bpmn-lepesek-2" class="quarto-xref"><span>15.4</span></a>).</p>
+<p><strong>Step one: sequence.</strong> The simplest model begins with a start event (laptop received), continues with a series of tasks (diagnosing the fault, repair, handover) and finishes with an end event (case closed). The sequence flow arrows show the order of execution. Even this model forces two decisions: what starts the process, and when do we regard it as finished? It is surprisingly common for the participants to answer these two questions differently.</p>
+<p><strong>Step two: decision.</strong> The diagnosis may show that the repair is not worthwhile. An <strong>exclusive (XOR) gateway</strong> expresses this: exactly one of the two outgoing branches is executed, depending on the condition. The branches join in another exclusive gateway, because handover follows in both cases. The split and the join are of the same type, so the model remains structured.</p>
+<div id="fig-bpmn-lepesek-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpmn-lepesek-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpmn-lepesek-1.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpmn-lepesek-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: The process of a laptop repair shop in BPMN, steps one and two. a) The simplest model: start event, series of tasks, end event. b) The decision is expressed by an exclusive gateway; the two branches join in another exclusive gateway. Author’s own figure.
+</figcaption>
+</figure>
+</div>
+<p><strong>Step three: parallelism.</strong> If we do the repair, a part has to be ordered, and meanwhile the customer has to be informed. The two tasks are independent of each other, so there is no point in putting them in sequence. The <strong>parallel (AND) gateway</strong> starts both branches, and its joining counterpart waits until both have finished: only then can the part be replaced. The model thus also shows where the lead time can be shortened: the duration of the parallel block is that of the longer branch, not the sum of the two (Section <a href="#sec-bpmn-szimulacio" class="quarto-xref"><span>15.5</span></a>).</p>
+<p><strong>Step four: two participants.</strong> The customer is not part of the repair shop but an independent participant, and therefore gets a separate <strong>pool</strong>. Between two pools there is no sequence flow, only <strong>message flow</strong>: the repair shop sends a quotation, the customer an approval. The repair shop cannot know whether the reply will arrive, so it uses an <strong>event-based gateway</strong> to wait for two events: the approval message and a three-day <strong>timer</strong>. Whichever occurs first decides: approval is followed by repair, silence by the return of the laptop. This pattern (we wait for a message, but not for ever) is very common in real processes, and it is an important source of requirements for IT systems: somebody has to watch the deadline.</p>
+<div id="fig-bpmn-lepesek-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpmn-lepesek-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpmn-lepesek-2.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpmn-lepesek-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.4: The process of a laptop repair shop in BPMN, steps three and four. c) Independent tasks are started in parallel by an AND gateway and synchronised by an AND gateway. d) The customer is a separate pool, connected by message flow; the repair shop uses an event-based gateway to wait for approval or for the deadline to expire. Author’s own figure.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-bpmn-tokenek" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="sec-bpmn-tokenek"><span class="header-section-number">15.3.2</span> The logic of execution: tokens and typical errors</h3>
+<p>A BPMN model is more than a drawing: it has a precise execution logic. The easiest way to picture this is with <strong>tokens</strong> <span class="citation" data-cites="omg2011bpmn dumas2018">(<a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011</a>; <a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018</a>)</span>. The start event creates a token, which travels along the sequence flows. An exclusive gateway passes the token on to a single branch. A parallel gateway sends a new token down every outgoing branch, while a joining parallel gateway waits until a token has arrived on every incoming branch, and only then lets one through. An instance of the process ends when all of its tokens have reached an end event.</p>
+<p>Tokens also make it easy to recognise two typical modelling errors (Figure <a href="#fig-bpmn-hibak" class="quarto-xref"><span>15.5</span></a>) <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018</a>)</span>. A <strong>deadlock</strong> arises when an exclusive split is closed by a parallel join: the split sends only one token, but the join expects one on both branches, so the process is stuck for ever. The reverse error is a <strong>lack of synchronisation</strong>: if a parallel split is closed by an exclusive join, both tokens pass through, and the steps after the join are executed twice. In an invoicing process this means an invoice sent out twice, in a manufacturing process a job started twice. Both errors are ruled out if every split has a matching join of the same type, as the modelling guidelines also recommend (Section <a href="#sec-bpmn-iranyelvek" class="quarto-xref"><span>15.4</span></a>).</p>
+<div id="fig-bpmn-hibak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpmn-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpmn-hibak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpmn-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.5: The logic of execution with tokens. a) The parallel split sends two tokens, and the parallel join waits for both. b) Exclusive split and parallel join: deadlock, because the second token never arrives. c) Parallel split and exclusive join: for lack of synchronisation, the continuation is executed twice. Author’s own figure based on <span class="citation" data-cites="dumas2018">Dumas et al. (<a href="../references.html#ref-dumas2018" role="doc-biblioref">2018</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: the future order fulfilment process</div><div class="doboz-tartalom">
+<p>When introducing the first phase of the MES, the TurnTech team modelled the future order fulfilment process in BPMN (Figure <a href="#fig-bpmn-forgacs" class="quarto-xref"><span>15.6</span></a>). The customer is a separate pool: its internal workings are of no interest, only the exchange of messages with it. TurnTech’s pool is divided into four lanes. When an order arrives, sales records it in the MES, and production planning uses the MES scheduler to check capacity and material. If the requested deadline cannot be met, sales agrees a new one with the customer, and only then sends the confirmation. Preparation of the CAM program and reservation of the material run in parallel. The order is released to the machine only if the number of orders in progress is below the limit (Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a>). After quality control, nonconforming parts go to rework and are then inspected again.</p>
+<div id="fig-bpmn-forgacs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpmn-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpmn-forgacs.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpmn-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.6: The future BPMN model of TurnTech’s order fulfilment process.
+</figcaption>
+</figure>
+</div>
+<p>The model of the current process showed two important differences. Capacity was estimated by the production manager once a week, on paper, so confirmation took more than a day on average. And urgent orders were moved forward by word of mouth, which appeared nowhere in the model although it was common in reality (Section <a href="#sec-bpmn-banyaszat" class="quarto-xref"><span>15.6</span></a>).</p>
+</div></div>
+</section>
+</section>
+<section id="sec-bpmn-iranyelvek" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-bpmn-iranyelvek"><span class="header-section-number">15.4</span> Modelling guidelines</h2>
+<p>The same process can be modelled in many ways, and the models differ greatly in how understandable and how error-prone they are. On the basis of empirical studies, Mendling, Reijers and van der Aalst formulated seven process modelling guidelines (7PMG) <span class="citation" data-cites="mendling2010">(<a href="../references.html#ref-mendling2010" role="doc-biblioref">Mendling, Reijers, and Aalst 2010</a>)</span>:</p>
+<ol type="1">
+<li>the model should use as few elements as possible;</li>
+<li>as few branches as possible should enter and leave any one element;</li>
+<li>there should be one start event and one end event;</li>
+<li>the model should be as structured as possible: every split gateway should have a matching join gateway of the same type;</li>
+<li>inclusive (OR) gateways should be avoided;</li>
+<li>activity names should follow the “verb + object” pattern (for example “record order”);</li>
+<li>a model with more than 50 elements should be decomposed into sub-processes.</li>
+</ol>
+<p>In practice a few further rules are added to these. The model should have a clear purpose and viewpoint (who it is for, what it has to show). The level of detail should be even: strategic steps and keystrokes should not be mixed in one model. The connection between pools is always a message flow, and a handover between lanes is a sequence flow. TurnTech’s model (Figure <a href="#fig-bpmn-forgacs" class="quarto-xref"><span>15.6</span></a>) uses one start event and one end event, draws the joins of the exclusive gateways explicitly, and closes the parallel branches with a gateway of the same type, so it is structured; with its 12 activities it stays well below the limit of 50 elements.</p>
+</section>
+<section id="sec-bpmn-szimulacio" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-bpmn-szimulacio"><span class="header-section-number">15.5</span> Measures and simulation</h2>
+<p>We measure the performance of a process in four dimensions: time, cost, quality and flexibility <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 2</a>)</span>. The four often conflict: a faster process may be more expensive, a more flexible one slower. It is worth distinguishing two levels of measures. <strong>Key performance indicators</strong> (KPIs) are linked to the goals of the organisation as a whole and remain stable over the longer term (the proportion of orders fulfilled on time, for example). <strong>Actionable metrics</strong> follow a single process step or sub-process and allow direct intervention (the lead time of order confirmation, for example).</p>
+<p>Parameters can be assigned to the elements of the model: cycle time, resource, cost and availability to the activities, and probabilities to the branches of the gateways. From these, <strong>flow analysis</strong> calculates the average cycle time of the process. For sequential steps the times add up; for the branches of an exclusive gateway we take the probability-weighted average of the branch times; for parallel branches we take the time of the longest branch; and the expected time of a block of duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> that is repeated with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T/(1-r)</annotation></semantics></math> <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 7</a>)</span>:</p>
+<p><span id="eq-folyamataram"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>T</mi><mtext mathvariant="normal">sequence</mtext></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><msub><mi>T</mi><mtext mathvariant="normal">XOR</mtext></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mi>T</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><msub><mi>T</mi><mtext mathvariant="normal">AND</mtext></msub><mo>=</mo><munder><mo>max</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><msub><mi>T</mi><mtext mathvariant="normal">rework</mtext></msub><mo>=</mo><mfrac><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>15.1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+CT_\text{sequence} = \sum_i T_i, \qquad CT_\text{XOR} = \sum_i p_i T_i, \qquad CT_\text{AND} = \max_i T_i, \qquad CT_\text{rework} = \frac{T}{1-r}.
+ \qquad(15.1)</annotation></semantics></math></span></p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: how long does confirmation take?</div><div class="doboz-tartalom">
+<p>In the current process, recording the order takes half an hour and estimating capacity takes 16 hours on average (including waiting for the production manager). For 40% of orders a new deadline has to be agreed, which takes 24 hours including the customer’s reply, and sending the confirmation takes half an hour. The average confirmation time is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>24</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>26.6</mn></mrow><annotation encoding="application/x-tex">0.5 + 16 + 0.4 \cdot 24 + 0.5 = 26.6</annotation></semantics></math> hours. With the MES scheduler the capacity check takes 2 hours, and because the deadlines offered are based on capacity, only 20% of orders need negotiation: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0.2</mn><mo>⋅</mo><mn>24</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>7.8</mn></mrow><annotation encoding="application/x-tex">0.5 + 2 + 0.2 \cdot 24 + 0.5 = 7.8</annotation></semantics></math> hours. On the parallel branches the CAM program takes 6 hours and preparing the material 4 hours; the duration of the block is the longer branch, 6 hours, whereas done in sequence it would be 10 hours. Quality control takes 0.6 hours, and 5% of the parts need 1 hour of rework and re-inspection, so the expected time of the block is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.6</mn><mo>+</mo><mn>0.05</mn><mo>⋅</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.05</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">(0.6 + 0.05 \cdot 1)/(1 - 0.05) = 0.68</annotation></semantics></math> hours.</p>
+</div></div>
+<p>Flow analysis works with averages. It ignores the fact that activities share resources and that fluctuating arrivals cause queues. These questions are answered by queueing models (Chapter <a href="16-scheduling.html" class="quarto-xref"><span>16</span></a>) and by <strong>process simulation</strong>. Simulation executes the model event by event with random arrival and processing times, and answers “what if” questions: what happens if the number of orders grows, if a resource drops out, or if we automate a step <span class="citation" data-cites="dumas2018">(<a href="../references.html#ref-dumas2018" role="doc-biblioref">Dumas et al. 2018, chap. 7</a>)</span>. The result of a simulation is only as reliable as its input data and the validation of the model (Chapter <a href="03-models.html" class="quarto-xref"><span>3</span></a>). A simulation model running on continuously updated data is one form of digital twin.</p>
+</section>
+<section id="sec-bpmn-banyaszat" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-bpmn-banyaszat"><span class="header-section-number">15.6</span> Process mining</h2>
+<p>IT systems (ERP, MES, administrative systems) log every step. Each row of the <strong>event log</strong> is an event: which case it belongs to (case identifier), which activity took place, when (timestamp), and often who performed it. <strong>Process mining</strong> extracts knowledge from these logs about the process as it actually runs. Van der Aalst distinguishes three types of task <span class="citation" data-cites="vanderaalst2016">(<a href="../references.html#ref-vanderaalst2016" role="doc-biblioref">Aalst 2016</a>)</span>:</p>
+<ul>
+<li><strong>discovery:</strong> a model is produced from the log, without any prior model;</li>
+<li><strong>conformance checking:</strong> the existing model is compared with the log to find out where reality deviates from the model;</li>
+<li><strong>enhancement:</strong> the existing model is enriched with data from the log, for example with waiting times or bottlenecks.</li>
+</ul>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: the log that revealed the hidden step</div><div class="doboz-tartalom">
+<p>In the log of the first three months of the MES, 17% of orders contained a “reprioritise order” event that did not appear in the future model: the production manager was still moving urgent orders forward, only now in the system. The reprioritised orders were completed on time, but the orders they overtook reached the machine almost two working days later on average, and more than a third of them were completed late. The team built the step into the model and tied it to a rule: an order may be reprioritised only if, according to the scheduler, the deadlines of the overtaken orders can still be met. The tools and steps of process mining are presented on the process mining tool page of the Practical guide.</p>
+</div></div>
+<p>The result of process mining depends on the quality of the log: missing or inaccurate timestamps, inconsistent activity names and a poorly defined notion of a case all give a distorted model <span class="citation" data-cites="vanderaalst2016">(<a href="../references.html#ref-vanderaalst2016" role="doc-biblioref">Aalst 2016</a>)</span>. The event log may also contain personal data about everyone involved in the process, so the purpose of the analysis and the way the data are handled must be laid down in advance.</p>
+</section>
+<section id="sec-bpmn-llm" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-bpmn-llm"><span class="header-section-number">15.7</span> Large language models in process modelling</h2>
+<p>Large language models (LLMs) can produce a process model from a textual process description. Grohs and his co-authors examined GPT-4 on three tasks: extracting an imperative process model from text, extracting a declarative model from text, and judging which tasks are suitable for robotic process automation. In all three they obtained results similar to or better than those of purpose-built solutions, without any special preparation <span class="citation" data-cites="grohs2024">(<a href="../references.html#ref-grohs2024" role="doc-biblioref">Grohs et al. 2024</a>)</span>. Kourani and his co-authors proposed a framework in which the language model does not draw directly but generates intermediate, verifiable process modelling code; the system feeds errors back automatically, and the finished model can be exported to BPMN or a Petri net <span class="citation" data-cites="kourani2024">(<a href="../references.html#ref-kourani2024" role="doc-biblioref">Kourani et al. 2024</a>)</span>. Describing models in text and refining them iteratively in dialogue has thus become a practical modelling tool.</p>
+<p>The language model, however, does not know reality: it knows only the description it was given and its own general knowledge. Three rules follow from this:</p>
+<ol type="1">
+<li><strong>A two-step workflow.</strong> The model should first only interpret the description: list the participants, events, activities and decision points, and ask clarifying questions. It should generate the model only on the basis of the approved interpretation.</li>
+<li><strong>The current state as described.</strong> During discovery we must explicitly ask the model not to optimise and not to fill gaps: adding the “usual” steps hides precisely the real deviations.</li>
+<li><strong>Checking.</strong> The generated model must be opened in a modelling tool (is it valid, is it legible?) and approved by the participants in the process. The language model can also support conformance checking (given the event log and the model together), but the conclusion must be confirmed by frequencies calculated from the log.</li>
+</ol>
+<p>The BPMN tool page of the Practical guide contains fully worked example prompts.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Executable models and workflow engines</div><div class="doboz-tartalom">
+<p>BPMN 2.0 is not only a notation; it also defines execution semantics. The model can be run in a workflow engine, which assigns the user tasks, calls the service tasks and logs every step <span class="citation" data-cites="omg2011bpmn">(<a href="../references.html#ref-omg2011bpmn" role="doc-biblioref">Object Management Group 2011</a>)</span>. In that case the model is part of the working system, and the logged data are direct inputs to process mining. TurnTech’s MES follows the steps of order fulfilment in this way. An executable model, however, needs a much more detailed description (data, conditions, exception handling) than a model meant for understanding, and the two are best kept apart.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The model that draws the rule book</div><div class="doboz-tartalom">
+<p>A common mistake is to build the model of the current process from the regulations or from a manager’s account, so that it shows how the process ought to work. Conclusions drawn from such a model are wrong, because the workarounds, the exceptions and the hidden steps are missing from it. The current state must be discovered with the people who perform the process, through observation and, where possible, from an event log.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The business process management life cycle: identification, discovery, analysis, redesign, implementation, monitoring; the cycle can be matched to the steps of the V-model.</li>
+<li>The methods of discovery (document analysis, observation, automated discovery, interview, workshop) complement one another.</li>
+<li>The elements of BPMN 2.0: events, activities, gateways, connecting objects, participants (pool, lane), data and artifacts; only message flow is allowed between pools.</li>
+<li>The 7PMG guidelines (few elements, one start and one end event, a structured model, “verb + object” names, sub-processes) make the model easier to understand and more likely to be correct.</li>
+<li>Flow analysis calculates an average cycle time from the model; competition for resources and variability require simulation.</li>
+<li>The tasks of process mining: discovery, conformance checking, enhancement; the result depends on the quality of the log.</li>
+<li>A large language model speeds up modelling, but its output must be checked through a two-step workflow, in a modelling tool and with the participants.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>List the phases of the business process management life cycle and their outputs.</li>
+<li>Why is a single discovery method not enough? Which method would you choose to discover the material supply process of a manufacturing plant working in three shifts, and why?</li>
+<li>What is the difference between sequence flow and message flow? Why can a sequence flow not connect two pools?</li>
+<li>What is the difference between the exclusive, the parallel and the inclusive gateway? Give an example of each.</li>
+<li>A process consists of three sequential steps (1, 2 and 1 hours). With a probability of 30%, a 4-hour checking step is inserted between the second and the third step. What is the average cycle time?</li>
+<li>A 2-hour step has to be repeated with a probability of 20%. What is its expected duration?</li>
+<li>What are the three tasks of process mining? Which one would you use to find out whether employees bypass the approval step?</li>
+<li>Why must a process model made with a language model also be approved by the participants in the process?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Identification (process architecture), discovery (as-is model), analysis (weaknesses and their impact), redesign (to-be model), implementation (executable process), monitoring and control (conformance and performance data).</li>
+<li>Because each has a different weakness: a document may be outdated, observation covers few cases, an interview gives one person’s point of view. In a three-shift plant the full picture comes from a combination of observation in several shifts, interviews with the workers and the log of the warehouse system; the sketch is best approved in a workshop.</li>
+<li>Sequence flow shows the order of execution within one participant, message flow the communication between two independent participants. Two pools operate independently of each other: what links their order is an exchange of messages, not control of one by the other.</li>
+<li>Exclusive: exactly one branch (the order is approved or rejected). Parallel: every branch (the CAM program and the material are prepared at the same time). Inclusive: one or more branches (the order may need heat treatment, surface treatment or both).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0.3</mn><mo>⋅</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5.2</mn></mrow><annotation encoding="application/x-tex">1 + 2 + 0.3 \cdot 4 + 1 = 5.2</annotation></semantics></math> hours: the time of the exclusive branch is weighted by its probability.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">2/(1 - 0.2) = 2.5</annotation></semantics></math> hours.</li>
+<li>Discovery, conformance checking, enhancement. Bypassing is revealed by conformance checking: it looks for cases in which the approval event is missing or the order differs from the model.</li>
+<li>Because the language model works only from the description it was given and its general knowledge: it may fill gaps with “usual” steps, and it cannot know what actually happens. Approval by the participants is part of validation.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-projekt"><div class="doboz-cim">Project step: process model</div><div class="doboz-tartalom">
+<p>For your own development project:</p>
+<ol type="1">
+<li>choose the process that matters most for the realisation, and define the purpose and viewpoint of the model;</li>
+<li>discover the current process with at least two methods (for example interviews and observation or documents);</li>
+<li>build a BPMN 2.0 model with at least three participants (pools or lanes) and at least ten activities, and check it against the 7PMG guidelines;</li>
+<li>assign times to the activities and probabilities to the gateways, and calculate the average cycle time;</li>
+<li>use the BPMN tool page of the Practical guide, and draw the model in a BPMN editor (for example the web editor at bpmn.io).</li>
+</ol>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-vanderaalst2016" class="csl-entry" role="listitem">
+Aalst, Wil M. P. van der. 2016. <em>Process Mining: Data Science in Action</em>. 2nd ed. Berlin: Springer. <a href="https://doi.org/10.1007/978-3-662-49851-4">https://doi.org/10.1007/978-3-662-49851-4</a>.
+</div>
+<div id="ref-dumas2018" class="csl-entry" role="listitem">
+Dumas, Marlon, Marcello La Rosa, Jan Mendling, and Hajo A. Reijers. 2018. <em>Fundamentals of Business Process Management</em>. 2nd ed. Berlin: Springer.
+</div>
+<div id="ref-grohs2024" class="csl-entry" role="listitem">
+Grohs, Michael, Luka Abb, Nourhan Elsayed, and Jana-Rebecca Rehse. 2024. <span>‘Large Language Models Can Accomplish Business Process Management Tasks’</span>. In <em>Business Process Management Workshops (BPM 2023)</em>, 492:453–65. Lecture Notes in Business Information Processing. Cham: Springer. <a href="https://doi.org/10.1007/978-3-031-50974-2_34">https://doi.org/10.1007/978-3-031-50974-2_34</a>.
+</div>
+<div id="ref-iso19510_2013" class="csl-entry" role="listitem">
+ISO/IEC. 2013. <span>‘<span>ISO/IEC</span> 19510:2013 Information Technology – Object Management Group Business Process Model and Notation’</span>. International Organization for Standardization, Genf.
+</div>
+<div id="ref-kourani2024" class="csl-entry" role="listitem">
+Kourani, Humam, Alessandro Berti, Daniel Schuster, and Wil M. P. van der Aalst. 2024. <span>‘Process Modeling with Large Language Models’</span>. In <em>Enterprise, Business-Process and Information Systems Modeling (BPMDS 2024, EMMSAD 2024)</em>, 229–44. Lecture Notes in Business Information Processing. Cham: Springer. <a href="https://doi.org/10.1007/978-3-031-61007-3_18">https://doi.org/10.1007/978-3-031-61007-3_18</a>.
+</div>
+<div id="ref-mendling2010" class="csl-entry" role="listitem">
+Mendling, Jan, Hajo A. Reijers, and Wil M. P. van der Aalst. 2010. <span>‘Seven Process Modeling Guidelines (<span>7PMG</span>)’</span>. <em>Information and Software Technology</em> 52 (2): 127–36. <a href="https://doi.org/10.1016/j.infsof.2009.08.004">https://doi.org/10.1016/j.infsof.2009.08.004</a>.
+</div>
+<div id="ref-omg2011bpmn" class="csl-entry" role="listitem">
+Object Management Group. 2011. <span>‘Business Process Model and Notation (<span>BPMN</span>), Version 2.0’</span>. OMG Document formal/2011-01-03.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/rendszermernokseg\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/14-process-analysis.html" class="pagination-link" aria-label="Process analysis and efficiency">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Process analysis and efficiency</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/16-scheduling.html" class="pagination-link" aria-label="Scheduling, inventory and queueing">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

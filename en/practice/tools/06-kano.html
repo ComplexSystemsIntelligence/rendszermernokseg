@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Kano analysis – Systems Engineering Toolbox</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../tools/07-conops.html" rel="next">
+<link href="../tools/05-interview.html" rel="prev">
+<link href="../assets/logo/favicon-64.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-43cc0736598c80e0e0de29c38bf45170.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c34eb194842673d0830cf914e1b4e9cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+      }
+</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/rendszermernokseg/gyakorlat/eszkozok/06-kano.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/tools/06-kano.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/tools/06-kano.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/">
+    <span class="navbar-title">Systems Engineering: Concepts and Methods</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/gyakorlat/eszkozok/06-kano.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/tree/main/en/text/gyakorlat/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering-practice.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering-practice.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/03-stakeholder-identification.html">Part II – The left side of the V</a></li><li class="breadcrumb-item"><a href="../tools/06-kano.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Kano analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/03-stakeholder-identification.html">Part II – The left side of the V</a></li><li class="breadcrumb-item"><a href="../tools/06-kano.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Kano analysis</span></a></li></ol></nav>
+      <h1 class="title"><span id="sec-kano" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Kano analysis</span></span></h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to use this guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../00-project.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The development project</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I – Starting the project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/01-v-plan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The V plan of the project</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/02-context-diagram.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Context diagram and interface list</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II – The left side of the V</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/03-stakeholder-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying stakeholders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/04-power-interest.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Power–interest and salience analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/05-interview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interview and observation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/06-kano.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Kano analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/07-conops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Concept of operations and scenarios</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/08-writing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Writing and checking requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/09-moe-mop-tpm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Measures of success: MOE, MOP, TPM</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/10-traceability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Traceability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/11-qfd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Quality function deployment (QFD)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/12-function-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Functional hierarchy and allocation table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/13-n2-dsm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">N-squared diagram and DSM</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/14-morphological-box.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Morphological box</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/15-triz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">TRIZ: contradictions and inventive principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/16-six-hats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Six thinking hats</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/17-brainstorming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Brainstorming, nominal group technique, Delphi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/18-pugh.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Pugh method</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/19-trade-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Weighted evaluation (trade study)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/20-maut.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Utility functions (MAUT)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/21-ahp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">AHP: pairwise comparison</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/22-pareto-front.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Dominance and the Pareto front</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/23-cost-benefit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Cost–benefit analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/24-hta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Hierarchical task analysis (HTA)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/25-function-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Function allocation and level of automation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/26-tlx-sus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Measuring workload and usability (NASA-TLX, SUS)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/27-risk-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Risk matrix</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/28-pha.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Preliminary hazard analysis (PHA)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/29-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">FMEA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/30-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Reliability block diagram</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/31-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/32-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Event tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/33-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">STPA: system-theoretic hazard analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/34-tolerances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Tolerance stack-up analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/35-doe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Design of experiments (DoE)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part III – The point of the V</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/36-flowchart-vsm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Flowchart and value stream map</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/37-capacity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Capacity and bottleneck</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/38-line-balancing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Takt time and line balancing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/39-oee.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">OEE calculation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/40-bpmn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">BPMN modelling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/41-gantt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Gantt chart and scheduling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/42-abc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">ABC analysis and inventory efficiency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/43-queueing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Queueing models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV – The right side of the V</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/44-integration-plan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Integration plan and interface matrix</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/45-rvm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Requirements verification matrix</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/46-usability-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Usability test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/47-pareto-chart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Pareto chart</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/48-fishbone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Cause-and-effect (fishbone) diagram</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/49-control-chart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Control chart (SPC)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/50-histogram-scatter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Histogram, scatter plot and stratified chart</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/51-pdca-8d-dmaic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">PDCA, 8D and DMAIC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/52-process-mining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Process mining basics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V – Cross-cutting management</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/53-wbs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">Work breakdown structure (WBS)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/54-technical-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">55</span>&nbsp; <span class="chapter-title">Conducting a technical review</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/55-configuration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">56</span>&nbsp; <span class="chapter-title">Configuration management and change requests</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Templates and notebooks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link active" data-scroll-target="#when-to-use-it"><span class="header-section-number">7.1</span> When to use it</a></li>
+  <li><a href="#steps" id="toc-steps" class="nav-link" data-scroll-target="#steps"><span class="header-section-number">7.2</span> Steps</a>
+  <ul class="collapse">
+  <li><a href="#the-questionnaire" id="toc-the-questionnaire" class="nav-link" data-scroll-target="#the-questionnaire">The questionnaire</a></li>
+  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation">Evaluation</a></li>
+  </ul></li>
+  <li><a href="#sample-task-and-sample-solution-kano-analysis-with-the-cobotcell-operators" id="toc-sample-task-and-sample-solution-kano-analysis-with-the-cobotcell-operators" class="nav-link" data-scroll-target="#sample-task-and-sample-solution-kano-analysis-with-the-cobotcell-operators"><span class="header-section-number">7.3</span> Sample task and sample solution: Kano analysis with the CobotCell operators</a></li>
+  <li><a href="#template-and-notebook" id="toc-template-and-notebook" class="nav-link" data-scroll-target="#template-and-notebook"><span class="header-section-number">7.4</span> Template and notebook</a></li>
+  <li><a href="#strengths-and-limitations" id="toc-strengths-and-limitations" class="nav-link" data-scroll-target="#strengths-and-limitations"><span class="header-section-number">7.5</span> Strengths and limitations</a></li>
+  <li><a href="#sample-prompts" id="toc-sample-prompts" class="nav-link" data-scroll-target="#sample-prompts"><span class="header-section-number">7.6</span> Sample prompts</a></li>
+  <li><a href="#task" id="toc-task" class="nav-link" data-scroll-target="#task"><span class="header-section-number">7.7</span> Task</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="doboz doboz-cel"><div class="doboz-cim">Tool card</div><div class="doboz-tartalom">
+<ul>
+<li><strong>What is it for?</strong> Classifying the expectations of the stakeholders by how satisfaction depends on the fulfilment of each attribute: must-be, one-dimensional, attractive, indifferent or reverse.</li>
+<li><strong>Learning outcome:</strong> after working through this tool page you will be able to compile and evaluate a Kano questionnaire, sort expectations into Kano classes, and calculate the coefficients of satisfaction and dissatisfaction.</li>
+<li><strong>V step:</strong> 2. Needs of the stakeholders; its result is an input to the weighting of requirements and to QFD.</li>
+<li><strong>Input:</strong> list of attributes to be examined, the target groups, accessible respondents.</li>
+<li><strong>Output:</strong> a class for each attribute, satisfaction coefficients (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">CS^{+}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">CS^{-}</annotation></semantics></math>), satisfaction diagram.</li>
+<li><strong>Time needed:</strong> 2–3 hours to compile the questionnaire, days to collect the data, half an hour to evaluate it with the template.</li>
+<li><strong>Handbook:</strong> <a href="../../handbook/chapters/05-stakeholders.html">Chapter 5</a>, Section 5.5.</li>
+</ul>
+</div></div>
+<section id="when-to-use-it" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="when-to-use-it"><span class="header-section-number">7.1</span> When to use it</h2>
+<ul>
+<li><strong>When you have to choose from many possible attributes</strong> and need to know which are mandatory, on which it is worth competing, and which can set you apart.</li>
+<li><strong>For services and consumer products</strong>, where there are enough users to collect at least a few dozen answers per group.</li>
+<li><strong>Before weighting the requirements</strong>, as an input to the house of quality.</li>
+</ul>
+<p><strong>When not to use it?</strong> If an attribute is so new that respondents cannot imagine it, first present it with a description, a picture or a prototype. If there are only a few respondents (a single customer, for example), an interview and a discussion are the better tool.</p>
+</section>
+<section id="steps" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="steps"><span class="header-section-number">7.2</span> Steps</h2>
+<div id="fig-lepesek-kano" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lepesek-kano-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/lepesek-kano.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lepesek-kano-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: The steps of the Kano analysis. The dashed arrow shows that when the result is divided, the classification has to be repeated for each target group.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Choose the attributes.</strong> They should be independent of one another, understandable to the user and, as far as possible, solution-independent. To keep the questionnaire short, examine at most 15–20 attributes at a time.</li>
+<li><strong>Formulate the pairs of questions.</strong> Every attribute has a functional question (“How would you feel if …?”) and a dysfunctional question (“How would you feel if … not …?”). Apart from the negation, the wording of the two questions should be identical.</li>
+<li><strong>Try out the questionnaire</strong> on a few people and correct any wording that can be misunderstood.</li>
+<li><strong>Collect data by target group.</strong> Record the respondent’s group as well (for example age group, shift, frequency of use), so that the result can be broken down later.</li>
+<li><strong>Classify the pairs of answers</strong> with the evaluation table (Table <a href="#tbl-kano-tabla" class="quarto-xref"><span>7.1</span></a>).</li>
+<li><strong>Add up the results and calculate the coefficients</strong> (Equation (<a href="#eq-cs" class="quarto-xref"><span>7.1</span></a>)).</li>
+<li><strong>Interpret the result.</strong> If the frequencies of two classes are nearly equal, or there are many reverse answers, break the analysis down by target group.</li>
+<li><strong>Transfer the result</strong> to the requirements and the house of quality. Must-be attributes become mandatory requirements. One-dimensional ones are given a competitive target value. Attractive ones are the distinguishing criteria in concept selection.</li>
+</ol>
+<section id="the-questionnaire" class="level3">
+<h3 class="anchored" data-anchor-id="the-questionnaire">The questionnaire</h3>
+<p>Both questions have the same five possible answers:</p>
+<ol type="1">
+<li><em>I would like it.</em></li>
+<li><em>I expect it, it goes without saying.</em></li>
+<li><em>I am neutral.</em></li>
+<li><em>I could tolerate it.</em></li>
+<li><em>I would dislike it.</em></li>
+</ol>
+<p>An example of a pair of questions for the operators of the CobotCell:</p>
+<ul>
+<li><strong>Functional:</strong> <em>“How would you feel if the height of the workbench could be adjusted to your own height at the touch of a button?”</em></li>
+<li><strong>Dysfunctional:</strong> <em>“How would you feel if the height of the workbench were fixed?”</em></li>
+</ul>
+</section>
+<section id="evaluation" class="level3">
+<h3 class="anchored" data-anchor-id="evaluation">Evaluation</h3>
+<div id="tbl-kano-tabla" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,15,15,15,15,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kano-tabla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: The Kano evaluation table. A = attractive, O = one-dimensional, M = must-be, I = indifferent, R = reverse, Q = questionable. Based on <span class="citation" data-cites="berger1993">Berger et al. (<a href="../references.html#ref-berger1993" role="doc-biblioref">1993</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-kano-tabla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Functional \ dysfunctional</th>
+<th style="text-align: center;">1 Like</th>
+<th style="text-align: center;">2 Expect</th>
+<th style="text-align: center;">3 Neutral</th>
+<th style="text-align: center;">4 Tolerate</th>
+<th style="text-align: center;">5 Dislike</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1 Like</strong></td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">O</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2 Expect</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3 Neutral</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4 Tolerate</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5 Dislike</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">Q</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The satisfaction coefficients are <span class="citation" data-cites="berger1993">(<a href="../references.html#ref-berger1993" role="doc-biblioref">Berger et al. 1993</a>)</span>:</p>
+<p><span id="eq-cs"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>+</mo></msup><mo>=</mo><mfrac><mrow><mi>A</mi><mo>+</mo><mi>O</mi></mrow><mrow><mi>A</mi><mo>+</mo><mi>O</mi><mo>+</mo><mi>M</mi><mo>+</mo><mi>I</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup><mo>=</mo><mi>−</mi><mfrac><mrow><mi>O</mi><mo>+</mo><mi>M</mi></mrow><mrow><mi>A</mi><mo>+</mo><mi>O</mi><mo>+</mo><mi>M</mi><mo>+</mo><mi>I</mi></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>7.1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+CS^{+}=\frac{A+O}{A+O+M+I}, \qquad CS^{-}=-\frac{O+M}{A+O+M+I}.
+ \qquad(7.1)</annotation></semantics></math></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">CS^{+}</annotation></semantics></math> shows how much the presence of the attribute increases satisfaction (between 0 and 1). <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">CS^{-}</annotation></semantics></math> shows how much its absence reduces it (between −1 and 0). On the satisfaction diagram we plot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">CS^{+}</annotation></semantics></math> against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|CS^{-}|</annotation></semantics></math>. The four quadrants (with limits at 0.5) separate the attractive, one-dimensional, must-be and indifferent attributes.</p>
+<div class="demo kano-kalk">
+  <div class="demo-cim">Interactive calculator</div>
+  <p>Set the number of answers for an attribute and watch how its class and the satisfaction coefficients change. The initial values belong to the light signal of the CobotCell.</p>
+  <div class="kk-racs">
+    <label>Attractive (A) <input type="range" min="0" max="100" value="11" data-k="V"> <output>11</output></label>
+    <label>One-dimensional (O) <input type="range" min="0" max="100" value="5" data-k="E"> <output>5</output></label>
+    <label>Must-be (M) <input type="range" min="0" max="100" value="2" data-k="A"> <output>2</output></label>
+    <label>Indifferent (I) <input type="range" min="0" max="100" value="6" data-k="Ko"> <output>6</output></label>
+    <label>Reverse (R) <input type="range" min="0" max="100" value="0" data-k="F"> <output>0</output></label>
+  </div>
+  <p class="kk-eredmeny"></p>
+  <svg viewbox="0 0 330 300" width="100%" style="max-width:460px" role="img" aria-label="Satisfaction diagram">
+    <rect x="45" y="10" width="130" height="120" fill="#DDEFE4"></rect>
+    <rect x="175" y="10" width="130" height="120" fill="#E6EEF6"></rect>
+    <rect x="175" y="130" width="130" height="120" fill="#F6DEDE"></rect>
+    <rect x="45" y="130" width="130" height="120" fill="#F1F2F4"></rect>
+    <text x="50" y="24" font-size="11" fill="#3E8E63" font-weight="700">attractive</text>
+    <text x="300" y="24" font-size="11" fill="#285780" font-weight="700" text-anchor="end">one-dimensional</text>
+    <text x="300" y="244" font-size="11" fill="#B83A3A" font-weight="700" text-anchor="end">must-be</text>
+    <text x="50" y="244" font-size="11" fill="#6B7280" font-weight="700">indifferent</text>
+    <line x1="45" y1="250" x2="305" y2="250" stroke="#6B7280"></line><line x1="45" y1="10" x2="45" y2="250" stroke="#6B7280"></line>
+    <text x="45" y="264" font-size="10" text-anchor="middle" fill="#6B7280">0</text>
+    <text x="175" y="264" font-size="10" text-anchor="middle" fill="#6B7280">0.5</text>
+    <text x="305" y="264" font-size="10" text-anchor="middle" fill="#6B7280">1</text>
+    <text x="38" y="254" font-size="10" text-anchor="end" fill="#6B7280">0</text>
+    <text x="38" y="134" font-size="10" text-anchor="end" fill="#6B7280">0.5</text>
+    <text x="38" y="14" font-size="10" text-anchor="end" fill="#6B7280">1</text>
+    <text x="175" y="284" font-size="11" text-anchor="middle" fill="#1F2933">|CS−|: dissatisfaction caused by absence</text>
+    <text x="12" y="130" font-size="11" text-anchor="middle" fill="#1F2933" transform="rotate(-90 12 130)">CS+: satisfaction from presence</text>
+    <circle class="kk-pont" cx="0" cy="0" r="8" fill="#285780" stroke="#fff" stroke-width="2"></circle>
+  </svg>
+</div>
+<script>
+(function () {
+  var gyoker = document.currentScript.previousElementSibling;
+  var csuszkak = gyoker.querySelectorAll("input[type=range]");
+  var kiir = gyoker.querySelector(".kk-eredmeny");
+  var pont = gyoker.querySelector(".kk-pont");
+  var nevek = {V: "attractive", E: "one-dimensional", A: "must-be", Ko: "indifferent", F: "reverse"};
+  function fmt(x) { return x.toFixed(2).replace("-", "−"); }
+  function frissit() {
+    var v = {};
+    csuszkak.forEach(function (c) { v[c.dataset.k] = +c.value; c.nextElementSibling.value = c.value; });
+    var n = v.V + v.E + v.A + v.Ko;
+    var csp = n ? (v.V + v.E) / n : 0, csm = n ? -(v.E + v.A) / n : 0;
+    var max = Object.keys(v).sort(function (a, b) { return v[b] - v[a]; })[0];
+    kiir.innerHTML = "<strong>Most frequent class:</strong> " + nevek[max] +
+      " · <strong>CS+ =</strong> " + fmt(csp) + " · <strong>CS− =</strong> " + fmt(csm);
+    pont.setAttribute("cx", 45 + 260 * Math.abs(csm));
+    pont.setAttribute("cy", 10 + 240 * (1 - csp));
+  }
+  csuszkak.forEach(function (c) { c.addEventListener("input", frissit); });
+  frissit();
+})();
+</script>
+</section>
+</section>
+<section id="sample-task-and-sample-solution-kano-analysis-with-the-cobotcell-operators" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sample-task-and-sample-solution-kano-analysis-with-the-cobotcell-operators"><span class="header-section-number">7.3</span> Sample task and sample solution: Kano analysis with the CobotCell operators</h2>
+<p><strong>Sample task.</strong> Use the Kano questionnaire to ask the 24 operators of the CobotCell’s three shifts about five possible attributes of the user interface and the workplace. Classify the attributes, calculate the coefficients of satisfaction and dissatisfaction, and decide which attribute should be implemented first.</p>
+<p><strong>Sample solution.</strong> The CobotCell team asked the 24 operators of the three shifts about five possible attributes of the cell’s user interface and workplace. The totals and the coefficients are shown in Table <a href="#tbl-kano-kobo" class="quarto-xref"><span>7.2</span></a>, the satisfaction diagram in Figure <a href="#fig-kano-kobo" class="quarto-xref"><span>7.2</span></a> (illustrative data).</p>
+<div id="tbl-kano-kobo" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[6,32,5,5,5,5,5,5,12,10,10]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kano-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: Result of the Kano analysis with the CobotCell operators (24 respondents, illustrative data).
+</figcaption>
+<div aria-describedby="tbl-kano-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 32%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">O</th>
+<th style="text-align: center;">M</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">R</th>
+<th style="text-align: center;">Q</th>
+<th style="text-align: left;">Class</th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">CS^{+}</annotation></semantics></math></th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">CS^{-}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">Adjustable workbench height</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">must-be</td>
+<td style="text-align: center;">0.38</td>
+<td style="text-align: center;">−0.79</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J2</td>
+<td style="text-align: left;">Light signal showing the next operation</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">attractive</td>
+<td style="text-align: center;">0.67</td>
+<td style="text-align: center;">−0.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J3</td>
+<td style="text-align: left;">Display of the cobot’s status and zone</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">one-dimensional</td>
+<td style="text-align: center;">0.54</td>
+<td style="text-align: center;">−0.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J4</td>
+<td style="text-align: left;">Voice control</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">indifferent</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">−0.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J5</td>
+<td style="text-align: left;">Individual performance display on the cell</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">reverse</td>
+<td style="text-align: center;">0.40</td>
+<td style="text-align: center;">−0.27</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-kano-kobo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kano-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kano-elegedettseg.svg" class="img-fluid figure-img" style="width:78.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kano-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Satisfaction diagram of the Kano analysis with the CobotCell operators. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">CS^{-}</annotation></semantics></math> values are shown as absolute values.
+</figcaption>
+</figure>
+</div>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li><strong>The adjustable workbench is a must-be</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>S</mi><mo>−</mo></msup><mo>=</mo><mi>−</mi><mn>0.79</mn></mrow><annotation encoding="application/x-tex">CS^{-}=-0.79</annotation></semantics></math>). Its absence would cause strong dissatisfaction, so the team recorded it as a mandatory requirement.</li>
+<li><strong>The light signal is attractive.</strong> It is not expected, but it would bring great satisfaction and may speed up learning as well. It is cheap, so it was included in the concept.</li>
+<li><strong>The status display is one-dimensional.</strong> The better it is, the more satisfied the operators are. Because of the sense of safety and trust, the aim here is a competitive level.</li>
+<li><strong>Voice control leaves the majority indifferent</strong>; the six reverse answers may stem from the noisy environment. It is not included in the concept.</li>
+<li><strong>The individual performance display is reverse.</strong> Some of the operators expressly do not want it. This is an important signal. The team is planning a display at shift level, serving to improve the process, instead of an individual one, and will also discuss the solution with the works council. With such a small sample (24 people) the classes are uncertain, so the team also checks the result with targeted interviews before important decisions.</li>
+</ul>
+</section>
+<section id="template-and-notebook" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="template-and-notebook"><span class="header-section-number">7.4</span> Template and notebook</h2>
+<ul>
+<li><a href="../templates/kano_template.xlsx">kano_template.xlsx</a>: attributes and questions, coded answers (1–5), automatic classification with the evaluation table, totals, coefficients and satisfaction diagram. Filled in with the 120 answers of the Handbook’s HillBike example.</li>
+<li><a href="../notebooks/kano_analysis.ipynb" target="_blank" rel="noopener">kano_analysis.ipynb</a> · <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/rendszermernokseg/blob/gh-pages/en/practice/notebooks/kano_analysis.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>: the same in Python: classification, coefficients and satisfaction diagram. It runs straight away with the built-in example; for your own data it reads the “Answers” sheet of the completed template. No installation is needed.</li>
+</ul>
+</section>
+<section id="strengths-and-limitations" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="strengths-and-limitations"><span class="header-section-number">7.5</span> Strengths and limitations</h2>
+<table class="caption-top table">
+<caption>Strengths and limitations of the Kano analysis.</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Strengths</th>
+<th style="text-align: left;">Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shows the non-linear effect of the attributes as well; helps to set priorities</td>
+<td style="text-align: left;">Needs many respondents; with a small sample the classification is uncertain</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Simple, standard questionnaire; quick to evaluate</td>
+<td style="text-align: left;">The two-question form is tiring, and respondents may misunderstand it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Uncovers divisive and undesired attributes too</td>
+<td style="text-align: left;">A snapshot; the classes change over time (attractive attributes become expected)</td>
+</tr>
+</tbody>
+</table>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Common pitfall</div><div class="doboz-tartalom">
+<ul>
+<li><strong>A pair of questions that do not mirror each other.</strong> If the two questions are not about the same thing (“How would you feel if it were fast?” / “How would you feel if it were slow?”), the classification is distorted. The dysfunctional question should ask about the <em>absence</em> of the attribute.</li>
+<li><strong>Lumping groups together.</strong> If the answers of students and older residents are added up together, an attribute may seem indifferent, while it is a must-be for one group and reverse for the other.</li>
+<li><strong>Too many attributes.</strong> After thirty pairs of questions, the quality of the answers declines.</li>
+<li><strong>Overinterpreting the “most frequent class”.</strong> If the two largest classes are nearly equal, do not declare a clear-cut class.</li>
+</ul>
+</div></div>
+</section>
+<section id="sample-prompts" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sample-prompts"><span class="header-section-number">7.6</span> Sample prompts</h2>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Sample prompt: wording and checking the pairs of questions</div><div class="doboz-tartalom">
+<pre class="text"><code>We are preparing a Kano questionnaire for [target group] on the
+following system: [description of the system]. The attributes to be
+examined: [list].
+
+Task:
+1. For every attribute, formulate a functional question ("How would you
+   feel if ...?") and a dysfunctional one ("How would you feel if ...
+   not ...?") in simple language that the target group understands.
+2. Check that the two questions are identical apart from the negation,
+   and that neither of them suggests an answer.
+3. Point out if an attribute actually covers two attributes, or
+   prescribes a solution instead of a need.
+Format: table (attribute | functional | dysfunctional | comment).</code></pre>
+</div></div>
+<div class="doboz doboz-prompt"><div class="doboz-cim">Sample prompt: checking the interpretation of the results</div><div class="doboz-tartalom">
+<pre class="text"><code>The table below is the summarised result of a Kano analysis (counts of
+A, O, M, I, R, Q and the values of CS+ and CS−), with [n] respondents,
+[description of the groups].
+[PASTE THE TABLE HERE]
+
+Task: point out which classifications are uncertain (nearly equal class
+frequencies, many reverse or questionable answers, small sample), and
+suggest targeted questions or a breakdown by group to clarify them.
+Do not recalculate the coefficients; if you notice a calculation error,
+point it out.</code></pre>
+</div></div>
+</section>
+<section id="task" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="task"><span class="header-section-number">7.7</span> Task</h2>
+<div class="doboz doboz-projekt"><div class="doboz-cim">Project step 2 (optional extension): Kano analysis</div><div class="doboz-tartalom">
+<p>Choose 5–8 attributes in your own project and prepare a Kano questionnaire on them. Collect at least 20 answers from the main user group(s), evaluate them with the template, and describe how the result changes the priority of the requirements.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-berger1993" class="csl-entry" role="listitem">
+Berger, Charles, Robert Blauth, David Boger, Christopher Bolster, Gary Burchill, William DuMouchel, Fred Pouliot, et al. 1993. <span>‘Kano’s Methods for Understanding Customer-Defined Quality’</span>. <em>Center for Quality of Management Journal</em> 2 (4): 3–36.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/rendszermernokseg\/en\/practice\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../tools/05-interview.html" class="pagination-link" aria-label="Interview and observation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Interview and observation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../tools/07-conops.html" class="pagination-link" aria-label="Concept of operations and scenarios">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Concept of operations and scenarios</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/">Handbook</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

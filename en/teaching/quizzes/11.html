@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-check quiz – Chapter 11: The human in the system</title><style>
+:root{--kek:#285780;--sotet:#1B3A57;--halvany:#E9F0F6;--kiemel:#00B0B9;--zold:#2E7D5B;--zoldh:#E3F2EA;--piros:#B03A2E;--pirosh:#F8E3E0;--szurke:#5A6B7B;--szoveg:#1F2933}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--szoveg);background:#F7F9FB;font-size:17px;line-height:1.5}
+header{background:var(--kek);color:#fff;padding:12px 20px;position:relative;overflow:hidden;display:flex;align-items:center;gap:18px}
+header::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:190px;background:var(--kiemel);transform:skewX(-20deg);opacity:.9}
+header .pe-logo{flex:0 0 auto;position:relative;z-index:1;padding-right:16px;border-right:1px solid rgba(255,255,255,.35)}
+header .pe-logo img{height:44px;display:block}
+header .szoveg{position:relative;z-index:1;max-width:calc(100% - 170px)}
+header h1{font-family:'Raleway','Segoe UI',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+header p{margin:.15rem 0 0;font-size:.9rem;opacity:.92}
+main{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+section{background:#fff;border:1px solid #dbe2ea;border-left:5px solid var(--kek);border-radius:6px;padding:16px 20px;margin:14px 0}
+h2{font-family:'Raleway','Segoe UI',sans-serif;font-weight:700;font-size:1.15rem;color:var(--sotet);margin:.2rem 0 .8rem;line-height:1.35}
+.allitas{font-style:italic;font-size:1.05rem}
+.halado{height:6px;background:#dde5ee;border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.csik{height:100%;background:var(--kek)}
+.qfej{display:flex;justify-content:space-between;font-size:.85rem;color:var(--szurke)}
+.qfej .tipus{font-style:italic}
+.opcio{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid #d3dbe4;border-radius:5px;cursor:pointer;background:#fff}
+.opcio:hover{background:var(--halvany)}
+.opcio input{margin-top:.3rem}
+.opcio .betu{font-weight:700;color:var(--kek);min-width:1.3rem}
+.opcio.helyes{border-color:var(--zold);background:var(--zoldh)}
+.opcio.rossz{border-color:var(--piros);background:var(--pirosh)}
+.parsor{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:6px 8px;margin:5px 0;border-radius:5px;border:1px solid #e1e7ee}
+.parsor.helyes{background:var(--zoldh);border-color:var(--zold)}.parsor.rossz{background:var(--pirosh);border-color:var(--piros)}
+.parsor .bal{font-weight:600}
+select,input[type=text]{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9c6d3;border-radius:4px;width:100%;background:#fff}
+.szamsor{display:flex;gap:10px;align-items:center;max-width:360px}
+.egyseg{white-space:nowrap;color:var(--szurke)}
+.megj{font-size:.85rem;color:var(--szurke)}
+.gombok{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:.95rem;background:var(--kek);color:#fff;border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button.masodlagos{background:#fff;color:var(--kek);border:1px solid var(--kek)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cc0e4;outline-offset:2px}
+.visszajelzes{margin-top:14px;padding:12px 14px;border-radius:5px}
+.visszajelzes p{margin:.4rem 0 0}
+.visszajelzes.jo{background:var(--zoldh);border-left:4px solid var(--zold)}
+.visszajelzes.nemjo{background:var(--pirosh);border-left:4px solid var(--piros)}
+.visszajelzes.figyelem{background:#EAF8F9;border-left:4px solid var(--kiemel)}
+.link a,a{color:var(--kek)}
+.eredmeny{border-left-color:var(--zold)}
+.osszesito{background:#fff;border:1px solid #dbe2ea;border-radius:6px;padding:12px 16px 12px 40px}
+.osszesito li{margin:6px 0}
+.osszesito .jel{display:inline-block;min-width:4.6rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.osszesito li.jo .jel{color:var(--zold)}.osszesito li.nemjo .jel{color:var(--piros)}
+.kis{font-size:.85rem}
+footer{max-width:860px;margin:0 auto;padding:0 18px 30px;font-size:.82rem;color:var(--szurke)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--halvany);color:var(--sotet);text-align:left;padding:7px 8px;border-bottom:2px solid var(--kek)}
+td{padding:7px 8px;border-bottom:1px solid #e3e8ee;vertical-align:top}
+td.sz{white-space:nowrap;font-weight:700;color:var(--kek)}
+@media (max-width:600px){header .szoveg{max-width:calc(100% - 60px)}header::after{width:80px}.parsor{grid-template-columns:1fr}body{font-size:16px}}
+</style><script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><header><div class="szoveg"><h1>Self-check quiz – Chapter 11: The human in the system</h1><p>Systems Engineering: Concepts and Methods</p></div></header>
+<main><section id="bevezeto"><h2>Chapter 11: The human in the system</h2></section><div id="tartalom"></div></main><footer><a href="../index.html">Materials for all lectures</a> · <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html">The chapter in the textbook</a> · Systems Engineering: Concepts and Methods – János Abonyi, University of Pannonia</footer><script>window.BANK={"fejezet": "11", "questions": [{"tipus": "egy", "kerdes": "Why does systems engineering have to treat hardware, software and the human as equals?", "valaszok": ["because the system creates the required capability through the cooperation of the three; moreover, design fixes a large part of the life cycle cost, a considerable share of which is human", "because the standard prescribes mandatory proportions", "because the human is the cheapest element", "because software is always faulty"], "helyes": 0, "szakasz": "sec-ek-ember", "magyarazat": "The system definition of ISO/IEC/IEEE 15288 also counts people among the elements of the system.", "id": "11-01"}, {"tipus": "egy", "kerdes": "What is human systems integration (HSI) according to the INCOSE definition?", "valaszok": ["an interdisciplinary technical and management process that integrates human considerations with all system elements within systems engineering practice", "the recruitment procedure for employees", "the graphic design of the user interface", "occupational safety training"], "helyes": 0, "szakasz": "sec-ek-hsi", "magyarazat": "HSI is the coordination of the specialist areas concerned with people (manpower, personnel qualifications, training, human factors engineering and so on).", "id": "11-02"}, {"tipus": "tobb", "kerdes": "What does the HSI plan contain?", "valaszok": ["roles and responsibilities", "HSI objectives and work products for each life cycle stage", "review criteria with measures", "identification and treatment of HSI risks", "the employees’ pay"], "helyes": [0, 1, 2, 3], "szakasz": "sec-ek-hsi", "magyarazat": "Also the methods, tools, standards and alignment with the systems engineering plan.", "id": "11-03"}, {"tipus": "par", "kerdes": "Match the ISO 9241-210 activity with its content.", "parok": [["understanding the context of use", "who the users are, what their tasks are and what the environment is like"], ["specifying the user requirements", "what the user has to achieve with the system"], ["producing design solutions", "developing prototypes and solutions"], ["evaluation", "examining the design with users, iteratively"]], "szakasz": "sec-ek-hcd", "magyarazat": "If evaluation shows that the solution is not adequate, the cycle starts again.", "id": "11-04"}, {"tipus": "tobb", "kerdes": "Which principles does ISO 9241-210 set out?", "valaszok": ["design is based on an explicit understanding of users, tasks and environments", "users are involved throughout", "the process is iterative", "the team is multidisciplinary", "design is done once and for all in a single step"], "helyes": [0, 1, 2, 3], "szakasz": "sec-ek-hcd", "magyarazat": "Further principles: design is driven by user-centred evaluation, and it addresses the whole user experience.", "id": "11-05"}, {"tipus": "tobb", "kerdes": "What are the components of usability according to ISO 9241-11?", "valaszok": ["effectiveness", "efficiency", "satisfaction", "the price of the product"], "helyes": [0, 1, 2], "szakasz": "sec-ek-hcd", "magyarazat": "All three are to be interpreted for specified users, goals and context of use.", "id": "11-06"}, {"tipus": "egy", "kerdes": "Which is a readily verifiable usability requirement for the shift supervisor interface at TurnTech?", "valaszok": ["“After one week of practice, shift supervisors shall identify the orders affected by a machine stoppage without error in at least 95% of trials and within 30 s, and the SUS score shall be at least 70.”", "“The interface shall be user-friendly.”", "“The interface shall be modern and attractive.”", "“Shift supervisors shall like the interface.”"], "helyes": 0, "szakasz": "sec-ek-hcd", "magyarazat": "A good requirement names the user, the goal, the context and all three components of usability.", "id": "11-07"}, {"tipus": "par", "kerdes": "Match the level of situation awareness (Endsley) with the CobotCell example.", "parok": [["perception", "the operator sees that screwdriving has stopped"], ["comprehension", "the interface indicates that the torque fault recurs at the 3rd screw"], ["projection", "the interface indicates that the bit will need replacing in 40 cycles"]], "szakasz": "sec-ek-kepessegek", "magyarazat": "In dynamic systems, situation awareness is a key yardstick for user interfaces.", "id": "11-08"}, {"tipus": "egy", "kerdes": "The trunk is bent forward by 35° for a short time. How do you assess this according to ISO 11226?", "valaszok": ["it falls in the 20–60° zone, and its acceptability depends on the holding time and on support; it is worth redesigning the workplace so that the bending falls below 20°", "acceptable, because it is below 60°", "not acceptable, because it is above 20°", "ISO 11226 does not deal with the trunk"], "helyes": 0, "szakasz": "sec-ek-kepessegek", "magyarazat": "0–20° is acceptable, above 60° is not; this is where the 20° in requirement R-05 of the CobotCell comes from.", "id": "11-09"}, {"tipus": "egy", "kerdes": "For which range of body dimensions is a workplace customarily designed?", "valaszok": ["for the great majority of users, typically body dimensions between the 5th and 95th percentiles; where this cannot be achieved, adjustability is needed", "for the average user", "for the largest user", "for the designer’s own dimensions"], "helyes": 0, "szakasz": "sec-ek-kepessegek", "magyarazat": "Height-adjustable worktable, seat, display.", "id": "11-10"}, {"tipus": "igaz", "allitas": "According to current research too, the capacity of short-term memory is exactly seven items.", "helyes": false, "szakasz": "sec-ek-kepessegek", "magyarazat": "According to Cowan (2001) it is more like three to five units without grouping; later research has refined Miller’s “seven plus or minus two” rule.", "id": "11-11"}, {"tipus": "egy", "kerdes": "What is the role of the plan in hierarchical task analysis (HTA)?", "valaszok": ["it gives the order and conditions for carrying out the subgoals (in sequence, by choice, repeatedly, depending on a condition)", "it gives the cost of the task", "it names the person doing the task", "it totals the durations of the tasks"], "helyes": 0, "szakasz": "sec-ek-feladatelemzes", "magyarazat": "HTA describes a task as a hierarchy of goals and subgoals.", "id": "11-12"}, {"tipus": "egy", "kerdes": "What is the difference between functional analysis and task analysis?", "valaszok": ["functional analysis describes what the system has to do; task analysis what the human has to do to perform the functions entrusted to them", "the two are the same", "task analysis applies only to machines", "functional analysis applies only to people"], "helyes": 0, "szakasz": "sec-ek-feladatelemzes", "magyarazat": "In the operator HTA of the CobotCell the five operations of motor assembly take 18 s, which matches the operator’s share of the cycle time budget.", "id": "11-13"}, {"tipus": "szam", "kerdes": "SUS questionnaire: the respondent gave 4 to every odd-numbered (positive) statement and 2 to every even-numbered (negative) one. What is the SUS score? (odd: response − 1; even: 5 − response; the sum × 2.5)", "szakasz": "sec-ek-meres", "valasz": 75.0, "tures": 0.0, "magyarazat": "Odd: 5 · 3 = 15, even: 5 · 3 = 15; (15 + 15) · 2.5 = 75.", "id": "11-14"}, {"tipus": "egy", "kerdes": "An application has a SUS score of 72. What can we say about it?", "valaszok": ["it is above the average (68), around the “good” rating; but it does not say whether the application is used effectively and efficiently, or which function has a problem", "the application is flawless", "72% of users are satisfied", "the application is unusable"], "helyes": 0, "szakasz": "sec-ek-meres", "magyarazat": "SUS measures how use is experienced; it does not replace observation.", "id": "11-15"}, {"tipus": "par", "kerdes": "Match the measurement instrument with what it measures.", "parok": [["SUS (System Usability Scale)", "satisfaction relating to usability"], ["NASA-TLX", "subjective workload on six subscales"], ["observation, task measurement", "effectiveness and efficiency (errors, task time)"]], "szakasz": "sec-ek-meres", "magyarazat": "Brooke (SUS), Hart and Staveland (1988, NASA-TLX).", "id": "11-16"}, {"tipus": "egy", "kerdes": "Why is function allocation said to be “more art than science”?", "valaszok": ["because the decision hinges on many considerations that are hard to weigh against one another (capabilities, cost, acceptance, quality of work, rare situations), and there is no mechanical rule for it", "because engineers cannot calculate it", "because only artists can do it", "because there is no standard for it"], "helyes": 0, "szakasz": "sec-auto-feladat", "magyarazat": "Design judgement plays a particularly large part here.", "id": "11-17"}, {"tipus": "tobb", "kerdes": "What are the steps of function allocation?", "valaszok": ["identifying the functions", "determining who is best suited: the human, the automation or both together", "deciding whether the allocation is static or dynamic", "assigning the functions at random"], "helyes": [0, 1, 2], "szakasz": "sec-auto-feladat", "magyarazat": "Function allocation builds on the functional hierarchy and appears in the allocation table.", "id": "11-18"}, {"tipus": "egy", "kerdes": "Where does the Fitts list come from?", "valaszok": ["from Fitts’s 1951 report on human factors in air traffic control", "from a car factory standard", "from ISO 9241", "from NASA’s Moon programme"], "helyes": 0, "szakasz": "sec-auto-feladat", "magyarazat": "The list compares what the human does better and what the machine does better.", "id": "11-19"}, {"tipus": "egy", "kerdes": "What is the main criticism of the Fitts list?", "valaszok": ["it treats human and machine as substitutes, not as complementary partners", "it is too long", "it can be applied only to software", "it does not consider the capabilities of machines"], "helyes": 0, "szakasz": "sec-auto-feladat", "magyarazat": "Even so, it is still a useful starting point today.", "id": "11-20"}, {"tipus": "par", "kerdes": "Match the order picking function with the performer according to the Fitts list.", "parok": [["recognising and grasping varied items", "human (pattern recognition, dexterity)"], ["checking the quantity picked", "machine (accuracy, consistency)"], ["handling a rare, unexpected situation", "human (flexible judgement)"]], "szakasz": "sec-auto-feladat", "magyarazat": "As machine vision advances, the boundary may shift.", "id": "11-21"}, {"tipus": "egy", "kerdes": "At which Sheridan–Verplank level does a navigation app operate that suggests a route and starts only with the user’s approval?", "valaszok": ["at level 5: it executes the suggestion if the human approves", "at level 1", "at level 10", "at level 3"], "helyes": 0, "szakasz": "sec-auto-szintek", "magyarazat": "An emergency braking assistant operates at around level 7, because the reaction time does not allow for human approval.", "id": "11-22"}, {"tipus": "tobb", "kerdes": "Along which four stages of information processing do Parasuraman, Sheridan and Wickens describe automation?", "valaszok": ["information acquisition", "information analysis", "decision", "action implementation", "communication"], "helyes": [0, 1, 2, 3], "szakasz": "sec-auto-szintek", "magyarazat": "The level of automation may differ across the four stages (automation profile).", "id": "11-23"}, {"tipus": "egy", "kerdes": "What is the essence of Bainbridge’s irony of automation?", "valaszok": ["the human is left to deal with the rare, unexpected, difficult situations, while the practice and knowledge of the situation needed for this deteriorate precisely because of automation", "automation is always more expensive", "machines are faster than humans", "automation reduces errors"], "helyes": 0, "szakasz": "sec-auto-buktatok", "magyarazat": "It can be mitigated by regular practice (simulation, manual operation), active tasks and transparent displays.", "id": "11-24"}, {"tipus": "par", "kerdes": "Match Parasuraman and Riley’s category with its description.", "parok": [["proper use", "the human relies on the automation when they should"], ["overreliance (misuse)", "relies on the automation even when they should not"], ["disuse", "does not use the automation, for example because of too many false alarms"], ["abuse", "automating while disregarding the consequences"]], "szakasz": "sec-auto-buktatok", "magyarazat": "Parasuraman and Riley (1997).", "id": "11-25"}, {"tipus": "egy", "kerdes": "What is the aim in managing trust according to Lee and See?", "valaszok": ["calibrated trust: trust should match the actual reliability of the automation", "maximising trust", "minimising trust", "ignoring trust"], "helyes": 0, "szakasz": "sec-auto-buktatok", "magyarazat": "Excessive trust leads to overreliance, insufficient trust to disuse.", "id": "11-26"}, {"tipus": "egy", "kerdes": "What can cause an alarm system to be disused?", "valaszok": ["too many false alarms: the operator learns to ignore the signals", "the alarms are too rare", "the alarm is too loud", "the colour of the alarm"], "helyes": 0, "szakasz": "sec-auto-buktatok", "magyarazat": "This is why the rate of false alarms also has to be designed and measured.", "id": "11-27"}, {"tipus": "par", "kerdes": "Match the collaborative mode with its description.", "parok": [["safety-rated monitored stop", "the robot stops when the human enters the shared workspace"], ["hand guiding", "the human guides the robot directly, by hand"], ["speed and separation monitoring", "the speed of the robot depends on the distance from the human, and it stops before they would touch"], ["power and force limiting", "design and control limit the forces arising on contact"]], "szakasz": "sec-auto-kobot", "magyarazat": "The safety requirements for industrial robots are laid down in the ISO 10218 series of standards.", "id": "11-28"}, {"tipus": "egy", "kerdes": "Why is power and force limiting not enough in the CobotCell?", "valaszok": ["because the sharp bit of the screwdriving head moves close to the operator’s hand and can cause injury even with limited force; therefore speed and separation monitoring is needed", "because the cobot is too slow", "because the standard forbids it", "because the operator does not allow it"], "helyes": 0, "szakasz": "sec-auto-kobot", "magyarazat": "The selection of the modes is the outcome of the risk assessment, and several modes may be applied within one cell.", "id": "11-29"}, {"tipus": "egy", "kerdes": "What is the most important practical form of dynamic (adaptive) function allocation?", "valaszok": ["the degraded mode: if an automatic function fails, the system carries on with reduced capability and greater human involvement", "full automation", "shift rotation", "replacing the machines"], "helyes": 0, "szakasz": "sec-auto-dinamikus", "magyarazat": "The degraded mode has to be planned in the concept of operations.", "id": "11-30"}, {"tipus": "egy", "kerdes": "What is mode confusion, and what is the remedy?", "valaszok": ["the operator does not know exactly which mode the system is in and acts wrongly; the remedy is to signal mode changes clearly and to think the transitions through in the scenarios", "the machine uses two modes at once; the remedy is to delete one mode", "the operator does not know the password; the remedy is to write the password down", "the system switches too slowly; the remedy is to speed it up"], "helyes": 0, "szakasz": "sec-auto-dinamikus", "magyarazat": "Dynamic allocation is less predictable than static allocation.", "id": "11-31"}, {"tipus": "igaz", "allitas": "Static allocation is simple, predictable and easy to teach, but it does not adapt to changing situations.", "helyes": true, "szakasz": "sec-auto-dinamikus", "magyarazat": "Dynamic allocation gives more tasks to the automation under heavy load and to the human under light load.", "id": "11-32"}, {"tipus": "egy", "kerdes": "What is the difference between the person approach and the system approach according to Reason?", "valaszok": ["the person approach blames the individual and tries to change them; the system approach regards error as a consequence of the conditions and changes the conditions", "the two are the same", "the system approach blames the machine", "the person approach blames the manager"], "helyes": 0, "szakasz": "sec-hiba-szemlelet", "magyarazat": "The system approach leads to lasting improvement, because the next person no longer falls into the same trap.", "id": "11-33"}, {"tipus": "egy", "kerdes": "What does the Swiss cheese model describe?", "valaszok": ["the defences consist of several layers, each of which has holes; harm occurs when the holes line up", "quality assurance in cheese making", "the working of a single-layer defence", "the random distribution of errors"], "helyes": 0, "szakasz": "sec-hiba-szemlelet", "magyarazat": "The holes may be active failures (at the sharp end) and latent conditions (design, organisation).", "id": "11-34"}, {"tipus": "igaz", "allitas": "If the accident investigation finds that “the operator made an error”, the investigation can be closed.", "helyes": false, "szakasz": "sec-hiba-szemlelet", "magyarazat": "This is a starting point, not an explanation: we need to understand why the action seemed reasonable and which latent conditions made it possible (Dekker, 2014).", "id": "11-35"}, {"tipus": "par", "kerdes": "Classify the case by Reason’s categories.", "parok": [["the operator presses the button in the usual place, but on the new interface “delete” is there", "slip"], ["after a telephone call the maintenance technician forgets to refit the guard", "lapse"], ["for an unusual fault they apply the customary restart, which does not help here", "rule-based mistake"], ["the workers regularly bypass the slow safety check", "routine violation"]], "szakasz": "sec-hiba-tipusok", "magyarazat": "Reason (1990); different tools are effective against the different types.", "id": "11-36"}, {"tipus": "par", "kerdes": "Match Rasmussen’s level of behaviour with its example.", "parok": [["skill-based", "a well-practised sequence of movements, for example inserting a part"], ["rule-based", "applying a learnt rule to a familiar situation"], ["knowledge-based", "analysis and reasoning in a new, unfamiliar situation"]], "szakasz": "sec-hiba-tipusok", "magyarazat": "Rasmussen (1983); slips and lapses typically belong to the skill-based level.", "id": "11-37"}, {"tipus": "egy", "kerdes": "What characterises a violation?", "valaszok": ["a deliberate departure from the prescribed procedure, typically without harmful intent but because the rule is cumbersome or slow", "a wrong movement caused by a lapse of attention", "a forgotten step", "a faulty plan"], "helyes": 0, "szakasz": "sec-hiba-tipusok", "magyarazat": "A routine violation often indicates a flaw in the design of the procedure.", "id": "11-38"}, {"tipus": "par", "kerdes": "Match Norman’s design principle with its content.", "parok": [["signifier", "the interface should show what can be done with it and how"], ["mapping", "the layout of the controls should correspond to that of the things controlled"], ["feedback", "the result of an action should be visible immediately and intelligibly"], ["forcing function", "it should be physically impossible to carry out the wrong action"]], "szakasz": "sec-hiba-tenyezok", "magyarazat": "Norman (2013); constraints narrow down the possible actions, and with them the wrong ones.", "id": "11-39"}, {"tipus": "szam", "kerdes": "HEART: the nominal error probability is 0.003. Two conditions apply: a multiplier of 11 at a proportion of 20% and a multiplier of 3 at 50%. What is the estimated error probability?", "szakasz": "sec-hiba-hra", "valasz": 0.018, "tures": 0.0005, "magyarazat": "((11 − 1) · 0.2 + 1) = 3.0 and ((3 − 1) · 0.5 + 1) = 2.0; HEP = 0.003 · 3.0 · 2.0 = 0.018.", "id": "11-40"}, {"tipus": "egy", "kerdes": "Why is HEART valuable even if its absolute values are uncertain?", "valaszok": ["because relative differences are enough for comparing variants, and it shows which condition contributes most to the error", "because the absolute values are accurate", "because it is required by law", "because it is faster than THERP and therefore more accurate"], "helyes": 0, "szakasz": "sec-hiba-hra", "magyarazat": "Williams (1988); THERP is based on a detailed breakdown of tasks (Swain and Guttmann, 1983).", "id": "11-41"}, {"tipus": "tobb", "kerdes": "What are the main steps of HRA according to Kirwan?", "valaszok": ["identifying the possible human errors", "estimating the error probability", "ways of reducing the errors", "punishing those responsible"], "helyes": [0, 1, 2], "szakasz": "sec-hiba-hra", "magyarazat": "The aim of human reliability analysis is to identify, quantify and reduce errors.", "id": "11-42"}, {"tipus": "egy", "kerdes": "What is the order of effectiveness of the defences against errors?", "valaszok": ["making them impossible → immediate detection → limiting the consequence → preparing the human", "preparation → detection → limiting → making them impossible", "detection → preparation → making them impossible → limiting", "all are equally effective"], "helyes": 0, "szakasz": "sec-hiba-megelozes", "magyarazat": "The solutions at the head of the list are built into the system and do not depend on human attention.", "id": "11-43"}, {"tipus": "par", "kerdes": "Match the type of forcing function with its example.", "parok": [["interlock", "the press starts only with the guard door closed"], ["lock-in", "the controller does not allow the tool change to be completed until every screw has been tightened"], ["lockout", "the main electrical isolator padlocked for the duration of maintenance"]], "szakasz": "sec-hiba-megelozes", "magyarazat": "Poka-yoke is associated with Shingo and is one of the basic tools of zero-defect manufacturing.", "id": "11-44"}, {"tipus": "egy", "kerdes": "Why is an error-proof design better than a warning label?", "valaszok": ["because a label depends on human attention, which lapses under fatigue, time pressure and routine; an error-proof design makes the wrong action physically impossible", "because a label is more expensive", "because a label cannot be translated", "because the standard forbids labels"], "helyes": 0, "szakasz": "sec-hiba-megelozes", "magyarazat": "Preparation is necessary, but not sufficient on its own.", "id": "11-45"}, {"tipus": "egy", "kerdes": "How can the steps of an HTA be built into a process FMEA?", "valaszok": ["every operation of the HTA becomes a process step, for which we list the possible human failure modes, their effect, their cause and the existing control", "an HTA cannot be used in an FMEA", "only the top goal of the HTA goes into the FMEA", "only technical failures may appear in an FMEA"], "helyes": 0, "szakasz": "sec-hiba-szervezet", "magyarazat": "Human errors have to be built into the risk analysis in the same way as technical failures.", "id": "11-46"}, {"tipus": "egy", "kerdes": "What is needed for an organisation to be able to learn from errors and from “near misses”?", "valaszok": ["a just reporting culture: reporting should not automatically bring punishment", "immediate dismissal of those who make errors", "keeping the reports secret", "abolishing the duty to report"], "helyes": 0, "szakasz": "sec-hiba-szervezet", "magyarazat": "According to Reason this is one of the characteristics of system-oriented organisations.", "id": "11-47"}]};window.KONYV={"rovid": "systems-engineering", "hivatkozasok": {"sec-ek-ember": {"szam": "11.1.1", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-ember"}, "sec-ek-hsi": {"szam": "11.1.2", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-hsi"}, "sec-ek-hcd": {"szam": "11.1.3", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-hcd"}, "sec-ek-kepessegek": {"szam": "11.1.4", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-kepessegek"}, "sec-ek-feladatelemzes": {"szam": "11.1.5", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-feladatelemzes"}, "sec-ek-meres": {"szam": "11.1.6", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-ek-meres"}, "sec-auto-feladat": {"szam": "11.2.1", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-auto-feladat"}, "sec-auto-szintek": {"szam": "11.2.2", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-auto-szintek"}, "sec-auto-buktatok": {"szam": "11.2.3", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-auto-buktatok"}, "sec-auto-kobot": {"szam": "11.2.4", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-auto-kobot"}, "sec-auto-dinamikus": {"szam": "11.2.5", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-auto-dinamikus"}, "sec-hiba-szemlelet": {"szam": "11.3.1", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-szemlelet"}, "sec-hiba-tipusok": {"szam": "11.3.2", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-tipusok"}, "sec-hiba-tenyezok": {"szam": "11.3.3", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-tenyezok"}, "sec-hiba-hra": {"szam": "11.3.4", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-hra"}, "sec-hiba-megelozes": {"szam": "11.3.5", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-megelozes"}, "sec-hiba-szervezet": {"szam": "11.3.6", "cim": "The human in the system", "url": "https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/11-human.html#sec-hiba-szervezet"}}};</script><script>// Self-check quiz: questions drawn from a question bank, with immediate explanations.
+// The data (BANK, KONYV) come from the JSON embedded by the generator. No external dependencies.
+(function () {
+  'use strict';
+  const B = window.BANK, K = window.KONYV;
+  const DB = 12;
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const kever = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = Math.random;
+  const tarol = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  };
+  const kulcs = 'teszt:' + K.rovid + ':' + B.fejezet;
+
+  // ---- drawing: stratified by section, mixed in type
+  function sorsol(osszes) {
+    const kerd = B.questions.slice();
+    if (osszes) return kever(kerd, rnd);
+    const szak = {};
+    kever(kerd, rnd).forEach(q => { (szak[q.szakasz || '-'] = szak[q.szakasz || '-'] || []).push(q); });
+    const sorok = kever(Object.values(szak), rnd);
+    const ki = [];
+    while (ki.length < Math.min(DB, kerd.length)) {
+      let volt = false;
+      for (const s of sorok) { if (s.length && ki.length < DB) { ki.push(s.shift()); volt = true; } }
+      if (!volt) break;
+    }
+    return ki;
+  }
+
+  let sor = [], idx = 0, pont = 0, valaszok = [];
+
+  function szam(s) {
+    s = String(s).replace(/\s/g, '');
+    s = s.includes('.') ? s.replace(/,/g, '') : s.replace(',', '.');   // 1,234.5 or 0,5
+    return parseFloat(s);
+  }
+  function fmt(x) { return String(x); }
+
+  function szakaszLink(q) {
+    if (!q.szakasz || !K.hivatkozasok[q.szakasz]) return null;
+    const h = K.hivatkozasok[q.szakasz];
+    return el('a', { href: h.url, target: '_blank', rel: 'noopener' }, 'Textbook: ' + h.szam + ' ' + h.cim);
+  }
+
+  function kerdesNezet() {
+    const q = sor[idx];
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const halado = el('div', { class: 'halado' }, el('div', { class: 'csik', style: 'width:' + (100 * idx / sor.length) + '%' }));
+    const fej = el('div', { class: 'qfej' }, el('span', {}, 'Question ' + (idx + 1) + ' of ' + sor.length), el('span', { class: 'tipus' }, {
+      egy: 'one correct answer', tobb: 'more than one answer may be correct', igaz: 'true or false', szam: 'calculation', par: 'matching'
+    }[q.tipus] || ''));
+    const doboz = el('section', { class: 'kerdes', 'aria-live': 'polite' });
+    doboz.append(el('h2', {}, q.kerdes || q.allitas));
+    if (q.tipus === 'igaz' && q.kerdes && q.allitas) doboz.append(el('p', { class: 'allitas' }, '“' + q.allitas + '”'));
+    const urlap = el('form', { class: 'valaszok', onsubmit: e => { e.preventDefault(); ellenoriz(); } });
+    let olvas;
+    if (q.tipus === 'egy' || q.tipus === 'tobb') {
+      const sorrend = kever(q.valaszok.map((v, i) => i), rnd);
+      const t = q.tipus === 'egy' ? 'radio' : 'checkbox';
+      sorrend.forEach((i, j) => {
+        urlap.append(el('label', { class: 'opcio' }, el('input', { type: t, name: 'v', value: i }), el('span', { class: 'betu' }, 'ABCDEFGH'[j] + ')'), el('span', {}, q.valaszok[i])));
+      });
+      olvas = () => [...urlap.querySelectorAll('input:checked')].map(x => +x.value);
+    } else if (q.tipus === 'igaz') {
+      ['True', 'False'].forEach((v, i) => urlap.append(el('label', { class: 'opcio' }, el('input', { type: 'radio', name: 'v', value: i === 0 ? '1' : '0' }), el('span', {}, v))));
+      olvas = () => { const x = urlap.querySelector('input:checked'); return x ? x.value === '1' : null; };
+    } else if (q.tipus === 'szam') {
+      const inp = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Answer' });
+      urlap.append(el('div', { class: 'szamsor' }, inp, el('span', { class: 'egyseg' }, q.egyseg || '')));
+      urlap.append(el('p', { class: 'megj' }, 'Use a decimal point (a decimal comma is also accepted)' + (q.tures ? '; tolerance ±' + fmt(q.tures) + (q.relativ ? '%' : '') + '.' : '.')));
+      olvas = () => inp.value.trim() === '' ? null : szam(inp.value);
+      setTimeout(() => inp.focus(), 50);
+    } else if (q.tipus === 'par') {
+      const jobb = kever(q.parok.map((p, i) => i), rnd);
+      q.parok.forEach((p, i) => {
+        const s = el('select', { 'data-i': i }, el('option', { value: '' }, '– choose –'), ...jobb.map(j => el('option', { value: j }, q.parok[j][1])));
+        urlap.append(el('div', { class: 'parsor' }, el('span', { class: 'bal' }, p[0]), s));
+      });
+      olvas = () => [...urlap.querySelectorAll('select')].map(s => s.value === '' ? null : +s.value);
+    }
+    const gombok = el('div', { class: 'gombok' }, el('button', { type: 'submit' }, 'Check'));
+    urlap.append(gombok);
+    doboz.append(urlap);
+    const visszajelzes = el('div', { class: 'visszajelzes', hidden: '' });
+    urlap.insertBefore(visszajelzes, gombok);
+    tart.append(halado, fej, doboz);
+
+    function ellenoriz() {
+      const v = olvas();
+      if (v == null || (Array.isArray(v) && (v.length === 0 || v.some(x => x == null) && q.tipus === 'par'))) {
+        visszajelzes.hidden = false; visszajelzes.className = 'visszajelzes figyelem';
+        visszajelzes.textContent = 'Please answer first!'; return;
+      }
+      let jo = false, reszpont = 0, helyesSzoveg = '';
+      if (q.tipus === 'egy') { jo = v.length === 1 && v[0] === q.helyes; helyesSzoveg = q.valaszok[q.helyes]; }
+      else if (q.tipus === 'tobb') {
+        const h = new Set(q.helyes); jo = v.length === h.size && v.every(x => h.has(x));
+        helyesSzoveg = q.helyes.map(i => q.valaszok[i]).join('; ');
+      } else if (q.tipus === 'igaz') { jo = v === q.helyes; helyesSzoveg = q.helyes ? 'true' : 'false'; }
+      else if (q.tipus === 'szam') {
+        const t = q.relativ ? Math.abs(q.valasz) * (q.tures || 1) / 100 : (q.tures != null ? q.tures : Math.abs(q.valasz) * 0.01);
+        jo = Math.abs(v - q.valasz) <= t + 1e-9; helyesSzoveg = fmt(q.valasz) + (q.egyseg ? ' ' + q.egyseg : '');
+      } else if (q.tipus === 'par') {
+        const db = v.filter((x, i) => x === i).length; reszpont = db / q.parok.length; jo = db === q.parok.length;
+        helyesSzoveg = q.parok.map(p => p[0] + ' – ' + p[1]).join('; ');
+      }
+      const kapott = jo ? 1 : (q.tipus === 'par' ? reszpont : 0);
+      pont += kapott;
+      valaszok.push({ q, jo, kapott });
+      urlap.querySelectorAll('input,select').forEach(x => x.disabled = true);
+      // marking the options
+      if (q.tipus === 'egy' || q.tipus === 'tobb') {
+        const h = new Set(q.tipus === 'egy' ? [q.helyes] : q.helyes);
+        urlap.querySelectorAll('label.opcio').forEach(l => {
+          const i = +l.querySelector('input').value;
+          if (h.has(i)) l.classList.add('helyes');
+          else if (l.querySelector('input').checked) l.classList.add('rossz');
+        });
+      }
+      if (q.tipus === 'par') {
+        urlap.querySelectorAll('select').forEach((s, i) => s.parentElement.classList.add(+s.value === i ? 'helyes' : 'rossz'));
+      }
+      visszajelzes.hidden = false;
+      visszajelzes.className = 'visszajelzes ' + (jo ? 'jo' : 'nemjo');
+      visszajelzes.innerHTML = '';
+      visszajelzes.append(el('strong', {}, jo ? 'Correct.' : (q.tipus === 'par' && kapott > 0 ? 'Partly correct (' + Math.round(kapott * 100) + '%).' : 'Not correct.')));
+      if (!jo) visszajelzes.append(el('p', {}, 'The correct answer: ' + helyesSzoveg));
+      if (q.magyarazat) visszajelzes.append(el('p', {}, q.magyarazat));
+      const l = szakaszLink(q); if (l) visszajelzes.append(el('p', { class: 'link' }, l));
+      gombok.innerHTML = '';
+      gombok.append(el('button', { type: 'button', onclick: () => { idx++; idx < sor.length ? kerdesNezet() : eredmeny(); } }, idx + 1 < sor.length ? 'Next question' : 'Result'));
+      gombok.querySelector('button').focus();
+    }
+  }
+
+  function eredmeny() {
+    const tart = $('#tartalom');
+    tart.innerHTML = '';
+    const sz = Math.round(100 * pont / sor.length);
+    const legjobb = tarol.get(kulcs) || 0;
+    if (sz > legjobb) tarol.set(kulcs, sz);
+    const ert = sz >= 85 ? 'Excellent: you have a firm grasp of the main ideas of the chapter.' : sz >= 65 ? 'Good result; it is worth rereading the sections of the incorrect answers below.' :
+      sz >= 40 ? 'Partly successful. Reread the marked sections, then try a new set of questions.' : 'It is worth reading the chapter again and then requesting a new set of questions.';
+    tart.append(el('section', { class: 'eredmeny' },
+      el('h2', {}, 'Result: ' + (Math.round(pont * 10) / 10).toString() + ' / ' + sor.length + ' points (' + sz + '%)'),
+      el('p', {}, ert),
+      el('p', { class: 'megj' }, 'Your best result so far on this device: ' + Math.max(sz, legjobb) + '%. (The data are stored only in your browser.)')));
+    const lista = el('ol', { class: 'osszesito' });
+    valaszok.forEach(v => {
+      const l = szakaszLink(v.q);
+      lista.append(el('li', { class: v.jo ? 'jo' : 'nemjo' }, el('span', { class: 'jel' }, v.jo ? 'correct' : (v.kapott > 0 ? 'partly' : 'wrong')), ' ', v.q.kerdes || v.q.allitas, l ? el('span', { class: 'kis' }, ' · ', l) : null));
+    });
+    tart.append(lista);
+    tart.append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'New set of questions'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Practise with the full question bank (' + B.questions.length + ')')));
+  }
+
+  function indit(osszes) {
+    sor = sorsol(osszes); idx = 0; pont = 0; valaszok = [];
+    $('#bevezeto').hidden = true;
+    kerdesNezet();
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const l = tarol.get(kulcs);
+    $('#bevezeto').append(el('p', {}, 'Each start draws ' + Math.min(DB, B.questions.length) + ' questions from the bank of ' + B.questions.length +
+      ', covering the sections of the chapter proportionally. After every answer you get an explanation and a link to the corresponding section of the textbook.' +
+      (l != null ? ' Your best result so far: ' + l + '%.' : '')));
+    $('#bevezeto').append(el('div', { class: 'gombok' }, el('button', { type: 'button', onclick: () => indit(false) }, 'Start the quiz'),
+      el('button', { type: 'button', class: 'masodlagos', onclick: () => indit(true) }, 'Practise with the full question bank')));
+  });
+})();
+</script>
+</body></html>

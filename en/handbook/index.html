@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="János Abonyi">
+<meta name="dcterms.date" content="2026-01-01">
+
+<title>Systems Engineering: Concepts and Methods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/01-systems.html" rel="next">
+<link href="./assets/logo/favicon-64.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-43cc0736598c80e0e0de29c38bf45170.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c34eb194842673d0830cf914e1b4e9cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+      }
+</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/">
+    <span class="navbar-title">Systems Engineering: Concepts and Methods</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./systems-engineering.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./systems-engineering.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Systems Engineering: Concepts and Methods</h1>
+            <p class="subtitle lead">From idea to working system along the V-model</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>János Abonyi </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="sidebar-logo-link">
+      <img src="./assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I – Foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Systems and systems thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-v-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The system development life cycle and the V-model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Models and model-based systems engineering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part II – The left side of the V: from problem to design</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Defining the problem and the concept of operations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-stakeholders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Stakeholder analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Defining requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-qfd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The voice of the customer in design: QFD and the house of quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-creativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Concept generation and creative problem solving</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Concept selection and decision support</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The human in the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Risk, reliability and safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-robust-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Robust design and tolerances</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part III – The point of the V: implementation and process design</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-process-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Process analysis and efficiency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-bpmn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV – The right side of the V: from integration to operation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Integration and interface management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/19-validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/20-operation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Transition, operation and continuous improvement</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V – Cross-cutting technical management</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/21-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Technical planning and management</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">The running cases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#why-did-i-write-this-book" id="toc-why-did-i-write-this-book" class="nav-link" data-scroll-target="#why-did-i-write-this-book">Why did I write this book?</a></li>
+  <li><a href="#who-is-the-book-for" id="toc-who-is-the-book-for" class="nav-link" data-scroll-target="#who-is-the-book-for">Who is the book for?</a></li>
+  <li><a href="#what-will-you-know-by-the-end-of-the-book" id="toc-what-will-you-know-by-the-end-of-the-book" class="nav-link" data-scroll-target="#what-will-you-know-by-the-end-of-the-book">What will you know by the end of the book?</a></li>
+  <li><a href="#the-structure-of-the-book-along-the-v-model" id="toc-the-structure-of-the-book-along-the-v-model" class="nav-link" data-scroll-target="#the-structure-of-the-book-along-the-v-model">The structure of the book: along the V-model</a></li>
+  <li><a href="#how-should-you-study-from-this-book" id="toc-how-should-you-study-from-this-book" class="nav-link" data-scroll-target="#how-should-you-study-from-this-book">How should you study from this book?</a></li>
+  <li><a href="#selected-routes" id="toc-selected-routes" class="nav-link" data-scroll-target="#selected-routes">Selected routes</a></li>
+  <li><a href="#the-running-cases" id="toc-the-running-cases" class="nav-link" data-scroll-target="#the-running-cases">The running cases</a></li>
+  <li><a href="#highlighted-boxes" id="toc-highlighted-boxes" class="nav-link" data-scroll-target="#highlighted-boxes">Highlighted boxes</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#free-use" id="toc-free-use" class="nav-link" data-scroll-target="#free-use">Free use</a></li>
+  <li><a href="#before-you-set-off" id="toc-before-you-set-off" class="nav-link" data-scroll-target="#before-you-set-off">Before you set off</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<section id="preface" class="level1 unnumbered">
+<h1 class="unnumbered">Preface</h1><p><img src="assets/borito.png" title="Systems Engineering: Concepts and Methods" class="quarto-cover-image nolightbox img-fluid" alt="Cover of the volume with the crest and wordmark of the University of Pannonia"></p>
+<p>On 23 September 1999 NASA’s Mars Climate Orbiter fell silent as it was entering orbit around Mars, and was never heard from again. A nine-month journey and years of careful design work were lost. The investigation board found that the root of the trouble was a single file of a piece of ground navigation software, which passed on its data in English units while the receiving side expected metric ones <span class="citation" data-cites="nasa1999mco">(<a href="references.html#ref-nasa1999mco" role="doc-biblioref">Mars Climate Orbiter Mishap Investigation Board 1999</a>)</span>. Nobody had miscalculated. The fault lived <em>between</em> two teams, two programs and two assumptions, and the verification processes of the development did not notice it.</p>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Why did a Mars probe vanish?</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/k9AGbOgobtA?rel=0" title="Video: Why did a Mars probe vanish?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The opening video of the series. <a href="https://youtu.be/k9AGbOgobtA" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.youtube.com/playlist?list=PLHD35tXFEfA4" target="_blank" rel="noopener">The whole series</a></p>
+</div></div>
+<p>This story is the key to the book. A premium car today contains seventy to a hundred electronic control units, and the software running in them adds up to nearly a hundred million lines of code <span class="citation" data-cites="charette2009">(<a href="references.html#ref-charette2009" role="doc-biblioref">Charette 2009</a>)</span>. In the digital transition of a manufacturing cell, mechanical engineers, electrical engineers, IT specialists, quality professionals, operators, buyers and managers all work together. In a public transport service, the technical solution is only one player alongside the city’s leaders, the users and the operator. The road from an idea to a working solution is longer and more complicated today than ever before. The system is too large for any one person to see through, there are too many stakeholders for them to agree of their own accord, and the decisions are too expensive for us to work out along the way what it was we wanted. This is when coordination and methodological support are needed.</p>
+<p>That is what <strong>systems engineering</strong> provides: a transdisciplinary and integrative approach that draws on systems principles and concepts, together with scientific, technological and management methods, so that engineered systems can be realised, used and retired successfully <span class="citation" data-cites="incose2019def">(<a href="references.html#ref-incose2019def" role="doc-biblioref">INCOSE 2019</a>)</span>. The systems engineer does not replace the engineers of the individual disciplines. The systems engineer is the one who keeps the whole in view as well as the details: who asks what the real problem is, whom we have to satisfy, what exactly “good” means, where the parts meet, what can go wrong, and how we will know that what we wanted has been achieved.</p>
+<p>It is no accident that NASA is one of the most important workshops of systems engineering. You cannot take a space probe back to the garage under warranty, every mission is unique, and the price of failure is enormous. That is why NASA has been organising and publishing its experience for decades. The <em>NASA Systems Engineering Handbook</em> describes the complete systems engineering process <span class="citation" data-cites="nasa2016seh">(<a href="references.html#ref-nasa2016seh" role="doc-biblioref">NASA 2016</a>)</span>, while <em>System Engineering “Toolbox” for Design-Oriented Engineers</em>, published by the Marshall Space Flight Center in 1994, presents fifty-five tools in a uniform structure: description, application, procedures, example, advantages, limitations and references <span class="citation" data-cites="goldberg1994toolbox">(<a href="references.html#ref-goldberg1994toolbox" role="doc-biblioref">Goldberg et al. 1994</a>)</span>. That small handbook inspired this book, and its practical volume in particular. The idea of the tool pages, the worked examples, and the conviction that it is not enough to know methods, you also have to be able to use them, all come from there. The methods themselves, however, I have thought through afresh from the perspective of today’s standards, today’s literature and today’s problems.</p>
+<section id="why-did-i-write-this-book" class="level2">
+<h2 class="anchored" data-anchor-id="why-did-i-write-this-book">Why did I write this book?</h2>
+<p>I have spent most of my career on complex systems: modelling processes, analysing data, working with machine learning, and finding out how these can be built into solutions that work in real plants, in the hands of real people. With our research group we develop Industry 4.0 and Industry 5.0 solutions. We have studied which technologies support the people who work in manufacturing <span class="citation" data-cites="ruppert2018operator">(<a href="references.html#ref-ruppert2018operator" role="doc-biblioref">Ruppert et al. 2018</a>)</span>, and we have built a demonstration laboratory in which we digitalise old machines and control them with a digital twin, and in which students learn the human- and society-centred solutions of Industry 5.0 <span class="citation" data-cites="ruppert2023labor">(<a href="references.html#ref-ruppert2023labor" role="doc-biblioref">Ruppert et al. 2023</a>)</span>. Building on the life cycle of business process management, we have developed a data-driven methodology for creating Industry 4.0 solutions <span class="citation" data-cites="czvetko2022bpm">(<a href="references.html#ref-czvetko2022bpm" role="doc-biblioref">Czvetkó et al. 2022</a>)</span>, and we have used network methods to rethink how the voice of the customer is translated into design <span class="citation" data-cites="abonyi2022qfd">(<a href="references.html#ref-abonyi2022qfd" role="doc-biblioref">Abonyi and Czvetkó 2022</a>)</span>. All of this work taught the same lesson: technology is rarely the bottleneck. Far more often the trouble is that we did not understand the problem well enough, somebody’s need was left out, two subsystems understood the same thing differently, or it did not become clear in time that the finished solution was not solving what needed to be solved.</p>
+<p>I have had the same experience as a leader, in improving business processes and in social innovation initiatives. The workings of an organisation, the introduction of a new service or a regional partnership are systems just as much as a robotic cell is: they have elements, relationships, boundaries and stakeholders, and they can go wrong <em>between</em> the parts in just the same way. Systems engineering thinking therefore does not belong to engineers alone. Those who learn it acquire a way of working that can be used from the machine room to the meeting room.</p>
+<p>This is the way of working I would like to pass on to you. I have written the book the way an experienced colleague would explain their methods: I tell you why they came into being, what they are for, how to use them, and where their limits lie. By the end of the chapters you will not only know what FMEA or the house of quality is; you will also be able to do something with it in a real task. This is the difference between knowledge of systems engineering and expertise in systems engineering, and it is the latter that this book aims to lead you to.</p>
+</section>
+<section id="who-is-the-book-for" class="level2">
+<h2 class="anchored" data-anchor-id="who-is-the-book-for">Who is the book for?</h2>
+<p>Primarily for <strong>engineering students</strong>: engineering management students, mechatronics engineers, and everyone who takes part in IT development. The book is designed for independent study. It introduces the concepts step by step and demonstrates every method on a worked example, and every chapter closes with self-check questions and the next step of a development project.</p>
+<p>It is just as much for <strong>practising engineers</strong>, developers, quality professionals and project managers. If you need a method quickly, the chapters of the handbook can be read on their own, and the companion volume, <em>Systems Engineering Toolbox – Practical guide</em>, was made specifically for you. Its fifty-five tool pages show, in a uniform structure, when and how to use each method, and each of them comes with a worked sample task. Every method comes with a downloadable Excel template, and most of them with a Python notebook that runs in the browser as well, together with sample prompts with which a large language model can assist your work rather than replace it. For lecturers I have also included an editable slide deck and a self-check quiz for every chapter of the book. The handbook, the toolbox, the templates, the notebooks, the slides and the quizzes form a single package and build on the same three running cases.</p>
+</section>
+<section id="what-will-you-know-by-the-end-of-the-book" class="level2">
+<h2 class="anchored" data-anchor-id="what-will-you-know-by-the-end-of-the-book">What will you know by the end of the book?</h2>
+<p>The learning outcomes of the book are set out in the four dimensions of the Hungarian Qualifications Framework (HuQF): knowledge, skills, attitudes, and autonomy and responsibility <span class="citation" data-cites="mkkr2012">(<a href="references.html#ref-mkkr2012" role="doc-biblioref">Government of Hungary 2012</a>)</span>. The level corresponds to that of a bachelor’s degree, which is equivalent to level 6 of the European Qualifications Framework <span class="citation" data-cites="eu2017eqf">(<a href="references.html#ref-eu2017eqf" role="doc-biblioref">Council of the European Union 2017</a>)</span>. Together, the four dimensions describe what expertise in systems engineering means (Figure <a href="#fig-mkkr" class="quarto-xref"><span>1</span></a>). Knowledge is not enough in itself: skills make it usable, attitudes make it reliable, and autonomy and responsibility turn it into something a team or a client can entrust to you. Each chapter opens with a detailed version of these outcomes, specific to that chapter.</p>
+<div id="fig-mkkr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mkkr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/mkkr-eredmenyek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mkkr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The learning outcomes of the whole book in the four dimensions of the HuQF. Moving from knowledge to responsibility, we progress from the question “what do you know?” to the question “what can you be entrusted with?”; expertise in systems engineering needs all four. Author’s own figure, based on <span class="citation" data-cites="mkkr2012">Government of Hungary (<a href="references.html#ref-mkkr2012" role="doc-biblioref">2012</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-structure-of-the-book-along-the-v-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-structure-of-the-book-along-the-v-model">The structure of the book: along the V-model</h2>
+<p>The book follows the V-model of systems development, and this structure is also the backbone of its content (Figure <a href="#fig-felepites" class="quarto-xref"><span>2</span></a>). The V expresses the fact that development proceeds in two directions. On the left-hand side we move <em>downwards</em>: from a hazy need towards ever more precise definitions, from the whole of the system towards its parts. On the right-hand side we move <em>upwards</em>: we assemble the realised parts into larger and larger units, and at every level we check whether we got what we planned at the corresponding level of the left-hand side.</p>
+<div id="fig-felepites" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-felepites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/konyv-felepites.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-felepites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The structure of the book along the V-model. Each chapter belongs to one development step; the dashed lines connect the definitions on the left-hand side with the checks on the right-hand side, and indicate that every definition is also the plan of the corresponding check. The foundations and technical management span the whole V. Author’s own figure.
+</figcaption>
+</figure>
+</div>
+<p><strong>Part I</strong> lays the foundations. Chapter <a href="chapters/01-systems.html" class="quarto-xref"><span>1&nbsp; Systems and systems thinking</span></a> introduces systems thinking and the role of the systems engineer; Chapter <a href="chapters/02-v-model.html" class="quarto-xref"><span>2&nbsp; The system development life cycle and the V-model</span></a> presents the life cycle, the V-model and the two loops of development: verification, which asks whether we are <em>building the system right</em>, and validation, which asks whether we are <em>building the right system</em>. Chapter <a href="chapters/03-models.html" class="quarto-xref"><span>3&nbsp; Models and model-based systems engineering</span></a> is about how models help us to think, in place of documents or alongside them.</p>
+<p><strong>Part II</strong> moves down the left-hand side of the V. First we understand the problem and formulate the concept of operations (Chapter <a href="chapters/04-problem.html" class="quarto-xref"><span>4&nbsp; Defining the problem and the concept of operations</span></a>), identify the stakeholders and their needs (Chapter <a href="chapters/05-stakeholders.html" class="quarto-xref"><span>5&nbsp; Stakeholder analysis</span></a>), and then translate the needs into measurable requirements (Chapters <a href="chapters/06-requirements.html" class="quarto-xref"><span>6&nbsp; Defining requirements</span></a> and <a href="chapters/07-qfd.html" class="quarto-xref"><span>7&nbsp; The voice of the customer in design: QFD and the house of quality</span></a>). Next we enter the solution space: we build an architecture (Chapter <a href="chapters/08-architecture.html" class="quarto-xref"><span>8&nbsp; Function, form, concept: the architecture of the system</span></a>), generate concept variants (Chapter <a href="chapters/09-creativity.html" class="quarto-xref"><span>9&nbsp; Concept generation and creative problem solving</span></a>), and make a justified choice among them (Chapter <a href="chapters/10-decision.html" class="quarto-xref"><span>10&nbsp; Concept selection and decision support</span></a>). The part closes with the three major concerns of detailed design: people in the system (Chapter <a href="chapters/11-human.html" class="quarto-xref"><span>11&nbsp; The human in the system</span></a>), risk, reliability and safety (Chapter <a href="chapters/12-risk.html" class="quarto-xref"><span>12&nbsp; Risk, reliability and safety</span></a>), and robust design and tolerances (Chapter <a href="chapters/13-robust-design.html" class="quarto-xref"><span>13&nbsp; Robust design and tolerances</span></a>).</p>
+<p><strong>Part III</strong> pauses at the bottom of the V, at realisation. Here the process is an object of design as well as the product: how to analyse and improve manufacturing and service processes (Chapter <a href="chapters/14-process-analysis.html" class="quarto-xref"><span>14&nbsp; Process analysis and efficiency</span></a>), how to model them with BPMN (Chapter <a href="chapters/15-bpmn.html" class="quarto-xref"><span>15&nbsp; Process modelling with BPMN</span></a>), and how to schedule work and manage inventories and queues (Chapter <a href="chapters/16-scheduling.html" class="quarto-xref"><span>16&nbsp; Scheduling, inventory and queueing</span></a>).</p>
+<p><strong>Part IV</strong> moves up the right-hand side of the V: from integration and the management of interfaces (Chapter <a href="chapters/17-integration.html" class="quarto-xref"><span>17&nbsp; Integration and interface management</span></a>), through verification (Chapter <a href="chapters/18-verification.html" class="quarto-xref"><span>18&nbsp; Verification</span></a>) and validation (Chapter <a href="chapters/19-validation.html" class="quarto-xref"><span>19&nbsp; Validation</span></a>), to transition, operation and continuous improvement (Chapter <a href="chapters/20-operation.html" class="quarto-xref"><span>20&nbsp; Transition, operation and continuous improvement</span></a>).</p>
+<p><strong>Part V</strong> summarises the technical planning and management that span the whole V (Chapter <a href="chapters/21-management.html" class="quarto-xref"><span>21&nbsp; Technical planning and management</span></a>): the schedule and the critical path, risk and configuration management, reviews and technical measures.</p>
+<p>Every chapter begins with a small V-map that highlights which step of the development we have reached. If you lose the thread, this map will always lead you back to the big picture.</p>
+</section>
+<section id="how-should-you-study-from-this-book" class="level2">
+<h2 class="anchored" data-anchor-id="how-should-you-study-from-this-book">How should you study from this book?</h2>
+<p>I have written the book so that you can work through it on your own. For each chapter I suggest the following order:</p>
+<ol type="1">
+<li>Read the <strong>learning outcomes</strong> at the start of the chapter and look at the V-map: they tell you what you should know by the end of the chapter, and where we are in the development.</li>
+<li>Work through the text, and stop at the <strong>running case</strong> boxes: they show how the method works on a specific system.</li>
+<li>Do the calculations in the <strong>worked examples</strong> yourself, on paper or in the templates of the Practical guide. Recalculating the numbers teaches you more than reading them.</li>
+<li>Answer the <strong>self-check questions</strong> before you look at the solution. If you cannot answer one, go back to the section it belongs to.</li>
+<li>Move on with your own <strong>development project</strong>. Choose a smaller development task, alone or in a team, and take it through the steps of the V-model. The project steps at the end of the chapters build on each other: by the end they add up to the complete systems engineering documentation of a smaller system.</li>
+</ol>
+</section>
+<section id="selected-routes" class="level2">
+<h2 class="anchored" data-anchor-id="selected-routes">Selected routes</h2>
+<p>The chapters can also be read on their own: each begins with its learning outcomes, and where a chapter builds on an earlier one, a cross-reference says so. If you want to go deeper into just one topic, choose one of the routes in Figure <a href="#fig-utvonalak" class="quarto-xref"><span>3</span></a>. A quality professional, for example, will gain most from the chapters on the house of quality, risk analysis, robust design and continuous improvement; a software developer from those on requirements, architecture, people and verification.</p>
+<div id="fig-utvonalak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/olvasasi-utvonalak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Selected reading routes through the book. Each row is a topic, and the dots are the chapters recommended for it; the colours of the header mark the five parts of the book. The routes cross each other: stakeholder analysis appears in almost all of them. Author’s own figure.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-running-cases" class="level2">
+<h2 class="anchored" data-anchor-id="the-running-cases">The running cases</h2>
+<p>The book demonstrates the methods on the same three fictional but realistic systems. The three cases are deliberately different: a machine, a service and an organisation. This way you can see every method at work on three kinds of terrain.</p>
+<ul>
+<li><strong>CobotCell:</strong> a collaborative robotic assembly cell in a supplier’s plant, where human and robot work side by side, and where cycle time, quality and operator safety all matter at once;</li>
+<li><strong>HillBike:</strong> a public electric bike-sharing system in a hilly university city, where the technical solution has to reconcile the needs of the city’s leaders, the operator and very different users;</li>
+<li><strong>TurnTech:</strong> the digital transition of a small company that machines CNC components, where the hardest questions are not about technology but about processes and people.</li>
+</ul>
+<p>The cases are described in detail in Appendix A.</p>
+</section>
+<section id="highlighted-boxes" class="level2">
+<h2 class="anchored" data-anchor-id="highlighted-boxes">Highlighted boxes</h2>
+<p>Recurring boxes in the text help you to find your way around:</p>
+<ul>
+<li><strong>Learning outcomes:</strong> what you will know by the end of the chapter;</li>
+<li><strong>Key concept:</strong> a precise definition;</li>
+<li><strong>Running case:</strong> the method applied to the cases (blue: CobotCell, green: HillBike, purple: TurnTech);</li>
+<li><strong>Worked example:</strong> a task calculated step by step;</li>
+<li><strong>Common pitfall:</strong> typical mistakes, and how to avoid them;</li>
+<li><strong>Looking further:</strong> the research frontier of the field and newer directions;</li>
+<li><strong>Summary:</strong> the essence of the method or the chapter in one place;</li>
+<li><strong>Check yourself:</strong> questions with solutions;</li>
+<li><strong>Project step:</strong> the next task of your own development project.</li>
+</ul>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<p>The theoretical backbone of the book is provided by the international standards of systems engineering: ISO/IEC/IEEE 15288:2023, which describes the life cycle processes <span class="citation" data-cites="iso15288_2023">(<a href="references.html#ref-iso15288_2023" role="doc-biblioref">ISO/IEC/IEEE 2023</a>)</span>, ISO/IEC/IEEE 24748-1 on life cycle management <span class="citation" data-cites="iso24748_1_2024">(<a href="references.html#ref-iso24748_1_2024" role="doc-biblioref">ISO/IEC/IEEE 2024</a>)</span> and ISO/IEC/IEEE 29148 on requirements engineering <span class="citation" data-cites="iso29148_2018">(<a href="references.html#ref-iso29148_2018" role="doc-biblioref">ISO/IEC/IEEE 2018</a>)</span>. Practical knowledge is summarised in the INCOSE systems engineering handbook <span class="citation" data-cites="incose2023seh">(<a href="references.html#ref-incose2023seh" role="doc-biblioref">INCOSE 2023</a>)</span>, the freely available Systems Engineering Body of Knowledge (SEBoK) <span class="citation" data-cites="sebok2025">(<a href="references.html#ref-sebok2025" role="doc-biblioref">SEBoK Editorial Board 2025</a>)</span> and the classic textbooks <span class="citation" data-cites="blanchard2011 kossiakoff2011">(<a href="references.html#ref-blanchard2011" role="doc-biblioref">Blanchard and Fabrycky 2011</a>; <a href="references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011</a>)</span>. I always present the individual methods on the basis of their original literature and the standards that apply to them, supplemented with more recent results from quality management, decision support, safety engineering and human-centred design. The citations are in the text, at the points where the source of an idea or a figure is needed; the list of references at the end of the book collects them all.</p>
+<p>The material of the book builds on several years of experience in teaching the systems engineering course at the University of Pannonia and on the industrial projects of our research group.</p>
+</section>
+<section id="free-use" class="level2">
+<h2 class="anchored" data-anchor-id="free-use">Free use</h2>
+<p>The text and figures of the book may be used under the Creative Commons Attribution–NonCommercial–ShareAlike 4.0 licence (CC BY-NC-SA 4.0). The source files and the accompanying program code are under the MIT licence. Every figure in the book is a vector graphic, and its source code can be found in the <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg" target="_blank" rel="noopener">repository</a>. The name, coat of arms and logo of the University of Pannonia are part of the university’s visual identity; the licence does not extend to them.</p>
+<p>The releases of the book are archived by Zenodo. Please cite it as follows:</p>
+<blockquote class="blockquote">
+<p>János Abonyi (2026): <em>Systems Engineering: Concepts and Methods – From idea to working system along the V-model</em> (handbook and practical guide). University of Pannonia, Veszprém. DOI: <a href="https://doi.org/10.5281/zenodo.24414135" target="_blank" rel="noopener">10.5281/zenodo.24414135</a></p>
+</blockquote>
+</section>
+<section id="before-you-set-off" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-set-off">Before you set off</h2>
+<p>You do not have to read the book from beginning to end. You may be struggling with a list of requirements right now, and need only Chapter <a href="chapters/06-requirements.html" class="quarto-xref"><span>6&nbsp; Defining requirements</span></a>; you may be looking for something to hold on to in a risk analysis; or you may be facing a whole development and want to travel the full route. Whichever road you take, I hope you will find on it what is important and useful to you, and that once you have put the book down, you will look at the systems around you a little differently.</p>
+<p>Veszprém, December 2026</p>
+<p>János Abonyi</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-abonyi2022qfd" class="csl-entry" role="listitem">
+Abonyi, János, and Tímea Czvetkó. 2022. <span>‘Hypergraph and Network Flow-Based Quality Function Deployment’</span>. <em>Heliyon</em> 8 (12): e12263. <a href="https://doi.org/10.1016/j.heliyon.2022.e12263">https://doi.org/10.1016/j.heliyon.2022.e12263</a>.
+</div>
+<div id="ref-blanchard2011" class="csl-entry" role="listitem">
+Blanchard, Benjamin S., and Wolter J. Fabrycky. 2011. <em>Systems Engineering and Analysis</em>. 5th ed. Upper Saddle River, NJ: Prentice Hall.
+</div>
+<div id="ref-charette2009" class="csl-entry" role="listitem">
+Charette, Robert N. 2009. <span>‘This Car Runs on Code’</span>. <em>IEEE Spectrum</em>, February. <a href="https://spectrum.ieee.org/this-car-runs-on-code">https://spectrum.ieee.org/this-car-runs-on-code</a>.
+</div>
+<div id="ref-eu2017eqf" class="csl-entry" role="listitem">
+Council of the European Union. 2017. <span>‘Council Recommendation of 22 May 2017 on the European Qualifications Framework for Lifelong Learning and Repealing the Recommendation of the European Parliament and of the Council of 23 April 2008 (2017/c 189/03)’</span>. Official Journal of the European Union, C 189, 15 June 2017, pp. 15–28.
+</div>
+<div id="ref-czvetko2022bpm" class="csl-entry" role="listitem">
+Czvetkó, Tímea, Alex Kummer, Tamás Ruppert, and János Abonyi. 2022. <span>‘Data-Driven Business Process Management-Based Development of Industry 4.0 Solutions’</span>. <em>CIRP Journal of Manufacturing Science and Technology</em> 36: 117–32. <a href="https://doi.org/10.1016/j.cirpj.2021.12.002">https://doi.org/10.1016/j.cirpj.2021.12.002</a>.
+</div>
+<div id="ref-goldberg1994toolbox" class="csl-entry" role="listitem">
+Goldberg, B. E., K. Everhart, R. Stevens, N. Babbitt, P. Clemens, and L. Stout. 1994. <span>‘System Engineering <span>“Toolbox”</span> for Design-Oriented Engineers’</span>. NASA Reference Publication 1358. NASA Marshall Space Flight Center.
+</div>
+<div id="ref-mkkr2012" class="csl-entry" role="listitem">
+Government of Hungary. 2012. <span>‘Government Resolution 1229/2012 (<span>VII</span>. 6.) on Tasks Related to the Introduction of the Hungarian Qualifications Framework’</span>. Annex: Levels of the Hungarian Qualifications Framework, in Hungarian.
+</div>
+<div id="ref-incose2019def" class="csl-entry" role="listitem">
+INCOSE. 2019. <span>‘Systems Engineering and System Definitions’</span>. International Council on Systems Engineering, technical product. <a href="https://www.incose.org/about-systems-engineering/system-and-se-definitions">https://www.incose.org/about-systems-engineering/system-and-se-definitions</a>.
+</div>
+<div id="ref-incose2023seh" class="csl-entry" role="listitem">
+———. 2023. <em><span>INCOSE</span> Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities</em>. Edited by David D. Walden, Thomas M. Shortell, Garry J. Roedler, Bernardo A. Delicado, Odile Mornas, Yew-Seng Yip, and David Endler. 5th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-iso29148_2018" class="csl-entry" role="listitem">
+ISO/IEC/IEEE. 2018. <span>‘<span>ISO/IEC/IEEE 29148:2018</span> Systems and Software Engineering – Life Cycle Processes – Requirements Engineering’</span>. International standard, 2nd edition.
+</div>
+<div id="ref-iso15288_2023" class="csl-entry" role="listitem">
+———. 2023. <span>‘<span>ISO/IEC/IEEE 15288:2023</span> Systems and Software Engineering – System Life Cycle Processes’</span>. International standard, 2nd edition; ISO, IEC; IEEE.
+</div>
+<div id="ref-iso24748_1_2024" class="csl-entry" role="listitem">
+———. 2024. <span>‘<span>ISO/IEC/IEEE 24748-1:2024</span> Systems and Software Engineering – Life Cycle Management – Part 1: Guidelines for Life Cycle Management’</span>. International standard, 2nd edition.
+</div>
+<div id="ref-kossiakoff2011" class="csl-entry" role="listitem">
+Kossiakoff, Alexander, William N. Sweet, Samuel J. Seymour, and Steven M. Biemer. 2011. <em>Systems Engineering Principles and Practice</em>. 2nd ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-nasa1999mco" class="csl-entry" role="listitem">
+Mars Climate Orbiter Mishap Investigation Board. 1999. <span>‘Mars Climate Orbiter Mishap Investigation Board Phase <span>I</span> Report’</span>. Washington, DC: National Aeronautics; Space Administration. <a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf</a>.
+</div>
+<div id="ref-nasa2016seh" class="csl-entry" role="listitem">
+NASA. 2016. <span>‘NASA Systems Engineering Handbook’</span>. NASA/SP-2016-6105 Rev2. Washington, DC: National Aeronautics; Space Administration.
+</div>
+<div id="ref-ruppert2023labor" class="csl-entry" role="listitem">
+Ruppert, Tamás, András Darányi, Tibor Medvegy, Dániel Csereklei, and János Abonyi. 2023. <span>‘Demonstration Laboratory of Industry 4.0 Retrofitting and Operator 4.0 Solutions: Education Towards Industry 5.0’</span>. <em>Sensors</em> 23 (1): 283. <a href="https://doi.org/10.3390/s23010283">https://doi.org/10.3390/s23010283</a>.
+</div>
+<div id="ref-ruppert2018operator" class="csl-entry" role="listitem">
+Ruppert, Tamás, Szilárd Jaskó, Tibor Holczinger, and János Abonyi. 2018. <span>‘Enabling Technologies for Operator 4.0: A Survey’</span>. <em>Applied Sciences</em> 8 (9): 1650. <a href="https://doi.org/10.3390/app8091650">https://doi.org/10.3390/app8091650</a>.
+</div>
+<div id="ref-sebok2025" class="csl-entry" role="listitem">
+SEBoK Editorial Board. 2025. <span>‘The Guide to the Systems Engineering Body of Knowledge (<span>SEBoK</span>), v. 2.13’</span>. Hoboken, NJ: The Trustees of the Stevens Institute of Technology, <a href="https://sebokwiki.org" class="uri">https://sebokwiki.org</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/rendszermernokseg\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/01-systems.html" class="pagination-link" aria-label="Systems and systems thinking">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Systems and systems thinking</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

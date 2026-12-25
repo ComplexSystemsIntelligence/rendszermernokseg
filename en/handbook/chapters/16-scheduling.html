@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Scheduling, inventory and queueing – Systems Engineering: Concepts and Methods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/17-integration.html" rel="next">
+<link href="../chapters/15-bpmn.html" rel="prev">
+<link href="../assets/logo/favicon-64.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-43cc0736598c80e0e0de29c38bf45170.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c34eb194842673d0830cf914e1b4e9cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+      }
+</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-utemezes.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/16-scheduling.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/16-scheduling.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/">
+    <span class="navbar-title">Systems Engineering: Concepts and Methods</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/16-utemezes.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-process-analysis.html">Part III – The point of the V: implementation and process design</a></li><li class="breadcrumb-item"><a href="../chapters/16-scheduling.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-process-analysis.html">Part III – The point of the V: implementation and process design</a></li><li class="breadcrumb-item"><a href="../chapters/16-scheduling.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></a></li></ol></nav>
+      <h1 class="title"><span id="sec-utemezes" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span></h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I – Foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Systems and systems thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-v-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The system development life cycle and the V-model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Models and model-based systems engineering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part II – The left side of the V: from problem to design</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Defining the problem and the concept of operations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-stakeholders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Stakeholder analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Defining requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-qfd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The voice of the customer in design: QFD and the house of quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-creativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Concept generation and creative problem solving</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Concept selection and decision support</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The human in the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Risk, reliability and safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-robust-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Robust design and tolerances</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III – The point of the V: implementation and process design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-process-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Process analysis and efficiency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-bpmn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-scheduling.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV – The right side of the V: from integration to operation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Integration and interface management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-operation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Transition, operation and continuous improvement</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V – Cross-cutting technical management</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Technical planning and management</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">The running cases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-utem-szintek" id="toc-sec-utem-szintek" class="nav-link active" data-scroll-target="#sec-utem-szintek"><span class="header-section-number">16.1</span> Levels of manufacturing control</a></li>
+  <li><a href="#sec-utem-utemezes" id="toc-sec-utem-utemezes" class="nav-link" data-scroll-target="#sec-utem-utemezes"><span class="header-section-number">16.2</span> Scheduling</a></li>
+  <li><a href="#sec-utem-des" id="toc-sec-utem-des" class="nav-link" data-scroll-target="#sec-utem-des"><span class="header-section-number">16.3</span> Discrete-event systems and simulation</a></li>
+  <li><a href="#sec-utem-sorbanallas" id="toc-sec-utem-sorbanallas" class="nav-link" data-scroll-target="#sec-utem-sorbanallas"><span class="header-section-number">16.4</span> Queueing</a></li>
+  <li><a href="#sec-utem-keszlet" id="toc-sec-utem-keszlet" class="nav-link" data-scroll-target="#sec-utem-keszlet"><span class="header-section-number">16.5</span> Inventory and inventory efficiency</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="vterkep">
+<p><img src="../abrak/gen/vterkep-utemezes.svg" class="img-fluid" style="width:92.0%" alt="V-map: the place of this chapter in the system development process"></p>
+</div>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>place the tasks of manufacturing operations management on the levels of enterprise–control integration (ISA-95);</li>
+<li>formulate a scheduling problem (jobs, operations, resources, constraints, objective function) and represent it in a Gantt chart;</li>
+<li>apply SPT, EDD and Johnson sequencing, and interpret which objective function each is optimal for;</li>
+<li>describe a discrete-event system and decide when it has to be studied by simulation;</li>
+<li>classify a queueing system in Kendall’s notation, calculate the characteristics of the M/M/1 system and estimate the effect of variability;</li>
+<li>calculate inventory turnover and inventory efficiency, and plan differentiated inventory management with ABC analysis.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Why do queues explode? Scheduling, inventory and queueing</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/NBAWqsOaniM?rel=0" title="Video: Why do queues explode? Scheduling, inventory and queueing" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/NBAWqsOaniM" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<p>If you have ever sat in a doctor’s waiting room, you have seen how a single late patient or one examination that drags on can stretch the wait by hours. The surgery was not overloaded; on average the work fitted comfortably into the day. Yet a queue built up. This is one of the most important lessons of queueing: the closer a system operates to full utilisation, the more sensitive it is to every fluctuation, and waiting does not grow steadily but explosively.</p>
+<p>Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a> described the process in averages: flow, capacity, utilisation. Chapter <a href="15-bpmn.html" class="quarto-xref"><span>15</span></a> modelled the logic of the steps. This chapter examines three further questions that always arise when the realisation process is designed:</p>
+<ul>
+<li><strong>Who should work on what, and when?</strong> This is the question of scheduling.</li>
+<li><strong>How long is the wait?</strong> Queueing models and simulation give the answer.</li>
+<li><strong>How much material and work in progress should we hold?</strong> This is the question of inventory management.</li>
+</ul>
+<p>The three questions are linked by Little’s law (Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a>): work that is waiting is inventory, and inventory is lead time. The chapter builds on Béla Lakatos’s university lecture notes <span class="citation" data-cites="lakatos_termelesi lakatos_rendszerek">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b</a>, <a href="../references.html#ref-lakatos_rendszerek" role="doc-biblioref">n.d.a</a>)</span> and on the international textbooks <span class="citation" data-cites="pinedo2022 hopp2008 silver2016">(<a href="../references.html#ref-pinedo2022" role="doc-biblioref">Pinedo 2022</a>; <a href="../references.html#ref-hopp2008" role="doc-biblioref">Hopp and Spearman 2008</a>; <a href="../references.html#ref-silver2016" role="doc-biblioref">Silver, Pyke, and Thomas 2016</a>)</span>.</p>
+<section id="sec-utem-szintek" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="sec-utem-szintek"><span class="header-section-number">16.1</span> Levels of manufacturing control</h2>
+<p>The decisions of a manufacturing company are made over different time horizons. The IEC 62264 standard (the international version of the American ISA-95) defines a functional hierarchy for integrating enterprise and control systems (Figure <a href="#fig-isa95-szintek" class="quarto-xref"><span>16.1</span></a>) <span class="citation" data-cites="iec62264_2013">(<a href="../references.html#ref-iec62264_2013" role="doc-biblioref">IEC 2013</a>)</span>. Level 4 is business planning and logistics (typically the ERP system). Level 3 is manufacturing operations management (MOM, in practice the MES): detailed scheduling, the release of production orders and performance tracking. Level 2 is supervision and process control, level 1 is sensing and actuation, and level 0 is the physical process itself. The lower levels decide over shorter horizons: level 4 thinks in months and weeks, level 3 in days, shifts and hours, the lower levels in minutes and seconds.</p>
+<div id="fig-isa95-szintek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-isa95-szintek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/isa95-szintek.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-isa95-szintek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: The levels of enterprise–control integration <span class="citation" data-cites="iec62264_2013">(after <a href="../references.html#ref-iec62264_2013" role="doc-biblioref">IEC 2013</a>)</span>, with TurnTech as the example.
+</figcaption>
+</figure>
+</div>
+<p>Lakatos describes the same hierarchy from the planning side: over the longer horizon the coordination level draws up an aggregate plan, and over the short horizon the local level draws up operation plans; together the two already combine system planning and system control <span class="citation" data-cites="lakatos_rendszerek">(<a href="../references.html#ref-lakatos_rendszerek" role="doc-biblioref">Lakatos, n.d.a, sec. 8.1</a>)</span>. TurnTech’s problem (Chapter <a href="04-problem.html" class="quarto-xref"><span>4</span></a>) lay precisely at level 3. The ERP knew the orders and the machine controllers knew the operations, but between them the weekly paper schedule closed the control loop with a delay of one week. The MES fills this gap.</p>
+</section>
+<section id="sec-utem-utemezes" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-utem-utemezes"><span class="header-section-number">16.2</span> Scheduling</h2>
+<p>The elements of a scheduling problem are the <strong>jobs</strong> (what has to be made), the <strong>operations</strong> (what steps they consist of), the <strong>processing units</strong> (on what resources) and the <strong>constraints</strong>. Assigning operations to processing units is called allocation. Constraints may concern time (start and finish times, whether a job can be interrupted), exclusion (jobs share a resource) and precedence (a job needs material or information that another one produces) <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 6.1</a>)</span>. Two classes of problem can be distinguished. <strong>Scheduling</strong> determines the allocation and the sequence so that the constraints are satisfied and the objective function is optimal. A <strong>feasibility analysis</strong> decides, for a given allocation, whether the constraints can be satisfied <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 6.1</a>)</span>.</p>
+<p>We classify scheduling problems by machine environment: single machine, parallel machines, <strong>flow shop</strong> (every job passes through the machines in the same order) and <strong>job shop</strong> (every job has its own route) <span class="citation" data-cites="pinedo2022">(<a href="../references.html#ref-pinedo2022" role="doc-biblioref">Pinedo 2022, chap. 2</a>)</span>. TurnTech’s one-off orders form a job shop; the CobotCell line is a flow shop.</p>
+<p>The time characteristics of the jobs are the processing time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">t_{p,i}</annotation></semantics></math>, the due date <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>, the flow time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>f</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">t_{f,i}</annotation></semantics></math> (the time that elapses until the job is completed), the lateness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>f</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i = t_{f,i} - d_i</annotation></semantics></math> (which may be negative) and the tardiness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>L</mi><mi>i</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_i = \max\{L_i, 0\}</annotation></semantics></math> <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 6.3</a>)</span>. The most common objective functions are the mean flow time, the maximum tardiness, the number of tardy jobs, the makespan (the completion of the last job) and the changeover loss. The schedule is represented by a <strong>Gantt chart</strong>: each row is a resource, and each rectangle is an operation whose length is its processing time. The chart has been a basic tool of production control for more than a hundred years <span class="citation" data-cites="wilson2003">(<a href="../references.html#ref-wilson2003" role="doc-biblioref">Wilson 2003</a>)</span>.</p>
+<p>The simplest scheduling rules for a single machine are the <strong>sequencing rules</strong> <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 6.3</a>)</span>:</p>
+<ul>
+<li><strong>FCFS</strong> (first come, first served): in order of arrival;</li>
+<li><strong>SPT</strong> (shortest processing time): the shortest processing time first; on a single machine this minimises the mean flow time, the mean waiting time and the mean lateness;</li>
+<li><strong>EDD</strong> (earliest due date): the earliest due date first; on a single machine this minimises the maximum tardiness;</li>
+<li><strong>CR</strong> (critical ratio): by the ratio of the time remaining until the due date to the processing time, for dynamic situations.</li>
+</ul>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: six orders on one machine</div><div class="doboz-tartalom">
+<p>In the morning six orders are waiting for the machining centre (Table <a href="#tbl-sorolas-forgacs" class="quarto-xref"><span>16.1</span></a>). In order of arrival, four orders are late and the maximum tardiness is 12 hours. With SPT sequencing the mean flow time falls from 16.8 hours to 13.0 hours, and only one order is late, by 2 hours. With EDD sequencing no order is late, and the mean flow time is 13.5 hours. Since meeting due dates is its primary objective, the MES scheduler therefore starts with EDD and arranges orders with the same due date by SPT.</p>
+<div id="tbl-sorolas-forgacs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,12,12,12,12,12,12]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sorolas-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.1: Orders waiting for the machining centre.
+</figcaption>
+<div aria-describedby="tbl-sorolas-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Order</th>
+<th style="text-align: right;">R1</th>
+<th style="text-align: right;">R2</th>
+<th style="text-align: right;">R3</th>
+<th style="text-align: right;">R4</th>
+<th style="text-align: right;">R5</th>
+<th style="text-align: right;">R6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">processing time [hours]</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">due date [hours from now]</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-sorolas-eredmeny" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[12,34,18,16,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sorolas-eredmeny-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.2: Comparison of the sequencing rules.
+</figcaption>
+<div aria-describedby="tbl-sorolas-eredmeny-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 34%">
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Sequence</th>
+<th style="text-align: right;">Mean flow time [hours]</th>
+<th style="text-align: right;">Late orders</th>
+<th style="text-align: right;">Maximum tardiness [hours]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FCFS</td>
+<td style="text-align: left;">R1, R2, R3, R4, R5, R6</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPT</td>
+<td style="text-align: left;">R2, R4, R6, R5, R1, R3</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EDD</td>
+<td style="text-align: left;">R2, R4, R5, R1, R6, R3</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div></div>
+<p>In a two-machine flow shop, where every job passes first through machine one and then through machine two, the makespan is minimised by <strong>Johnson’s algorithm</strong> <span class="citation" data-cites="johnson1954">(<a href="../references.html#ref-johnson1954" role="doc-biblioref">Johnson 1954</a>)</span>. Find the smallest processing time among the jobs not yet sequenced; if it is on the first machine, the job goes to the front of the sequence, if on the second, to the end; repeat for the remaining jobs <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 6.3</a>)</span>. For three or more machines and for job shops the problem is in general NP-hard, so heuristics, integer programming or constraint programming are used <span class="citation" data-cites="pinedo2022">(<a href="../references.html#ref-pinedo2022" role="doc-biblioref">Pinedo 2022</a>)</span>.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: machining and 3D measurement</div><div class="doboz-tartalom">
+<p>Five orders pass first through the machining centre and then through the 3D measuring machine (Figure <a href="#fig-gantt-johnson" class="quarto-xref"><span>16.2</span></a>). In order of arrival the makespan is 20 hours, because the measuring machine stands idle at the beginning and also before order C. The Johnson sequence (B, E, C, A, D) starts with order B, which has the shortest time on the first machine, so that the measuring machine gets work soon, and finishes with order D, which has the shortest time on the second machine. The makespan is 16 hours. This is also the lower bound (the 15 hours of the first machine plus the shortest measurement), so the schedule is optimal.</p>
+<div id="fig-gantt-johnson" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gantt-johnson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/gantt-johnson.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gantt-johnson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: Scheduling two machines in order of arrival and with Johnson’s algorithm.
+</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="sec-utem-des" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="sec-utem-des"><span class="header-section-number">16.3</span> Discrete-event systems and simulation</h2>
+<p>Batch manufacturing systems, workshops and services are <strong>discrete-event systems</strong>: a finite number of events occur in a finite time, and the state of the system changes only at these moments <span class="citation" data-cites="lakatos_rendszerek">(<a href="../references.html#ref-lakatos_rendszerek" role="doc-biblioref">Lakatos, n.d.a, sec. 8.1</a>)</span>. An event may be the arrival of a job, the start or end of an operation, or the breakdown of a machine. The state may be discrete (how many jobs are waiting in front of the machine) or continuous (the liquid level in a tank). The elements of the system description are the state, the system time and the event list <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 8.1</a>)</span>.</p>
+<p><strong>Discrete-event simulation</strong> executes this description: the simulation clock always jumps to the time of the next event, applies the event’s effect to the state, and adds the newly generated events to the event list <span class="citation" data-cites="law2015">(<a href="../references.html#ref-law2015" role="doc-biblioref">Law 2015</a>)</span>. It draws random arrival and processing times from probability distributions, so one run is a single possible course of events: drawing conclusions requires several independent runs and a confidence interval <span class="citation" data-cites="law2015">(<a href="../references.html#ref-law2015" role="doc-biblioref">Law 2015</a>)</span>. Simulation is needed when the system is too complex for analytical models: products sharing several resources, breakdowns, changeovers, priorities, shift patterns. The validity of the simulation model must be demonstrated against the real system (Chapter <a href="03-models.html" class="quarto-xref"><span>3</span></a>).</p>
+</section>
+<section id="sec-utem-sorbanallas" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-utem-sorbanallas"><span class="header-section-number">16.4</span> Queueing</h2>
+<p>If jobs arrive at random and their service times also fluctuate, queues form even when capacity is sufficient on average. The elements of a queueing system are the customer population, the arrival process, the number of servers and their service time, the capacity of the system and the behaviour of the queue <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 8.3</a>)</span>. Kendall’s notation describes the system by the triple <em>arrival process / service time distribution / number of servers</em> <span class="citation" data-cites="kendall1953">(<a href="../references.html#ref-kendall1953" role="doc-biblioref">Kendall 1953</a>)</span>: M stands for the Markov property (Poisson arrivals, exponential service times), D for deterministic and G for a general distribution. In the M/M/1 system there is one server, the arrival rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>, the service rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>, and the utilisation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>λ</mi><mi>/</mi><mi>μ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho = \lambda/\mu &lt; 1</annotation></semantics></math>. The characteristics of the steady state are:</p>
+<p><span id="eq-mm1"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>μ</mi><mo>−</mo><mi>λ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mi>q</mi></msub><mo>=</mo><mfrac><mi>ρ</mi><mrow><mi>μ</mi><mo>−</mo><mi>λ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>q</mi></msub><mo>=</mo><mfrac><msup><mi>ρ</mi><mn>2</mn></msup><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>16.1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+L = \frac{\rho}{1-\rho}, \qquad W = \frac{1}{\mu - \lambda}, \qquad W_q = \frac{\rho}{\mu-\lambda}, \qquad L_q = \frac{\rho^2}{1-\rho},
+ \qquad(16.1)</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> is the expected number of jobs in the system and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>q</mi></msub><annotation encoding="application/x-tex">L_q</annotation></semantics></math> in the queue, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> is the expected time spent in the system and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>q</mi></msub><annotation encoding="application/x-tex">W_q</annotation></semantics></math> in the queue. The characteristics are linked by Little’s law: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>λ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">L = \lambda W</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>q</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>W</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">L_q = \lambda W_q</annotation></semantics></math> <span class="citation" data-cites="lakatos_termelesi little1961">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 8.3</a>; <a href="../references.html#ref-little1961" role="doc-biblioref">Little 1961</a>)</span>.</p>
+<p>The M/M/1 model assumes random arrivals and highly variable service. For general distributions Kingman’s approximation estimates the time spent in the queue for a single server at high utilisation <span class="citation" data-cites="kingman1961">(<a href="../references.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>)</span>. Hopp and Spearman express it as the product of variability (V), utilisation (U) and time (T) <span class="citation" data-cites="hopp2008">(<a href="../references.html#ref-hopp2008" role="doc-biblioref">Hopp and Spearman 2008, chap. 8</a>)</span>:</p>
+<p><span id="eq-kingman"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub><mo>≈</mo><munder><munder><mfrac><mrow><msubsup><mi>c</mi><mi>a</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>c</mi><mi>s</mi><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac><mo accent="true">⏟</mo></munder><mi>V</mi></munder><mo>⋅</mo><munder><munder><mfrac><mi>ρ</mi><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac><mo accent="true">⏟</mo></munder><mi>U</mi></munder><mo>⋅</mo><munder><munder><msub><mi>t</mi><mi>s</mi></msub><mo accent="true">⏟</mo></munder><mi>T</mi></munder><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>16.2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+W_q \approx \underbrace{\frac{c_a^2 + c_s^2}{2}}_{V} \cdot \underbrace{\frac{\rho}{1-\rho}}_{U} \cdot \underbrace{t_s}_{T},
+ \qquad(16.2)</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>a</mi></msub><annotation encoding="application/x-tex">c_a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>s</mi></msub><annotation encoding="application/x-tex">c_s</annotation></semantics></math> are the coefficients of variation of the interarrival time and the service time, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>s</mi></msub><annotation encoding="application/x-tex">t_s</annotation></semantics></math> is the mean service time. For exponential distributions (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>a</mi></msub><mo>=</mo><msub><mi>c</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_a = c_s = 1</annotation></semantics></math>) the approximation reproduces the exact M/M/1 formula. The two lessons of the formula are ground rules of system design: waiting grows without limit as utilisation approaches one, and reducing variability shortens waiting just as expanding capacity does (Figure <a href="#fig-sorbanallas-gorbe" class="quarto-xref"><span>16.3</span></a>).</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">HillBike: how long does a bicycle wait for its drivetrain?</div><div class="doboz-tartalom">
+<p>The bottleneck of the repair workshop is drivetrain repair (Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a>): on average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>5.33</mn></mrow><annotation encoding="application/x-tex">\lambda = 5.33</annotation></semantics></math> bicycles arrive per hour, the mechanic repairs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>6.67</mn></mrow><annotation encoding="application/x-tex">\mu = 6.67</annotation></semantics></math> bicycles per hour, and the utilisation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\rho = 0.8</annotation></semantics></math>. If arrivals are random and repair times exponential, a bicycle waits on average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub><mo>=</mo><mn>0.8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6.67</mn><mo>−</mo><mn>5.33</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">W_q = 0.8 / (6.67 - 5.33) = 0.6</annotation></semantics></math> hours, that is 36 minutes, and there are on average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L = 4</annotation></semantics></math> bicycles in the system. When the repair times were checked by measurement, their coefficient of variation turned out to be only 0.5, because the mechanic follows standard work instructions. By Kingman’s approximation the wait is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>+</mo><mn>0.25</mn></mrow><mn>2</mn></mfrac><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>9</mn><mo>=</mo><mn>22.5</mn></mrow><annotation encoding="application/x-tex">\frac{1 + 0.25}{2} \cdot 4 \cdot 9 = 22.5</annotation></semantics></math> minutes. In the summer peak, after the tasks have been regrouped, the utilisation of the washing station rises to 0.86. There the wait may be as much as six times the service time, so the team introduced appointment booking for the peak season, which also reduces the variability of arrivals.</p>
+<div id="fig-sorbanallas-gorbe" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sorbanallas-gorbe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/sorbanallas-gorbe.svg" class="img-fluid figure-img" style="width:78.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sorbanallas-gorbe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Average waiting time as a function of utilisation, for random and for more regular service (Kingman’s approximation).
+</figcaption>
+</figure>
+</div>
+</div></div>
+<p>For several parallel servers (M/M/c) the Erlang formulas give an exact result; these, along with changes over time, are calculated by the queueing tool page and notebook of the Practical guide.</p>
+</section>
+<section id="sec-utem-keszlet" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="sec-utem-keszlet"><span class="header-section-number">16.5</span> Inventory and inventory efficiency</h2>
+<p>Inventory is the buffer of the production system, in the form of raw materials, components, work in progress and finished goods. Among the motives for holding inventory Lakatos lists economy, the reduction of uncertainty, transport and logistics reasons, the smoothing of production and the reduction of control costs; an inventory system is characterised by the nature of demand, the delivery time, the inventory review period and the change in the value of the stock <span class="citation" data-cites="lakatos_termelesi">(<a href="../references.html#ref-lakatos_termelesi" role="doc-biblioref">Lakatos, n.d.b, sec. 10.1</a>)</span>. Inventory, however, ties up money, takes up space, becomes obsolete and, by Little’s law, lengthens the lead time.</p>
+<p>We relate the size of the inventory to turnover:</p>
+<p><span id="eq-keszletforgas"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">inventory turnover</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">throughput (annual usage)</mtext><mtext mathvariant="normal">average inventory</mtext></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">days of inventory</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">number of days</mtext><mtext mathvariant="normal">inventory turnover</mtext></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>16.3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\text{inventory turnover} = \frac{\text{throughput (annual usage)}}{\text{average inventory}}, \qquad \text{days of inventory} = \frac{\text{number of days}}{\text{inventory turnover}},
+ \qquad(16.3)</annotation></semantics></math></span></p>
+<p>where throughput and inventory must be measured on the same value basis (at cost, for example) <span class="citation" data-cites="silver2016">(<a href="../references.html#ref-silver2016" role="doc-biblioref">Silver, Pyke, and Thomas 2016</a>)</span>. <strong>Inventory efficiency</strong> is the ratio of average inventory to throughput: it shows how much inventory is needed for every thousand forints of throughput. Expressing inventory in days is an application of Little’s law: it is the average time that a unit of material spends in the warehouse.</p>
+<p>The resources of inventory management are best distributed according to the importance of the items. <strong>ABC analysis</strong> ranks the items in descending order of annual usage value and divides them into three groups: the few high-value A items, the medium B items and the many low-value C items <span class="citation" data-cites="silver2016">(<a href="../references.html#ref-silver2016" role="doc-biblioref">Silver, Pyke, and Thomas 2016</a>)</span>. The group boundaries vary from company to company; the examples in this book work with a 20–40–40% split of the items. Different control policies belong to the groups: accurate records, frequent review and forecasting for A items; simple records, larger order quantities and safety stock for C items.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: ABC analysis of the material inventory</div><div class="doboz-tartalom">
+<p>TurnTech’s annual usage of materials and tools is HUF 185 million, and the average value of its inventory is HUF 31 million. The inventory turnover is 6, and the inventory corresponds to 38 working days of usage, counting 230 working days a year. According to the ABC analysis of the 20 most frequently used items, 20% of the items (three bar materials and the carbide end mill) account for 70% of the usage value, the next 40% for 27%, and the last 40% for a mere 3%. For the A items the team introduced a weekly inventory review and order-specific material reservation in the MES; this is what eliminated waiting for material in the future value stream (Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a>). For the C items they switched to quarterly blanket orders, which reduced purchasing administration.</p>
+</div></div>
+<p>The classic model of order size, the economic order quantity (EOQ), seeks the balance between ordering (changeover) cost and inventory holding cost: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo>*</mo></msup><mo>=</mo><msqrt><mrow><mn>2</mn><mi>D</mi><mi>S</mi><mi>/</mi><mi>H</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">Q^* = \sqrt{2DS/H}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> is the annual demand, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> the fixed cost per order and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> the annual holding cost per unit <span class="citation" data-cites="silver2016">(<a href="../references.html#ref-silver2016" role="doc-biblioref">Silver, Pyke, and Thomas 2016</a>)</span>. According to the formula, reducing the fixed cost gives a smaller optimal quantity: the same idea lies behind SMED (Chapter <a href="14-process-analysis.html" class="quarto-xref"><span>14</span></a>). Shorter changeovers allow smaller batches, smaller inventories and shorter lead times.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Scheduling and large language models</div><div class="doboz-tartalom">
+<p>Most scheduling problems are combinatorial optimisation problems, solved by dedicated algorithms (heuristics, integer and constraint programming) <span class="citation" data-cites="pinedo2022">(<a href="../references.html#ref-pinedo2022" role="doc-biblioref">Pinedo 2022</a>)</span>. Here large language models can help mainly in formulating the problem: they turn textual needs (due dates, priorities, exclusions) into constraints and an objective function, or explain the decisions in a schedule. The schedule itself, however, must be produced by a verifiable algorithm, and compliance with the constraints must be checked automatically.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A system sized for the average</div><div class="doboz-tartalom">
+<p>A common mistake is to size capacity for average demand and to plan for 95–100% utilisation. According to queueing models, waiting is then many times the service time, and the slightest disturbance causes long queues. At the bottlenecks, spare capacity must be planned, or the variability of arrivals and service must be reduced (appointment booking, standardised work, smaller batches).</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>IEC 62264 (ISA-95) describes the integration of the enterprise level (4) and the manufacturing operations level (3); the MES performs detailed scheduling and performance tracking at level 3.</li>
+<li>The elements of a scheduling problem are the jobs, the operations, the resources, the constraints and the objective function; the schedule is represented by a Gantt chart.</li>
+<li>On a single machine SPT minimises the mean flow time and EDD the maximum tardiness; in a two-machine flow shop Johnson’s algorithm minimises the makespan.</li>
+<li>The state of a discrete-event system changes only at events; simulation advances to the time of the next event and draws its conclusions from several runs.</li>
+<li>The waiting time of the M/M/1 system is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho/(\mu - \lambda)</annotation></semantics></math>; by Kingman’s approximation, waiting is the product of variability, utilisation and service time.</li>
+<li>Inventory turnover and days of inventory are applications of Little’s law; ABC analysis directs the attention of inventory management to the high-value items.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>To which ISA-95 level do the weekly production plan, the sequence of orders within a shift and the speed control of a drive belong?</li>
+<li>The processing times of four jobs are 5, 2, 7 and 3 hours, and their due dates are 9, 4, 20 and 6 hours. Sequence them by SPT and by EDD, and calculate the mean flow time and the maximum tardiness.</li>
+<li>The times of four jobs on the first and second machines are: A (3, 6), B (5, 2), C (1, 2), D (6, 6). Give the Johnson sequence and the makespan.</li>
+<li>Why are several independent simulation runs needed to study a stochastic system?</li>
+<li>Eight customers an hour arrive at a server, and service takes 6 minutes on average. What is the utilisation and, assuming M/M/1, what are the time spent in the queue and the number of customers in the system?</li>
+<li>In the previous system the coefficient of variation of the service time falls to 0.3. What is the time spent in the queue by Kingman’s approximation?</li>
+<li>A company’s annual material usage is HUF 120 million, and its average inventory is HUF 20 million. What are the inventory turnover and the days of inventory (with 365 days)?</li>
+<li>Why is ABC analysis not enough in itself to design inventory control?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>The weekly plan belongs to level 4 (business planning), the sequence within the shift to level 3 (manufacturing operations management), and speed control to levels 2 and 1.</li>
+<li>SPT: 2, 3, 5, 7 (the second, fourth, first and third jobs); completion times 2, 5, 10, 17, mean flow time 8.5 hours; tardiness: 0, 0, 1 (the first job, 10 &gt; 9), 0, maximum 1 hour. EDD: by due date 4, 6, 9, 20 (second, fourth, first, third): the same sequence, mean flow time 8.5 hours, maximum tardiness 1 hour.</li>
+<li>The smallest time is C on the first machine (1) → to the front; then B on the second machine (2) → to the end; then A on the first machine (3) → after C; finally D. Sequence: C, A, D, B. First machine: C 0–1, A 1–4, D 4–10, B 10–15; second machine: C 1–3, A 4–10, D 10–16, B 16–18. The makespan is 18 hours.</li>
+<li>Because one run is a single possible outcome of the random draws; estimating the performance characteristics and quantifying the uncertainty (confidence interval) requires the distribution of the results of several independent runs.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\mu = 10</annotation></semantics></math>/hour, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\rho = 0.8</annotation></semantics></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub><mo>=</mo><mn>0.8</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>−</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">W_q = 0.8/(10 - 8) = 0.4</annotation></semantics></math> hours = 24 minutes; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.8</mn><mi>/</mi><mn>0.2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L = 0.8/0.2 = 4</annotation></semantics></math> customers.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub><mo>≈</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>0.09</mn></mrow><mn>2</mn></mfrac><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>6</mn><mo>=</mo><mn>13.1</mn></mrow><annotation encoding="application/x-tex">W_q \approx \frac{1 + 0.09}{2} \cdot 4 \cdot 6 = 13.1</annotation></semantics></math> minutes.</li>
+<li>Inventory turnover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">120/20 = 6</annotation></semantics></math>, days of inventory <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>365</mn><mi>/</mi><mn>6</mn><mo>≈</mo><mn>61</mn></mrow><annotation encoding="application/x-tex">365/6 \approx 61</annotation></semantics></math> days.</li>
+<li>Because it looks only at usage value, and not at the variability of demand, the procurement time, the criticality of the item (for example a cheap but irreplaceable part) or obsolescence. It is therefore often supplemented by a classification by demand variability (XYZ) or by criticality.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-projekt"><div class="doboz-cim">Project step: scheduling, queueing, inventory</div><div class="doboz-tartalom">
+<p>For your own development project, where relevant to the realisation process:</p>
+<ol type="1">
+<li>place the control functions of the system on the ISA-95 levels, and indicate which level makes decisions over which time horizon;</li>
+<li>draw a Gantt chart for a typical day or shift, and compare at least two sequencing rules;</li>
+<li>at the bottleneck, estimate the waiting time with a queueing model, and examine the effect of utilisation and variability;</li>
+<li>if there is inventory in the process, calculate the inventory turnover and carry out an ABC analysis;</li>
+<li>use the Gantt, ABC and queueing tool pages of the Practical guide.</li>
+</ol>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-hopp2008" class="csl-entry" role="listitem">
+Hopp, Wallace J., and Mark L. Spearman. 2008. <em>Factory Physics</em>. 3rd ed. New York: McGraw-Hill/Irwin.
+</div>
+<div id="ref-iec62264_2013" class="csl-entry" role="listitem">
+IEC. 2013. <span>‘<span>IEC</span> 62264-1:2013 Enterprise-Control System Integration – Part 1: Models and Terminology’</span>. International Electrotechnical Commission, Genf.
+</div>
+<div id="ref-johnson1954" class="csl-entry" role="listitem">
+Johnson, S. M. 1954. <span>‘Optimal Two- and Three-Stage Production Schedules with Setup Times Included’</span>. <em>Naval Research Logistics Quarterly</em> 1 (1): 61–68. <a href="https://doi.org/10.1002/nav.3800010110">https://doi.org/10.1002/nav.3800010110</a>.
+</div>
+<div id="ref-kendall1953" class="csl-entry" role="listitem">
+Kendall, David G. 1953. <span>‘Stochastic Processes Occurring in the Theory of Queues and Their Analysis by the Method of the Imbedded <span>Markov</span> Chain’</span>. <em>The Annals of Mathematical Statistics</em> 24 (3): 338–54. <a href="https://doi.org/10.1214/aoms/1177728975">https://doi.org/10.1214/aoms/1177728975</a>.
+</div>
+<div id="ref-kingman1961" class="csl-entry" role="listitem">
+Kingman, J. F. C. 1961. <span>‘The Single Server Queue in Heavy Traffic’</span>. <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 57 (4): 902–4. <a href="https://doi.org/10.1017/S0305004100036094">https://doi.org/10.1017/S0305004100036094</a>.
+</div>
+<div id="ref-lakatos_rendszerek" class="csl-entry" role="listitem">
+Lakatos, Béla. n.d.a. <span>‘Rendszerek Tervezése És Irányítása [Design and Control of Systems]’</span>. University lecture notes, in Hungarian, University of Veszprém, Department of Process Engineering.
+</div>
+<div id="ref-lakatos_termelesi" class="csl-entry" role="listitem">
+———. n.d.b. <span>‘Termelési Rendszerek [Production Systems]’</span>. University lecture notes, in Hungarian, University of Veszprém, Department of Process Engineering.
+</div>
+<div id="ref-law2015" class="csl-entry" role="listitem">
+Law, Averill M. 2015. <em>Simulation Modeling and Analysis</em>. 5th ed. New York: McGraw-Hill.
+</div>
+<div id="ref-little1961" class="csl-entry" role="listitem">
+Little, John D. C. 1961. <span>‘A Proof for the Queuing Formula: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>λ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">L = \lambda W</annotation></semantics></math>’</span>. <em>Operations Research</em> 9 (3): 383–87. <a href="https://doi.org/10.1287/opre.9.3.383">https://doi.org/10.1287/opre.9.3.383</a>.
+</div>
+<div id="ref-pinedo2022" class="csl-entry" role="listitem">
+Pinedo, Michael L. 2022. <em>Scheduling: Theory, Algorithms, and Systems</em>. 6th ed. Cham: Springer. <a href="https://doi.org/10.1007/978-3-031-05921-6">https://doi.org/10.1007/978-3-031-05921-6</a>.
+</div>
+<div id="ref-silver2016" class="csl-entry" role="listitem">
+Silver, Edward A., David F. Pyke, and Douglas J. Thomas. 2016. <em>Inventory and Production Management in Supply Chains</em>. 4th ed. Boca Raton: CRC Press. <a href="https://doi.org/10.1201/9781315374406">https://doi.org/10.1201/9781315374406</a>.
+</div>
+<div id="ref-wilson2003" class="csl-entry" role="listitem">
+Wilson, James M. 2003. <span>‘Gantt Charts: A Centenary Appreciation’</span>. <em>European Journal of Operational Research</em> 149 (2): 430–37. <a href="https://doi.org/10.1016/S0377-2217(02)00769-5">https://doi.org/10.1016/S0377-2217(02)00769-5</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/rendszermernokseg\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/15-bpmn.html" class="pagination-link" aria-label="Process modelling with BPMN">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/17-integration.html" class="pagination-link" aria-label="Integration and interface management">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Integration and interface management</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

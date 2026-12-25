@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Function, form, concept: the architecture of the system – Systems Engineering: Concepts and Methods</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-creativity.html" rel="next">
+<link href="../chapters/07-qfd.html" rel="prev">
+<link href="../assets/logo/favicon-64.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-43cc0736598c80e0e0de29c38bf45170.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c34eb194842673d0830cf914e1b4e9cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #FFFFFF;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #FFFFFF;
+      }
+</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/08-architektura.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/08-architecture.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/handbook/chapters/08-architecture.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/">
+    <span class="navbar-title">Systems Engineering: Concepts and Methods</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/rendszermernokseg/kezikonyv/fejezetek/08-architektura.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../systems-engineering.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-problem.html">Part II – The left side of the V: from problem to design</a></li><li class="breadcrumb-item"><a href="../chapters/08-architecture.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-problem.html">Part II – The left side of the V: from problem to design</a></li><li class="breadcrumb-item"><a href="../chapters/08-architecture.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></a></li></ol></nav>
+      <h1 class="title"><span id="sec-architektura" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></span></h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/PE_cimer_nevjel_fekvo_kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I – Foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Systems and systems thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-v-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The system development life cycle and the V-model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Models and model-based systems engineering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II – The left side of the V: from problem to design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Defining the problem and the concept of operations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-stakeholders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Stakeholder analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Defining requirements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-qfd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The voice of the customer in design: QFD and the house of quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-architecture.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Function, form, concept: the architecture of the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-creativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Concept generation and creative problem solving</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-decision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Concept selection and decision support</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The human in the system</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Risk, reliability and safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-robust-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Robust design and tolerances</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part III – The point of the V: implementation and process design</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-process-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Process analysis and efficiency</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-bpmn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Process modelling with BPMN</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-scheduling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Scheduling, inventory and queueing</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV – The right side of the V: from integration to operation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Integration and interface management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Verification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-operation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Transition, operation and continuous improvement</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V – Cross-cutting technical management</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Technical planning and management</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">The running cases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-arch-alapfogalmak" id="toc-sec-arch-alapfogalmak" class="nav-link active" data-scroll-target="#sec-arch-alapfogalmak"><span class="header-section-number">8.1</span> Function, form and concept</a>
+  <ul class="collapse">
+  <li><a href="#solution-neutral-statement-of-functions" id="toc-solution-neutral-statement-of-functions" class="nav-link" data-scroll-target="#solution-neutral-statement-of-functions"><span class="header-section-number">8.1.1</span> Solution-neutral statement of functions</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-v" id="toc-sec-arch-v" class="nav-link" data-scroll-target="#sec-arch-v"><span class="header-section-number">8.2</span> The place of architecture in the V-model</a></li>
+  <li><a href="#sec-arch-funkcioelemzes" id="toc-sec-arch-funkcioelemzes" class="nav-link" data-scroll-target="#sec-arch-funkcioelemzes"><span class="header-section-number">8.3</span> Functional analysis and the functional hierarchy</a>
+  <ul class="collapse">
+  <li><a href="#the-functional-hierarchy" id="toc-the-functional-hierarchy" class="nav-link" data-scroll-target="#the-functional-hierarchy"><span class="header-section-number">8.3.1</span> The functional hierarchy</a></li>
+  <li><a href="#how-many-elements-per-level" id="toc-how-many-elements-per-level" class="nav-link" data-scroll-target="#how-many-elements-per-level"><span class="header-section-number">8.3.2</span> How many elements per level?</a></li>
+  <li><a href="#allocating-performance-to-functions" id="toc-allocating-performance-to-functions" class="nav-link" data-scroll-target="#allocating-performance-to-functions"><span class="header-section-number">8.3.3</span> Allocating performance to functions</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-ffbd" id="toc-sec-arch-ffbd" class="nav-link" data-scroll-target="#sec-arch-ffbd"><span class="header-section-number">8.4</span> The flow of functions: FFBD and IDEF0</a>
+  <ul class="collapse">
+  <li><a href="#functional-flow-block-diagram-ffbd" id="toc-functional-flow-block-diagram-ffbd" class="nav-link" data-scroll-target="#functional-flow-block-diagram-ffbd"><span class="header-section-number">8.4.1</span> Functional flow block diagram (FFBD)</a></li>
+  <li><a href="#idef0" id="toc-idef0" class="nav-link" data-scroll-target="#idef0"><span class="header-section-number">8.4.2</span> IDEF0</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-allokacio" id="toc-sec-arch-allokacio" class="nav-link" data-scroll-target="#sec-arch-allokacio"><span class="header-section-number">8.5</span> Allocation: from function to form</a>
+  <ul class="collapse">
+  <li><a href="#modular-and-integral-architecture" id="toc-modular-and-integral-architecture" class="nav-link" data-scroll-target="#modular-and-integral-architecture"><span class="header-section-number">8.5.1</span> Modular and integral architecture</a></li>
+  <li><a href="#derived-requirements" id="toc-derived-requirements" class="nav-link" data-scroll-target="#derived-requirements"><span class="header-section-number">8.5.2</span> Derived requirements</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-n2" id="toc-sec-arch-n2" class="nav-link" data-scroll-target="#sec-arch-n2"><span class="header-section-number">8.6</span> Interfaces: the N-squared diagram and interface management</a>
+  <ul class="collapse">
+  <li><a href="#the-n-squared-diagram" id="toc-the-n-squared-diagram" class="nav-link" data-scroll-target="#the-n-squared-diagram"><span class="header-section-number">8.6.1</span> The N-squared diagram</a></li>
+  <li><a href="#interface-management" id="toc-interface-management" class="nav-link" data-scroll-target="#interface-management"><span class="header-section-number">8.6.2</span> Interface management</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-dsm" id="toc-sec-arch-dsm" class="nav-link" data-scroll-target="#sec-arch-dsm"><span class="header-section-number">8.7</span> The design structure matrix and modularity</a>
+  <ul class="collapse">
+  <li><a href="#modularity-and-clustering" id="toc-modularity-and-clustering" class="nav-link" data-scroll-target="#modularity-and-clustering"><span class="header-section-number">8.7.1</span> Modularity and clustering</a></li>
+  <li><a href="#design-rules-and-the-mirror-of-the-organisation" id="toc-design-rules-and-the-mirror-of-the-organisation" class="nav-link" data-scroll-target="#design-rules-and-the-mirror-of-the-organisation"><span class="header-section-number">8.7.2</span> Design rules and the mirror of the organisation</a></li>
+  </ul></li>
+  <li><a href="#sec-arch-ertekeles" id="toc-sec-arch-ertekeles" class="nav-link" data-scroll-target="#sec-arch-ertekeles"><span class="header-section-number">8.8</span> What makes an architecture good?</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<div class="vterkep">
+<p><img src="../abrak/gen/vterkep-architektura.svg" class="img-fluid" style="width:92.0%" alt="V-map: the place of this chapter in the system development process"></p>
+</div>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to:</p>
+<ul>
+<li>distinguish the function, the form and the concept of a system, and phrase a function in a solution-neutral way;</li>
+<li>place the development of the architecture (logical decomposition) in the V-model, and list its steps;</li>
+<li>carry out a functional analysis: prepare a functional hierarchy, a functional flow block diagram (FFBD) and an IDEF0 diagram;</li>
+<li>allocate functions to the elements of form, and recognise the derived requirements that arise from the allocation;</li>
+<li>identify the interfaces between subsystems with an N-squared diagram, and describe the tasks of interface management;</li>
+<li>build a design structure matrix (DSM), form modules by clustering, and evaluate the modularity of an architecture.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-video"><div class="doboz-cim">Video: Good parts, bad system? System architecture</div><div class="doboz-tartalom">
+<iframe class="video-keret" src="https://www.youtube-nocookie.com/embed/jp0U1pC5qLs?rel=0" title="Video: Good parts, bad system? System architecture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen=""></iframe>
+<p>The chapter in a few minutes. <a href="https://youtu.be/jp0U1pC5qLs" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></div>
+<p>The same bricks, beams and glass can be made into a family house, a school or a shop. The difference comes not from the materials but from how the parts connect to one another and which part does what. It is the same with technical systems: two cells with the same robot and the same screwdriver can work in entirely different ways. Architecture is the decision that stays with us the longest and is the most expensive to change afterwards.</p>
+<p>The previous chapters moved in the problem space: we understood what the stakeholders expect (Chapter <a href="05-stakeholders.html" class="quarto-xref"><span>5</span></a>) and translated this into measurable requirements (Chapters <a href="06-requirements.html" class="quarto-xref"><span>6</span></a> and <a href="07-qfd.html" class="quarto-xref"><span>7</span></a>). The requirements tell us <em>what</em> the system has to be able to do. They say nothing yet about <em>what parts it consists of</em> and <em>how these work together</em>. This step is called architectural design; ISO/IEC/IEEE 15288 calls it the architecture definition process <span class="citation" data-cites="iso15288_2023">(<a href="../references.html#ref-iso15288_2023" role="doc-biblioref">ISO/IEC/IEEE 2023</a>, Clause 6.4.4)</span>.</p>
+<p>The architecture is the sum of the decisions about a system that are hardest to change. If we have sized a part badly, we replace it. But if we have distributed the functions badly among the subsystems, or have created too many and too complicated interfaces, the mistake accompanies the system throughout its life: it will be hard to integrate, test, maintain and develop further. Blanchard and Fabrycky describe this as the fundamental contradiction of development: changes are easiest to make at the beginning, but that is when we know the least about the system <span class="citation" data-cites="blanchard2011">(<a href="../references.html#ref-blanchard2011" role="doc-biblioref">Blanchard and Fabrycky 2011</a>)</span>. We therefore have to shape the architecture when we know the least, which is why systematic methods are needed.</p>
+<p>The chapter is built around four questions:</p>
+<ul>
+<li>What do function, form and concept mean, and how are they related?</li>
+<li>How do we decompose the functions of the system, and how do we represent their flow?</li>
+<li>How do we assign the functions to the elements of form, and how do we identify the interfaces?</li>
+<li>What makes an architecture good, and how can we form modules?</li>
+</ul>
+<section id="sec-arch-alapfogalmak" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-arch-alapfogalmak"><span class="header-section-number">8.1</span> Function, form and concept</h2>
+<p>This chapter builds on the view of system architecture taken by Crawley and his co-authors <span class="citation" data-cites="crawley2016">(<a href="../references.html#ref-crawley2016" role="doc-biblioref">Crawley, Cameron, and Selva 2016</a>)</span>. In this view every system can be described from three viewpoints.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Function, form, concept</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Function:</strong> what the system <em>does</em>. An activity or process that creates or transforms something. According to Crawley and his co-authors, a function has two parts: the <strong>process</strong> (a verb) and the <strong>operand</strong> (a noun) on which the process acts <span class="citation" data-cites="crawley2016">(<a href="../references.html#ref-crawley2016" role="doc-biblioref">Crawley, Cameron, and Selva 2016</a>)</span>. In the function “create screw joint”, creating is the process and the screw joint is the operand.</li>
+<li><strong>Form:</strong> what the system <em>is</em>. The totality of the elements and the way physical or logical reality is divided up: shape, configuration, structure. Form is what is implemented (manufactured, written, assembled), and it is often, though not always, visible.</li>
+<li><strong>Concept:</strong> the vision of the system, which maps function to form. According to Crawley and his co-authors, the concept embodies the principles of operation and is at the same time an abstraction of form <span class="citation" data-cites="crawley2016">(<a href="../references.html#ref-crawley2016" role="doc-biblioref">Crawley, Cameron, and Selva 2016</a>)</span>. The concept is not the product itself but the mental mapping that shows how the function is realised in a given form.</li>
+</ul>
+</div></div>
+<p>Crawley and his co-authors also base their definition of architecture on these three notions: architecture is the embodiment of the concept, that is, the allocation of physical and informational functions to the elements of form, and the definition of the relationships of the elements with one another and with the environment <span class="citation" data-cites="crawley2016">(<a href="../references.html#ref-crawley2016" role="doc-biblioref">Crawley, Cameron, and Selva 2016</a>)</span>. The task of conceptual design is therefore threefold: to create the concept, to allocate the functions to suitable elements of form, and to define the relationships between the elements.</p>
+<p>Figure <a href="#fig-funkcio-forma" class="quarto-xref"><span>8.1</span></a> shows how the three notions are related, using one function of the CobotCell. The function “create screw joint” can be realised with at least three concepts: manual assembly, a collaborative robot, or a fixed multi-spindle screwdriving station. Each concept results in a different form, with different elements and different relationships. The choice of concept determines the greater part of the system’s performance, cost and risks. This is why we have to choose between concepts deliberately (Chapter <a href="10-decision.html" class="quarto-xref"><span>10</span></a>), and not stop at the first idea (Chapter <a href="09-creativity.html" class="quarto-xref"><span>9</span></a>).</p>
+<div id="fig-funkcio-forma" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-funkcio-forma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/funkcio-forma.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-funkcio-forma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Function, concept and form for the screwdriving function of the CobotCell. The same function can be realised with several concepts, each leading to a different form.
+</figcaption>
+</figure>
+</div>
+<section id="solution-neutral-statement-of-functions" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="solution-neutral-statement-of-functions"><span class="header-section-number">8.1.1</span> Solution-neutral statement of functions</h3>
+<p>One of the most common traps of architectural design lies in how the function is worded. If we describe the function by the name of the solution (“robotic screwdriving”), we have decided on the concept in advance, and the other possibilities do not even come up. Crawley and his co-authors therefore recommend a <strong>solution-neutral</strong> statement: the function should be described so that it includes the operand and the desired change of state, but not the means of realisation <span class="citation" data-cites="crawley2016">(<a href="../references.html#ref-crawley2016" role="doc-biblioref">Crawley, Cameron, and Selva 2016</a>)</span>. Instead of “robotic screwdriving”, then, we say “create screw joint with specified torque”. Starting from this wording, manual assembly, the cobot, the fixed station, and even doing without the screw joint (for example a snap-fit or adhesive joint) can all enter the competition.</p>
+<p>The systems engineering textbook of the US Defense Acquisition University (DAU) gives a simple rule for checking: functions should be verbs. If a function appears as a noun, something is wrong with our understanding of the functions <span class="citation" data-cites="dau2001">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001, chap. 5</a>)</span>. In practice this means a verb–object phrase (“feed screw”, “monitor protective zone”), from which the process and the operand can be read off unambiguously.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Velcro and barbed wire: nature as a source of concepts</div><div class="doboz-tartalom">
+<p>Two classic examples show how a new concept is born from the solution-neutral statement of a function <span class="citation" data-cites="vogel1998">(<a href="../references.html#ref-vogel1998" role="doc-biblioref">Vogel 1998</a>)</span>. The hook-and-loop fastener (Velcro) was invented by the Swiss engineer George de Mestral, after a hunting trip on which burrs had caught in his dog’s coat and he examined their hooked ends under a microscope. Barbed wire was created in nineteenth-century America for fencing off pastures. Until then settlers had tried thorny hedges, but these grew slowly; one of the early barbed wire patents, granted to Michael Kelly in 1868, explicitly stated the aim that the wire fence should resemble a thorny hedge. In both cases the function (“join two surfaces releasably”, “keep animals away”) led to a form that had been unusual until then. The methods of nature-inspired design are covered in Chapter <a href="09-creativity.html" class="quarto-xref"><span>9</span></a>.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-arch-v" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-arch-v"><span class="header-section-number">8.2</span> The place of architecture in the V-model</h2>
+<p>ISO/IEC/IEEE 15288 devotes two processes to this step. The purpose of <strong>architecture definition</strong> is to generate architecture alternatives, to select the one that best addresses the stakeholders’ concerns and meets the system requirements, and to express it in a set of consistent views and models. <strong>Design definition</strong>, in turn, provides as much detail about the system and its elements as is needed for their implementation <span class="citation" data-cites="iso15288_2023">(<a href="../references.html#ref-iso15288_2023" role="doc-biblioref">ISO/IEC/IEEE 2023</a>, Clauses 6.4.4 and 6.4.5)</span>. In the V-model this is the second third of the left-hand side: it lies between the system requirements and the design of the subsystems and components (Chapter <a href="02-v-model.html" class="quarto-xref"><span>2</span></a>).</p>
+<p>According to the standard, architecture definition consists of six activities <span class="citation" data-cites="iso15288_2023">(<a href="../references.html#ref-iso15288_2023" role="doc-biblioref">ISO/IEC/IEEE 2023</a>, Clause 6.4.4)</span>:</p>
+<ol type="1">
+<li>preparing for architecture definition (collecting the stakeholders’ concerns and the most important requirements);</li>
+<li>developing the architecture viewpoints;</li>
+<li>developing models and views of the candidate architectures, and allocating functions and characteristics to architecture elements;</li>
+<li>relating the architecture to the detailed design;</li>
+<li>assessing the candidate architectures and making the selection;</li>
+<li>managing the selected architecture: approval, baseline, traceability.</li>
+</ol>
+<p>Three ideas deserve special attention. The first is that architecture is about how the elements fit together and into the whole, not about the internal working of the individual elements. If the relationships between the elements are well defined, the elements can be developed independently of one another and will still work together <span class="citation" data-cites="baldwin2000">(<a href="../references.html#ref-baldwin2000" role="doc-biblioref">Baldwin and Clark 2000</a>)</span>. The second is that not one but <em>several</em> architecture alternatives have to be developed, because only then is there something to choose from; the standard, too, thinks in terms of alternatives <span class="citation" data-cites="iso15288_2023">(<a href="../references.html#ref-iso15288_2023" role="doc-biblioref">ISO/IEC/IEEE 2023</a>, Clause 6.4.4)</span>. The third is that shaping the architecture is creative, recursive and iterative work. Functions can almost always be decomposed in more than one way, so the result depends greatly on the team’s creativity, knowledge and experience. This is why Maier and Rechtin call architecting a science and an art at the same time <span class="citation" data-cites="maier2009">(<a href="../references.html#ref-maier2009" role="doc-biblioref">Maier and Rechtin 2009</a>)</span>.</p>
+<p>Recursion means repeating the same procedure at every level: the architecture of the system gives rise to subsystem requirements, the architecture of the subsystems to component requirements, and so on (Section <a href="02-v-model.html#sec-rekurzio" class="quarto-xref"><span>2.4</span></a>). Iteration means that a difficulty recognised at a lower level may react on decisions made at a higher one. The systems engineer therefore has to remain open to changing the architecture and requirements recorded earlier. The time to finalise them comes when the system is defined at every level, and every requirement has proved to be feasible, verifiable and free of contradiction.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Architecture and architecture description</div><div class="doboz-tartalom">
+<p>ISO/IEC/IEEE 42010:2022 distinguishes the <em>architecture</em> of an entity from the <em>architecture description</em> that expresses it <span class="citation" data-cites="iso42010_2022">(<a href="../references.html#ref-iso42010_2022" role="doc-biblioref">ISO/IEC/IEEE 2022</a>)</span>. The architecture is a fundamental property of the system; it exists even if nobody has written it down. The architecture description is the work product that records it with the help of viewpoints and views. The tools of this chapter (functional hierarchy, FFBD, IDEF0, N-squared diagram, DSM) each provide one view; none of them describes the complete architecture on its own. The relationship between viewpoints and model-based description is discussed in Section <a href="03-models.html#sec-mod-mbse" class="quarto-xref"><span>3.5</span></a>.</p>
+</div></div>
+</section>
+<section id="sec-arch-funkcioelemzes" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-arch-funkcioelemzes"><span class="header-section-number">8.3</span> Functional analysis and the functional hierarchy</h2>
+<p>Functional analysis is the primary method for shaping the architecture and decomposing the functional requirements. It is a systematic top-down procedure that identifies, describes and relates the functions the system has to perform in order to achieve its objectives <span class="citation" data-cites="dau2001 nasa2016seh">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001, chap. 5</a>; <a href="../references.html#ref-nasa2016seh" role="doc-biblioref">NASA 2016, sec. 4.3</a>)</span>. Its starting point is the concept of operations (ConOps, Section <a href="04-problem.html#sec-pr-conops" class="quarto-xref"><span>4.4</span></a>). It consists of three main steps:</p>
+<ol type="1">
+<li>translating the top-level requirements into functions, that is, determining which functions have to be performed to fulfil the requirements;</li>
+<li>decomposing the functions and allocating them to the lower levels of the product structure;</li>
+<li>identifying and describing the functional interfaces and those between subsystems.</li>
+</ol>
+<p>It is worth describing every identified function together with its inputs, outputs, possible failure modes, the consequences of failure and the interface requirements, and arranging the functions in logical order, so that any specified use of the system can be followed from beginning to end. This description is also the starting point of the later failure mode analysis (Section <a href="12-risk.html#sec-fmea" class="quarto-xref"><span>12.2</span></a>).</p>
+<section id="the-functional-hierarchy" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="the-functional-hierarchy"><span class="header-section-number">8.3.1</span> The functional hierarchy</h3>
+<p>The simplest representation of functional decomposition is the <strong>functional hierarchy</strong>, drawn as a tree. The root of the tree is the main function of the system, its children are the subfunctions, and so on, until we reach the level at which a function can be assigned unambiguously to an element of form. We identify the functions by numbering (1, 1.1, 1.1.1), because the numbering can be carried through the entire analysis and allows tracing both downwards and upwards <span class="citation" data-cites="dau2001">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001, chap. 5</a>)</span>.</p>
+<div id="fig-funkciofa-kobo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-funkciofa-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/funkciofa-kobo.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-funkciofa-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: The functional hierarchy of the CobotCell on two levels. The functions are verb phrases and solution-neutral.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-esetA"><div class="doboz-cim">CobotCell: the functional hierarchy</div><div class="doboz-tartalom">
+<p>The CobotCell team started from the scenarios of the concept of operations (Section <a href="04-problem.html#sec-pr-conops" class="quarto-xref"><span>4.4</span></a>) and identified five main functions (Figure <a href="#fig-funkciofa-kobo" class="quarto-xref"><span>8.2</span></a>): preparing the parts, creating the screw joint, verifying quality, protecting people and transferring the product. In the first version the second main function was “cobot screwdriving”. At the review the quality manager asked why “manual screwdriving” did not appear in the tree as an option. This revealed that the team had already decided on the concept while drawing up the tree. After solution-neutral rewording, creating the screw joint broke down into three subfunctions: feed screw, tighten screw, measure torque. Of these, only the second is tied directly to the cobot.</p>
+<p>The fourth main function (“protect people”) was given its own branch, because the allocation and verification of safety functions follow stricter rules (Section <a href="12-risk.html#sec-biztonsag" class="quarto-xref"><span>12.4</span></a>). The first two levels contain 5 main functions and 13 subfunctions. This is a manageable size: the team could survey it on a single wall chart.</p>
+</div></div>
+</section>
+<section id="how-many-elements-per-level" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="how-many-elements-per-level"><span class="header-section-number">8.3.2</span> How many elements per level?</h3>
+<p>A frequently quoted rule of thumb is that one level of a clearly laid-out system should contain 5–9 parts. The rule can be traced back to Miller’s classic paper, according to which the span of human absolute judgement and immediate memory is around seven, plus or minus two items <span class="citation" data-cites="miller1956">(<a href="../references.html#ref-miller1956" role="doc-biblioref">Miller 1956</a>)</span>. Later research has refined this. According to Cowan’s review, the true capacity of short-term memory, if grouping and rehearsal are excluded, is more like three to five units <span class="citation" data-cites="cowan2001">(<a href="../references.html#ref-cowan2001" role="doc-biblioref">Cowan 2001</a>)</span>. The lesson for systems engineering practice is not an exact number. It is that if a level contains fifteen or twenty elements, the decomposition has probably skipped an intermediate level, and the team will not be able to take in the relationships.</p>
+</section>
+<section id="allocating-performance-to-functions" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="allocating-performance-to-functions"><span class="header-section-number">8.3.3</span> Allocating performance to functions</h3>
+<p>The functional architecture shows not only which functions have to be performed but also which performance requirements belong to them. According to the DAU textbook, the functional architecture is a top-down decomposition of the functional and performance requirements of the system, containing both the logical sequence of the functions and the performance requirements assigned to them <span class="citation" data-cites="dau2001">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001, chap. 5</a>)</span>. In the case of the CobotCell this is the cycle time budget (Table <a href="06-requirements.html#tbl-ciklusido-kv" class="quarto-xref"><span>6.4</span></a>): we broke down the system-level requirement of 75 seconds into times assigned to the functions and those who perform them. Performance allocation is thus the joint product of the functional hierarchy and of requirements decomposition (Section <a href="06-requirements.html#sec-kov-lebontas" class="quarto-xref"><span>6.5</span></a>).</p>
+</section>
+</section>
+<section id="sec-arch-ffbd" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-arch-ffbd"><span class="header-section-number">8.4</span> The flow of functions: FFBD and IDEF0</h2>
+<p>The functional hierarchy shows how the functions are subordinated to one another, but not their sequence. To understand the behaviour of the system we also have to know which function follows which, what runs in parallel, and where the process branches. Two traditional representations have become widespread for this.</p>
+<section id="functional-flow-block-diagram-ffbd" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="functional-flow-block-diagram-ffbd"><span class="header-section-number">8.4.1</span> Functional flow block diagram (FFBD)</h3>
+<p>According to the DAU textbook, the purpose of the <strong>functional flow block diagram</strong> (FFBD) is to describe the system requirements in functional terms. The diagram is function-oriented, not solution-oriented, and can be used to check that all functions of the life cycle are covered and that the sequence of activities and the critical design interfaces are defined <span class="citation" data-cites="dau2001">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001</a>, Supplement 5-A)</span>. The main rules of the FFBD are:</p>
+<ul>
+<li>every function is represented by a single box with a solid outline, describing a definite, finite, discrete activity;</li>
+<li>the numbering of the functions is consistent at each level and follows the numbering of the functional hierarchy;</li>
+<li>the flow generally runs from left to right, and the arrows indicate functional sequence (not a pause in time or an intermediate activity);</li>
+<li>circular summing gates indicate an AND or an OR relationship. AND means parallel functions, all of which have to be completed before proceeding; OR means alternative paths, any one of which is sufficient;</li>
+<li>at branches, the condition for proceeding (for example “pass” or “fail”) is written beside the outgoing line.</li>
+</ul>
+<div id="fig-ffbd-kobo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ffbd-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ffbd-kobo.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ffbd-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: The FFBD of one cycle of the CobotCell. The AND gate marks the parallelism of screwdriving and the preparation of the next part, the OR gate the two outcomes of the torque check.
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-ffbd-kobo" class="quarto-xref"><span>8.3</span></a> shows clearly what the FFBD adds to the cycle time budget. The cycle time is determined by the <em>serial</em> path. Functions running on the parallel branch (here, the preparation of the next part) do not increase it as long as they are shorter than the branch parallel to them. The same diagram also shows that sorting out a defective part is a separate path. If this happens frequently, the distribution of the cycle time becomes bimodal, which has to be taken into account when tracking the TPM (Section <a href="06-requirements.html#sec-kov-mertekek" class="quarto-xref"><span>6.4</span></a>).</p>
+</section>
+<section id="idef0" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="idef0"><span class="header-section-number">8.4.2</span> IDEF0</h3>
+<p>The FFBD shows the sequence of the functions, but not what information or material flows between them, what controls them, or what performs them. This is the purpose of <strong>IDEF0</strong> (integration definition for function modeling), laid down in the FIPS 183 standard of the US National Institute of Standards and Technology (NIST) <span class="citation" data-cites="fips183">(<a href="../references.html#ref-fips183" role="doc-biblioref">NIST 1993</a>)</span>. In IDEF0 every function is a box, and the side at which an arrow joins the box indicates the role of the arrow <span class="citation" data-cites="dau2001">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001</a>, Supplement 5-B)</span>:</p>
+<ul>
+<li><strong>input</strong> (from the left): the material or data that the function transforms;</li>
+<li><strong>control</strong> (from above): the rule, specification or information that governs how the function is performed;</li>
+<li><strong>output</strong> (to the right): the result of the function;</li>
+<li><strong>mechanism</strong> (from below): the resource (person, machine, software) that performs the function.</li>
+</ul>
+<p>The initials of the four roles give the abbreviation ICOM. The IDEF0 model is hierarchical: the top-level context diagram (A-0), consisting of a single box, is elaborated by child diagrams, on which the boxes are typically arranged in a staircase from top left to bottom right. IDEF0 is particularly suitable for analysing information and business processes and manufacturing processes, where the distinction between control and mechanism is essential.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: the IDEF0 diagram of scheduling</div><div class="doboz-tartalom">
+<p>To analyse the causes of delays, the TurnTech team drew an IDEF0 diagram of the core of order fulfilment (Figure <a href="#fig-idef0-forgacs" class="quarto-xref"><span>8.4</span></a>). The diagram contains three functions: scheduling the production orders, performing the machining, and tracking the status. The most important insight concerned the feedback arrow. In current operation the deviation signal (for example, the unexpected stoppage of a machine) existed only in the shift supervisor’s head and in spoken messages, and got back to function A1 only at the following week’s scheduling. In the diagram this control arrow was missing. The digital shadow of the MES (a mechanism of function A3) makes it possible for the deviation signal to return to scheduling as a control within hours. This insight became one of the central elements of the TurnTech concept.</p>
+</div></div>
+<div id="fig-idef0-forgacs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-idef0-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/idef0-forgacs.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-idef0-forgacs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: The IDEF0 diagram of TurnTech’s order fulfilment. The turquoise feedback is the deviation signal, which returns to scheduling as a control.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-arch-allokacio" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-arch-allokacio"><span class="header-section-number">8.5</span> Allocation: from function to form</h2>
+<p>The result of functional analysis is the functional architecture. What leads from there to the physical architecture is <strong>allocation</strong>: deciding which element of form (subsystem, component, person or software) performs which function. According to Kossiakoff and his co-authors, breaking the system down into building blocks is called functional allocation, and it is one of the fundamental tools of systems engineering <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, sec. 1.2</a>)</span>.</p>
+<p>The simplest way to record the result is an <strong>allocation table</strong>, with the functions in the rows and the elements of form in the columns (Table <a href="#tbl-allokacio-kobo" class="quarto-xref"><span>8.1</span></a>). The table immediately shows two things. If a function has no owner, the function has been lost. If a function has several owners, an interface arises between them, and this has to be designed.</p>
+<div id="tbl-allokacio-kobo" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,12,12,12,12,12,12]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-allokacio-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: Allocation of the CobotCell’s functions to the elements of form. Functions assigned to several elements create interfaces.
+</figcaption>
+<div aria-describedby="tbl-allokacio-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: center;">Cobot, gripper</th>
+<th style="text-align: center;">Screwdriving unit</th>
+<th style="text-align: center;">Workbench, feeding</th>
+<th style="text-align: center;">Safety subsystem</th>
+<th style="text-align: center;">Cell control, HMI</th>
+<th style="text-align: center;">Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1.1 clamp motor housing</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.2 position cover</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2.1 feed screw</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2.2 tighten screw</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2.3 measure torque</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3.1 log data</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3.2 mark defective part</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3.3 transfer data to MES</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4.1 monitor protective zone</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4.2 limit motion</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4.3 emergency stop</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">×</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5.1–5.2 remove to output station</td>
+<td style="text-align: center;">×</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="modular-and-integral-architecture" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="modular-and-integral-architecture"><span class="header-section-number">8.5.1</span> Modular and integral architecture</h3>
+<p>According to Ulrich’s classic paper, product architecture is the scheme by which the function of the product is allocated to physical components. More precisely, it comprises three things: the arrangement of the functional elements, the mapping from functional elements to physical components, and the specification of the interfaces between interacting components <span class="citation" data-cites="ulrich1995">(<a href="../references.html#ref-ulrich1995" role="doc-biblioref">Ulrich 1995</a>)</span>. Ulrich distinguishes two basic types:</p>
+<ul>
+<li><strong>Modular architecture:</strong> there is a one-to-one mapping between functional elements and physical components, and the interfaces between components are loosely coupled. Changing one component does not require changes to the others.</li>
+<li><strong>Integral architecture:</strong> the mapping is complex (one component performs several functions, or one function is shared by several components), and/or the interfaces are tightly coupled <span class="citation" data-cites="ulrich1995">(<a href="../references.html#ref-ulrich1995" role="doc-biblioref">Ulrich 1995</a>)</span>.</li>
+</ul>
+<p>Neither type is inherently better than the other. Modular architecture supports variety, interchangeability, parallel development and maintainability. Integral architecture may optimise a particular performance characteristic (mass, size, cost at high volumes) better, because the “price” of standard interfaces does not have to be paid. The designer has to decide which property matters more over the life cycle of the system.</p>
+<p>In Table <a href="#tbl-allokacio-kobo" class="quarto-xref"><span>8.1</span></a> the CobotCell presents a mixed picture. The screwdriving unit and the safety subsystem are good modules: they perform a few well-defined functions. The cobot, however, takes part in four main functions (positioning, tightening, motion limitation, removal). This follows from the essence of the cobot concept, but it also means that any change to the cobot’s program may affect several functions, and so regression testing (Chapter <a href="18-verification.html" class="quarto-xref"><span>18</span></a>) is particularly important here.</p>
+</section>
+<section id="derived-requirements" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="derived-requirements"><span class="header-section-number">8.5.2</span> Derived requirements</h3>
+<p>Allocation gives birth to new requirements. These derived requirements arise from the selected architecture, so they could not have been among the requirements that form the input of the process (Section <a href="06-requirements.html#sec-kov-lebontas" class="quarto-xref"><span>6.5</span></a>). Both the original and the derived requirements have to be allocated to the elements of the architecture and to the functions.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">CobotCell: requirements from the allocation</div><div class="doboz-tartalom">
+<p>The function “limit motion” is assigned to both the cobot and the safety subsystem. According to system-level requirement R-11, the speed of the cobot in the collaborative zone may be at most 250 mm/s (Chapter <a href="06-requirements.html" class="quarto-xref"><span>6</span></a>). Two derived requirements arose from the allocation. The safety subsystem shall signal entry into the zone to the cobot controller within a specified reaction time, and the cobot controller shall switch to reduced speed within a specified time after receiving the signal. The sum of the two times has to remain below the limit determined in the risk assessment. Neither requirement appeared among the stakeholders’ expectations: both are consequences of the architecture. The same division also created an interface between the safety subsystem and the cobot controller, which is also shown by the N-squared diagram in the next section.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-arch-n2" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-arch-n2"><span class="header-section-number">8.6</span> Interfaces: the N-squared diagram and interface management</h2>
+<p>According to Kossiakoff and his co-authors, one of the most important steps of system design is defining how the building blocks are connected functionally and physically. For this, all significant functional interactions have to be identified early, along with a way of grouping the functional elements so that strongly interacting elements end up in the same group, and the interactions between the groups are as simple as possible <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, sec. 4.4</a>)</span>. The tool for identifying external interfaces is the context diagram (Section <a href="03-models.html#sec-mod-kontextus" class="quarto-xref"><span>3.3</span></a>). For internal interfaces it is the N-squared diagram.</p>
+<section id="the-n-squared-diagram" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="the-n-squared-diagram"><span class="header-section-number">8.6.1</span> The N-squared diagram</h3>
+<p>The <strong>N-squared diagram</strong> (N²) was developed by Lano at TRW in the 1970s, originally for analysing the interfaces of software systems <span class="citation" data-cites="lano1977">(<a href="../references.html#ref-lano1977" role="doc-biblioref">Lano 1977</a>)</span>. It takes its name from the fact that for N elements it consists of N × N cells. Its structure:</p>
+<ul>
+<li>the subsystems (or functions) are placed on the <strong>diagonal</strong>;</li>
+<li>the cells off the diagonal represent the interfaces. In the usual reading, a cell in row <em>i</em> contains the <em>output</em> of element <em>i</em>, which becomes the <em>input</em> of the element in the column of the cell. Outputs thus run horizontally and inputs vertically, in a clockwise direction;</li>
+<li>an empty cell means that there is no direct interface between the two elements.</li>
+</ul>
+<div id="fig-n2-kobo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-n2-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/n2-kobo.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-n2-kobo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: The N-squared diagram of the CobotCell with six subsystems. The rows contain the outputs of the subsystems, the columns their inputs.
+</figcaption>
+</figure>
+</div>
+<p>The N-squared diagram (Figure <a href="#fig-n2-kobo" class="quarto-xref"><span>8.5</span></a>) quickly shows the number and distribution of the interfaces. Dense rows and columns mark the elements that communicate with many others: these are the critical points of integration. In the CobotCell’s diagram the row and column of the cell control are the densest, as is to be expected in a centrally controlled architecture. The operator’s row and column show the human–machine interfaces. These have to be designed with the same care as the technical interfaces (Section <a href="11-human.html#sec-emberkozpontu" class="quarto-xref"><span>11.1</span></a>).</p>
+<p>The N-squared diagram can also be applied at the level of functions. In that case the functions are on the diagonal, and the cells contain the material, energy or information passed between them. The function structure of Pahl and his co-authors expresses the same idea: the subfunctions are connected by flows of material, energy and signals <span class="citation" data-cites="pahl2007">(<a href="../references.html#ref-pahl2007" role="doc-biblioref">Pahl et al. 2007</a>)</span>. The five categories introduced with the context diagram (data, signal, material, energy, activity) can also be used here to classify the contents of the cells (Section <a href="03-models.html#sec-mod-kontextus" class="quarto-xref"><span>3.3</span></a>).</p>
+</section>
+<section id="interface-management" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="interface-management"><span class="header-section-number">8.6.2</span> Interface management</h3>
+<p>Identifying the interfaces is only the first step. Interface management is particularly important when the work is divided among several teams or suppliers: the interface is then the point where responsibilities meet and where most misunderstandings arise <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, sec. 3.5</a>)</span>. It is worth identifying both the external and the internal interfaces early in development, on the basis of the concept of operations, and determining their source, their purpose and the characteristics of the material, energy or information transferred. As the architecture takes shape, new interfaces appear and existing ones change.</p>
+<p>Interfaces have to be documented. In large projects the established form for this is the interface requirements document (IRD), which records what the interface has to be able to do, and the interface control document or drawing (ICD), which describes the agreed technical solution. These fall under configuration management, which means that they can be modified only through controlled change management. Responsibility for coordinating the interfaces typically lies with an <strong>interface working group</strong>, made up of the technical representatives of the parties concerned <span class="citation" data-cites="dau2001 nasa2016seh">(<a href="../references.html#ref-dau2001" role="doc-biblioref">Defense Acquisition University 2001</a>; <a href="../references.html#ref-nasa2016seh" role="doc-biblioref">NASA 2016, sec. 6.3</a>)</span>. The verification of interfaces during integration is covered in Chapter <a href="17-integration.html" class="quarto-xref"><span>17</span></a>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The “we'll sort it out later” interface</div><div class="doboz-tartalom">
+<p>A common mistake is that the two sides of an interface are developed by two different teams or suppliers, and both assume that the details will be “sorted out later”. The interface then belongs to nobody, and the discrepancies come to light only at integration, when they are already expensive to fix. Every interface should have an owner; at least the signal or material transferred, its format, range and timing should be documented; and every change to it should be approved by both parties.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-arch-dsm" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-arch-dsm"><span class="header-section-number">8.7</span> The design structure matrix and modularity</h2>
+<p>A relative of the N-squared diagram is the <strong>design structure matrix</strong> (DSM). The DSM was introduced by Steward in 1981, originally for sequencing the steps of the design process <span class="citation" data-cites="steward1981">(<a href="../references.html#ref-steward1981" role="doc-biblioref">Steward 1981</a>)</span>. The DSM is a square matrix whose rows and columns contain the same elements, and a cell indicates whether the element of the row depends on the element of the column (or the other way round, depending on the convention used). Unlike those of the N-squared diagram, the cells of a DSM generally contain not a textual description but a mark or a number (the strength of the relationship), so the DSM can be analysed by algorithms.</p>
+<p>According to the comprehensive book by Eppinger and Browning, the DSM has four main areas of application: product architecture (components and their interfaces), organisation architecture (teams and their communication), process architecture (activities and their information flow), and the linking of these in multidomain matrices <span class="citation" data-cites="eppinger2012">(<a href="../references.html#ref-eppinger2012" role="doc-biblioref">Eppinger and Browning 2012</a>)</span>. Browning’s earlier review distinguished static (component- and team-based) from time-based (activity- and parameter-based) DSMs: the former are typically analysed by <strong>clustering</strong>, the latter by <strong>sequencing</strong> <span class="citation" data-cites="browning2001">(<a href="../references.html#ref-browning2001" role="doc-biblioref">Browning 2001</a>)</span>. Table <a href="#tbl-dsm-tipusok" class="quarto-xref"><span>8.2</span></a> summarises the types.</p>
+<div id="tbl-dsm-tipusok" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,18,22,18,22]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dsm-tipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Types of DSM, based on Browning and on Eppinger and Browning.
+</figcaption>
+<div aria-describedby="tbl-dsm-tipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">DSM type</th>
+<th style="text-align: left;">Elements</th>
+<th style="text-align: left;">Relationship</th>
+<th style="text-align: left;">Main analysis operation</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">product architecture (component-based)</td>
+<td style="text-align: left;">subsystems, components</td>
+<td style="text-align: left;">physical, energy, material or information interface</td>
+<td style="text-align: left;">clustering</td>
+<td style="text-align: left;">forming modules, interface management</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">organisation (team-based)</td>
+<td style="text-align: left;">teams, disciplines</td>
+<td style="text-align: left;">need for communication</td>
+<td style="text-align: left;">clustering</td>
+<td style="text-align: left;">team structure, coordination</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">process (activity-based)</td>
+<td style="text-align: left;">design activities</td>
+<td style="text-align: left;">information transfer</td>
+<td style="text-align: left;">sequencing, reducing feedback</td>
+<td style="text-align: left;">scheduling the design process</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">parameter-based</td>
+<td style="text-align: left;">design parameters</td>
+<td style="text-align: left;">dependence between parameters</td>
+<td style="text-align: left;">sequencing</td>
+<td style="text-align: left;">order of detailed design</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="modularity-and-clustering" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="modularity-and-clustering"><span class="header-section-number">8.7.1</span> Modularity and clustering</h3>
+<p>The idea of modularity can be traced back to one of the oldest results of systems theory. According to Simon’s influential paper, complex systems are typically hierarchical and <strong>nearly decomposable</strong>: interactions within subsystems are generally stronger than those between subsystems <span class="citation" data-cites="simon1962">(<a href="../references.html#ref-simon1962" role="doc-biblioref">Simon 1962</a>)</span>. Kossiakoff and his co-authors define modularity as the degree of mutual independence of the system components. One of the fundamental aims of systems engineering is to achieve a high degree of modularity, so that interfaces and interactions are as simple as possible, which helps production, integration, testing, maintenance, reliability and later upgrading alike <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, sec. 1.2</a>)</span>. The two yardsticks for designing modules are <strong>cohesion</strong>, which measures how closely the elements within a module belong together, and <strong>coupling</strong>, which measures the interactions between modules. What we want is high cohesion and loose coupling <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, chap. 11</a>)</span>.</p>
+<p>In a component-based DSM, forming the modules is a <strong>clustering</strong> task: the rows and columns have to be rearranged so that the relationships are concentrated in blocks around the diagonal and as few relationships as possible remain outside the blocks. The blocks are the modules, the relationships outside them the module interfaces. There are many algorithms for this, from manual rearrangement through hierarchical clustering to community detection from network science. Among the latter, Newman’s modularity measure is the best known; it measures how many more links fall within the groups than would be expected if the connections were random <span class="citation" data-cites="newman2006">(<a href="../references.html#ref-newman2006" role="doc-biblioref">Newman 2006</a>)</span>.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">HillBike: modules from the DSM</div><div class="doboz-tartalom">
+<p>The HillBike team identified 12 system elements and 19 mutual relationships between them: the elements of the bike (frame and drive, battery, motor and controller, bike lock, on-board telematics), the elements of the docking station (dock mechanics, charging unit, dock controller and display) and the elements of the software platform (mobile app, back-end system, payment module, rebalancing planner). In the original, listed order (Figure <a href="#fig-dsm-bringa" class="quarto-xref"><span>8.6</span></a>a) the relationships are scattered, and it is hard to say which elements belong together.</p>
+<p>The team carried out hierarchical clustering based on the similarity of the neighbourhood patterns (the method is described in detail on the DSM tool page and in the DSM notebook of the Practical guide). Three modules emerged in the rearranged matrix (Figure <a href="#fig-dsm-bringa" class="quarto-xref"><span>8.6</span></a>b): the platform (rebalancing planner, back-end system, mobile app, payment module), the dock (mechanics, charging unit, controller) and the bike (frame and drive, bike lock, telematics, battery, motor). Of the 19 relationships, 14 fall within the modules and only 5 between them: between the lock and the dock mechanics, the frame and the dock mechanics, the battery and the charging unit, the telematics and the back-end system, and the dock controller and the back-end system. These five relationships became the subject of the interface contracts between the three supplier packages.</p>
+</div></div>
+<div id="fig-dsm-bringa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dsm-bringa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/dsm-bringa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dsm-bringa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: HillBike’s DSM in the original (a) and the clustered (b) order. The framed blocks are the modules, the cells outside the blocks the module interfaces.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="design-rules-and-the-mirror-of-the-organisation" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="design-rules-and-the-mirror-of-the-organisation"><span class="header-section-number">8.7.2</span> Design rules and the mirror of the organisation</h3>
+<p>Baldwin and Clark studied the economic and organisational consequences of modularity. In their view the key to modular design is to divide the design parameters into two groups. The <strong>visible design rules</strong> (the architecture, the interfaces and the conformity tests) are binding on everyone and have to be fixed early. The <strong>hidden parameters</strong> can be chosen freely by the developers of the modules within the limits of the rules. This is what allows the modules to be developed in parallel and independently of one another, and a better version of a module to be built in without modifying the rest of the system <span class="citation" data-cites="baldwin2000">(<a href="../references.html#ref-baldwin2000" role="doc-biblioref">Baldwin and Clark 2000</a>)</span>.</p>
+<p>Architecture and organisation are connected. As early as 1968 Conway made the observation we know today as Conway’s law: organisations that design systems produce designs that copy their own communication structure <span class="citation" data-cites="conway1968">(<a href="../references.html#ref-conway1968" role="doc-biblioref">Conway 1968</a>)</span>. Sosa, Eppinger and Rowles compared the design interfaces with the communication between teams in the development of a large aircraft engine. They examined two cases: when a known design interface is not matched by team communication, and when an observed communication cannot be explained by a design interface. According to their results, the alignment of the two is influenced by organisational and system boundaries, the strength of the interfaces, indirect relationships and the modularity of the system <span class="citation" data-cites="sosa2004">(<a href="../references.html#ref-sosa2004" role="doc-biblioref">Sosa, Eppinger, and Rowles 2004</a>)</span>. The practical lesson is that comparing the product DSM with the organisation DSM reveals the interfaces for which nobody is responsible. These are the ones that need to be given an interface owner.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">TurnTech: architecture and organisation</div><div class="doboz-tartalom">
+<p>When introducing the MES at TurnTech, the team compared two architectures at the concept stage. In the first, a single supplier delivers the MES together with machine data collection and the scheduling module. In the second, machine data collection is handled by the machine manufacturers’ own solutions, and the MES merely receives the data. The second version seemed cheaper, but the N-squared diagram showed that six different interfaces would arise between machine data collection and the MES (with a different protocol for each machine), and that neither contract would have made clear who owned them. The team therefore leaned towards the first version, but made the final decision using the evaluation presented in Chapter <a href="10-decision.html" class="quarto-xref"><span>10</span></a>.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-arch-ertekeles" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-arch-ertekeles"><span class="header-section-number">8.8</span> What makes an architecture good?</h2>
+<p>Ultimately, the quality of an architecture is decided by how well it fulfils the requirements and the stakeholders’ expectations throughout the life cycle. At the concept stage, however, when there is nothing to measure yet, several characteristics can be read off from the tools discussed in this chapter:</p>
+<ul>
+<li><strong>Completeness:</strong> every function has an owner in the allocation table, and every requirement is tied to at least one function.</li>
+<li><strong>Clarity:</strong> a manageable number of elements per level, unambiguous function names, consistent numbering.</li>
+<li><strong>Modularity:</strong> high cohesion within the modules and loose coupling between them. In the DSM most of the relationships fall inside the blocks.</li>
+<li><strong>Simple interfaces:</strong> few, well-defined and preferably one-way interfaces. According to Kossiakoff and his co-authors, modular architectures are the key to systems that can be maintained and upgraded <span class="citation" data-cites="kossiakoff2011">(<a href="../references.html#ref-kossiakoff2011" role="doc-biblioref">Kossiakoff et al. 2011, sec. 4.4</a>)</span>.</li>
+<li><strong>Testability:</strong> the modules can be verified separately, and integration can be carried out step by step, module by module.</li>
+<li><strong>Fit with the organisation:</strong> every module interface has someone responsible for it, and the organisational division does not cut through strongly coupled elements.</li>
+<li><strong>Margin and extensibility:</strong> there is a margin on the critical resources (cycle time, computing capacity, energy, space), and the expected extensions do not require the architecture to be reworked.</li>
+</ul>
+<p>These characteristics often conflict with one another and with the performance requirements. The more modular solution is usually more expensive or heavier, and the lowest-cost solution is often integral. Architectural design is therefore not a search for a single right answer but the generation of alternatives (Chapter <a href="09-creativity.html" class="quarto-xref"><span>9</span></a>) and a deliberate choice between them (Chapter <a href="10-decision.html" class="quarto-xref"><span>10</span></a>).</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Model-based and data-driven architectural design</div><div class="doboz-tartalom">
+<p>In model-based systems engineering (Section <a href="03-models.html#sec-mod-mbse" class="quarto-xref"><span>3.5</span></a>) the allocation lives not in a separate table but in the system model: in SysML it takes the form of allocation relationships between the behavioural elements that describe the functions and the structural elements that describe the form. The advantage is that the functional hierarchy, the allocation table, the N-squared diagram and the DSM can all be generated from the same model, so they cannot come to contradict one another. The tools of network science (community detection, centrality, modelling the propagation of changes) are playing a growing role in the analysis of DSMs. They make it possible, even in large systems with several hundred elements, to identify the modules and the elements through which a change can spread to the greatest number of others.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A system can be described from three viewpoints: function is what it does (process and operand), form is what it is (elements and structure), and concept is the mapping between the two. Architecture is the embodiment of the concept: the allocation of functions to the elements of form and the definition of the relationships between the elements.</li>
+<li>Functions have to be phrased in a solution-neutral way, as verb phrases; otherwise we have already decided on the concept when writing down the function.</li>
+<li>Architecture definition creates the architecture and the derived requirements from the requirements by functional analysis. The work is creative, recursive and iterative, and several architecture alternatives always have to be developed.</li>
+<li>The functional hierarchy shows how the functions are subordinated to one another, the FFBD their sequence and parallelism, and IDEF0 their inputs, controls, outputs and mechanisms.</li>
+<li>Allocation assigns the functions to the elements of form. According to Ulrich, an architecture is modular if the mapping is one-to-one and the interfaces are loosely coupled, and integral if the mapping is complex or the interfaces are tightly coupled. Allocation gives rise to derived requirements.</li>
+<li>The N-squared diagram identifies the internal interfaces (outputs in the rows, inputs in the columns). Interfaces have to be documented and kept under configuration management, and each of them must have an owner.</li>
+<li>The DSM can be analysed by algorithms. Clustering a component-based DSM yields modules. A good architecture has high cohesion and loose coupling, and its structure fits the organisation that develops it.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Phrase the following functions in a solution-neutral way: (a) “lock the bike with a mobile app”, (b) “OEE display in the workshop”, (c) “robotic part removal”.</li>
+<li>What is the difference between the functional hierarchy and the FFBD? Which question does each of them answer?</li>
+<li>In an FFBD, two parallel branches run after an AND gate: one takes 25 s, the other 12 s. How much do the two branches contribute to the cycle time? What changes if the second branch grows to 30 s?</li>
+<li>The arrow “maintenance instructions” enters an IDEF0 box from above, and the arrow “maintenance technician” from below. What are their roles? What would be wrong with drawing the maintenance instructions as an input?</li>
+<li>On the basis of Table <a href="#tbl-allokacio-kobo" class="quarto-xref"><span>8.1</span></a>, which subsystem is the least modular, and why? What consequence does this have for testing?</li>
+<li>In an N-squared diagram, the cell in row 3, column 5 is labelled “operating status”. What does this mean?</li>
+<li>A product DSM with 10 elements has 24 relationships. After clustering, 18 fall within the modules. How many module interfaces are left? What would you do if there were as many as 4 relationships between two modules?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><ol type="a">
+<li>“Secure the bike against unauthorised removal” (the method of identification remains open). (b) “Make machine performance visible to decision makers”. (c) “Transfer the finished part to the output station”.</li>
+</ol></li>
+<li>The functional hierarchy shows what subfunctions a function consists of (hierarchy, “what is it made up of?”). The FFBD shows in what sequence, with what parallelism and with what branches the functions are performed (“what comes after what?”).</li>
+<li>The longer of the parallel branches determines the cycle time, so the two branches together contribute 25 s. If the second branch grows to 30 s, it becomes the critical branch and the contribution rises to 30 s, which means that the cycle time becomes 5 s longer.</li>
+<li>The maintenance instructions are a control: they govern how the function has to be performed. The maintenance technician is a mechanism: the one who performs it. An input is something that the function transforms (for example, the machine to be maintained). If we drew the instructions as an input, the diagram would claim that the function transforms the instructions, which is misleading.</li>
+<li>The cobot: it appears in four main functions (positioning, tightening, motion limitation, removal), so the mapping is not one-to-one. After any modification of the cobot’s program, several functions need regression testing.</li>
+<li>The output of the element in row 3 is the “operating status”, which is the input of the element in column 5. In other words, element 3 sends operating status information to element 5.</li>
+<li>24 − 18 = 6 module interfaces are left. If there are 4 relationships between two modules, it is worth examining whether they are in fact a single module, or whether an element has ended up in the wrong module. If merging is not possible, this pair of modules should be assigned to a common interface owner, and the interfaces should be given special attention.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-projekt"><div class="doboz-cim">Project step: the first version of the architecture</div><div class="doboz-tartalom">
+<p>For your own development project:</p>
+<ol type="1">
+<li>state the main function of the system in a solution-neutral way, and prepare a functional hierarchy of at least two levels, with at most 7–9 elements per level;</li>
+<li>draw the FFBD of the main operating scenario with AND and OR gates;</li>
+<li>describe at least two concepts, and prepare an allocation table for one of them;</li>
+<li>prepare an N-squared diagram of the subsystems, and mark the three most critical interfaces;</li>
+<li>if you have at least 8 elements, build a DSM and propose modules by clustering;</li>
+<li>describe what derived requirements arose from the allocation.</li>
+</ol>
+<p>The templates for the functional hierarchy and the DSM, together with the notebooks, can be found on the functional hierarchy and N²/DSM tool pages of the Practical guide.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-baldwin2000" class="csl-entry" role="listitem">
+Baldwin, Carliss Y., and Kim B. Clark. 2000. <em>Design Rules, Volume 1: The Power of Modularity</em>. Cambridge, MA: MIT Press.
+</div>
+<div id="ref-blanchard2011" class="csl-entry" role="listitem">
+Blanchard, Benjamin S., and Wolter J. Fabrycky. 2011. <em>Systems Engineering and Analysis</em>. 5th ed. Upper Saddle River, NJ: Prentice Hall.
+</div>
+<div id="ref-browning2001" class="csl-entry" role="listitem">
+Browning, Tyson R. 2001. <span>‘Applying the Design Structure Matrix to System Decomposition and Integration Problems: A Review and New Directions’</span>. <em>IEEE Transactions on Engineering Management</em> 48 (3): 292–306.
+</div>
+<div id="ref-conway1968" class="csl-entry" role="listitem">
+Conway, Melvin E. 1968. <span>‘How Do Committees Invent?’</span> <em>Datamation</em> 14 (4): 28–31.
+</div>
+<div id="ref-cowan2001" class="csl-entry" role="listitem">
+Cowan, Nelson. 2001. <span>‘The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity’</span>. <em>Behavioral and Brain Sciences</em> 24 (1): 87–114. <a href="https://doi.org/10.1017/S0140525X01003922">https://doi.org/10.1017/S0140525X01003922</a>.
+</div>
+<div id="ref-crawley2016" class="csl-entry" role="listitem">
+Crawley, Edward, Bruce Cameron, and Daniel Selva. 2016. <em>System Architecture: Strategy and Product Development for Complex Systems</em>. Hoboken, NJ: Pearson.
+</div>
+<div id="ref-dau2001" class="csl-entry" role="listitem">
+Defense Acquisition University. 2001. <em>Systems Engineering Fundamentals</em>. Fort Belvoir, VA: Defense Acquisition University Press.
+</div>
+<div id="ref-eppinger2012" class="csl-entry" role="listitem">
+Eppinger, Steven D., and Tyson R. Browning. 2012. <em>Design Structure Matrix Methods and Applications</em>. Cambridge, MA: MIT Press.
+</div>
+<div id="ref-iso42010_2022" class="csl-entry" role="listitem">
+ISO/IEC/IEEE. 2022. <span>‘<span>ISO/IEC/IEEE 42010:2022</span> Software, Systems and Enterprise – Architecture Description’</span>. International standard, 2nd edition.
+</div>
+<div id="ref-iso15288_2023" class="csl-entry" role="listitem">
+———. 2023. <span>‘<span>ISO/IEC/IEEE 15288:2023</span> Systems and Software Engineering – System Life Cycle Processes’</span>. International standard, 2nd edition; ISO, IEC; IEEE.
+</div>
+<div id="ref-kossiakoff2011" class="csl-entry" role="listitem">
+Kossiakoff, Alexander, William N. Sweet, Samuel J. Seymour, and Steven M. Biemer. 2011. <em>Systems Engineering Principles and Practice</em>. 2nd ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-lano1977" class="csl-entry" role="listitem">
+Lano, Robert J. 1977. <span>‘The <span>N</span>2 Chart’</span>. Redondo Beach, CA: TRW Software Series.
+</div>
+<div id="ref-maier2009" class="csl-entry" role="listitem">
+Maier, Mark W., and Eberhardt Rechtin. 2009. <em>The Art of Systems Architecting</em>. 3rd ed. Boca Raton, FL: CRC Press.
+</div>
+<div id="ref-miller1956" class="csl-entry" role="listitem">
+Miller, George A. 1956. <span>‘The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information’</span>. <em>Psychological Review</em> 63 (2): 81–97.
+</div>
+<div id="ref-nasa2016seh" class="csl-entry" role="listitem">
+NASA. 2016. <span>‘NASA Systems Engineering Handbook’</span>. NASA/SP-2016-6105 Rev2. Washington, DC: National Aeronautics; Space Administration.
+</div>
+<div id="ref-newman2006" class="csl-entry" role="listitem">
+Newman, M. E. J. 2006. <span>‘Modularity and Community Structure in Networks’</span>. <em>Proceedings of the National Academy of Sciences</em> 103 (23): 8577–82. <a href="https://doi.org/10.1073/pnas.0601602103">https://doi.org/10.1073/pnas.0601602103</a>.
+</div>
+<div id="ref-fips183" class="csl-entry" role="listitem">
+NIST. 1993. <span>‘Integration Definition for Function Modeling (<span>IDEF0</span>)’</span>. Federal Information Processing Standards Publication 183.
+</div>
+<div id="ref-pahl2007" class="csl-entry" role="listitem">
+Pahl, Gerhard, Wolfgang Beitz, Jörg Feldhusen, and Karl-Heinrich Grote. 2007. <em>Engineering Design: A Systematic Approach</em>. 3rd ed. London: Springer. <a href="https://doi.org/10.1007/978-1-84628-319-2">https://doi.org/10.1007/978-1-84628-319-2</a>.
+</div>
+<div id="ref-simon1962" class="csl-entry" role="listitem">
+Simon, Herbert A. 1962. <span>‘The Architecture of Complexity’</span>. <em>Proceedings of the American Philosophical Society</em> 106 (6): 467–82.
+</div>
+<div id="ref-sosa2004" class="csl-entry" role="listitem">
+Sosa, Manuel E., Steven D. Eppinger, and Craig M. Rowles. 2004. <span>‘The Misalignment of Product Architecture and Organizational Structure in Complex Product Development’</span>. <em>Management Science</em> 50 (12): 1674–89. <a href="https://doi.org/10.1287/mnsc.1040.0289">https://doi.org/10.1287/mnsc.1040.0289</a>.
+</div>
+<div id="ref-steward1981" class="csl-entry" role="listitem">
+Steward, Donald V. 1981. <span>‘The Design Structure System: A Method for Managing the Design of Complex Systems’</span>. <em>IEEE Transactions on Engineering Management</em> EM-28 (3): 71–74.
+</div>
+<div id="ref-ulrich1995" class="csl-entry" role="listitem">
+Ulrich, Karl. 1995. <span>‘The Role of Product Architecture in the Manufacturing Firm’</span>. <em>Research Policy</em> 24 (3): 419–40.
+</div>
+<div id="ref-vogel1998" class="csl-entry" role="listitem">
+Vogel, Steven. 1998. <em>Cats’ Paws and Catapults: Mechanical Worlds of Nature and People</em>. New York: W. W. Norton.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/rendszermernokseg\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-qfd.html" class="pagination-link" aria-label="The voice of the customer in design: QFD and the house of quality">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The voice of the customer in design: QFD and the house of quality</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-creativity.html" class="pagination-link" aria-label="Concept generation and creative problem solving">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Concept generation and creative problem solving</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/rendszermernokseg/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/rendszermernokseg/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
